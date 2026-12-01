@@ -7,7 +7,7 @@ import type { Placed } from '../features/island/rules'
 /** Someone else's My island being visited (decision #67): read-only, gone on reload or when leaving. */
 export type Visit = { code: string; name: string | null; items: Placed[]; buildings?: { id: BuildingId; level: number }[] }
 
-const KEY = 'eduventure.place'
+const KEY = 'eduventure-team.place'
 
 /** The remembered place, or Greenhaven for anything unknown, unbuilt or unreadable. */
 export function loadPlace(): PlaceId {

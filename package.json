@@ -15,7 +15,7 @@
     "fetch:models": "node scripts/fetch-models.mjs",
     "gen:lessons": "node scripts/gen-lessons.mjs",
     "test:e2e:mp": "playwright test -c playwright.multiplayer.config.ts",
-    "build:pages": "node -e \"process.env.BASE_PATH='/eduventure/play/';require('node:child_process').execSync('npm run build',{stdio:'inherit'})\" && npm run build:site && node scripts/pages-bundle.mjs",
+    "build:pages": "node -e \"process.env.BASE_PATH='/eduventure-team/play/';require('node:child_process').execSync('npm run build',{stdio:'inherit'})\" && npm run build:site && node scripts/pages-bundle.mjs",
     "check:pages": "node scripts/check-pages.mjs",
     "build:site": "vite build -c vite.site.config.ts",
     "dev:site": "vite -c vite.site.config.ts",

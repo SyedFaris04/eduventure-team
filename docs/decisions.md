@@ -659,3 +659,18 @@ After the website redesign (decision #80), the owner chose the brand for the app
   `public/branding/`, and the Android `res/` icons and splashes. A test checks the copies match and the Android sizes are
   right.
 - **Players see the new icon and splash** after installing the next APK. The game itself updates at once.
+
+## 82. This repository is a separate team copy (2026-12-02)
+The owner wanted their friends to keep building EDUVENTURE without ever touching the original project. This repository
+(`SyedFaris04/eduventure-team`) is a full copy of the original (`SyedFaris04/eduventure`), with its history, taken at
+`8935b92`, and then cut loose from every service the original uses:
+- **Web address:** `/eduventure-team/` instead of `/eduventure/`, for the website, the game (`/eduventure-team/play/`),
+  the Pages bundle and the page check.
+- **Saved settings in the browser:** renamed from `eduventure.*` to `eduventure-team.*`. Both sites are on
+  `syedfaris04.github.io`, so they would otherwise read and overwrite each other's settings.
+- **Database:** no built-in address or key for the original's Supabase. The release publishes nothing until this copy's
+  own project is set as repository variables. The room server's `SUPABASE_URL` is a placeholder.
+- **Android:** the app ID is `com.eduventureteam.app`, so it installs beside the original and can never replace it. It
+  opens this copy's game, and its download link and QR code point to this repository's releases. It needs its own
+  signing key.
+- Setup steps: `SETUP-YOUR-COPY.md`.

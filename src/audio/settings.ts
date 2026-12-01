@@ -1,8 +1,8 @@
 import { create } from 'zustand'
 
 export type AudioSettings = { muted: boolean; music: number; effects: number }
-const KEY = 'eduventure.audio'
-const LEGACY = 'eduventure.sound' // the old on/off switch from the loading screen and Home
+const KEY = 'eduventure-team.audio'
+const LEGACY = 'eduventure-team.sound' // the old on/off switch from the loading screen and Home
 const clamp = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : d)
 
 /** Saved on this device. Sound starts muted (browsers allow audio only after a tap) at gentle volumes. */

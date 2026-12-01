@@ -6,7 +6,7 @@ export const TIPS = ['move', 'camera', 'talk', 'fight', 'harvest'] as const
 export type TipId = (typeof TIPS)[number]
 
 // Per device on purpose: a phone and a laptop have different controls, so each teaches its own once.
-const KEY = 'eduventure.tips'
+const KEY = 'eduventure-team.tips'
 function load(): Set<TipId> {
   try {
     return new Set(JSON.parse(localStorage.getItem(KEY) ?? '[]') as TipId[])

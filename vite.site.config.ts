@@ -9,7 +9,7 @@ const RIG = 'public/assets/models/rig.glb'
 const heroModel: Plugin = {
   name: 'game-hero-model',
   configureServer(server) {
-    server.middlewares.use('/eduventure/assets/models/rig.glb', (_req, res) => {
+    server.middlewares.use('/eduventure-team/assets/models/rig.glb', (_req, res) => {
       res.setHeader('Content-Type', 'model/gltf-binary')
       res.end(readFileSync(RIG))
     })
@@ -19,10 +19,10 @@ const heroModel: Plugin = {
   },
 }
 
-// The website at https://syedfaris04.github.io/eduventure/ (the game lives beside it in play/). npm run build:site
+// The website at https://syedfaris04.github.io/eduventure-team/ (the game lives beside it in play/). npm run build:site
 export default defineConfig({
   root: 'site',
-  base: '/eduventure/',
+  base: '/eduventure-team/',
   plugins: [react(), tailwindcss(), heroModel],
   build: { outDir: '../dist-site', emptyOutDir: true },
   server: { port: 5175 },

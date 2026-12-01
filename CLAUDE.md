@@ -1,6 +1,11 @@
-# EDUVENTURE
+# EDUVENTURE (team copy)
 
 Educational multiplayer RPG for primary-school to university learners. Web (React + a 3D world in React Three Fiber) first, Android and iOS via Capacitor later, Supabase backend.
+
+**This repository is a separate copy** (`SyedFaris04/eduventure-team`, decision #82); see `SETUP-YOUR-COPY.md`.
+- It uses its own Supabase project, GitHub Pages address (`/eduventure-team/`), Android app ID (`com.eduventureteam.app`), signing key and Cloudflare account.
+- Never connect it to the original project's services (`SyedFaris04/eduventure`, Supabase project `itythivrujbfcucbxbxa`, `eduventure-rooms.eduventure-game.workers.dev`), and never push to the original repository.
+- Older notes below and in `docs/` that name those services are history.
 
 - Roadmap and phase order: `docs/ROADMAP.md`. Current phase task list: `docs/phases/phase-N.md`.
 - Architecture decisions: `docs/decisions.md`. Add an entry when a decision is hard to reverse.

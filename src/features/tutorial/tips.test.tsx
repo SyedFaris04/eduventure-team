@@ -54,7 +54,7 @@ describe('the tips in the world', () => {
     expect(screen.getByRole('status').textContent).toMatch(/W A S D|joystick/)
     for (const y of [11, 12, 13, 14]) act(() => useGame.setState({ player: { x: 10, y } }))
     expect(screen.getByRole('status').textContent).toMatch(/camera/)
-    expect(JSON.parse(localStorage.getItem('eduventure.tips')!)).toEqual(['move'])
+    expect(JSON.parse(localStorage.getItem('eduventure-team.tips')!)).toEqual(['move'])
   })
 
   it("arriving in the world (a jump to the spawn point) isn't walking", () => {

@@ -19,7 +19,7 @@ export const campaignProps = z.object({
 })
 export type CampaignProps = z.infer<typeof campaignProps>
 export const DEFAULT_PROPS: CampaignProps = {
-  website: 'syedfaris04.github.io/eduventure',
+  website: 'syedfaris04.github.io/eduventure-team',
   instagram: '',
   tiktok: '',
   threads: '',

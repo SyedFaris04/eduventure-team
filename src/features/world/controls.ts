@@ -14,7 +14,7 @@ export const SIZE = [0.5, 1.5] as const
 export const OPACITY = [0.3, 1] as const
 export const STICK = [0.75, 2] as const
 export const TURN = [0.5, 2] as const
-const KEY = 'eduventure.controls'
+const KEY = 'eduventure-team.controls'
 const DEFAULT: ControlSettings = { layout: {}, stick: 1, turn: 1 }
 
 const clamp = (v: number, [lo, hi]: readonly [number, number]) => Math.min(hi, Math.max(lo, v))

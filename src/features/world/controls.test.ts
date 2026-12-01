@@ -28,7 +28,7 @@ describe('the saved control layout', () => {
   it('saving keeps it on this device; broken storage falls back to the default', () => {
     useControls.getState().save({ layout: { emote: { x: 0.2, y: 0.3, size: 1.2, opacity: 0.8 } }, turn: 1.5 })
     expect(loadControls()).toEqual({ layout: { emote: { x: 0.2, y: 0.3, size: 1.2, opacity: 0.8 } }, stick: 1, turn: 1.5 })
-    localStorage.setItem('eduventure.controls', '{broken')
+    localStorage.setItem('eduventure-team.controls', '{broken')
     expect(loadControls()).toEqual({ layout: {}, stick: 1, turn: 1 })
   })
 

@@ -2,7 +2,7 @@ import { create } from 'zustand'
 
 /** How a touch-screen player walks, one way at a time: a joystick in the corner, or tapping the ground. */
 export type MoveMode = 'stick' | 'tap'
-const KEY = 'eduventure.move'
+const KEY = 'eduventure-team.move'
 
 export const touchScreen = () => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
 

@@ -94,7 +94,7 @@ describe('WorldSettings', () => {
     fireEvent.change(screen.getByRole('slider', { name: 'Turning speed' }), { target: { value: '150' } })
     fireEvent.change(screen.getByRole('slider', { name: 'Joystick sensitivity' }), { target: { value: '125' } })
     expect(useControls.getState()).toMatchObject({ turn: 1.5, stick: 1.25 })
-    expect(JSON.parse(localStorage.getItem('eduventure.controls')!)).toMatchObject({ turn: 1.5, stick: 1.25 })
+    expect(JSON.parse(localStorage.getItem('eduventure-team.controls')!)).toMatchObject({ turn: 1.5, stick: 1.25 })
   })
 
   it('feedback can be sent from here, without leaving the world', () => {

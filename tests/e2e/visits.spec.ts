@@ -8,7 +8,7 @@ test('visiting a friend’s island by code: look around, leave a compliment, the
   test.setTimeout(240_000)
   const owner = await (await browser.newContext()).newPage()
   await newPlayer(owner, { year: '2000', name: 'Island Owner' })
-  await owner.evaluate(() => localStorage.setItem('eduventure.place', 'my_island'))
+  await owner.evaluate(() => localStorage.setItem('eduventure-team.place', 'my_island'))
   await owner.goto('/home')
   await enterWorld(owner)
   await owner.getByRole('button', { name: 'Visitors' }).click()

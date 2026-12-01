@@ -73,7 +73,7 @@ describe('customising the controls', () => {
     expect(spot).toMatchObject({ size: 1.2, opacity: 0.6 })
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
     expect(useControls.getState().layout.map).toEqual(spot)
-    expect(JSON.parse(localStorage.getItem('eduventure.controls')!).layout.map).toEqual(spot)
+    expect(JSON.parse(localStorage.getItem('eduventure-team.controls')!).layout.map).toEqual(spot)
     expect(useGame.getState().customising).toBe(false)
     expect(useControls.getState().draft).toBeNull()
   })

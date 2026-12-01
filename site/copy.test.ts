@@ -19,7 +19,7 @@ describe('website copy', () => {
   })
 
   it('links to the newest app and to the game', () => {
-    expect(APK_URL).toBe('https://github.com/SyedFaris04/eduventure/releases/latest/download/eduventure.apk')
+    expect(APK_URL).toBe('https://github.com/SyedFaris04/eduventure-team/releases/latest/download/eduventure.apk')
     expect(PLAY_URL).toBe('play/')
   })
 

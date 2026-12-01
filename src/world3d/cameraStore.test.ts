@@ -33,7 +33,7 @@ describe('camera settings', () => {
   })
 
   it('ignores broken saved data', () => {
-    localStorage.setItem('eduventure.camera', '{not json')
+    localStorage.setItem('eduventure-team.camera', '{not json')
     expect(loadCamera()).toEqual(DEFAULT_CAMERA)
   })
 
@@ -53,13 +53,13 @@ describe('camera settings', () => {
     })
 
     it("keeps the player's own saved camera", () => {
-      localStorage.setItem('eduventure.camera', JSON.stringify({ tilt: 50, distance: 20, fov: 30, yaw: 0 }))
+      localStorage.setItem('eduventure-team.camera', JSON.stringify({ tilt: 50, distance: 20, fov: 30, yaw: 0 }))
       expect(loadCamera()).toMatchObject({ tilt: 50, distance: 20 })
     })
   })
 
   it('a camera saved with the old quarter turns keeps its heading', () => {
-    localStorage.setItem('eduventure.camera', JSON.stringify({ tilt: 40, distance: 18, fov: 30, turn: 3 }))
+    localStorage.setItem('eduventure-team.camera', JSON.stringify({ tilt: 40, distance: 18, fov: 30, turn: 3 }))
     expect(loadCamera().yaw).toBe(270)
   })
 })

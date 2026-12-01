@@ -1,5 +1,5 @@
 // A parent who has to log in or create an account first keeps the child's code on this device until they approve.
-const KEY = 'eduventure.parentCode'
+const KEY = 'eduventure-team.parentCode'
 
 export function savePendingCode(code: string) {
   try {
@@ -37,7 +37,7 @@ export function rememberParentCode(urlCode: string | null, session: 'none' | 'gu
 }
 
 // A teacher (or parent) sent to log in comes back to the page they started from.
-const RETURN = 'eduventure.returnTo'
+const RETURN = 'eduventure-team.returnTo'
 export function saveReturnTo(path: '/teacher' | '/parent') {
   try {
     sessionStorage.setItem(RETURN, path)

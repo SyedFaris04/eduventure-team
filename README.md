@@ -41,7 +41,7 @@ Actions variable `VITE_ROOMS_URL` and a line in `.env.local`. After changing `se
 
 ## Website
 
-**https://syedfaris04.github.io/eduventure/** is the page to share, in a night-sky fantasy style (decision #80). It has:
+**https://syedfaris04.github.io/eduventure-team/** is the page to share, in a night-sky fantasy style (decision #80). It has:
 - a 3D hero with the game's own heroes and pet;
 - the game's real numbers;
 - the features, the six places and a gallery of real gameplay screenshots;
@@ -62,9 +62,9 @@ published with the game by the same workflow.
 ## Android app and hosting
 
 Every push to `main` runs `.github/workflows/release.yml`: the tests, then the game is published to GitHub Pages at
-**https://syedfaris04.github.io/eduventure/play/** (the website is at the site root), then a
+**https://syedfaris04.github.io/eduventure-team/play/** (the website is at the site root), then a
 signed Android app is built and attached to a GitHub Release. The newest app is always at
-**https://github.com/SyedFaris04/eduventure/releases/latest/download/eduventure.apk**.
+**https://github.com/SyedFaris04/eduventure-team/releases/latest/download/eduventure.apk**.
 
 The app opens the hosted game, so game updates reach every player without a new APK. It always plays sideways (landscape); in a phone browser the game asks for landscape on "Tap to start". That address is built into every
 installed app: keep the repository's name and GitHub Pages on. (If you ever add your own domain, installed apps will
@@ -79,7 +79,7 @@ One-time setup (the owner):
    and publishable key are public and written in the workflow; once multiplayer is deployed, add `VITE_ROOMS_URL` as a
    variable.)
 3. **GitHub → Settings → Pages → Build and deployment → Source: GitHub Actions.**
-4. **Supabase → Authentication → URL Configuration:** add `https://syedfaris04.github.io/eduventure/play/**` to the
+4. **Supabase → Authentication → URL Configuration:** add `https://syedfaris04.github.io/eduventure-team/play/**` to the
    Redirect URLs (so verification and password-reset emails open the hosted game).
 5. **GitHub → Actions → Release → Run workflow** (or push to `main`) and wait for the three jobs to turn green.
 6. **On an Android phone:** open the APK link, allow your browser to "install unknown apps", install, open and play.

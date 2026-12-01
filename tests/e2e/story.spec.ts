@@ -28,7 +28,7 @@ for (const c of CHAPTERS)
       sent.push(body)
       await route.fulfill({ json: state(body.p_event === 'talk' && body.p_target === c.npc ? 2 : 1) })
     })
-    await page.evaluate((place) => localStorage.setItem('eduventure.place', place), c.place)
+    await page.evaluate((place) => localStorage.setItem('eduventure-team.place', place), c.place)
     await page.goto('/home')
     await enterWorld(page)
 

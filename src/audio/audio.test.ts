@@ -74,7 +74,7 @@ describe('audio settings', () => {
 
   it('keeps the old sound switch and saves volumes in range', () => {
     localStorage.clear()
-    localStorage.setItem('eduventure.sound', 'on')
+    localStorage.setItem('eduventure-team.sound', 'on')
     expect(loadAudioSettings().muted).toBe(false)
     useAudioSettings.getState().set({ music: 2, effects: -1 })
     expect(useAudioSettings.getState()).toMatchObject({ music: 1, effects: 0 })

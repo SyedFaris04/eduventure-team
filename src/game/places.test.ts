@@ -9,7 +9,7 @@ describe('place store', () => {
   beforeEach(() => localStorage.clear())
   it('place store falls back', () => {
     for (const bad of ['atlantis', 'nowhere_land', '']) {
-      localStorage.setItem('eduventure.place', bad)
+      localStorage.setItem('eduventure-team.place', bad)
       expect(loadPlace()).toBe('greenhaven')
     }
     localStorage.clear()
@@ -18,7 +18,7 @@ describe('place store', () => {
   it('remembers a built place', () => {
     const other = BUILT_PLACES.find((p) => p !== 'greenhaven')
     if (!other) return
-    localStorage.setItem('eduventure.place', other)
+    localStorage.setItem('eduventure-team.place', other)
     expect(loadPlace()).toBe(other)
   })
 })

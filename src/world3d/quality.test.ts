@@ -76,15 +76,15 @@ describe('quality choice', () => {
     expect(loadQualityChoice()).toBe('high')
   })
   it('bad stored choice falls back to auto', () => {
-    localStorage.setItem('eduventure.quality2', 'ultra')
+    localStorage.setItem('eduventure-team.quality2', 'ultra')
     expect(loadQualityChoice()).toBe('auto')
     localStorage.clear()
     expect(loadQualityChoice()).toBe('auto')
   })
   it('a player who picked the old High keeps the same look, now called Normal', () => {
-    localStorage.setItem('eduventure.quality', 'high')
+    localStorage.setItem('eduventure-team.quality', 'high')
     expect(loadQualityChoice()).toBe('normal')
-    localStorage.setItem('eduventure.quality', 'low')
+    localStorage.setItem('eduventure-team.quality', 'low')
     expect(loadQualityChoice()).toBe('low')
   })
 })

@@ -14,7 +14,7 @@ export const LANGUAGES: { code: Lang; nativeName: string }[] = [
 ]
 
 const RTL: Lang[] = ['ar']
-const STORAGE_KEY = 'eduventure.lang'
+const STORAGE_KEY = 'eduventure-team.lang'
 
 // One lazy chunk per language: only the active one (plus English fallback) is downloaded.
 const loaders = import.meta.glob<Record<string, unknown>>('./locales/*.json', { import: 'default' })

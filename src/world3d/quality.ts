@@ -40,8 +40,8 @@ export function createQualityMonitor(start: QualityLevel, { slowMs = 40, windowM
 export const canRise = () => Boolean(window.matchMedia?.('(pointer: fine)').matches)
 
 // A new key: the old one's "high" meant today's Normal, so those players keep the look they chose.
-const KEY = 'eduventure.quality2'
-const OLD_KEY = 'eduventure.quality'
+const KEY = 'eduventure-team.quality2'
+const OLD_KEY = 'eduventure-team.quality'
 const CHOICES: QualityChoice[] = ['auto', 'high', 'normal', 'low']
 
 export function loadQualityChoice(): QualityChoice {

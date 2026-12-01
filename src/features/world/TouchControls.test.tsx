@@ -114,7 +114,7 @@ describe('moving on a touch screen', () => {
     expect(tapWalks()).toBe(true)
     render(<Joystick />)
     expect(screen.queryByTestId('stick-zone')).toBeNull()
-    expect(JSON.parse(localStorage.getItem('eduventure.move')!)).toBe('tap')
+    expect(JSON.parse(localStorage.getItem('eduventure-team.move')!)).toBe('tap')
   })
 
   it('with a mouse, a click always walks and there is no joystick', () => {

@@ -21,7 +21,7 @@ for (const [size, viewport] of [['laptop', { width: 1440, height: 900 }], ['phon
       test.setTimeout(240_000)
       await page.setViewportSize(viewport)
       await page.goto('/eduventure/')
-      await page.evaluate((l) => localStorage.setItem('eduventure.site.lang', l), lang)
+      await page.evaluate((l) => localStorage.setItem('eduventure-team.site.lang', l), lang)
       await page.reload()
       await revealAll(page)
       const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).exclude('canvas').analyze()

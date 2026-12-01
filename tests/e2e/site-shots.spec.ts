@@ -30,7 +30,7 @@ test('website screenshots', async ({ browser }) => {
   await newPlayer(page, { year: '2008', name: 'Aina Explorer' })
 
   // Each island, as the world preview draws it, with the camera pulled back to show more of it.
-  await page.evaluate(() => localStorage.setItem('eduventure.camera', JSON.stringify({ tilt: 46, distance: 24, fov: 30, yaw: 0 })))
+  await page.evaluate(() => localStorage.setItem('eduventure-team.camera', JSON.stringify({ tilt: 46, distance: 24, fov: 30, yaw: 0 })))
   for (const [place, name] of PLACES) {
     await page.goto(`/dev/world?place=${place}`)
     await page.locator('canvas').first().waitFor({ timeout: 60_000 })
@@ -57,7 +57,7 @@ test('website screenshots', async ({ browser }) => {
   await set(page, { boss: null })
 
   // The hero creator, the Code Academy and the Language Hall (the pet has its own live 3D section).
-  await page.evaluate(() => localStorage.removeItem('eduventure.camera'))
+  await page.evaluate(() => localStorage.removeItem('eduventure-team.camera'))
   for (const [path, name] of [['/character', 'play-creator'], ['/academy', 'play-academy'], ['/hall', 'play-hall']] as const) {
     await page.goto(path)
     await page.waitForTimeout(6000)

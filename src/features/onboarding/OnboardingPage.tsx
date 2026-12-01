@@ -55,7 +55,7 @@ const LEVEL_ICONS: Record<string, LucideIcon> = {
   lifelong: Sprout,
 }
 
-const DRAFT_KEY = 'eduventure.onboardingDraft'
+const DRAFT_KEY = 'eduventure-team.onboardingDraft'
 const readDraft = (): Partial<OnboardingValues> => {
   try {
     return JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? '{}')

@@ -4,7 +4,7 @@ android {
     namespace = "com.eduventure.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.eduventure.app"
+        applicationId "com.eduventureteam.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Every cloud build is a new version (the GitHub Actions run number), so each APK installs over the last.

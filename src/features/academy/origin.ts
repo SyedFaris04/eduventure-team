@@ -1,4 +1,4 @@
-const FROM = 'eduventure.academyFrom'
+const FROM = 'eduventure-team.academyFrom'
 
 /** Where "back" goes from the Academy: the world when the learner came from Cikgu Byte, otherwise Home. */
 export function setAcademyOrigin(from: 'world' | 'home') {

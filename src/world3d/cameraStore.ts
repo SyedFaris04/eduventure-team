@@ -8,7 +8,7 @@ export const DEFAULT_CAMERA: CameraSettings = { ...PRESETS.balanced, fov: CAMERA
 /** Phones held sideways start closer, so heroes and monsters are big enough to read on a small screen. */
 export const PHONE_CAMERA: CameraSettings = { tilt: 40, distance: 11, fov: CAMERA.fov, yaw: 0 }
 const startCamera = () => (typeof window !== 'undefined' && window.matchMedia?.(SHORT_QUERY).matches ? PHONE_CAMERA : DEFAULT_CAMERA)
-const KEY = 'eduventure.camera'
+const KEY = 'eduventure-team.camera'
 const LIMITS = { tilt: [25, 70], distance: [CAMERA.minDistance, CAMERA.maxDistance], fov: [25, 50] } as const
 const clamp = (v: number, [lo, hi]: readonly [number, number]) => Math.min(hi, Math.max(lo, v))
 

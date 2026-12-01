@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { COPY, type Lang } from './copy'
 
-const KEY = 'eduventure.site.lang'
+const KEY = 'eduventure-team.site.lang'
 
 function initial(): Lang {
   try {

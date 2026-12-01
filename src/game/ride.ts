@@ -1,6 +1,6 @@
 import { isUnlocked } from './unlocks'
 
-const SAILED = 'eduventure.sailed'
+const SAILED = 'eduventure-team.sailed'
 
 /** How long the boat ride plays: the swift perahu (level 7) is quicker; reduced motion gets a short fade. */
 export const rideMs = (level: number, reduced: boolean) => (reduced ? 1200 : isUnlocked(level, 'boat', 'swift_perahu') ? 4000 : 7000)

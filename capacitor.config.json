@@ -1,9 +1,9 @@
 {
-  "appId": "com.eduventure.app",
+  "appId": "com.eduventureteam.app",
   "appName": "Eduventure",
   "webDir": "android-shell",
   "server": {
-    "url": "https://syedfaris04.github.io/eduventure/play/",
+    "url": "https://syedfaris04.github.io/eduventure-team/play/",
     "errorPath": "offline.html",
     "androidScheme": "https"
   },

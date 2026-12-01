@@ -1,4 +1,4 @@
-// Serves pages/ under /eduventure/ the way GitHub Pages does (a missing file gets the site's root 404.html, never one in a
+// Serves pages/ under /eduventure-team/ the way GitHub Pages does (a missing file gets the site's root 404.html, never one in a
 // subfolder) and checks
 // the download page, the game, a cold deep link and an unknown game path in Chromium. Run after npm run build:pages.
 import { createServer } from 'node:http'
@@ -7,7 +7,7 @@ import { extname, join, normalize } from 'node:path'
 import { chromium } from 'playwright'
 
 const ROOT = 'pages'
-const PREFIX = '/eduventure'
+const PREFIX = '/eduventure-team'
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
   '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.woff': 'font/woff', '.svg': 'image/svg+xml' }
 
@@ -36,10 +36,10 @@ const fail = (msg) => {
 try {
   // The website (decision #80): the real Play, APK and Privacy links, section links that land, the language switch,
   // a demo answer, every image loading, and no sideways scrolling.
-  const APK = 'https://github.com/SyedFaris04/eduventure/releases/latest/download/eduventure.apk'
+  const APK = 'https://github.com/SyedFaris04/eduventure-team/releases/latest/download/eduventure.apk'
   const siteMissing = []
-  page.on('response', (r) => r.status() >= 400 && r.url().startsWith(`${base}/eduventure/`) && !r.url().includes('/play/') && siteMissing.push(`${r.status()} ${r.url()}`))
-  await page.goto(`${base}/eduventure/`)
+  page.on('response', (r) => r.status() >= 400 && r.url().startsWith(`${base}/eduventure-team/`) && !r.url().includes('/play/') && siteMissing.push(`${r.status()} ${r.url()}`))
+  await page.goto(`${base}/eduventure-team/`)
   await page.evaluate(() => localStorage.removeItem('eduventure.site.lang'))
   await page.reload()
   const play = page.getByRole('link', { name: 'Play for free' })
@@ -73,7 +73,7 @@ try {
   await page.goto('about:blank')
   // On a phone, a vertical swipe over a 3D scene scrolls the page (only sideways drags would turn it).
   const phone = await browser.newPage({ viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true })
-  await phone.goto(`${base}/eduventure/`)
+  await phone.goto(`${base}/eduventure-team/`)
   // Phones show the hero as a still picture (light on low-end phones); the quiz monster is still 3D.
   if (!(await phone.locator('[data-testid="hero-scene"] img').isVisible())) fail('a phone does not get the still hero picture')
   // CI machines often have no WebGL: then the stills show (correct) and there is no canvas to check.
@@ -94,7 +94,7 @@ try {
   // No sideways scrolling from the narrowest phones to a wide laptop, in either language (stills, not 3D: layout only).
   for (const width of [320, 360, 768, 1024, 1440]) for (const lang of ['en', 'ms']) {
     const tab = await browser.newPage({ viewport: { width, height: 800 }, reducedMotion: 'reduce' })
-    await tab.goto(`${base}/eduventure/`)
+    await tab.goto(`${base}/eduventure-team/`)
     await tab.evaluate((l) => localStorage.setItem('eduventure.site.lang', l), lang)
     await tab.reload()
     await tab.evaluate(() => document.fonts.ready)
@@ -105,27 +105,27 @@ try {
     if (wide.length) fail(`the website scrolls sideways at ${width}px (${lang}): ${wide.join('; ')}`)
     await tab.close()
   }
-  await page.goto(`${base}/eduventure/play/explore`)
+  await page.goto(`${base}/eduventure-team/play/explore`)
   await page.getByRole('heading').first().waitFor({ timeout: 30_000 })
-  if (!page.url().endsWith('/eduventure/play/explore')) fail(`deep link moved to ${page.url()}`)
+  if (!page.url().endsWith('/eduventure-team/play/explore')) fail(`deep link moved to ${page.url()}`)
   if (!(await page.getByText(/Greenhaven/i).first().isVisible())) fail('deep link to Explore did not show the islands')
 
   // Links in emails and to parents open cold on a deep path, with a query and (Supabase) tokens in the hash.
-  await page.goto(`${base}/eduventure/play/parent?code=TEST-CODE#access_token=x`)
+  await page.goto(`${base}/eduventure-team/play/parent?code=TEST-CODE#access_token=x`)
   await page.waitForTimeout(4000)
-  if (!page.url().endsWith('/eduventure/play/parent?code=TEST-CODE#access_token=x')) fail(`parent link moved to ${page.url()}`)
+  if (!page.url().endsWith('/eduventure-team/play/parent?code=TEST-CODE#access_token=x')) fail(`parent link moved to ${page.url()}`)
 
-  await page.goto(`${base}/eduventure/elsewhere`, { timeout: 90_000 }) // lands on the 3D website: slow in software 3D
-  await page.waitForURL(/\/eduventure\/$/, { timeout: 15_000 }).catch(() => fail(`a path outside the game went to ${page.url()}`))
+  await page.goto(`${base}/eduventure-team/elsewhere`, { timeout: 90_000 }) // lands on the 3D website: slow in software 3D
+  await page.waitForURL(/\/eduventure-team\/$/, { timeout: 15_000 }).catch(() => fail(`a path outside the game went to ${page.url()}`))
 
-  await page.goto(`${base}/eduventure/play/no-such-page`)
+  await page.goto(`${base}/eduventure-team/play/no-such-page`)
   await page.getByText(/leads nowhere/i).first().waitFor({ timeout: 30_000 }).catch(() => fail('unknown path did not show the game’s Not Found page'))
 
-  await page.goto(`${base}/eduventure/play/`)
+  await page.goto(`${base}/eduventure-team/play/`)
   // The loading screen (art from /assets/) reaches 100%; "Tap to start" hands over to the welcome page.
   await page.getByRole('button', { name: /Tap to start/ }).click({ timeout: 60_000 }).catch(() => fail('the loading screen never finished'))
   await page.getByRole('button', { name: /Start Your Adventure/ }).waitFor({ timeout: 60_000 }).catch(() => fail(`the game did not start (at ${page.url()})`))
-  if (!page.url().includes('/eduventure/play/welcome')) fail(`the game started at ${page.url()}`)
+  if (!page.url().includes('/eduventure-team/play/welcome')) fail(`the game started at ${page.url()}`)
   await page.waitForTimeout(3000)
   if (missing.length) fail(`assets missing: ${missing.join(', ')}`)
   if (errors.length) fail(`page errors: ${errors.join(' | ')}`)

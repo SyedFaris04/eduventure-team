@@ -1,4 +1,4 @@
-# Every push to main: test, publish the game to GitHub Pages (/eduventure/play/), then build the signed Android app
+# Every push to main: test, publish the game to GitHub Pages (/eduventure-team/play/), then build the signed Android app
 # that opens it and attach it to a GitHub Release (always at releases/latest/download/eduventure.apk).
 # Needs the repository secrets in README.md ("Android app and hosting") and Pages set to "GitHub Actions".
 name: Release
@@ -32,6 +32,8 @@ jobs:
 
   pages:
     needs: test
+    # Nothing is published until the team's own Supabase project is set (SETUP-YOUR-COPY.md, step 2).
+    if: vars.VITE_SUPABASE_URL != '' && vars.VITE_SUPABASE_PUBLISHABLE_KEY != ''
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -47,13 +49,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Build the game for /eduventure/play/
+      - name: Build the game for /eduventure-team/play/
         run: npm run build:pages
         env:
-          # Public by design: the project address and the publishable key ship to every visitor's browser (the
-          # database's rules protect the data). Repository variables of the same names override them.
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://itythivrujbfcucbxbxa.supabase.co' }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_KlX6o77F8h9fS8Q8i_b8-g_fbYWKN1f' }}
+          # The team's own Supabase project (repository variables; see SETUP-YOUR-COPY.md). No built-in fallback.
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
           VITE_ROOMS_URL: ${{ vars.VITE_ROOMS_URL || secrets.VITE_ROOMS_URL }}
           VITE_APP_VERSION: ${{ github.sha }} # shown with player feedback, so a bug report names its build
       - name: Check the site (download page, deep links, assets)

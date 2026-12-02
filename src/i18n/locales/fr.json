@@ -778,7 +778,7 @@
       "name": "Raja Rafflesia",
       "title": "Combat de boss : Raja Rafflesia",
       "intro": {
-        "r1": "Manche 1 : Raja Rafflesia fleurit ! Trois bonnes réponses de sciences pour passer la manche.",
+        "r1": "Manche 1 : Raja Rafflesia fleurit ! Trois bonnes réponses de cybersécurité pour passer la manche.",
         "r2": "Manche 2 : les pétales s'ouvrent davantage. Les questions deviennent plus difficiles.",
         "r3": "Manche 3 : le cœur lumineux. Montre ce que tu sais !",
         "final": "Manche finale : les sciences mêlées à tout le reste. Encore trois et la fleur s'incline !"
@@ -792,7 +792,7 @@
       "name": "Titan Boulier",
       "title": "Combat de boss : Titan Boulier",
       "intro": {
-        "r1": "Manche 1 : le Titan Boulier fait glisser ses perles. Trois bonnes réponses de maths pour passer la manche.",
+        "r1": "Manche 1 : le Titan Boulier fait glisser ses perles. Trois bonnes réponses de cybersécurité pour passer la manche.",
         "r2": "Manche 2 : les perles vont plus vite. Les questions deviennent plus difficiles.",
         "r3": "Manche 3 : les calculs les plus durs du Titan !",
         "final": "Manche finale : les maths mêlées à tout le reste. Encore trois et le Titan s'incline !"
@@ -806,7 +806,7 @@
       "name": "Golem Bug",
       "title": "Combat de boss : Golem Bug",
       "intro": {
-        "r1": "Manche 1 : le Golem Bug s'allume en clignotant ! Trois bonnes réponses de programmation pour passer la manche.",
+        "r1": "Manche 1 : le Golem Bug s'allume en clignotant ! Trois bonnes réponses de cybersécurité pour passer la manche.",
         "r2": "Manche 2 : ses pixels se brouillent plus vite. Les questions deviennent plus difficiles.",
         "r3": "Manche 3 : corrige les pires bugs du Golem !",
         "final": "Manche finale : le code mêlé à tout le reste. Encore trois et le Golem redémarre !"
@@ -820,7 +820,7 @@
       "name": "Dragon Lexique",
       "title": "Combat de boss : Dragon Lexique",
       "intro": {
-        "r1": "Manche 1 : le Dragon Lexique ouvre son livre ! Trois bonnes réponses de langue pour passer la manche.",
+        "r1": "Manche 1 : le Dragon Lexique ouvre son livre ! Trois bonnes réponses de cybersécurité pour passer la manche.",
         "r2": "Manche 2 : les pages tournent plus vite. Les questions deviennent plus difficiles.",
         "r3": "Manche 3 : les mots les plus rusés du dragon !",
         "final": "Manche finale : les langues mêlées à tout le reste. Encore trois et le dragon referme son livre !"
@@ -1715,7 +1715,7 @@
         "talk": {
           "1": [
             "Raja Rafflesia, la plus grande fleur du monde, a été corrompue par la brume.",
-            "Gagne ses manches de questions de sciences pour la soigner. Elle est forte : il faut être niveau 5 pour l’affronter."
+            "Gagne ses manches de questions de cybersécurité pour la soigner. Elle est forte : il faut être niveau 5 pour l’affronter."
           ],
           "3": [
             "La forêt respire de nouveau ! Regarde les couleurs revenir.",
@@ -1781,7 +1781,7 @@
         "talk": {
           "1": [
             "Le Titan du Boulier aidait chaque grimpeur à compter son chemin. Maintenant la brume fait tourner ses perles.",
-            "Gagne ses manches de questions de maths. Il faut être niveau 5 pour l’affronter."
+            "Gagne ses manches de questions de cybersécurité. Il faut être niveau 5 pour l’affronter."
           ],
           "3": [
             "Écoute : les perles cliquent de nouveau dans l’ordre. Bravo, Sage de la Montagne.",
@@ -1913,7 +1913,7 @@
         "talk": {
           "1": [
             "Le Dragon Lexique aime les mots plus que tout, et la brume l’a rendu gourmand.",
-            "Gagne ses manches de questions de langue. Il faut être niveau 5 pour l’affronter."
+            "Gagne ses manches de questions de cybersécurité. Il faut être niveau 5 pour l’affronter."
           ],
           "3": [
             "Le dragon a rendu tous les mots ! Le dernier morceau de brume a disparu.",

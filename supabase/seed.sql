@@ -363,7 +363,7 @@ insert into public.subjects (id, name, level_ids) values
   ('critical_thinking', 'Critical Thinking', array['pre_university','undergraduate','postgraduate','doctoral','lifelong']::text[]),
   ('software_engineering', 'Software Engineering', array['diploma','undergraduate','postgraduate','vocational','lifelong']::text[]),
   ('artificial_intelligence', 'Artificial Intelligence', array['undergraduate','postgraduate','doctoral','lifelong']::text[]),
-  ('cybersecurity', 'Cybersecurity', array['diploma','undergraduate','postgraduate','vocational','lifelong']::text[]),
+  ('cybersecurity', 'Cybersecurity', array['early_childhood','primary','lower_secondary','upper_secondary','pre_university','diploma','undergraduate','postgraduate','doctoral','vocational','lifelong']::text[]),
   ('electrical_engineering', 'Electrical Engineering', array['diploma','undergraduate','postgraduate','doctoral','vocational']::text[]),
   ('mechanical_engineering', 'Mechanical Engineering', array['diploma','undergraduate','postgraduate','doctoral','vocational']::text[]),
   ('civil_engineering', 'Civil Engineering', array['diploma','undergraduate','postgraduate','doctoral','vocational']::text[]),

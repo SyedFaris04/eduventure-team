@@ -50,7 +50,8 @@ Until step 2 is done, every push runs the tests but **publishes nothing**.
      ```sql
      insert into public.admin_roles (user_id, role) select id, 'admin' from auth.users where email = 'you@example.com';
      ```
-   - In the game, open `/admin`. Select all the questions and click **Approve + Publish**.
+   - In the game, open `/admin` and set **Subject: Cybersecurity**. Select all of them and click **Approve + Publish**.
+     This copy's battles ask **only cybersecurity** (decision #83). Leave the other subjects unpublished, or they come back into battles.
    - Open the **Lessons** page and approve, then publish, each lesson.
 
 ## 3. Publishing the website and game (GitHub Pages)

@@ -778,7 +778,7 @@
       "name": "Raja Rafflesia",
       "title": "Batalla de jefe: Raja Rafflesia",
       "intro": {
-        "r1": "Ronda 1: ¡Raja Rafflesia florece! Tres respuestas correctas de ciencias superan la ronda.",
+        "r1": "Ronda 1: ¡Raja Rafflesia florece! Tres respuestas correctas de ciberseguridad superan la ronda.",
         "r2": "Ronda 2: los pétalos se abren más. Las preguntas se vuelven más difíciles.",
         "r3": "Ronda 3: el corazón brillante. ¡Demuestra lo que sabes!",
         "final": "Ronda final: ciencias mezcladas con todo. ¡Tres más y la flor se inclina!"
@@ -792,7 +792,7 @@
       "name": "Titán del Ábaco",
       "title": "Batalla de jefe: Titán del Ábaco",
       "intro": {
-        "r1": "Ronda 1: el Titán del Ábaco mueve sus cuentas. Tres respuestas correctas de matemáticas superan la ronda.",
+        "r1": "Ronda 1: el Titán del Ábaco mueve sus cuentas. Tres respuestas correctas de ciberseguridad superan la ronda.",
         "r2": "Ronda 2: las cuentas se mueven más rápido. Las preguntas se vuelven más difíciles.",
         "r3": "Ronda 3: ¡las sumas más duras del Titán!",
         "final": "Ronda final: matemáticas mezcladas con todo. ¡Tres más y el Titán se inclina!"
@@ -806,7 +806,7 @@
       "name": "Gólem Glitch",
       "title": "Batalla de jefe: Gólem Glitch",
       "intro": {
-        "r1": "Ronda 1: ¡el Gólem Glitch cobra vida parpadeando! Tres respuestas correctas de programación superan la ronda.",
+        "r1": "Ronda 1: ¡el Gólem Glitch cobra vida parpadeando! Tres respuestas correctas de ciberseguridad superan la ronda.",
         "r2": "Ronda 2: sus píxeles se mezclan más rápido. Las preguntas se vuelven más difíciles.",
         "r3": "Ronda 3: ¡depura los fallos más duros del Gólem!",
         "final": "Ronda final: código mezclado con todo. ¡Tres más y el Gólem se reinicia!"
@@ -820,7 +820,7 @@
       "name": "Dragón Léxico",
       "title": "Batalla de jefe: Dragón Léxico",
       "intro": {
-        "r1": "Ronda 1: ¡el Dragón Léxico abre su libro! Tres respuestas correctas de idiomas superan la ronda.",
+        "r1": "Ronda 1: ¡el Dragón Léxico abre su libro! Tres respuestas correctas de ciberseguridad superan la ronda.",
         "r2": "Ronda 2: las páginas pasan más rápido. Las preguntas se vuelven más difíciles.",
         "r3": "Ronda 3: ¡las palabras más difíciles del dragón!",
         "final": "Ronda final: idiomas mezclados con todo. ¡Tres más y el dragón cierra su libro!"
@@ -1715,7 +1715,7 @@
         "talk": {
           "1": [
             "Raja Rafflesia, la flor más grande del mundo, ha sido corrompida por la niebla.",
-            "Gana sus rondas de preguntas de ciencias para curarla. Es fuerte: hay que ser nivel 5 para enfrentarse a ella."
+            "Gana sus rondas de preguntas de ciberseguridad para curarla. Es fuerte: hay que ser nivel 5 para enfrentarse a ella."
           ],
           "3": [
             "¡El bosque vuelve a respirar! Mira cómo vuelven los colores.",
@@ -1781,7 +1781,7 @@
         "talk": {
           "1": [
             "El Titán del Ábaco ayudaba a cada escalador a contar su camino. Ahora la niebla gira sus cuentas.",
-            "Gana sus rondas de preguntas de matemáticas. Hay que ser nivel 5 para enfrentarse a él."
+            "Gana sus rondas de preguntas de ciberseguridad. Hay que ser nivel 5 para enfrentarse a él."
           ],
           "3": [
             "Escucha: las cuentas suenan en orden otra vez. Bien hecho, Sabio de la Montaña.",
@@ -1913,7 +1913,7 @@
         "talk": {
           "1": [
             "El Dragón Léxico ama las palabras más que nada, y la niebla lo volvió codicioso.",
-            "Gana sus rondas de preguntas de lengua. Hay que ser nivel 5 para enfrentarse a él."
+            "Gana sus rondas de preguntas de ciberseguridad. Hay que ser nivel 5 para enfrentarse a él."
           ],
           "3": [
             "¡El dragón ha devuelto todas las palabras! Lo último de la niebla se ha ido.",

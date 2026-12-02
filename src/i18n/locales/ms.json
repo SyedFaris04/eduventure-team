@@ -778,7 +778,7 @@
       "name": "Raja Rafflesia",
       "title": "Pertarungan bos: Raja Rafflesia",
       "intro": {
-        "r1": "Pusingan 1: Raja Rafflesia mekar! Tiga jawapan sains yang betul melepasi pusingan ini.",
+        "r1": "Pusingan 1: Raja Rafflesia mekar! Tiga jawapan keselamatan siber yang betul melepasi pusingan ini.",
         "r2": "Pusingan 2: kelopak terbuka lebih luas. Soalan semakin sukar.",
         "r3": "Pusingan 3: jantung yang bercahaya. Tunjukkan apa yang anda tahu!",
         "final": "Pusingan akhir: sains bercampur semua. Tiga lagi dan bunga itu tunduk!"
@@ -792,7 +792,7 @@
       "name": "Titan Sempoa",
       "title": "Pertarungan bos: Titan Sempoa",
       "intro": {
-        "r1": "Pusingan 1: Titan Sempoa menggerakkan manik-maniknya. Tiga jawapan matematik yang betul melepasi pusingan ini.",
+        "r1": "Pusingan 1: Titan Sempoa menggerakkan manik-maniknya. Tiga jawapan keselamatan siber yang betul melepasi pusingan ini.",
         "r2": "Pusingan 2: manik bergerak lebih laju. Soalan semakin sukar.",
         "r3": "Pusingan 3: kira-kira paling sukar sang Titan!",
         "final": "Pusingan akhir: matematik bercampur semua. Tiga lagi dan Titan itu tunduk!"
@@ -806,7 +806,7 @@
       "name": "Golem Glic",
       "title": "Pertarungan bos: Golem Glic",
       "intro": {
-        "r1": "Pusingan 1: Golem Glic berkelip hidup! Tiga jawapan pengaturcaraan yang betul melepasi pusingan ini.",
+        "r1": "Pusingan 1: Golem Glic berkelip hidup! Tiga jawapan keselamatan siber yang betul melepasi pusingan ini.",
         "r2": "Pusingan 2: pikselnya berserabut lebih laju. Soalan semakin sukar.",
         "r3": "Pusingan 3: nyahpepijat glic paling sukar sang Golem!",
         "final": "Pusingan akhir: kod bercampur semua. Tiga lagi dan Golem itu dimulakan semula!"
@@ -820,7 +820,7 @@
       "name": "Naga Leksikon",
       "title": "Pertarungan bos: Naga Leksikon",
       "intro": {
-        "r1": "Pusingan 1: Naga Leksikon membuka bukunya! Tiga jawapan bahasa yang betul melepasi pusingan ini.",
+        "r1": "Pusingan 1: Naga Leksikon membuka bukunya! Tiga jawapan keselamatan siber yang betul melepasi pusingan ini.",
         "r2": "Pusingan 2: halaman diselak lebih laju. Soalan semakin sukar.",
         "r3": "Pusingan 3: perkataan paling licik sang naga!",
         "final": "Pusingan akhir: bahasa bercampur semua. Tiga lagi dan naga itu menutup bukunya!"
@@ -1715,7 +1715,7 @@
         "talk": {
           "1": [
             "Raja Rafflesia, bunga terbesar di dunia, telah dirosakkan oleh kabus.",
-            "Menangi pusingan soalan sainsnya untuk menyembuhkannya. Ia kuat: wira perlu mencapai tahap 5 untuk menghadapinya."
+            "Menangi pusingan soalan keselamatan sibernya untuk menyembuhkannya. Ia kuat: wira perlu mencapai tahap 5 untuk menghadapinya."
           ],
           "3": [
             "Hutan bernafas semula! Lihat warna-warna yang kembali.",
@@ -1781,7 +1781,7 @@
         "talk": {
           "1": [
             "Gergasi Sempoa dulu membantu setiap pendaki mengira jalan naik. Kini kabus memusingkan manik-maniknya.",
-            "Menangi pusingan soalan matematiknya. Wira perlu mencapai tahap 5 untuk menghadapinya."
+            "Menangi pusingan soalan keselamatan sibernya. Wira perlu mencapai tahap 5 untuk menghadapinya."
           ],
           "3": [
             "Dengar: manik-manik berbunyi teratur semula. Syabas, Pendeta Gunung.",
@@ -1913,7 +1913,7 @@
         "talk": {
           "1": [
             "Naga Leksikon sangat menyayangi kata-kata, dan kabus menjadikannya tamak.",
-            "Menangi pusingan soalan bahasanya. Wira perlu mencapai tahap 5 untuk menghadapinya."
+            "Menangi pusingan soalan keselamatan sibernya. Wira perlu mencapai tahap 5 untuk menghadapinya."
           ],
           "3": [
             "Naga itu memulangkan setiap kata! Sisa kabus sudah hilang.",

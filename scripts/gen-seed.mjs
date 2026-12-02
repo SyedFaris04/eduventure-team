@@ -102,7 +102,7 @@ const SUBJECTS = [
   ['critical_thinking', 'Critical Thinking', 'RGMXA'],
   ['software_engineering', 'Software Engineering', 'DGMVA'],
   ['artificial_intelligence', 'Artificial Intelligence', 'GMXA'],
-  ['cybersecurity', 'Cybersecurity', 'DGMVA'],
+  ['cybersecurity', 'Cybersecurity', 'EPLURDGMXVA'], // team copy: every level (decision #83)
   ['electrical_engineering', 'Electrical Engineering', 'DGMXV'],
   ['mechanical_engineering', 'Mechanical Engineering', 'DGMXV'],
   ['civil_engineering', 'Civil Engineering', 'DGMXV'],

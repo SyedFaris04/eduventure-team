@@ -1,0 +1,1959 @@
+{
+ "_meta": {
+  "set": "cyber-kids",
+  "author": "Eduventure (original questions)",
+  "license": "CC BY 4.0",
+  "note": "Cybersecurity for early childhood and primary: passwords, personal information, strangers, scams, devices and kindness online. In review until approved in /admin. Contains answers: never imported by src/."
+ },
+ "questions": [
+  {
+   "id": "cy-kid-001",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Passwords",
+   "subtopic": "Keeping passwords secret",
+   "difficulty": 1,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "Who should you share your password with?",
+   "explanation": "Keep passwords secret. A parent or guardian can help you look after your accounts.",
+   "objective": "Know who may know your password and keep it secret.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Only a parent or guardian who looks after you"
+    },
+    {
+     "id": "b",
+     "text": "Your best friend"
+    },
+    {
+     "id": "c",
+     "text": "Anyone who asks nicely"
+    },
+    {
+     "id": "d",
+     "text": "A new friend from an online game"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "Friends can fall out, and a shared password can be misused.",
+    "c": "People may ask nicely to trick you.",
+    "d": "People online may not be who they say they are."
+   }
+  },
+  {
+   "id": "cy-kid-002",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Passwords",
+   "subtopic": "Keeping passwords secret",
+   "difficulty": 1,
+   "bloom": "understand",
+   "type": "true_false",
+   "prompt": "True or false: It is safe to use the same password for every account.",
+   "explanation": "Use a different password for each account, so one leaked password does not unlock everything.",
+   "objective": "Know who may know your password and keep it secret.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "false",
+   "wrong": {
+    "true": "If one account is hacked, all the others can be opened too."
+   }
+  },
+  {
+   "id": "cy-kid-003",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Passwords",
+   "subtopic": "Keeping passwords secret",
+   "difficulty": 1,
+   "bloom": "apply",
+   "type": "true_false",
+   "prompt": "True or false: You should stick your password on a note on the computer screen.",
+   "explanation": "Keep passwords secret. Ask a grown-up to help you store them safely.",
+   "objective": "Know who may know your password and keep it secret.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "false",
+   "wrong": {
+    "true": "Anyone walking past could read it."
+   }
+  },
+  {
+   "id": "cy-kid-004",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Passwords",
+   "subtopic": "Keeping passwords secret",
+   "difficulty": 2,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "Your friend asks for your game password to help you level up. What should you do?",
+   "explanation": "Your password is only for you (and a parent or guardian). A real friend will understand.",
+   "objective": "Know who may know your password and keep it secret.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Give it, because they are your friend"
+    },
+    {
+     "id": "b",
+     "text": "Post it in the game chat"
+    },
+    {
+     "id": "c",
+     "text": "Give it if they promise not to change anything"
+    },
+    {
+     "id": "d",
+     "text": "Say no and keep your password secret"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Even friends can misuse a password, by accident or on purpose.",
+    "b": "Everyone in the chat could then use your account.",
+    "c": "Once someone knows your password, you cannot control what they do."
+   }
+  },
+  {
+   "id": "cy-kid-005",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Passwords",
+   "subtopic": "Strong passwords",
+   "difficulty": 1,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Which of these is the strongest password?",
+   "explanation": "Long passwords that mix words, numbers and symbols are much harder to guess.",
+   "objective": "Recognise and create a strong password.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Purple-Turtle-Jumps-42!"
+    },
+    {
+     "id": "b",
+     "text": "123456"
+    },
+    {
+     "id": "c",
+     "text": "password"
+    },
+    {
+     "id": "d",
+     "text": "Your own name"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "It is one of the most common passwords and is guessed in seconds.",
+    "c": "It is a real word that attackers try first.",
+    "d": "Names are easy for other people to guess."
+   }
+  },
+  {
+   "id": "cy-kid-006",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Passwords",
+   "subtopic": "Strong passwords",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why should a password be long?",
+   "explanation": "Every extra character multiplies the number of guesses someone would need.",
+   "objective": "Recognise and create a strong password.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Long passwords are easier to remember"
+    },
+    {
+     "id": "b",
+     "text": "Long passwords take much longer for someone to guess"
+    },
+    {
+     "id": "c",
+     "text": "Websites only accept long passwords"
+    },
+    {
+     "id": "d",
+     "text": "Long passwords make the internet faster"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Length does not make a password easier to remember; using a phrase does.",
+    "c": "Many websites accept short ones, but short passwords are weak.",
+    "d": "Passwords have nothing to do with internet speed."
+   }
+  },
+  {
+   "id": "cy-kid-007",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Passwords",
+   "subtopic": "Strong passwords",
+   "difficulty": 2,
+   "bloom": "evaluate",
+   "type": "mcq",
+   "prompt": "What should a good password NOT include?",
+   "explanation": "Names and birthdays are easy for others to find out, so they make weak passwords.",
+   "objective": "Recognise and create a strong password.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A mix of letters and numbers"
+    },
+    {
+     "id": "b",
+     "text": "Several words joined together"
+    },
+    {
+     "id": "c",
+     "text": "Your name or your birthday"
+    },
+    {
+     "id": "d",
+     "text": "A symbol such as !"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Mixing letters and numbers makes a password stronger.",
+    "b": "Joining words makes a password long and strong.",
+    "d": "Symbols make a password harder to guess."
+   }
+  },
+  {
+   "id": "cy-kid-008",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Passwords",
+   "subtopic": "Strong passwords",
+   "difficulty": 2,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "Which of these is a safe way to make a password easy to remember?",
+   "explanation": "Three random words make a password that is long, strong and still easy for you to remember.",
+   "objective": "Recognise and create a strong password.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use 'password1'"
+    },
+    {
+     "id": "b",
+     "text": "Use your pet's name"
+    },
+    {
+     "id": "c",
+     "text": "Use 1111"
+    },
+    {
+     "id": "d",
+     "text": "Join three random words, like Mango-Rocket-River"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "It is one of the first passwords attackers try.",
+    "b": "Pet names are often posted online and easy to guess.",
+    "c": "Repeated numbers are guessed very quickly."
+   }
+  },
+  {
+   "id": "cy-kid-009",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Personal information",
+   "subtopic": "Keeping details private",
+   "difficulty": 1,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "Which of these is personal information you should keep private online?",
+   "explanation": "Your address tells people where you live, so keep it private.",
+   "objective": "Identify personal information that should stay private online.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Your home address"
+    },
+    {
+     "id": "b",
+     "text": "Your favourite colour"
+    },
+    {
+     "id": "c",
+     "text": "The name of your favourite cartoon"
+    },
+    {
+     "id": "d",
+     "text": "Your favourite fruit"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "A favourite colour does not tell strangers where to find you.",
+    "c": "This does not help anyone find or trick you.",
+    "d": "This is not private information."
+   }
+  },
+  {
+   "id": "cy-kid-010",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Personal information",
+   "subtopic": "Keeping details private",
+   "difficulty": 2,
+   "bloom": "analyze",
+   "type": "multi_select",
+   "prompt": "Select all the information you should NOT share with strangers online.",
+   "explanation": "Your school, phone number and address can help a stranger find or contact you.",
+   "objective": "Identify personal information that should stay private online.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Your phone number"
+    },
+    {
+     "id": "b",
+     "text": "Your home address"
+    },
+    {
+     "id": "c",
+     "text": "Your favourite animal"
+    },
+    {
+     "id": "d",
+     "text": "Your school's name"
+    }
+   ],
+   "answer": [
+    "a",
+    "b",
+    "d"
+   ],
+   "wrong": {
+    "c": "Sharing a favourite animal is safe."
+   }
+  },
+  {
+   "id": "cy-kid-011",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Personal information",
+   "subtopic": "Keeping details private",
+   "difficulty": 1,
+   "bloom": "apply",
+   "type": "true_false",
+   "prompt": "True or false: It is okay to tell an online friend you have never met where you live.",
+   "explanation": "Only share where you live with people you know in real life, and ask a grown-up first.",
+   "objective": "Identify personal information that should stay private online.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "false",
+   "wrong": {
+    "true": "People online may not be who they say they are."
+   }
+  },
+  {
+   "id": "cy-kid-012",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Personal information",
+   "subtopic": "Keeping details private",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why should you not post a photo of yourself in your school uniform?",
+   "explanation": "A school badge or name tells strangers where to find you on school days.",
+   "objective": "Identify personal information that should stay private online.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Uniforms look bad in photos"
+    },
+    {
+     "id": "b",
+     "text": "Photos use too much battery"
+    },
+    {
+     "id": "c",
+     "text": "Teachers do not allow photos at home"
+    },
+    {
+     "id": "d",
+     "text": "It can show strangers which school you go to"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "The problem is safety, not how it looks.",
+    "b": "Battery use is not the reason.",
+    "c": "The reason is that the badge shows where you are every day."
+   }
+  },
+  {
+   "id": "cy-kid-013",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Personal information",
+   "subtopic": "Keeping details private",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "true_false",
+   "prompt": "True or false: Once you post something online, it can be very hard to delete it completely.",
+   "explanation": "Think before you post: screenshots and shares can keep a post online for a long time.",
+   "objective": "Identify personal information that should stay private online.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "true",
+   "wrong": {
+    "false": "Others can copy, save or share it before you delete it."
+   }
+  },
+  {
+   "id": "cy-kid-014",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Personal information",
+   "subtopic": "Keeping details private",
+   "difficulty": 1,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "A game website asks for your parent's card number. What should you do?",
+   "explanation": "Only a grown-up should decide whether to pay for anything online.",
+   "objective": "Identify personal information that should stay private online.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Type it in quickly to keep playing"
+    },
+    {
+     "id": "b",
+     "text": "Stop and ask your parent or guardian first"
+    },
+    {
+     "id": "c",
+     "text": "Guess some numbers"
+    },
+    {
+     "id": "d",
+     "text": "Ask a friend for their parent's card"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Never share card details without a parent.",
+    "c": "Guessing is still trying to pay and may cause problems.",
+    "d": "Card numbers belong to their owners and must not be shared."
+   }
+  },
+  {
+   "id": "cy-kid-015",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Personal information",
+   "subtopic": "Keeping details private",
+   "difficulty": 2,
+   "bloom": "evaluate",
+   "type": "mcq",
+   "prompt": "Which username is safest to use in an online game?",
+   "explanation": "A good username is fun but does not reveal your name, school, phone number or address.",
+   "objective": "Identify personal information that should stay private online.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Aisyah_Tan_Year5_SKTamanJaya"
+    },
+    {
+     "id": "b",
+     "text": "Haziq0123456789"
+    },
+    {
+     "id": "c",
+     "text": "StarRunner77"
+    },
+    {
+     "id": "d",
+     "text": "MyHouseIsAtJalanMawar5"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "It shows your full name, year and school.",
+    "b": "It might include your phone number.",
+    "d": "It gives away where you live."
+   }
+  },
+  {
+   "id": "cy-kid-016",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Personal information",
+   "subtopic": "Keeping details private",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "true_false",
+   "prompt": "True or false: A photo can show where you live if your house number is in the background.",
+   "explanation": "Check the background of a photo before you share it.",
+   "objective": "Identify personal information that should stay private online.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "true",
+   "wrong": {
+    "false": "Things in the background, like house numbers or street signs, can give away your location."
+   }
+  },
+  {
+   "id": "cy-kid-017",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Strangers and trusted adults",
+   "subtopic": "Getting help",
+   "difficulty": 1,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "Someone you only know online asks to meet you in person. What should you do?",
+   "explanation": "Always tell a parent, guardian or teacher if someone online wants to meet you.",
+   "objective": "Know when and how to ask a trusted adult for help online.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Tell a trusted adult straight away"
+    },
+    {
+     "id": "b",
+     "text": "Meet them alone at the park"
+    },
+    {
+     "id": "c",
+     "text": "Keep it a secret"
+    },
+    {
+     "id": "d",
+     "text": "Send them your address"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "Meeting someone from online alone can be dangerous.",
+    "c": "Secrets like this are exactly what to tell a trusted adult.",
+    "d": "Never give your address to someone you only know online."
+   }
+  },
+  {
+   "id": "cy-kid-018",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Strangers and trusted adults",
+   "subtopic": "Getting help",
+   "difficulty": 1,
+   "bloom": "remember",
+   "type": "true_false",
+   "prompt": "True or false: Everyone online is who they say they are.",
+   "explanation": "Be careful: online, people can pretend to be someone else.",
+   "objective": "Know when and how to ask a trusted adult for help online.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "false",
+   "wrong": {
+    "true": "People can use fake names, photos and ages online."
+   }
+  },
+  {
+   "id": "cy-kid-019",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Strangers and trusted adults",
+   "subtopic": "Getting help",
+   "difficulty": 1,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "If something online makes you feel scared or upset, what is the best thing to do?",
+   "explanation": "Trusted adults can help you feel safe and deal with the problem.",
+   "objective": "Know when and how to ask a trusted adult for help online.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Keep it to yourself"
+    },
+    {
+     "id": "b",
+     "text": "Reply with something mean"
+    },
+    {
+     "id": "c",
+     "text": "Tell a parent, teacher or another trusted adult"
+    },
+    {
+     "id": "d",
+     "text": "Share it with all your friends"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Talking to a trusted adult helps you get support.",
+    "b": "Replying can make things worse.",
+    "d": "Spreading it can upset more people."
+   }
+  },
+  {
+   "id": "cy-kid-020",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Strangers and trusted adults",
+   "subtopic": "Getting help",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "multi_select",
+   "prompt": "Select all the people who are trusted adults you can talk to about something online.",
+   "explanation": "Trusted adults are grown-ups you know in real life who look after you.",
+   "objective": "Know when and how to ask a trusted adult for help online.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Someone who just followed you online"
+    },
+    {
+     "id": "b",
+     "text": "A parent or guardian"
+    },
+    {
+     "id": "c",
+     "text": "Your teacher"
+    },
+    {
+     "id": "d",
+     "text": "A stranger in a game chat"
+    }
+   ],
+   "answer": [
+    "b",
+    "c"
+   ],
+   "wrong": {
+    "a": "A new online follower is a stranger.",
+    "d": "You do not know who they really are."
+   }
+  },
+  {
+   "id": "cy-kid-021",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Strangers and trusted adults",
+   "subtopic": "Getting help",
+   "difficulty": 2,
+   "bloom": "analyze",
+   "type": "true_false",
+   "prompt": "True or false: An online friend who says 'Don't tell your parents about me' is showing a warning sign.",
+   "explanation": "Safe friends do not ask you to keep secrets from your parents. Tell a trusted adult.",
+   "objective": "Know when and how to ask a trusted adult for help online.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "true",
+   "wrong": {
+    "false": "Asking you to keep secrets from your parents is a common trick used by people who want to harm children."
+   }
+  },
+  {
+   "id": "cy-kid-022",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Strangers and trusted adults",
+   "subtopic": "Getting help",
+   "difficulty": 1,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "A stranger online sends you a friend request. What is the safest choice?",
+   "explanation": "Only accept friend requests from people you know in real life.",
+   "objective": "Know when and how to ask a trusted adult for help online.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Accept every request"
+    },
+    {
+     "id": "b",
+     "text": "Ignore it or ask a trusted adult"
+    },
+    {
+     "id": "c",
+     "text": "Send them your photo"
+    },
+    {
+     "id": "d",
+     "text": "Tell them your school"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Strangers may not be who they say they are.",
+    "c": "Never send photos to strangers.",
+    "d": "Your school is private information."
+   }
+  },
+  {
+   "id": "cy-kid-023",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Strangers and trusted adults",
+   "subtopic": "Getting help",
+   "difficulty": 2,
+   "bloom": "apply",
+   "type": "true_false",
+   "prompt": "True or false: It is okay to say 'no' to things online that make you uncomfortable.",
+   "explanation": "Your feelings matter. Saying no, leaving and telling an adult are always okay.",
+   "objective": "Know when and how to ask a trusted adult for help online.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "true",
+   "wrong": {
+    "false": "You are always allowed to say no, leave, block and tell a trusted adult."
+   }
+  },
+  {
+   "id": "cy-kid-024",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Scams and tricks",
+   "subtopic": "Spotting tricks",
+   "difficulty": 2,
+   "bloom": "analyze",
+   "type": "mcq",
+   "prompt": "A message says: 'You won a free tablet! Click here to claim it.' What is it most likely to be?",
+   "explanation": "Messages about prizes you never entered are usually tricks. Don't click; tell a grown-up.",
+   "objective": "Recognise common online tricks and respond safely.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A real prize"
+    },
+    {
+     "id": "b",
+     "text": "A message from your school"
+    },
+    {
+     "id": "c",
+     "text": "A game update"
+    },
+    {
+     "id": "d",
+     "text": "A trick to steal information"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Real prizes rarely arrive from strangers out of nowhere.",
+    "b": "Schools do not send surprise prize messages like this.",
+    "c": "Game updates come through the app store, not prize messages."
+   }
+  },
+  {
+   "id": "cy-kid-025",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Scams and tricks",
+   "subtopic": "Spotting tricks",
+   "difficulty": 1,
+   "bloom": "apply",
+   "type": "true_false",
+   "prompt": "True or false: You should click every link that a stranger sends you.",
+   "explanation": "Don't click links from people you do not know.",
+   "objective": "Recognise common online tricks and respond safely.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "false",
+   "wrong": {
+    "true": "Links from strangers can lead to fake websites or harmful downloads."
+   }
+  },
+  {
+   "id": "cy-kid-026",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Scams and tricks",
+   "subtopic": "Spotting tricks",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why do tricksters write things like 'Hurry! Only 5 minutes left!'?",
+   "explanation": "Rushing people is a common trick. Slow down and ask a grown-up.",
+   "objective": "Recognise common online tricks and respond safely.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Because the website is closing"
+    },
+    {
+     "id": "b",
+     "text": "To rush you so you do not stop and think"
+    },
+    {
+     "id": "c",
+     "text": "To help you win faster"
+    },
+    {
+     "id": "d",
+     "text": "Because the internet is slow"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "The hurry is a trick, not real.",
+    "c": "They want to trick you, not help you.",
+    "d": "It has nothing to do with internet speed."
+   }
+  },
+  {
+   "id": "cy-kid-027",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Scams and tricks",
+   "subtopic": "Spotting tricks",
+   "difficulty": 2,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "A pop-up says your computer has a virus and you must call a number. What should you do?",
+   "explanation": "Real virus warnings do not ask you to call a phone number.",
+   "objective": "Recognise common online tricks and respond safely.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Call the number at once"
+    },
+    {
+     "id": "b",
+     "text": "Type in your password"
+    },
+    {
+     "id": "c",
+     "text": "Close it and tell a grown-up"
+    },
+    {
+     "id": "d",
+     "text": "Click every button on the pop-up"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "This is a common scam to get money or access to your computer.",
+    "b": "Never type passwords into pop-ups.",
+    "d": "Clicking may install something harmful."
+   }
+  },
+  {
+   "id": "cy-kid-028",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Scams and tricks",
+   "subtopic": "Spotting tricks",
+   "difficulty": 2,
+   "bloom": "evaluate",
+   "type": "true_false",
+   "prompt": "True or false: A game that gives 'free coins' if you type in your password is safe.",
+   "explanation": "Free coin offers that ask for passwords are scams.",
+   "objective": "Recognise common online tricks and respond safely.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "false",
+   "wrong": {
+    "true": "Real games never need your password to give coins; this is a trick to steal accounts."
+   }
+  },
+  {
+   "id": "cy-kid-029",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Scams and tricks",
+   "subtopic": "Spotting tricks",
+   "difficulty": 3,
+   "bloom": "analyze",
+   "type": "mcq",
+   "prompt": "Which sign shows a message might be a trick?",
+   "explanation": "Secrets and hurry are two big warning signs of a trick.",
+   "objective": "Recognise common online tricks and respond safely.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "It asks you to keep it secret and act quickly"
+    },
+    {
+     "id": "b",
+     "text": "It comes from your teacher in the school app"
+    },
+    {
+     "id": "c",
+     "text": "It wishes you a happy birthday from your aunt"
+    },
+    {
+     "id": "d",
+     "text": "It reminds you about homework due tomorrow"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "Messages through the school’s own app are expected.",
+    "c": "A birthday wish from family is normal.",
+    "d": "A homework reminder is ordinary."
+   }
+  },
+  {
+   "id": "cy-kid-030",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Scams and tricks",
+   "subtopic": "Spotting tricks",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "Your friend's account starts sending you strange links. What is the best thing to do?",
+   "explanation": "Accounts can be hacked. Check with your friend by talking to them, not by clicking.",
+   "objective": "Recognise common online tricks and respond safely.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Click the link to check it"
+    },
+    {
+     "id": "b",
+     "text": "Don't click, and tell your friend in another way"
+    },
+    {
+     "id": "c",
+     "text": "Send the link to more friends"
+    },
+    {
+     "id": "d",
+     "text": "Reply with your password to help"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "The account may be hacked and the link harmful.",
+    "c": "That could spread a harmful link.",
+    "d": "Never send your password to anyone."
+   }
+  },
+  {
+   "id": "cy-kid-031",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Scams and tricks",
+   "subtopic": "Spotting tricks",
+   "difficulty": 1,
+   "bloom": "remember",
+   "type": "true_false",
+   "prompt": "True or false: A message can pretend to come from someone you know.",
+   "explanation": "Fake messages can use names you know. When in doubt, ask the person directly.",
+   "objective": "Recognise common online tricks and respond safely.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "true",
+   "wrong": {
+    "false": "Accounts can be hacked or faked, so check with the person another way if a message seems strange."
+   }
+  },
+  {
+   "id": "cy-kid-032",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Scams and tricks",
+   "subtopic": "Spotting tricks",
+   "difficulty": 2,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "An email from someone you don't know has an attachment called 'funny_game.exe'. What should you do?",
+   "explanation": "Files ending in .exe are programs. Never open one from someone you don't know.",
+   "objective": "Recognise common online tricks and respond safely.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Open it to see the game"
+    },
+    {
+     "id": "b",
+     "text": "Forward it to friends"
+    },
+    {
+     "id": "c",
+     "text": "Reply asking for more games"
+    },
+    {
+     "id": "d",
+     "text": "Do not open it, and show a grown-up"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Files like this can contain viruses.",
+    "b": "Forwarding could spread a virus.",
+    "c": "Replying tells the sender your email works."
+   }
+  },
+  {
+   "id": "cy-kid-033",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Devices",
+   "subtopic": "Looking after devices",
+   "difficulty": 1,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "What should you do before leaving a shared computer at school?",
+   "explanation": "Logging out stops the next person using your account.",
+   "objective": "Use simple habits that keep devices safe.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Log out of your accounts"
+    },
+    {
+     "id": "b",
+     "text": "Leave your account open"
+    },
+    {
+     "id": "c",
+     "text": "Turn up the volume"
+    },
+    {
+     "id": "d",
+     "text": "Change the wallpaper"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "The next person could use your account.",
+    "c": "Volume does not protect your account.",
+    "d": "The wallpaper does not protect your account."
+   }
+  },
+  {
+   "id": "cy-kid-034",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Devices",
+   "subtopic": "Looking after devices",
+   "difficulty": 1,
+   "bloom": "understand",
+   "type": "true_false",
+   "prompt": "True or false: Locking your tablet with a PIN helps keep it safe.",
+   "explanation": "A screen lock keeps your things private if your device is lost.",
+   "objective": "Use simple habits that keep devices safe.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "true",
+   "wrong": {
+    "false": "Without a lock, anyone who picks it up can open your apps and messages."
+   }
+  },
+  {
+   "id": "cy-kid-035",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Devices",
+   "subtopic": "Looking after devices",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why should you let your device install updates?",
+   "explanation": "Updates close holes that attackers could use.",
+   "objective": "Use simple habits that keep devices safe.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Updates make the screen bigger"
+    },
+    {
+     "id": "b",
+     "text": "Updates delete your games"
+    },
+    {
+     "id": "c",
+     "text": "Updates fix safety problems"
+    },
+    {
+     "id": "d",
+     "text": "Updates are only for grown-ups"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Updates change software, not screen size.",
+    "b": "Updates keep your apps; they do not delete them.",
+    "d": "Every device should be kept up to date."
+   }
+  },
+  {
+   "id": "cy-kid-036",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Devices",
+   "subtopic": "Looking after devices",
+   "difficulty": 2,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "Where is the safest place to download a new game?",
+   "explanation": "Official app stores check apps, and a grown-up can help you choose safe ones.",
+   "objective": "Use simple habits that keep devices safe.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Any website that says 'free download'"
+    },
+    {
+     "id": "b",
+     "text": "A link in a stranger's message"
+    },
+    {
+     "id": "c",
+     "text": "A file that a pop-up offers you"
+    },
+    {
+     "id": "d",
+     "text": "The official app store, with a grown-up's permission"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Free download sites can hide harmful software.",
+    "b": "Links from strangers can be dangerous.",
+    "c": "Pop-up files may contain viruses."
+   }
+  },
+  {
+   "id": "cy-kid-037",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Devices",
+   "subtopic": "Looking after devices",
+   "difficulty": 2,
+   "bloom": "apply",
+   "type": "true_false",
+   "prompt": "True or false: Covering a webcam when you are not using it is a good idea.",
+   "explanation": "A webcam cover is an easy extra layer of privacy.",
+   "objective": "Use simple habits that keep devices safe.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "true",
+   "wrong": {
+    "false": "Covering it is a simple way to make sure no one can see you without permission."
+   }
+  },
+  {
+   "id": "cy-kid-038",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Devices",
+   "subtopic": "Looking after devices",
+   "difficulty": 1,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What does 'log out' do?",
+   "explanation": "Logging out keeps your account closed until you sign in again.",
+   "objective": "Use simple habits that keep devices safe.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "It deletes your account forever"
+    },
+    {
+     "id": "b",
+     "text": "It signs you out of your account on that device"
+    },
+    {
+     "id": "c",
+     "text": "It turns off the internet"
+    },
+    {
+     "id": "d",
+     "text": "It changes your password"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Logging out does not delete anything.",
+    "c": "The internet stays on.",
+    "d": "Your password stays the same."
+   }
+  },
+  {
+   "id": "cy-kid-039",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Devices",
+   "subtopic": "Looking after devices",
+   "difficulty": 1,
+   "bloom": "apply",
+   "type": "true_false",
+   "prompt": "True or false: You should ask before using someone else's phone or computer.",
+   "explanation": "Asking first is polite and keeps everyone’s information safe.",
+   "objective": "Use simple habits that keep devices safe.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "true",
+   "wrong": {
+    "false": "Respecting other people's devices keeps their information safe."
+   }
+  },
+  {
+   "id": "cy-kid-040",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Devices",
+   "subtopic": "Looking after devices",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "You find a USB stick on the playground. What should you do?",
+   "explanation": "Unknown USB sticks can contain viruses, so hand them to a teacher.",
+   "objective": "Use simple habits that keep devices safe.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Plug it into the school computer to see whose it is"
+    },
+    {
+     "id": "b",
+     "text": "Keep it and use it at home"
+    },
+    {
+     "id": "c",
+     "text": "Plug it into your tablet"
+    },
+    {
+     "id": "d",
+     "text": "Give it to a teacher without plugging it in"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Unknown USB sticks can carry harmful software.",
+    "b": "It belongs to someone else and might be unsafe.",
+    "c": "It could infect your tablet."
+   }
+  },
+  {
+   "id": "cy-kid-041",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Devices",
+   "subtopic": "Looking after devices",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "true_false",
+   "prompt": "True or false: Turning off Wi-Fi and Bluetooth when you are not using them can help keep a device safer.",
+   "explanation": "Switching off what you are not using is a simple safety habit.",
+   "objective": "Use simple habits that keep devices safe.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "true",
+   "wrong": {
+    "false": "Fewer open connections means fewer ways for others to connect."
+   }
+  },
+  {
+   "id": "cy-kid-042",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Devices",
+   "subtopic": "Looking after devices",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is a computer virus?",
+   "explanation": "Viruses are programs made to cause harm, so be careful what you open and download.",
+   "objective": "Use simple habits that keep devices safe.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A cold that computers catch from people"
+    },
+    {
+     "id": "b",
+     "text": "A harmful program that can damage files or spread to other computers"
+    },
+    {
+     "id": "c",
+     "text": "A type of keyboard"
+    },
+    {
+     "id": "d",
+     "text": "A fast internet connection"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Computer viruses are programs, not germs.",
+    "c": "A keyboard is a device for typing.",
+    "d": "A virus is harmful software, not a connection."
+   }
+  },
+  {
+   "id": "cy-kid-043",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Apps and websites",
+   "subtopic": "Safe apps and websites",
+   "difficulty": 1,
+   "bloom": "apply",
+   "type": "true_false",
+   "prompt": "True or false: Asking a grown-up before you download an app is a good habit.",
+   "explanation": "Checking with a grown-up helps you avoid harmful or unsuitable apps.",
+   "objective": "Make safe choices about apps, permissions and websites.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "true",
+   "wrong": {
+    "false": "A grown-up can help check that the app is safe and suitable."
+   }
+  },
+  {
+   "id": "cy-kid-044",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Apps and websites",
+   "subtopic": "Safe apps and websites",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why do apps ask for permission to use your location?",
+   "explanation": "Permissions let you choose what an app may use. Only allow what it really needs.",
+   "objective": "Make safe choices about apps, permissions and websites.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "To make the app load faster"
+    },
+    {
+     "id": "b",
+     "text": "Because every app needs it to work"
+    },
+    {
+     "id": "c",
+     "text": "To charge your battery"
+    },
+    {
+     "id": "d",
+     "text": "So you can decide if they may know where you are"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Location permission is about privacy, not speed.",
+    "b": "Many apps work fine without your location.",
+    "c": "Location does not charge the battery."
+   }
+  },
+  {
+   "id": "cy-kid-045",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Apps and websites",
+   "subtopic": "Safe apps and websites",
+   "difficulty": 2,
+   "bloom": "evaluate",
+   "type": "true_false",
+   "prompt": "True or false: You should say yes to every permission an app asks for.",
+   "explanation": "Saying no to permissions an app does not need keeps your information private.",
+   "objective": "Make safe choices about apps, permissions and websites.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "false",
+   "wrong": {
+    "true": "Only allow what the app really needs, and ask a grown-up if unsure."
+   }
+  },
+  {
+   "id": "cy-kid-046",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Apps and websites",
+   "subtopic": "Safe apps and websites",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What does the padlock next to a website address usually mean?",
+   "explanation": "The padlock means the connection is encrypted. It does not prove the website is honest.",
+   "objective": "Make safe choices about apps, permissions and websites.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "The website is always honest"
+    },
+    {
+     "id": "b",
+     "text": "The connection to the website is protected"
+    },
+    {
+     "id": "c",
+     "text": "The website is locked and you cannot use it"
+    },
+    {
+     "id": "d",
+     "text": "The website is only for adults"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "A padlock protects the connection, but a fake website can still have one.",
+    "c": "The padlock does not stop you using the site.",
+    "d": "The padlock has nothing to do with age."
+   }
+  },
+  {
+   "id": "cy-kid-047",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Apps and websites",
+   "subtopic": "Safe apps and websites",
+   "difficulty": 3,
+   "bloom": "evaluate",
+   "type": "true_false",
+   "prompt": "True or false: A website with a padlock is always safe and honest.",
+   "explanation": "Use the padlock as one check, but still ask a grown-up if a site seems strange.",
+   "objective": "Make safe choices about apps, permissions and websites.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "false",
+   "wrong": {
+    "true": "Scam websites can also have a padlock; it only means the connection is encrypted."
+   }
+  },
+  {
+   "id": "cy-kid-048",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Apps and websites",
+   "subtopic": "Safe apps and websites",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What does a 'private' account mean?",
+   "explanation": "A private account lets you choose who sees what you share.",
+   "objective": "Make safe choices about apps, permissions and websites.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Everyone in the world can see your posts"
+    },
+    {
+     "id": "b",
+     "text": "Nobody can ever send you messages"
+    },
+    {
+     "id": "c",
+     "text": "Your account is deleted"
+    },
+    {
+     "id": "d",
+     "text": "Only people you accept can see your posts"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "That is a public account.",
+    "b": "Accepted friends can still message you.",
+    "c": "Private does not mean deleted."
+   }
+  },
+  {
+   "id": "cy-kid-049",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Apps and websites",
+   "subtopic": "Safe apps and websites",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "true_false",
+   "prompt": "True or false: A grown-up can help you set up privacy settings on your apps.",
+   "explanation": "Setting privacy together with a grown-up keeps you safer.",
+   "objective": "Make safe choices about apps, permissions and websites.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "true",
+   "wrong": {
+    "false": "Grown-ups can help you choose who sees your posts and who can message you."
+   }
+  },
+  {
+   "id": "cy-kid-050",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Kindness online",
+   "subtopic": "Being kind and safe",
+   "difficulty": 1,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is cyberbullying?",
+   "explanation": "Cyberbullying is repeated unkindness online. It is never okay.",
+   "objective": "Treat others kindly online and respond safely to bullying.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Playing an online game together"
+    },
+    {
+     "id": "b",
+     "text": "Being mean to someone again and again using phones or the internet"
+    },
+    {
+     "id": "c",
+     "text": "Sending a birthday message"
+    },
+    {
+     "id": "d",
+     "text": "Learning to code"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Playing nicely together is not bullying.",
+    "c": "Kind messages are not bullying.",
+    "d": "Coding is not bullying."
+   }
+  },
+  {
+   "id": "cy-kid-051",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Kindness online",
+   "subtopic": "Being kind and safe",
+   "difficulty": 2,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "Someone keeps posting mean comments about your classmate. What can you do?",
+   "explanation": "Standing up kindly and telling an adult helps stop bullying.",
+   "objective": "Treat others kindly online and respond safely to bullying.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Share the comments"
+    },
+    {
+     "id": "b",
+     "text": "Post mean comments back"
+    },
+    {
+     "id": "c",
+     "text": "Do not join in, and tell a trusted adult"
+    },
+    {
+     "id": "d",
+     "text": "Never tell anyone about it"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Sharing spreads the hurt.",
+    "b": "Being mean back makes it worse.",
+    "d": "Telling a trusted adult helps stop it."
+   }
+  },
+  {
+   "id": "cy-kid-052",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Kindness online",
+   "subtopic": "Being kind and safe",
+   "difficulty": 1,
+   "bloom": "remember",
+   "type": "true_false",
+   "prompt": "True or false: You can block and report someone who is unkind to you online.",
+   "explanation": "Blocking and reporting are tools you can always use.",
+   "objective": "Treat others kindly online and respond safely to bullying.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "true",
+   "wrong": {
+    "false": "Most games and apps have block and report buttons to help keep you safe."
+   }
+  },
+  {
+   "id": "cy-kid-053",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Kindness online",
+   "subtopic": "Being kind and safe",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "true_false",
+   "prompt": "True or false: Saving a copy of mean messages can help a grown-up stop the bullying.",
+   "explanation": "Keeping evidence helps adults and apps take action.",
+   "objective": "Treat others kindly online and respond safely to bullying.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "answer": "true",
+   "wrong": {
+    "false": "Screenshots show adults exactly what happened."
+   }
+  },
+  {
+   "id": "cy-kid-054",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Kindness online",
+   "subtopic": "Being kind and safe",
+   "difficulty": 2,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "Before posting a photo of your friend, what should you do?",
+   "explanation": "Always ask before sharing a photo of someone else.",
+   "objective": "Treat others kindly online and respond safely to bullying.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Post it, because it is your phone"
+    },
+    {
+     "id": "b",
+     "text": "Ask your friend if it is okay"
+    },
+    {
+     "id": "c",
+     "text": "Add a funny caption first"
+    },
+    {
+     "id": "d",
+     "text": "Post it and delete it later"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Your friend has a say in photos of them.",
+    "c": "A caption does not make it okay without permission.",
+    "d": "Others may copy it before it is deleted."
+   }
+  },
+  {
+   "id": "cy-kid-055",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "early_childhood",
+    "primary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Kindness online",
+   "subtopic": "Being kind and safe",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why should you think before you post?",
+   "explanation": "Kind, safe posts are fine, but remember they can last and travel far.",
+   "objective": "Treat others kindly online and respond safely to bullying.",
+   "alignment": "Online safety for children (digital citizenship, ages 5 to 12).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Posts disappear after one minute"
+    },
+    {
+     "id": "b",
+     "text": "Only your best friend can see posts"
+    },
+    {
+     "id": "c",
+     "text": "Posts can stay online for a long time and be seen by many people"
+    },
+    {
+     "id": "d",
+     "text": "Posting is never allowed"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Many posts stay online and can be copied.",
+    "b": "Posts can often be seen by many more people.",
+    "d": "Posting can be fine if it is kind and safe."
+   }
+  }
+ ]
+}

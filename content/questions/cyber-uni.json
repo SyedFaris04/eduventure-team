@@ -1,0 +1,2888 @@
+{
+ "_meta": {
+  "set": "cyber-uni",
+  "author": "Eduventure (original questions)",
+  "license": "CC BY 4.0",
+  "note": "University cybersecurity: web and API security, applied cryptography, networks, incident response, forensics, threat modelling, governance and Malaysian data protection law. In review until approved in /admin. Contains answers: never imported by src/."
+ },
+ "questions": [
+  {
+   "id": "cy-uni-001",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Web security",
+   "subtopic": "OWASP Top 10",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "Which category is number one in the OWASP Top 10 (2021)?",
+   "explanation": "Broken access control rose to first place in the 2021 list.",
+   "objective": "Apply the OWASP Top 10 to web application risks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Broken Access Control"
+    },
+    {
+     "id": "b",
+     "text": "Injection"
+    },
+    {
+     "id": "c",
+     "text": "Cryptographic Failures"
+    },
+    {
+     "id": "d",
+     "text": "Server-Side Request Forgery"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "Injection dropped to third place in 2021.",
+    "c": "That is second.",
+    "d": "SSRF is tenth."
+   }
+  },
+  {
+   "id": "cy-uni-002",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Web security",
+   "subtopic": "OWASP Top 10",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is an IDOR vulnerability?",
+   "explanation": "Insecure direct object references happen when the server does not check ownership.",
+   "objective": "Apply the OWASP Top 10 to web application risks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A flaw in random number generation"
+    },
+    {
+     "id": "b",
+     "text": "Accessing another user's data by changing an object identifier, such as an ID in a URL"
+    },
+    {
+     "id": "c",
+     "text": "Injecting SQL through a search box"
+    },
+    {
+     "id": "d",
+     "text": "Overloading the server with requests"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "That is a cryptographic weakness.",
+    "c": "That is SQL injection.",
+    "d": "That is denial of service."
+   }
+  },
+  {
+   "id": "cy-uni-003",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Web security",
+   "subtopic": "OWASP Top 10",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "Which control best prevents CSRF?",
+   "explanation": "Tokens and SameSite cookies stop other sites from making requests as the user.",
+   "objective": "Apply the OWASP Top 10 to web application risks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Longer passwords"
+    },
+    {
+     "id": "b",
+     "text": "Disabling HTTPS"
+    },
+    {
+     "id": "c",
+     "text": "Anti-CSRF tokens with SameSite cookies"
+    },
+    {
+     "id": "d",
+     "text": "Rate limiting login attempts"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Passwords do not stop forged requests.",
+    "b": "HTTPS should always stay on.",
+    "d": "That slows brute force, not CSRF."
+   }
+  },
+  {
+   "id": "cy-uni-004",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Web security",
+   "subtopic": "OWASP Top 10",
+   "difficulty": 4,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "In SSRF, the attacker…",
+   "explanation": "SSRF can reach internal services such as cloud metadata endpoints.",
+   "objective": "Apply the OWASP Top 10 to web application risks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Runs scripts in other users' browsers"
+    },
+    {
+     "id": "b",
+     "text": "Forges requests from the victim's browser"
+    },
+    {
+     "id": "c",
+     "text": "Guesses session IDs"
+    },
+    {
+     "id": "d",
+     "text": "Makes the server send requests to internal or unintended destinations"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "That is XSS.",
+    "b": "That is CSRF.",
+    "c": "That is session prediction."
+   }
+  },
+  {
+   "id": "cy-uni-005",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Web security",
+   "subtopic": "OWASP Top 10",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What does a Content Security Policy (CSP) mainly help prevent?",
+   "explanation": "A strict CSP is a strong second layer behind output encoding.",
+   "objective": "Apply the OWASP Top 10 to web application risks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cross-site scripting, by limiting where scripts can load from"
+    },
+    {
+     "id": "b",
+     "text": "SQL injection in the database"
+    },
+    {
+     "id": "c",
+     "text": "Brute-force logins"
+    },
+    {
+     "id": "d",
+     "text": "Physical theft of servers"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "CSP works in the browser, not the database.",
+    "c": "CSP does not limit login attempts.",
+    "d": "CSP is a web header."
+   }
+  },
+  {
+   "id": "cy-uni-006",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Web security",
+   "subtopic": "OWASP Top 10",
+   "difficulty": 4,
+   "bloom": "evaluate",
+   "type": "mcq",
+   "prompt": "Which is the most effective mitigation for stored XSS in a comments feature?",
+   "explanation": "Encode output for its context; use CSP as defence in depth.",
+   "objective": "Apply the OWASP Top 10 to web application risks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Asking users not to post scripts"
+    },
+    {
+     "id": "b",
+     "text": "Context-aware output encoding, with a strict CSP as a second layer"
+    },
+    {
+     "id": "c",
+     "text": "Moving the site to HTTPS"
+    },
+    {
+     "id": "d",
+     "text": "Blocking the word 'script' in comments"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Attackers will ignore the request.",
+    "c": "HTTPS does not stop script injection.",
+    "d": "Filters like this are easy to bypass."
+   }
+  },
+  {
+   "id": "cy-uni-007",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Web security",
+   "subtopic": "OWASP Top 10",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "Which HTTP cookie flag stops JavaScript from reading the cookie?",
+   "explanation": "HttpOnly protects session cookies from theft through XSS.",
+   "objective": "Apply the OWASP Top 10 to web application risks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Secure"
+    },
+    {
+     "id": "b",
+     "text": "SameSite"
+    },
+    {
+     "id": "c",
+     "text": "HttpOnly"
+    },
+    {
+     "id": "d",
+     "text": "Path"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Secure limits the cookie to HTTPS.",
+    "b": "SameSite limits cross-site sending.",
+    "d": "Path limits where the cookie is sent."
+   }
+  },
+  {
+   "id": "cy-uni-008",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Web security",
+   "subtopic": "OWASP Top 10",
+   "difficulty": 4,
+   "bloom": "analyze",
+   "type": "mcq",
+   "prompt": "What is the main risk if a server accepts JWTs with 'alg: none'?",
+   "explanation": "Always enforce an expected signing algorithm and verify signatures.",
+   "objective": "Apply the OWASP Top 10 to web application risks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Tokens become too large"
+    },
+    {
+     "id": "b",
+     "text": "Tokens expire too quickly"
+    },
+    {
+     "id": "c",
+     "text": "The server cannot read the token"
+    },
+    {
+     "id": "d",
+     "text": "Attackers can forge tokens with any claims"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Size is not the risk.",
+    "b": "Expiry is unrelated.",
+    "c": "The server can read it; it just cannot trust it."
+   }
+  },
+  {
+   "id": "cy-uni-009",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Web security",
+   "subtopic": "OWASP Top 10",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why should session IDs be regenerated after login?",
+   "explanation": "A fresh ID after login stops an attacker reusing an ID they planted.",
+   "objective": "Apply the OWASP Top 10 to web application risks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "To prevent session fixation attacks"
+    },
+    {
+     "id": "b",
+     "text": "To save memory"
+    },
+    {
+     "id": "c",
+     "text": "To log users out faster"
+    },
+    {
+     "id": "d",
+     "text": "To encrypt passwords"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "Memory is not the reason.",
+    "c": "It keeps users logged in safely.",
+    "d": "Session IDs are not passwords."
+   }
+  },
+  {
+   "id": "cy-uni-010",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Web security",
+   "subtopic": "OWASP Top 10",
+   "difficulty": 4,
+   "bloom": "analyze",
+   "type": "mcq",
+   "prompt": "A pentester finds an API that returns full user records although the app only shows names. Which OWASP API risk is this?",
+   "explanation": "Named Excessive Data Exposure in the 2019 OWASP API list; merged into Broken Object Property Level Authorization in 2023.",
+   "objective": "Apply the OWASP Top 10 to web application risks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Broken function level authorisation"
+    },
+    {
+     "id": "b",
+     "text": "Excessive data exposure"
+    },
+    {
+     "id": "c",
+     "text": "Lack of rate limiting"
+    },
+    {
+     "id": "d",
+     "text": "Injection"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "That is about calling admin functions.",
+    "c": "That is about request volume.",
+    "d": "No injection is involved."
+   }
+  },
+  {
+   "id": "cy-uni-011",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Web security",
+   "subtopic": "OWASP Top 10",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "SAST differs from DAST because SAST…",
+   "explanation": "Use both: SAST finds code flaws early, DAST finds runtime issues.",
+   "objective": "Apply the OWASP Top 10 to web application risks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Attacks the running app over HTTP"
+    },
+    {
+     "id": "b",
+     "text": "Only tests mobile apps"
+    },
+    {
+     "id": "c",
+     "text": "Analyses source code without running the application"
+    },
+    {
+     "id": "d",
+     "text": "Needs production data"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "That is DAST.",
+    "b": "It works on many kinds of code.",
+    "d": "It analyses code, not data."
+   }
+  },
+  {
+   "id": "cy-uni-012",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Applied cryptography",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why is bcrypt preferred over plain SHA-256 for storing passwords?",
+   "explanation": "Use bcrypt, scrypt or Argon2 for passwords, never a fast general hash.",
+   "objective": "Choose and use cryptographic primitives correctly.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is faster than SHA-256"
+    },
+    {
+     "id": "b",
+     "text": "It can be decrypted by admins"
+    },
+    {
+     "id": "c",
+     "text": "It produces shorter hashes"
+    },
+    {
+     "id": "d",
+     "text": "It is deliberately slow and salted, which makes guessing expensive"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Speed helps attackers, not defenders, here.",
+    "b": "Password hashes should not be reversible.",
+    "c": "Length is not the reason."
+   }
+  },
+  {
+   "id": "cy-uni-013",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Applied cryptography",
+   "difficulty": 4,
+   "bloom": "analyze",
+   "type": "mcq",
+   "prompt": "AES in ECB mode is a poor choice for encrypting images because…",
+   "explanation": "The famous ECB penguin shows the outline of the original image.",
+   "objective": "Choose and use cryptographic primitives correctly.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Identical plaintext blocks produce identical ciphertext blocks, leaking patterns"
+    },
+    {
+     "id": "b",
+     "text": "ECB uses a public key"
+    },
+    {
+     "id": "c",
+     "text": "ECB cannot decrypt data"
+    },
+    {
+     "id": "d",
+     "text": "ECB is too slow"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "ECB is a mode of a symmetric cipher.",
+    "c": "ECB can decrypt; it just leaks patterns.",
+    "d": "Speed is not the weakness."
+   }
+  },
+  {
+   "id": "cy-uni-014",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Applied cryptography",
+   "difficulty": 4,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What does an authenticated encryption mode such as AES-GCM add?",
+   "explanation": "AEAD modes detect any tampering with the ciphertext.",
+   "objective": "Choose and use cryptographic primitives correctly.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Compression of the data"
+    },
+    {
+     "id": "b",
+     "text": "Integrity and authenticity of the ciphertext"
+    },
+    {
+     "id": "c",
+     "text": "Public-key exchange"
+    },
+    {
+     "id": "d",
+     "text": "Safe unlimited nonce reuse"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "GCM does not compress.",
+    "c": "GCM is symmetric.",
+    "d": "Reusing a nonce with GCM is catastrophic."
+   }
+  },
+  {
+   "id": "cy-uni-015",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Applied cryptography",
+   "difficulty": 4,
+   "bloom": "understand",
+   "type": "true_false",
+   "prompt": "True or false: Reusing a nonce with the same key in AES-GCM can break its security.",
+   "explanation": "Never reuse a nonce under the same GCM key.",
+   "objective": "Choose and use cryptographic primitives correctly.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "answer": "true",
+   "wrong": {
+    "false": "Nonce reuse can reveal plaintext relationships and allow forgeries."
+   }
+  },
+  {
+   "id": "cy-uni-016",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Applied cryptography",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What does a digital signature provide?",
+   "explanation": "Signatures prove who signed and that nothing changed.",
+   "objective": "Choose and use cryptographic primitives correctly.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Confidentiality only"
+    },
+    {
+     "id": "b",
+     "text": "Compression"
+    },
+    {
+     "id": "c",
+     "text": "Availability"
+    },
+    {
+     "id": "d",
+     "text": "Integrity, authenticity and non-repudiation"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Signatures do not hide the message.",
+    "b": "Signing does not compress data.",
+    "c": "Signatures do not keep services online."
+   }
+  },
+  {
+   "id": "cy-uni-017",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Applied cryptography",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "To sign a message, the sender uses…",
+   "explanation": "Sign with your private key; others verify with your public key.",
+   "objective": "Choose and use cryptographic primitives correctly.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Their own private key"
+    },
+    {
+     "id": "b",
+     "text": "The receiver's public key"
+    },
+    {
+     "id": "c",
+     "text": "Their own public key"
+    },
+    {
+     "id": "d",
+     "text": "A shared password"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "That would be used to encrypt to the receiver.",
+    "c": "Public keys verify signatures; they do not create them.",
+    "d": "That would be a MAC, not a digital signature."
+   }
+  },
+  {
+   "id": "cy-uni-018",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Applied cryptography",
+   "difficulty": 4,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What problem does Diffie-Hellman key exchange solve?",
+   "explanation": "Two parties derive the same secret without ever sending it.",
+   "objective": "Choose and use cryptographic primitives correctly.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Proving a website's identity"
+    },
+    {
+     "id": "b",
+     "text": "Agreeing a shared secret over an insecure channel"
+    },
+    {
+     "id": "c",
+     "text": "Storing passwords safely"
+    },
+    {
+     "id": "d",
+     "text": "Compressing traffic"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "That needs certificates and signatures.",
+    "c": "That is password hashing.",
+    "d": "It is about keys."
+   }
+  },
+  {
+   "id": "cy-uni-019",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Applied cryptography",
+   "difficulty": 4,
+   "bloom": "analyze",
+   "type": "mcq",
+   "prompt": "Why does ephemeral Diffie-Hellman (DHE or ECDHE) give forward secrecy?",
+   "explanation": "Stealing the long-term key later does not unlock recorded sessions.",
+   "objective": "Choose and use cryptographic primitives correctly.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "The certificate expires every day"
+    },
+    {
+     "id": "b",
+     "text": "The keys are longer"
+    },
+    {
+     "id": "c",
+     "text": "Session keys cannot be derived from the server's long-term private key after the session"
+    },
+    {
+     "id": "d",
+     "text": "It encrypts the private key"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Certificate lifetime is unrelated.",
+    "b": "Length is not the reason.",
+    "d": "Forward secrecy comes from discarding per-session keys."
+   }
+  },
+  {
+   "id": "cy-uni-020",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Applied cryptography",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "In a PKI, what does a certificate authority (CA) do?",
+   "explanation": "Browsers trust certificates signed by trusted CAs.",
+   "objective": "Choose and use cryptographic primitives correctly.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Stores every user's private key"
+    },
+    {
+     "id": "b",
+     "text": "Encrypts all web traffic"
+    },
+    {
+     "id": "c",
+     "text": "Blocks malicious websites"
+    },
+    {
+     "id": "d",
+     "text": "Signs certificates that bind public keys to identities"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Private keys stay with their owners.",
+    "b": "TLS endpoints encrypt traffic.",
+    "c": "That is a filter, not a CA."
+   }
+  },
+  {
+   "id": "cy-uni-021",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Applied cryptography",
+   "difficulty": 4,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "Kerckhoffs's principle states that a cryptosystem should be secure even if…",
+   "explanation": "Rely on secret keys, not secret designs.",
+   "objective": "Choose and use cryptographic primitives correctly.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Everything about it except the key is public"
+    },
+    {
+     "id": "b",
+     "text": "The key is published"
+    },
+    {
+     "id": "c",
+     "text": "It uses no key"
+    },
+    {
+     "id": "d",
+     "text": "It is never tested"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "The key must stay secret.",
+    "c": "Keys are essential.",
+    "d": "Public scrutiny is encouraged."
+   }
+  },
+  {
+   "id": "cy-uni-022",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Applied cryptography",
+   "difficulty": 4,
+   "bloom": "evaluate",
+   "type": "true_false",
+   "prompt": "True or false: Security through obscurity alone is a sound defence.",
+   "explanation": "Obscurity can add a little friction but must never be the main control.",
+   "objective": "Choose and use cryptographic primitives correctly.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "answer": "false",
+   "wrong": {
+    "true": "Hidden designs are eventually discovered; real controls must not depend on keeping the design secret (Kerckhoffs's principle)."
+   }
+  },
+  {
+   "id": "cy-uni-023",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Applied cryptography",
+   "difficulty": 5,
+   "bloom": "analyze",
+   "type": "mcq",
+   "prompt": "An attacker learns from error messages whether the padding of a ciphertext was valid. What attack does this enable on CBC mode?",
+   "explanation": "Uniform errors and authenticated encryption close padding oracles.",
+   "objective": "Choose and use cryptographic primitives correctly.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A birthday attack"
+    },
+    {
+     "id": "b",
+     "text": "A replay attack"
+    },
+    {
+     "id": "c",
+     "text": "A padding oracle attack"
+    },
+    {
+     "id": "d",
+     "text": "A rainbow table attack"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "That targets hash collisions.",
+    "b": "Replay resends valid messages.",
+    "d": "That targets unsalted hashes."
+   }
+  },
+  {
+   "id": "cy-uni-024",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Applied cryptography",
+   "difficulty": 5,
+   "bloom": "analyze",
+   "type": "mcq",
+   "prompt": "Why does a 64-bit block cipher become risky after encrypting very large amounts of data with one key (the Sweet32 attack)?",
+   "explanation": "The birthday bound for 64-bit blocks is reached after about 32 GB.",
+   "objective": "Choose and use cryptographic primitives correctly.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "The key becomes shorter over time"
+    },
+    {
+     "id": "b",
+     "text": "64-bit ciphers cannot decrypt large files"
+    },
+    {
+     "id": "c",
+     "text": "The cipher switches to ECB mode automatically"
+    },
+    {
+     "id": "d",
+     "text": "Block collisions become likely around 2^32 blocks, leaking information"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Keys do not shrink.",
+    "b": "They can, but collisions leak data.",
+    "c": "Modes do not change by themselves."
+   }
+  },
+  {
+   "id": "cy-uni-025",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Applied cryptography",
+   "difficulty": 4,
+   "bloom": "remember",
+   "type": "fill_blank",
+   "prompt": "A ___ table stores precomputed hash chains to speed up cracking unsalted password hashes.",
+   "explanation": "Salting makes rainbow tables useless.",
+   "objective": "Choose and use cryptographic primitives correctly.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "answer": {
+    "accept": [
+     "rainbow"
+    ]
+   }
+  },
+  {
+   "id": "cy-uni-026",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Applied cryptography",
+   "difficulty": 5,
+   "bloom": "evaluate",
+   "type": "multi_select",
+   "prompt": "Select all properties of a secure cryptographic hash function.",
+   "explanation": "A good hash is one-way and makes collisions infeasible to find.",
+   "objective": "Choose and use cryptographic primitives correctly.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Second-preimage resistance"
+    },
+    {
+     "id": "b",
+     "text": "Collision resistance"
+    },
+    {
+     "id": "c",
+     "text": "Easy reversibility with a key"
+    },
+    {
+     "id": "d",
+     "text": "Preimage resistance"
+    }
+   ],
+   "answer": [
+    "a",
+    "b",
+    "d"
+   ],
+   "wrong": {
+    "c": "A hash has no key and must not be reversible."
+   }
+  },
+  {
+   "id": "cy-uni-027",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Applied cryptography",
+   "difficulty": 5,
+   "bloom": "evaluate",
+   "type": "mcq",
+   "prompt": "Attackers stole a database of unsalted SHA-1 password hashes. What is the most urgent technical response?",
+   "explanation": "Assume the passwords will be cracked: reset them and fix the storage.",
+   "objective": "Choose and use cryptographic primitives correctly.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hash the SHA-1 hashes with SHA-1 again"
+    },
+    {
+     "id": "b",
+     "text": "Encrypt the leaked file"
+    },
+    {
+     "id": "c",
+     "text": "Force password resets and migrate to a salted, slow hash such as Argon2 or bcrypt"
+    },
+    {
+     "id": "d",
+     "text": "Change the database server's IP address"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Unsalted fast hashing stays weak.",
+    "b": "The attackers already have the data.",
+    "d": "That does not protect the leaked hashes."
+   }
+  },
+  {
+   "id": "cy-uni-028",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Network attacks and defences",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What does the TCP three-way handshake consist of?",
+   "explanation": "Many scans and floods abuse this handshake.",
+   "objective": "Analyse network-level attacks and defences.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "SYN, ACK, FIN"
+    },
+    {
+     "id": "b",
+     "text": "HELLO, KEY, DONE"
+    },
+    {
+     "id": "c",
+     "text": "ACK, SYN, RST"
+    },
+    {
+     "id": "d",
+     "text": "SYN, SYN-ACK, ACK"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "FIN closes connections.",
+    "b": "Those are not TCP flags.",
+    "c": "RST resets connections."
+   }
+  },
+  {
+   "id": "cy-uni-029",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Network attacks and defences",
+   "difficulty": 4,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "A SYN flood attack works by…",
+   "explanation": "SYN cookies and rate limiting mitigate SYN floods.",
+   "objective": "Analyse network-level attacks and defences.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Leaving many half-open connections to exhaust server resources"
+    },
+    {
+     "id": "b",
+     "text": "Guessing TCP sequence numbers to read data"
+    },
+    {
+     "id": "c",
+     "text": "Sending malformed DNS answers"
+    },
+    {
+     "id": "d",
+     "text": "Encrypting traffic"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "That is a different attack.",
+    "c": "That is DNS spoofing.",
+    "d": "That is not an attack."
+   }
+  },
+  {
+   "id": "cy-uni-030",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Network attacks and defences",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "Which nmap scan type is often called a 'half-open' scan?",
+   "explanation": "A SYN scan sends SYN and resets instead of completing the handshake.",
+   "objective": "Analyse network-level attacks and defences.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Connect scan (-sT)"
+    },
+    {
+     "id": "b",
+     "text": "SYN scan (-sS)"
+    },
+    {
+     "id": "c",
+     "text": "UDP scan (-sU)"
+    },
+    {
+     "id": "d",
+     "text": "Ping scan (-sn)"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "A connect scan completes the handshake.",
+    "c": "UDP has no handshake.",
+    "d": "It finds hosts, not open ports."
+   }
+  },
+  {
+   "id": "cy-uni-031",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Network attacks and defences",
+   "difficulty": 4,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is ARP spoofing used for?",
+   "explanation": "Fake ARP replies redirect local traffic through the attacker.",
+   "objective": "Analyse network-level attacks and defences.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cracking Wi-Fi passwords offline"
+    },
+    {
+     "id": "b",
+     "text": "Stealing DNS records from the internet"
+    },
+    {
+     "id": "c",
+     "text": "Becoming a man-in-the-middle on a local network"
+    },
+    {
+     "id": "d",
+     "text": "Bypassing a CAPTCHA"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "That is a different attack.",
+    "b": "ARP works on the local link.",
+    "d": "That is unrelated."
+   }
+  },
+  {
+   "id": "cy-uni-032",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Network attacks and defences",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What does DNSSEC add to DNS?",
+   "explanation": "DNSSEC protects integrity, not confidentiality.",
+   "objective": "Analyse network-level attacks and defences.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Encryption of all DNS queries"
+    },
+    {
+     "id": "b",
+     "text": "Faster lookups"
+    },
+    {
+     "id": "c",
+     "text": "Anonymous browsing"
+    },
+    {
+     "id": "d",
+     "text": "Signatures that let resolvers verify answers have not been forged"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "DNSSEC signs answers; DoH and DoT encrypt queries.",
+    "b": "It adds verification, not speed.",
+    "c": "It does not hide who is browsing."
+   }
+  },
+  {
+   "id": "cy-uni-033",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Network attacks and defences",
+   "difficulty": 4,
+   "bloom": "remember",
+   "type": "short_answer",
+   "prompt": "What is the name for an attack where the attacker secretly relays, and possibly changes, communication between two parties?",
+   "explanation": "Encryption with authenticated endpoints defeats these attacks.",
+   "objective": "Analyse network-level attacks and defences.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "answer": {
+    "accept": [
+     "man-in-the-middle",
+     "man in the middle",
+     "mitm",
+     "adversary-in-the-middle",
+     "on-path attack",
+     "machine-in-the-middle"
+    ]
+   }
+  },
+  {
+   "id": "cy-uni-034",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Network attacks and defences",
+   "difficulty": 4,
+   "bloom": "evaluate",
+   "type": "mcq",
+   "prompt": "Why is MFA by SMS considered weaker than FIDO2 security keys?",
+   "explanation": "FIDO2 signs a challenge tied to the real origin, so phishing sites cannot use it.",
+   "objective": "Analyse network-level attacks and defences.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "SMS codes are too long to type"
+    },
+    {
+     "id": "b",
+     "text": "SMS codes can be phished or stolen by SIM swapping, while FIDO2 is bound to the real site"
+    },
+    {
+     "id": "c",
+     "text": "FIDO2 keys need no user presence"
+    },
+    {
+     "id": "d",
+     "text": "SMS works only offline"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Length is not the problem.",
+    "c": "They usually need a touch.",
+    "d": "SMS needs a mobile network."
+   }
+  },
+  {
+   "id": "cy-uni-035",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Incident response",
+   "subtopic": "Response and forensics",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "matching",
+   "prompt": "Match each NIST Cybersecurity Framework 2.0 function to its focus.",
+   "explanation": "CSF 2.0 has six functions: Govern, Identify, Protect, Detect, Respond and Recover.",
+   "objective": "Plan incident response and handle digital evidence.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": {
+    "left": [
+     {
+      "id": "a",
+      "text": "Govern"
+     },
+     {
+      "id": "b",
+      "text": "Identify"
+     },
+     {
+      "id": "c",
+      "text": "Detect"
+     },
+     {
+      "id": "d",
+      "text": "Recover"
+     }
+    ],
+    "right": [
+     {
+      "id": "x",
+      "text": "Understanding assets and risks"
+     },
+     {
+      "id": "y",
+      "text": "Finding events as they happen"
+     },
+     {
+      "id": "z",
+      "text": "Restoring after an incident"
+     },
+     {
+      "id": "w",
+      "text": "Strategy, roles and policy"
+     }
+    ]
+   },
+   "answer": {
+    "a": "w",
+    "b": "x",
+    "c": "y",
+    "d": "z"
+   }
+  },
+  {
+   "id": "cy-uni-036",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Incident response",
+   "subtopic": "Response and forensics",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "ordering",
+   "prompt": "Put the phases of the NIST incident response lifecycle (SP 800-61 Rev. 2) in order.",
+   "explanation": "Prepare, detect and analyse, contain and recover, then learn.",
+   "objective": "Plan incident response and handle digital evidence.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "b",
+     "text": "Detection and analysis"
+    },
+    {
+     "id": "c",
+     "text": "Containment, eradication and recovery"
+    },
+    {
+     "id": "d",
+     "text": "Post-incident activity"
+    },
+    {
+     "id": "a",
+     "text": "Preparation"
+    }
+   ],
+   "answer": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "id": "cy-uni-037",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Incident response",
+   "subtopic": "Response and forensics",
+   "difficulty": 4,
+   "bloom": "analyze",
+   "type": "mcq",
+   "prompt": "During an incident, why image a disk before investigating it?",
+   "explanation": "Work on verified copies so the original stays admissible.",
+   "objective": "Plan incident response and handle digital evidence.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "To preserve evidence and analyse a copy without changing the original"
+    },
+    {
+     "id": "b",
+     "text": "To speed up the infected machine"
+    },
+    {
+     "id": "c",
+     "text": "To delete the malware"
+    },
+    {
+     "id": "d",
+     "text": "Because analysis is impossible without the internet"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "Imaging does not fix the machine.",
+    "c": "Imaging copies; it does not remove anything.",
+    "d": "Imaging is about preserving evidence."
+   }
+  },
+  {
+   "id": "cy-uni-038",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Incident response",
+   "subtopic": "Response and forensics",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is 'chain of custody' in digital forensics?",
+   "explanation": "An unbroken record keeps evidence trustworthy.",
+   "objective": "Plan incident response and handle digital evidence.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A list of compromised servers"
+    },
+    {
+     "id": "b",
+     "text": "A record of who handled evidence and when"
+    },
+    {
+     "id": "c",
+     "text": "A blockchain of log files"
+    },
+    {
+     "id": "d",
+     "text": "The order in which malware spreads"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "That is an asset list.",
+    "c": "It is a documentation process.",
+    "d": "That is propagation."
+   }
+  },
+  {
+   "id": "cy-uni-039",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Incident response",
+   "subtopic": "Response and forensics",
+   "difficulty": 4,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "Which evidence is most volatile and should be collected first?",
+   "explanation": "Follow the order of volatility: memory before disk.",
+   "objective": "Plan incident response and handle digital evidence.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hard disk files"
+    },
+    {
+     "id": "b",
+     "text": "Backup tapes"
+    },
+    {
+     "id": "c",
+     "text": "The contents of RAM"
+    },
+    {
+     "id": "d",
+     "text": "Printed logs"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Disks keep data after power-off.",
+    "b": "Backups are the least volatile.",
+    "d": "Paper is not volatile."
+   }
+  },
+  {
+   "id": "cy-uni-040",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Incident response",
+   "subtopic": "Response and forensics",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is the main purpose of a SIEM?",
+   "explanation": "A SIEM links events across many systems.",
+   "objective": "Plan incident response and handle digital evidence.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Encrypting endpoints"
+    },
+    {
+     "id": "b",
+     "text": "Scanning code for bugs"
+    },
+    {
+     "id": "c",
+     "text": "Blocking all inbound traffic"
+    },
+    {
+     "id": "d",
+     "text": "Collecting and correlating logs to detect security events"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "That is disk encryption.",
+    "b": "That is SAST.",
+    "c": "That is a firewall policy."
+   }
+  },
+  {
+   "id": "cy-uni-041",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Incident response",
+   "subtopic": "Response and forensics",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What does EDR software focus on?",
+   "explanation": "EDR watches process behaviour on laptops and servers.",
+   "objective": "Plan incident response and handle digital evidence.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Detecting and responding to threats on endpoints"
+    },
+    {
+     "id": "b",
+     "text": "Encrypting email"
+    },
+    {
+     "id": "c",
+     "text": "Managing domain names"
+    },
+    {
+     "id": "d",
+     "text": "Designing networks"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "That is email encryption.",
+    "c": "That is DNS.",
+    "d": "That is network architecture."
+   }
+  },
+  {
+   "id": "cy-uni-042",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Incident response",
+   "subtopic": "Response and forensics",
+   "difficulty": 4,
+   "bloom": "evaluate",
+   "type": "multi_select",
+   "prompt": "Select all controls that reduce the impact of ransomware.",
+   "explanation": "Backups restore data; segmentation and least privilege limit spread.",
+   "objective": "Plan incident response and handle digital evidence.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Network segmentation"
+    },
+    {
+     "id": "b",
+     "text": "Least-privilege admin accounts"
+    },
+    {
+     "id": "c",
+     "text": "Disabling all logging to save space"
+    },
+    {
+     "id": "d",
+     "text": "Offline, immutable backups"
+    }
+   ],
+   "answer": [
+    "a",
+    "b",
+    "d"
+   ],
+   "wrong": {
+    "c": "Logging helps detect and investigate attacks."
+   }
+  },
+  {
+   "id": "cy-uni-043",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Threats",
+   "subtopic": "Adversary behaviour",
+   "difficulty": 4,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is the MITRE ATT&CK framework?",
+   "explanation": "ATT&CK helps map detections to real attacker behaviour.",
+   "objective": "Describe adversary tactics with standard frameworks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "An antivirus product"
+    },
+    {
+     "id": "b",
+     "text": "A password policy standard"
+    },
+    {
+     "id": "c",
+     "text": "A knowledge base of adversary tactics and techniques"
+    },
+    {
+     "id": "d",
+     "text": "A law on hacking"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "It is a framework, not software.",
+    "b": "It describes attacker behaviour.",
+    "d": "It is not a law."
+   }
+  },
+  {
+   "id": "cy-uni-044",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Threats",
+   "subtopic": "Adversary behaviour",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "In the Cyber Kill Chain, which stage comes right after 'Delivery'?",
+   "explanation": "Reconnaissance, weaponisation, delivery, exploitation, installation, command and control, actions.",
+   "objective": "Describe adversary tactics with standard frameworks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Reconnaissance"
+    },
+    {
+     "id": "b",
+     "text": "Actions on objectives"
+    },
+    {
+     "id": "c",
+     "text": "Weaponisation"
+    },
+    {
+     "id": "d",
+     "text": "Exploitation"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Reconnaissance is the first stage.",
+    "b": "That is the final stage.",
+    "c": "Weaponisation comes before delivery."
+   }
+  },
+  {
+   "id": "cy-uni-045",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Threats",
+   "subtopic": "Adversary behaviour",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is 'lateral movement' in an attack?",
+   "explanation": "Segmentation and least privilege slow lateral movement.",
+   "objective": "Describe adversary tactics with standard frameworks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Moving from one compromised system to others in the network"
+    },
+    {
+     "id": "b",
+     "text": "Changing the attacker's IP address"
+    },
+    {
+     "id": "c",
+     "text": "Moving servers to the cloud"
+    },
+    {
+     "id": "d",
+     "text": "Encrypting files"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "That is evasion.",
+    "c": "That is migration.",
+    "d": "That is ransomware behaviour."
+   }
+  },
+  {
+   "id": "cy-uni-046",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Threats",
+   "subtopic": "Adversary behaviour",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What does 'privilege escalation' mean?",
+   "explanation": "Attackers escalate from a normal user to admin to widen their reach.",
+   "objective": "Describe adversary tactics with standard frameworks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Raising a server's CPU priority"
+    },
+    {
+     "id": "b",
+     "text": "Gaining higher access rights than intended"
+    },
+    {
+     "id": "c",
+     "text": "Promoting an employee"
+    },
+    {
+     "id": "d",
+     "text": "Increasing password length"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "That is scheduling.",
+    "c": "That is HR.",
+    "d": "That is unrelated."
+   }
+  },
+  {
+   "id": "cy-uni-047",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Threats",
+   "subtopic": "Adversary behaviour",
+   "difficulty": 4,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What does Kerberoasting target?",
+   "explanation": "Long random service account passwords defeat Kerberoasting.",
+   "objective": "Describe adversary tactics with standard frameworks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Temperature sensors in kitchens"
+    },
+    {
+     "id": "b",
+     "text": "Wi-Fi handshakes"
+    },
+    {
+     "id": "c",
+     "text": "Service account tickets that can be cracked offline to recover passwords"
+    },
+    {
+     "id": "d",
+     "text": "Browser cookies"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "It is an Active Directory attack.",
+    "b": "That is WPA cracking.",
+    "d": "It targets Kerberos service tickets."
+   }
+  },
+  {
+   "id": "cy-uni-048",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Threats",
+   "subtopic": "Adversary behaviour",
+   "difficulty": 4,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Pass-the-hash attacks allow an attacker to…",
+   "explanation": "Credential protection and limiting admin logons reduce this risk.",
+   "objective": "Describe adversary tactics with standard frameworks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Reverse any hash into the password"
+    },
+    {
+     "id": "b",
+     "text": "Speed up hashing"
+    },
+    {
+     "id": "c",
+     "text": "Hash files for integrity"
+    },
+    {
+     "id": "d",
+     "text": "Authenticate using a stolen password hash without knowing the password"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "The point is not needing to reverse it.",
+    "b": "That is unrelated.",
+    "c": "That is normal hashing."
+   }
+  },
+  {
+   "id": "cy-uni-049",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Threats",
+   "subtopic": "Adversary behaviour",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is 'defence evasion' in ATT&CK terms?",
+   "explanation": "Examples include disabling security tools and clearing logs.",
+   "objective": "Describe adversary tactics with standard frameworks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Techniques attackers use to avoid being detected"
+    },
+    {
+     "id": "b",
+     "text": "Firewall rules that stop attacks"
+    },
+    {
+     "id": "c",
+     "text": "Backing up data"
+    },
+    {
+     "id": "d",
+     "text": "Training staff"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "That is a defence, not evasion.",
+    "c": "That is unrelated.",
+    "d": "That is awareness."
+   }
+  },
+  {
+   "id": "cy-uni-050",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Threats",
+   "subtopic": "Adversary behaviour",
+   "difficulty": 4,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why are supply-chain attacks so damaging?",
+   "explanation": "Trusted updates and dependencies carry the attack in.",
+   "objective": "Describe adversary tactics with standard frameworks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "They only affect delivery trucks"
+    },
+    {
+     "id": "b",
+     "text": "One compromised vendor or library can reach many downstream organisations"
+    },
+    {
+     "id": "c",
+     "text": "They are easy to detect"
+    },
+    {
+     "id": "d",
+     "text": "They require physical access"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Software supply chains are the concern.",
+    "c": "They are often hard to spot.",
+    "d": "Many are purely software-based."
+   }
+  },
+  {
+   "id": "cy-uni-051",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Threats",
+   "subtopic": "Adversary behaviour",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is an SBOM?",
+   "explanation": "A software bill of materials helps find vulnerable components quickly.",
+   "objective": "Describe adversary tactics with standard frameworks.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A type of malware"
+    },
+    {
+     "id": "b",
+     "text": "A firewall rule set"
+    },
+    {
+     "id": "c",
+     "text": "A list of the components and dependencies in a piece of software"
+    },
+    {
+     "id": "d",
+     "text": "A backup schedule"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "It is a document.",
+    "b": "It lists components.",
+    "d": "That is unrelated."
+   }
+  },
+  {
+   "id": "cy-uni-052",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Architecture",
+   "subtopic": "Threat modelling and access models",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "In the STRIDE threat model, the 'S' stands for…",
+   "explanation": "STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.",
+   "objective": "Model threats and choose access-control architectures.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Scanning"
+    },
+    {
+     "id": "b",
+     "text": "SQL injection"
+    },
+    {
+     "id": "c",
+     "text": "Sniffing"
+    },
+    {
+     "id": "d",
+     "text": "Spoofing"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "That is not part of STRIDE.",
+    "b": "That is not a STRIDE category.",
+    "c": "That is not part of STRIDE."
+   }
+  },
+  {
+   "id": "cy-uni-053",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Architecture",
+   "subtopic": "Threat modelling and access models",
+   "difficulty": 4,
+   "bloom": "understand",
+   "type": "matching",
+   "prompt": "Match each STRIDE threat to the property it violates.",
+   "explanation": "Each STRIDE threat attacks one security property.",
+   "objective": "Model threats and choose access-control architectures.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": {
+    "left": [
+     {
+      "id": "a",
+      "text": "Tampering"
+     },
+     {
+      "id": "b",
+      "text": "Repudiation"
+     },
+     {
+      "id": "c",
+      "text": "Information disclosure"
+     },
+     {
+      "id": "d",
+      "text": "Denial of service"
+     }
+    ],
+    "right": [
+     {
+      "id": "x",
+      "text": "Non-repudiation"
+     },
+     {
+      "id": "y",
+      "text": "Confidentiality"
+     },
+     {
+      "id": "z",
+      "text": "Availability"
+     },
+     {
+      "id": "w",
+      "text": "Integrity"
+     }
+    ]
+   },
+   "answer": {
+    "a": "w",
+    "b": "x",
+    "c": "y",
+    "d": "z"
+   }
+  },
+  {
+   "id": "cy-uni-054",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Architecture",
+   "subtopic": "Threat modelling and access models",
+   "difficulty": 4,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Zero Trust architecture assumes that…",
+   "explanation": "Verify explicitly, use least privilege and assume breach.",
+   "objective": "Model threats and choose access-control architectures.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Everything inside the firewall is safe"
+    },
+    {
+     "id": "b",
+     "text": "No user or device is trusted by default, even inside the network"
+    },
+    {
+     "id": "c",
+     "text": "Only external users need authentication"
+    },
+    {
+     "id": "d",
+     "text": "Encryption is unnecessary internally"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "That is the old perimeter model.",
+    "c": "Zero Trust verifies everyone.",
+    "d": "Zero Trust encrypts internal traffic too."
+   }
+  },
+  {
+   "id": "cy-uni-055",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Architecture",
+   "subtopic": "Threat modelling and access models",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Role-based access control (RBAC) grants permissions based on…",
+   "explanation": "Roles make permissions easier to manage and review.",
+   "objective": "Model threats and choose access-control architectures.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "The user's location only"
+    },
+    {
+     "id": "b",
+     "text": "The data owner's choice for each user"
+    },
+    {
+     "id": "c",
+     "text": "The user's role in the organisation"
+    },
+    {
+     "id": "d",
+     "text": "Security labels such as 'Secret'"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "That is closer to attribute-based rules.",
+    "b": "That is discretionary access control.",
+    "d": "That is mandatory access control."
+   }
+  },
+  {
+   "id": "cy-uni-056",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Architecture",
+   "subtopic": "Threat modelling and access models",
+   "difficulty": 4,
+   "bloom": "understand",
+   "type": "matching",
+   "prompt": "Match each access-control model to its description.",
+   "explanation": "Discretionary, mandatory and attribute-based models trade flexibility for control.",
+   "objective": "Model threats and choose access-control architectures.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": {
+    "left": [
+     {
+      "id": "a",
+      "text": "DAC"
+     },
+     {
+      "id": "b",
+      "text": "MAC"
+     },
+     {
+      "id": "c",
+      "text": "ABAC"
+     }
+    ],
+    "right": [
+     {
+      "id": "x",
+      "text": "Access follows system-enforced security labels"
+     },
+     {
+      "id": "y",
+      "text": "Rules use attributes such as role, time and location"
+     },
+     {
+      "id": "w",
+      "text": "Owners decide who can access their resources"
+     }
+    ]
+   },
+   "answer": {
+    "a": "w",
+    "b": "x",
+    "c": "y"
+   }
+  },
+  {
+   "id": "cy-uni-057",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Architecture",
+   "subtopic": "Threat modelling and access models",
+   "difficulty": 4,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "In the Bell-LaPadula model, the 'no read up' rule protects…",
+   "explanation": "Subjects cannot read data above their clearance.",
+   "objective": "Model threats and choose access-control architectures.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Confidentiality"
+    },
+    {
+     "id": "b",
+     "text": "Integrity"
+    },
+    {
+     "id": "c",
+     "text": "Availability"
+    },
+    {
+     "id": "d",
+     "text": "Accountability"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "The Biba model focuses on integrity.",
+    "c": "The model does not address uptime.",
+    "d": "It is about information flow, not logging."
+   }
+  },
+  {
+   "id": "cy-uni-058",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Architecture",
+   "subtopic": "Threat modelling and access models",
+   "difficulty": 5,
+   "bloom": "evaluate",
+   "type": "mcq",
+   "prompt": "Which design best protects API secrets in a cloud application?",
+   "explanation": "Vaults, rotation and least privilege limit the blast radius of a leak.",
+   "objective": "Model threats and choose access-control architectures.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Secrets in a private Git repository"
+    },
+    {
+     "id": "b",
+     "text": "A managed secrets vault with short-lived credentials and audited access"
+    },
+    {
+     "id": "c",
+     "text": "Secrets in front-end JavaScript"
+    },
+    {
+     "id": "d",
+     "text": "One shared admin key for every service"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Private repositories still leak through clones and history.",
+    "c": "Anything in the browser is visible to users.",
+    "d": "One leak would expose everything."
+   }
+  },
+  {
+   "id": "cy-uni-059",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Governance",
+   "subtopic": "Risk and compliance",
+   "difficulty": 4,
+   "bloom": "evaluate",
+   "type": "mcq",
+   "prompt": "A risk is rated likelihood 4 and impact 5 on 1 to 5 scales. Which treatment is usually least acceptable?",
+   "explanation": "High-likelihood, high-impact risks need treatment, not silent acceptance.",
+   "objective": "Assess risk and apply Malaysian data protection requirements.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Mitigating it with new controls"
+    },
+    {
+     "id": "b",
+     "text": "Transferring part of it through insurance"
+    },
+    {
+     "id": "c",
+     "text": "Accepting it without any controls"
+    },
+    {
+     "id": "d",
+     "text": "Avoiding the risky activity"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Mitigation is appropriate for high risks.",
+    "b": "Transfer can be part of the plan.",
+    "d": "Avoidance is valid for severe risks."
+   }
+  },
+  {
+   "id": "cy-uni-060",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Governance",
+   "subtopic": "Risk and compliance",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "Annualised loss expectancy (ALE) is calculated as…",
+   "explanation": "ALE = SLE × ARO, where SLE = asset value × exposure factor.",
+   "objective": "Assess risk and apply Malaysian data protection requirements.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Asset value + threat level"
+    },
+    {
+     "id": "b",
+     "text": "Impact ÷ likelihood"
+    },
+    {
+     "id": "c",
+     "text": "Number of attacks × number of staff"
+    },
+    {
+     "id": "d",
+     "text": "Single loss expectancy × annual rate of occurrence"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "That is not the formula.",
+    "b": "ALE multiplies; it does not divide.",
+    "c": "That is unrelated."
+   }
+  },
+  {
+   "id": "cy-uni-061",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Governance",
+   "subtopic": "Risk and compliance",
+   "difficulty": 4,
+   "bloom": "apply",
+   "type": "numeric",
+   "prompt": "An asset worth RM200,000 loses 25% of its value in each incident, and incidents happen twice a year on average. What is the annualised loss expectancy in ringgit?",
+   "explanation": "SLE = 200,000 × 0.25 = 50,000; ALE = 50,000 × 2 = RM100,000.",
+   "objective": "Assess risk and apply Malaysian data protection requirements.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "answer": {
+    "value": 100000,
+    "tolerance": 0,
+    "unit": "RM"
+   },
+   "mistakes": [
+    {
+     "value": 50000,
+     "why": "That is the single loss expectancy; multiply by the annual rate of 2."
+    },
+    {
+     "value": 400000,
+     "why": "Use the 25% exposure factor: the single loss is RM50,000, not RM200,000."
+    }
+   ]
+  },
+  {
+   "id": "cy-uni-062",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Governance",
+   "subtopic": "Risk and compliance",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is the difference between a vulnerability scan and a penetration test?",
+   "explanation": "Scans are broad and frequent; pentests are deep and periodic.",
+   "objective": "Assess risk and apply Malaysian data protection requirements.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "They are the same thing"
+    },
+    {
+     "id": "b",
+     "text": "A scan finds known weaknesses automatically; a pentest actively exploits them to show impact"
+    },
+    {
+     "id": "c",
+     "text": "A pentest is always automated"
+    },
+    {
+     "id": "d",
+     "text": "A scan requires breaking into the system"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "They differ in depth and method.",
+    "c": "Pentests involve skilled manual work.",
+    "d": "Scans usually do not exploit anything."
+   }
+  },
+  {
+   "id": "cy-uni-063",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Governance",
+   "subtopic": "Risk and compliance",
+   "difficulty": 4,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "Which CVSS v3.1 severity rating applies to a base score of 9.8?",
+   "explanation": "Critical covers 9.0 to 10.0.",
+   "objective": "Assess risk and apply Malaysian data protection requirements.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "High"
+    },
+    {
+     "id": "b",
+     "text": "Medium"
+    },
+    {
+     "id": "c",
+     "text": "Critical"
+    },
+    {
+     "id": "d",
+     "text": "Low"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "High is 7.0 to 8.9.",
+    "b": "Medium is 4.0 to 6.9.",
+    "d": "Low is 0.1 to 3.9."
+   }
+  },
+  {
+   "id": "cy-uni-064",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Governance",
+   "subtopic": "Risk and compliance",
+   "difficulty": 4,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "Which law governs how businesses process personal data in Malaysia, as amended in 2024?",
+   "explanation": "The PDPA was significantly amended by the Personal Data Protection (Amendment) Act 2024.",
+   "objective": "Assess risk and apply Malaysian data protection requirements.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "options": [
+    {
+     "id": "a",
+     "text": "The Computer Crimes Act 1997"
+    },
+    {
+     "id": "b",
+     "text": "The Communications and Multimedia Act 1998"
+    },
+    {
+     "id": "c",
+     "text": "The Copyright Act 1987"
+    },
+    {
+     "id": "d",
+     "text": "The Personal Data Protection Act 2010"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "That covers unauthorised computer access.",
+    "b": "That regulates the communications industry.",
+    "c": "That covers creative works."
+   }
+  },
+  {
+   "id": "cy-uni-065",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "undergraduate",
+    "postgraduate",
+    "doctoral",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Governance",
+   "subtopic": "Risk and compliance",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "true_false",
+   "prompt": "True or false: The PDPA (Amendment) Act 2024 introduced mandatory data breach notification in Malaysia.",
+   "explanation": "Organisations must now report personal data breaches to the Commissioner.",
+   "objective": "Assess risk and apply Malaysian data protection requirements.",
+   "alignment": "University cybersecurity (for example NIST CSF, OWASP Top 10 and applied cryptography).",
+   "answer": "true",
+   "wrong": {
+    "false": "The 2024 amendment requires data controllers to notify the Personal Data Protection Commissioner of personal data breaches."
+   }
+  }
+ ]
+}

@@ -1,0 +1,2918 @@
+{
+ "_meta": {
+  "set": "cyber-teens",
+  "author": "Eduventure (original questions)",
+  "license": "CC BY 4.0",
+  "note": "Cybersecurity for lower and upper secondary: accounts, phishing, malware, networks, privacy, scams and Malaysian reporting. In review until approved in /admin. Contains answers: never imported by src/."
+ },
+ "questions": [
+  {
+   "id": "cy-sec-001",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Accounts",
+   "subtopic": "Passwords and passphrases",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why is a passphrase like 'river-lantern-mosaic-cloud' stronger than 'P@ss1'?",
+   "explanation": "Length matters most: each extra word multiplies the number of possible guesses.",
+   "objective": "Create and manage strong, unique passwords.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is much longer, so there are far more combinations to guess"
+    },
+    {
+     "id": "b",
+     "text": "It uses only lowercase letters"
+    },
+    {
+     "id": "c",
+     "text": "It is a famous phrase"
+    },
+    {
+     "id": "d",
+     "text": "Websites trust phrases more"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "Lowercase letters alone are not what make it strong; its length is.",
+    "c": "Famous phrases are weaker, because attackers try them first.",
+    "d": "Websites treat all passwords the same way."
+   }
+  },
+  {
+   "id": "cy-sec-002",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Accounts",
+   "subtopic": "Passwords and passphrases",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is a password manager?",
+   "explanation": "A password manager lets you use a different strong password everywhere without memorising them.",
+   "objective": "Create and manage strong, unique passwords.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A person who resets passwords at school"
+    },
+    {
+     "id": "b",
+     "text": "An app that creates and stores strong, unique passwords for you"
+    },
+    {
+     "id": "c",
+     "text": "A list of passwords written in your notebook"
+    },
+    {
+     "id": "d",
+     "text": "A website that shows other people's passwords"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "That would be IT support, not a password manager.",
+    "c": "A notebook can be lost or read by others.",
+    "d": "That would be a data leak, not a tool."
+   }
+  },
+  {
+   "id": "cy-sec-003",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Accounts",
+   "subtopic": "Passwords and passphrases",
+   "difficulty": 1,
+   "bloom": "understand",
+   "type": "true_false",
+   "prompt": "True or false: A data breach at one website can put your other accounts at risk if you reuse passwords.",
+   "explanation": "Unique passwords stop one breach from unlocking your other accounts.",
+   "objective": "Create and manage strong, unique passwords.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": "true",
+   "wrong": {
+    "false": "Attackers try leaked passwords on other sites."
+   }
+  },
+  {
+   "id": "cy-sec-004",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Accounts",
+   "subtopic": "Passwords and passphrases",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is 'credential stuffing'?",
+   "explanation": "Credential stuffing works because people reuse passwords; unique passwords defeat it.",
+   "objective": "Create and manage strong, unique passwords.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Guessing every possible password one by one"
+    },
+    {
+     "id": "b",
+     "text": "Filling a form with fake information"
+    },
+    {
+     "id": "c",
+     "text": "Storing too many passwords in a manager"
+    },
+    {
+     "id": "d",
+     "text": "Trying usernames and passwords leaked from one site on many other sites"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "That is a brute-force attack.",
+    "b": "That is not credential stuffing.",
+    "c": "That is not an attack."
+   }
+  },
+  {
+   "id": "cy-sec-005",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Accounts",
+   "subtopic": "Passwords and passphrases",
+   "difficulty": 2,
+   "bloom": "evaluate",
+   "type": "true_false",
+   "prompt": "True or false: You should use the same answers to security questions on every site.",
+   "explanation": "Treat security answers like passwords: unique and not guessable from your posts.",
+   "objective": "Create and manage strong, unique passwords.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": "false",
+   "wrong": {
+    "true": "If one site leaks, the answer could unlock other accounts."
+   }
+  },
+  {
+   "id": "cy-sec-006",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Accounts",
+   "subtopic": "Passwords and passphrases",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is a 'brute-force attack'?",
+   "explanation": "Long passwords and account lockouts make brute force impractical.",
+   "objective": "Create and manage strong, unique passwords.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Breaking a computer with a hammer"
+    },
+    {
+     "id": "b",
+     "text": "Trying every possible password until one works"
+    },
+    {
+     "id": "c",
+     "text": "Sending fake emails"
+    },
+    {
+     "id": "d",
+     "text": "Flooding a website with traffic"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "It is about guessing passwords, not physical force.",
+    "c": "That is phishing.",
+    "d": "That is a denial-of-service attack."
+   }
+  },
+  {
+   "id": "cy-sec-007",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Accounts",
+   "subtopic": "Passwords and passphrases",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why do websites lock an account after several wrong passwords?",
+   "explanation": "Lockouts and delays make guessing attacks far too slow to work.",
+   "objective": "Create and manage strong, unique passwords.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "To punish forgetful users"
+    },
+    {
+     "id": "b",
+     "text": "To save server space"
+    },
+    {
+     "id": "c",
+     "text": "To slow down attackers guessing passwords"
+    },
+    {
+     "id": "d",
+     "text": "To make everyone buy premium"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "It protects users rather than punishing them.",
+    "b": "Space is not the reason.",
+    "d": "It is a security measure."
+   }
+  },
+  {
+   "id": "cy-sec-008",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Accounts",
+   "subtopic": "Passwords and passphrases",
+   "difficulty": 4,
+   "bloom": "evaluate",
+   "type": "mcq",
+   "prompt": "What is the best response after you discover your password was in a data breach?",
+   "explanation": "Replace every copy of the leaked password and add a second factor.",
+   "objective": "Create and manage strong, unique passwords.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Do nothing if your account still works"
+    },
+    {
+     "id": "b",
+     "text": "Only delete your browser history"
+    },
+    {
+     "id": "c",
+     "text": "Change it only on your phone"
+    },
+    {
+     "id": "d",
+     "text": "Change it on that site and anywhere you reused it, and turn on 2FA"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Attackers may use it later.",
+    "b": "History does not affect the leaked password.",
+    "c": "Passwords belong to accounts, not devices."
+   }
+  },
+  {
+   "id": "cy-sec-009",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Accounts",
+   "subtopic": "Passwords and passphrases",
+   "difficulty": 4,
+   "bloom": "evaluate",
+   "type": "mcq",
+   "prompt": "Which is the strongest protection for an important email account?",
+   "explanation": "A unique password and an app-based second factor protect your most important account.",
+   "objective": "Create and manage strong, unique passwords.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A unique long password plus an authenticator app"
+    },
+    {
+     "id": "b",
+     "text": "A short password you can remember easily"
+    },
+    {
+     "id": "c",
+     "text": "The same password as your games, plus SMS codes"
+    },
+    {
+     "id": "d",
+     "text": "Your birthday as the password"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "Short passwords are easy to crack.",
+    "c": "Reusing a password is risky even with codes.",
+    "d": "Birthdays are easy to find and guess."
+   }
+  },
+  {
+   "id": "cy-sec-010",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Accounts",
+   "subtopic": "Multi-factor authentication",
+   "difficulty": 1,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is two-factor authentication (2FA)?",
+   "explanation": "A second factor means a stolen password alone is not enough to get in.",
+   "objective": "Explain and use multi-factor authentication.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Using two passwords for the same account"
+    },
+    {
+     "id": "b",
+     "text": "Logging in with your password plus a second check, like a code on your phone"
+    },
+    {
+     "id": "c",
+     "text": "Logging in on two devices at once"
+    },
+    {
+     "id": "d",
+     "text": "Changing your password twice a year"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Two passwords are both something you know, so it is still one factor.",
+    "c": "That is not an extra check of who you are.",
+    "d": "That is a password habit, not a second factor."
+   }
+  },
+  {
+   "id": "cy-sec-011",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Accounts",
+   "subtopic": "Multi-factor authentication",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "Which one is an example of biometric authentication?",
+   "explanation": "Biometrics use something you are, such as a fingerprint or face.",
+   "objective": "Explain and use multi-factor authentication.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A 6-digit PIN"
+    },
+    {
+     "id": "b",
+     "text": "A security key you plug in"
+    },
+    {
+     "id": "c",
+     "text": "Fingerprint unlock"
+    },
+    {
+     "id": "d",
+     "text": "A password"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "A PIN is something you know.",
+    "b": "A security key is something you have.",
+    "d": "A password is something you know."
+   }
+  },
+  {
+   "id": "cy-sec-012",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Accounts",
+   "subtopic": "Multi-factor authentication",
+   "difficulty": 4,
+   "bloom": "analyze",
+   "type": "matching",
+   "prompt": "Match each login method to its authentication factor.",
+   "explanation": "Strong logins combine different kinds of factor: know, have and are.",
+   "objective": "Explain and use multi-factor authentication.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": {
+    "left": [
+     {
+      "id": "a",
+      "text": "Password"
+     },
+     {
+      "id": "b",
+      "text": "Authenticator app code"
+     },
+     {
+      "id": "c",
+      "text": "Face recognition"
+     }
+    ],
+    "right": [
+     {
+      "id": "x",
+      "text": "Something you have"
+     },
+     {
+      "id": "y",
+      "text": "Something you are"
+     },
+     {
+      "id": "w",
+      "text": "Something you know"
+     }
+    ]
+   },
+   "answer": {
+    "a": "w",
+    "b": "x",
+    "c": "y"
+   }
+  },
+  {
+   "id": "cy-sec-013",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Accounts",
+   "subtopic": "Multi-factor authentication",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What does 'MFA fatigue' (push bombing) mean?",
+   "explanation": "Never approve a sign-in you did not start.",
+   "objective": "Explain and use multi-factor authentication.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sending many login approval requests hoping the user taps 'Approve'"
+    },
+    {
+     "id": "b",
+     "text": "Being tired of changing passwords"
+    },
+    {
+     "id": "c",
+     "text": "Turning MFA off because it is slow"
+    },
+    {
+     "id": "d",
+     "text": "A virus that drains the battery"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "It is an attack, not tiredness.",
+    "c": "That is a bad habit, not this attack.",
+    "d": "It is a social engineering attack."
+   }
+  },
+  {
+   "id": "cy-sec-014",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Accounts",
+   "subtopic": "Multi-factor authentication",
+   "difficulty": 4,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "You get many unexpected 'Approve sign-in?' prompts on your phone. What should you do?",
+   "explanation": "Unexpected prompts mean someone has your password: deny them and change it.",
+   "objective": "Explain and use multi-factor authentication.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Approve one to make them stop"
+    },
+    {
+     "id": "b",
+     "text": "Deny them and change your password"
+    },
+    {
+     "id": "c",
+     "text": "Ignore them and do nothing else"
+    },
+    {
+     "id": "d",
+     "text": "Turn off your phone forever"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Approving lets the attacker in.",
+    "c": "The attacker already knows your password.",
+    "d": "You need to secure the account, not your phone."
+   }
+  },
+  {
+   "id": "cy-sec-015",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Accounts",
+   "subtopic": "Multi-factor authentication",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "ordering",
+   "prompt": "Put these steps for setting up 2FA with an authenticator app in a typical order.",
+   "explanation": "Settings, choose 2FA, link the app by QR code, then prove it works with a code.",
+   "objective": "Explain and use multi-factor authentication.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "b",
+     "text": "Choose two-factor authentication"
+    },
+    {
+     "id": "c",
+     "text": "Scan the QR code with the authenticator app"
+    },
+    {
+     "id": "d",
+     "text": "Enter the 6-digit code to confirm"
+    },
+    {
+     "id": "a",
+     "text": "Open the account's security settings"
+    }
+   ],
+   "answer": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "id": "cy-sec-016",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Phishing",
+   "subtopic": "Spotting phishing",
+   "difficulty": 2,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "You get an SMS: 'Your bank account is frozen. Log in here: bit.ly/xyz'. What is this most likely to be?",
+   "explanation": "Banks never ask you to log in through links in SMS messages.",
+   "objective": "Recognise phishing in email, SMS, calls and QR codes.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A normal bank notice"
+    },
+    {
+     "id": "b",
+     "text": "A software update"
+    },
+    {
+     "id": "c",
+     "text": "An advert for a new phone"
+    },
+    {
+     "id": "d",
+     "text": "Smishing (phishing by text message)"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Banks do not send short links asking you to log in.",
+    "b": "Updates come from app stores, not texts with short links.",
+    "c": "This message is trying to steal your bank login, not sell you something."
+   }
+  },
+  {
+   "id": "cy-sec-017",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Phishing",
+   "subtopic": "Spotting phishing",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is 'vishing'?",
+   "explanation": "Voice phishing uses calls, often pretending to be a bank, police or IT staff.",
+   "objective": "Recognise phishing in email, SMS, calls and QR codes.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Phishing by phone call"
+    },
+    {
+     "id": "b",
+     "text": "Phishing by email"
+    },
+    {
+     "id": "c",
+     "text": "A virus that spreads through videos"
+    },
+    {
+     "id": "d",
+     "text": "Watching videos on unsafe sites"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "That is ordinary phishing.",
+    "c": "That is not vishing.",
+    "d": "That is not a phishing method."
+   }
+  },
+  {
+   "id": "cy-sec-018",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Phishing",
+   "subtopic": "Spotting phishing",
+   "difficulty": 2,
+   "bloom": "analyze",
+   "type": "multi_select",
+   "prompt": "Select all the warning signs of a phishing email.",
+   "explanation": "Urgency, mismatched senders and requests for passwords are classic phishing signs.",
+   "objective": "Recognise phishing in email, SMS, calls and QR codes.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "The sender's address does not match the company"
+    },
+    {
+     "id": "b",
+     "text": "It asks you to confirm your password"
+    },
+    {
+     "id": "c",
+     "text": "It has a company logo"
+    },
+    {
+     "id": "d",
+     "text": "It creates urgency, like 'act within 24 hours'"
+    }
+   ],
+   "answer": [
+    "a",
+    "b",
+    "d"
+   ],
+   "wrong": {
+    "c": "Logos are easy to copy, so a logo is neither a warning sign nor proof that it is real."
+   }
+  },
+  {
+   "id": "cy-sec-019",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Phishing",
+   "subtopic": "Spotting phishing",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "true_false",
+   "prompt": "True or false: Hovering over a link (without clicking) on a computer can show where it really goes.",
+   "explanation": "Check the real address before clicking.",
+   "objective": "Recognise phishing in email, SMS, calls and QR codes.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": "true",
+   "wrong": {
+    "false": "Hovering shows the real address, which may differ from the link text."
+   }
+  },
+  {
+   "id": "cy-sec-020",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Phishing",
+   "subtopic": "Spotting phishing",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "Which web address is most likely a fake version of examplebank.com.my?",
+   "explanation": "What matters is the end of the domain name: here it is verify-account.com, not the bank.",
+   "objective": "Recognise phishing in email, SMS, calls and QR codes.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "www.examplebank.com.my"
+    },
+    {
+     "id": "b",
+     "text": "examplebank.com.my/personal"
+    },
+    {
+     "id": "c",
+     "text": "secure.examplebank.com.my"
+    },
+    {
+     "id": "d",
+     "text": "examplebank-login.verify-account.com"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "This is the bank's real address.",
+    "b": "This is a page on the real domain.",
+    "c": "This is a subdomain of the real domain."
+   }
+  },
+  {
+   "id": "cy-sec-021",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Phishing",
+   "subtopic": "Spotting phishing",
+   "difficulty": 2,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "What is the safest way to check if a message from your bank is real?",
+   "explanation": "Contact the organisation through a channel you already trust.",
+   "objective": "Recognise phishing in email, SMS, calls and QR codes.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Call the bank using the number on its official website or card"
+    },
+    {
+     "id": "b",
+     "text": "Call the number in the message"
+    },
+    {
+     "id": "c",
+     "text": "Reply to the message to ask"
+    },
+    {
+     "id": "d",
+     "text": "Click the link to see if it looks real"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "Scammers put their own number in fake messages.",
+    "c": "You would be replying to the scammer.",
+    "d": "Fake sites can look exactly like real ones."
+   }
+  },
+  {
+   "id": "cy-sec-022",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Phishing",
+   "subtopic": "Spotting phishing",
+   "difficulty": 2,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "A flyer has a QR code offering a free voucher. What should you do before entering any details?",
+   "explanation": "A QR code is just a link: check where it goes before trusting it.",
+   "objective": "Recognise phishing in email, SMS, calls and QR codes.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Scan and enter your details straight away"
+    },
+    {
+     "id": "b",
+     "text": "Check the web address it opens and only continue on the official site"
+    },
+    {
+     "id": "c",
+     "text": "Share it with all your contacts first"
+    },
+    {
+     "id": "d",
+     "text": "Enter your bank PIN to claim faster"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "QR codes can lead to fake sites ('quishing').",
+    "c": "Sharing could spread a scam.",
+    "d": "Never enter a PIN on a website."
+   }
+  },
+  {
+   "id": "cy-sec-023",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Phishing",
+   "subtopic": "Spotting phishing",
+   "difficulty": 4,
+   "bloom": "analyze",
+   "type": "mcq",
+   "prompt": "An email from 'the Principal' at a free email address asks you to buy gift cards urgently and keep it secret. Which detail most clearly shows it is a scam?",
+   "explanation": "Gift cards, secrecy and an unofficial address together are a classic impersonation scam.",
+   "objective": "Recognise phishing in email, SMS, calls and QR codes.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "It uses your name"
+    },
+    {
+     "id": "b",
+     "text": "It was sent on a weekday"
+    },
+    {
+     "id": "c",
+     "text": "An official request comes from a personal address and asks for gift cards in secret"
+    },
+    {
+     "id": "d",
+     "text": "It is written in English"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Scammers can find names easily.",
+    "b": "The day it arrives does not prove anything.",
+    "d": "Language alone is not the warning sign."
+   }
+  },
+  {
+   "id": "cy-sec-024",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Phishing",
+   "subtopic": "Spotting phishing",
+   "difficulty": 4,
+   "bloom": "understand",
+   "type": "true_false",
+   "prompt": "True or false: A strong password is useless if you type it into a phishing site.",
+   "explanation": "Strength does not help once you hand the password over, which is why 2FA matters.",
+   "objective": "Recognise phishing in email, SMS, calls and QR codes.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": "true",
+   "wrong": {
+    "false": "The attacker receives exactly what you type, however strong it is."
+   }
+  },
+  {
+   "id": "cy-sec-025",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Phishing",
+   "subtopic": "Spotting phishing",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "fill_blank",
+   "prompt": "Phishing by SMS text message is called ___.",
+   "explanation": "Smishing combines SMS and phishing.",
+   "objective": "Recognise phishing in email, SMS, calls and QR codes.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": {
+    "accept": [
+     "smishing"
+    ]
+   }
+  },
+  {
+   "id": "cy-sec-026",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Phishing",
+   "subtopic": "Spotting phishing",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "matching",
+   "prompt": "Match each scam type to how it reaches you.",
+   "explanation": "The same trick arrives by email, SMS or voice call.",
+   "objective": "Recognise phishing in email, SMS, calls and QR codes.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": {
+    "left": [
+     {
+      "id": "a",
+      "text": "Phishing"
+     },
+     {
+      "id": "b",
+      "text": "Smishing"
+     },
+     {
+      "id": "c",
+      "text": "Vishing"
+     }
+    ],
+    "right": [
+     {
+      "id": "x",
+      "text": "Fake SMS text messages"
+     },
+     {
+      "id": "y",
+      "text": "Fake phone calls"
+     },
+     {
+      "id": "w",
+      "text": "Fake emails"
+     }
+    ]
+   },
+   "answer": {
+    "a": "w",
+    "b": "x",
+    "c": "y"
+   }
+  },
+  {
+   "id": "cy-sec-027",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Social engineering",
+   "subtopic": "Manipulation",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is social engineering?",
+   "explanation": "Social engineering attacks people rather than computers.",
+   "objective": "Recognise social engineering and respond safely.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Building social media apps"
+    },
+    {
+     "id": "b",
+     "text": "Studying how societies work"
+    },
+    {
+     "id": "c",
+     "text": "Tricking people into giving away information or access"
+    },
+    {
+     "id": "d",
+     "text": "Fixing network cables"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "That is software development.",
+    "b": "That is social science.",
+    "d": "That is hardware maintenance."
+   }
+  },
+  {
+   "id": "cy-sec-028",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Social engineering",
+   "subtopic": "Manipulation",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "Someone calls saying they are from the school IT team and asks for your password to 'fix your account'. What should you do?",
+   "explanation": "No genuine helper needs your password. Verify through a channel you trust.",
+   "objective": "Recognise social engineering and respond safely.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Give it, since they are from IT"
+    },
+    {
+     "id": "b",
+     "text": "Give it only if they know your name"
+    },
+    {
+     "id": "c",
+     "text": "Change your password and then tell them the new one"
+    },
+    {
+     "id": "d",
+     "text": "Refuse, hang up and report it to the school using a number you know"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Real IT staff never need your password.",
+    "b": "Knowing your name does not prove who they are.",
+    "c": "Never give any password to a caller."
+   }
+  },
+  {
+   "id": "cy-sec-029",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Social engineering",
+   "subtopic": "Manipulation",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is 'catfishing'?",
+   "explanation": "Fake profiles are used for scams and manipulation. Be careful who you trust online.",
+   "objective": "Recognise social engineering and respond safely.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pretending to be someone else online, often with fake photos"
+    },
+    {
+     "id": "b",
+     "text": "Fishing for catfish"
+    },
+    {
+     "id": "c",
+     "text": "Sending too many cat memes"
+    },
+    {
+     "id": "d",
+     "text": "A way to make strong passwords"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "Online catfishing is not about fish.",
+    "c": "Memes are not catfishing.",
+    "d": "It is deception, not a password method."
+   }
+  },
+  {
+   "id": "cy-sec-030",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Social engineering",
+   "subtopic": "Manipulation",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why should you be careful about what you show on video calls with people you met online?",
+   "explanation": "Anything shown on a call can be captured and misused. Tell a trusted adult if pressured.",
+   "objective": "Recognise social engineering and respond safely.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Video calls cannot be recorded"
+    },
+    {
+     "id": "b",
+     "text": "They can record the call without you knowing"
+    },
+    {
+     "id": "c",
+     "text": "It uses too much battery"
+    },
+    {
+     "id": "d",
+     "text": "Video calls are illegal for teenagers"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "They can be recorded or screenshotted.",
+    "c": "Battery is not the safety issue.",
+    "d": "They are not illegal; the risk is misuse."
+   }
+  },
+  {
+   "id": "cy-sec-031",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Social engineering",
+   "subtopic": "Manipulation",
+   "difficulty": 2,
+   "bloom": "apply",
+   "type": "true_false",
+   "prompt": "True or false: Blocking and reporting are good first steps if someone harasses you online.",
+   "explanation": "Block, report, keep evidence and get support.",
+   "objective": "Recognise social engineering and respond safely.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": "true",
+   "wrong": {
+    "false": "They stop contact and alert the platform; also tell a trusted adult."
+   }
+  },
+  {
+   "id": "cy-sec-032",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Malware",
+   "subtopic": "Types of malware",
+   "difficulty": 1,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "Which type of malware locks your files and demands payment?",
+   "explanation": "Ransomware encrypts files and demands a ransom for the key.",
+   "objective": "Identify common types of malware and how they behave.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Adware"
+    },
+    {
+     "id": "b",
+     "text": "Spyware"
+    },
+    {
+     "id": "c",
+     "text": "A worm"
+    },
+    {
+     "id": "d",
+     "text": "Ransomware"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Adware shows unwanted adverts.",
+    "b": "Spyware secretly watches what you do.",
+    "c": "A worm spreads itself across networks."
+   }
+  },
+  {
+   "id": "cy-sec-033",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Malware",
+   "subtopic": "Types of malware",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What makes a computer worm different from a virus?",
+   "explanation": "Worms copy themselves across networks; viruses usually need a user to run them.",
+   "objective": "Identify common types of malware and how they behave.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A worm can spread to other computers on its own"
+    },
+    {
+     "id": "b",
+     "text": "A worm only affects phones"
+    },
+    {
+     "id": "c",
+     "text": "A worm is always harmless"
+    },
+    {
+     "id": "d",
+     "text": "A worm needs you to open a file every time"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "Worms can affect many kinds of devices.",
+    "c": "Worms can cause serious damage.",
+    "d": "A worm spreads without needing a user to run it each time."
+   }
+  },
+  {
+   "id": "cy-sec-034",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Malware",
+   "subtopic": "Types of malware",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why is a Trojan horse called that?",
+   "explanation": "Like the wooden horse of Troy, it hides danger inside something tempting.",
+   "objective": "Identify common types of malware and how they behave.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "It only attacks horse-racing websites"
+    },
+    {
+     "id": "b",
+     "text": "It pretends to be useful software while hiding something harmful"
+    },
+    {
+     "id": "c",
+     "text": "It makes computers run faster"
+    },
+    {
+     "id": "d",
+     "text": "It is a type of antivirus"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "The name comes from the Greek story, not horses online.",
+    "c": "It is harmful, not helpful.",
+    "d": "Antivirus software fights malware; a Trojan is malware."
+   }
+  },
+  {
+   "id": "cy-sec-035",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Malware",
+   "subtopic": "Types of malware",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What does spyware do?",
+   "explanation": "Spyware watches activity, sometimes recording passwords or messages.",
+   "objective": "Identify common types of malware and how they behave.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Shows lots of pop-up adverts"
+    },
+    {
+     "id": "b",
+     "text": "Encrypts your files for ransom"
+    },
+    {
+     "id": "c",
+     "text": "Secretly collects information about what you do"
+    },
+    {
+     "id": "d",
+     "text": "Speeds up your internet"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "That is adware.",
+    "b": "That is ransomware.",
+    "d": "If anything, spyware slows devices down."
+   }
+  },
+  {
+   "id": "cy-sec-036",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Malware",
+   "subtopic": "Types of malware",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "matching",
+   "prompt": "Match each threat to what it does.",
+   "explanation": "Different malware has different goals: adverts, stealing typing, or ransom.",
+   "objective": "Identify common types of malware and how they behave.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": {
+    "left": [
+     {
+      "id": "a",
+      "text": "Adware"
+     },
+     {
+      "id": "b",
+      "text": "Keylogger"
+     },
+     {
+      "id": "c",
+      "text": "Ransomware"
+     }
+    ],
+    "right": [
+     {
+      "id": "x",
+      "text": "Records the keys you type"
+     },
+     {
+      "id": "y",
+      "text": "Locks files and demands payment"
+     },
+     {
+      "id": "w",
+      "text": "Floods you with unwanted adverts"
+     }
+    ]
+   },
+   "answer": {
+    "a": "w",
+    "b": "x",
+    "c": "y"
+   }
+  },
+  {
+   "id": "cy-sec-037",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Malware",
+   "subtopic": "Types of malware",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "fill_blank",
+   "prompt": "A program that looks useful but secretly does something harmful is called a ___ horse.",
+   "explanation": "A Trojan horse disguises malware as a useful program.",
+   "objective": "Identify common types of malware and how they behave.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": {
+    "accept": [
+     "trojan"
+    ]
+   }
+  },
+  {
+   "id": "cy-sec-038",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Malware",
+   "subtopic": "Types of malware",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is a 'botnet'?",
+   "explanation": "Botnets are used for spam, DDoS attacks and more.",
+   "objective": "Identify common types of malware and how they behave.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A robot competition"
+    },
+    {
+     "id": "b",
+     "text": "A network of infected devices controlled by an attacker"
+    },
+    {
+     "id": "c",
+     "text": "A chat group of bots that help users"
+    },
+    {
+     "id": "d",
+     "text": "A type of firewall"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "It is not a contest.",
+    "c": "Helpful chatbots are not botnets.",
+    "d": "A firewall protects; a botnet attacks."
+   }
+  },
+  {
+   "id": "cy-sec-039",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Malware",
+   "subtopic": "Types of malware",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is a DDoS attack trying to do?",
+   "explanation": "Distributed denial of service overwhelms a service with traffic from many machines.",
+   "objective": "Identify common types of malware and how they behave.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Steal passwords from users"
+    },
+    {
+     "id": "b",
+     "text": "Encrypt files for ransom"
+    },
+    {
+     "id": "c",
+     "text": "Make a website or service unavailable by flooding it with traffic"
+    },
+    {
+     "id": "d",
+     "text": "Trick people with fake emails"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "That is not the main goal of DDoS.",
+    "b": "That is ransomware.",
+    "d": "That is phishing."
+   }
+  },
+  {
+   "id": "cy-sec-040",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Malware",
+   "subtopic": "Types of malware",
+   "difficulty": 3,
+   "bloom": "evaluate",
+   "type": "true_false",
+   "prompt": "True or false: Antivirus software catches all malware, so you can click anything safely.",
+   "explanation": "Antivirus is one layer; safe habits are another.",
+   "objective": "Identify common types of malware and how they behave.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": "false",
+   "wrong": {
+    "true": "New malware can slip past antivirus, so careful habits still matter."
+   }
+  },
+  {
+   "id": "cy-sec-041",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Device security",
+   "subtopic": "Updates and backups",
+   "difficulty": 1,
+   "bloom": "understand",
+   "type": "true_false",
+   "prompt": "True or false: Keeping your apps and operating system updated helps protect against attacks.",
+   "explanation": "Install updates promptly; many attacks use flaws that already have fixes.",
+   "objective": "Keep devices updated and data backed up.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": "true",
+   "wrong": {
+    "false": "Updates often fix security holes that attackers use."
+   }
+  },
+  {
+   "id": "cy-sec-042",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Device security",
+   "subtopic": "Updates and backups",
+   "difficulty": 2,
+   "bloom": "evaluate",
+   "type": "mcq",
+   "prompt": "What is the best defence if ransomware locks your files?",
+   "explanation": "A separate, recent backup lets you restore without paying.",
+   "objective": "Keep devices updated and data backed up.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Paying the ransom immediately"
+    },
+    {
+     "id": "b",
+     "text": "Having a recent backup stored separately"
+    },
+    {
+     "id": "c",
+     "text": "Turning the screen brightness down"
+    },
+    {
+     "id": "d",
+     "text": "Deleting your browser history"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Paying does not guarantee you get your files back and funds criminals.",
+    "c": "Brightness has no effect on ransomware.",
+    "d": "This does not recover locked files."
+   }
+  },
+  {
+   "id": "cy-sec-043",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Device security",
+   "subtopic": "Updates and backups",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "In the 3-2-1 backup rule, what does the '1' stand for?",
+   "explanation": "Three copies, on two kinds of storage, with one off-site.",
+   "objective": "Keep devices updated and data backed up.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Back up once a year"
+    },
+    {
+     "id": "b",
+     "text": "Use only one password"
+    },
+    {
+     "id": "c",
+     "text": "Keep one copy off-site, away from your main location"
+    },
+    {
+     "id": "d",
+     "text": "Keep one copy on the same computer"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "The rule is about copies and places, not how often.",
+    "b": "The rule is about backups, not passwords.",
+    "d": "The idea is to keep one copy somewhere else."
+   }
+  },
+  {
+   "id": "cy-sec-044",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Device security",
+   "subtopic": "Updates and backups",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "multi_select",
+   "prompt": "Select all the ways to make a phone harder to break into.",
+   "explanation": "Locks, updates and trusted app sources all make a phone harder to attack.",
+   "objective": "Keep devices updated and data backed up.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn off the screen lock to save time"
+    },
+    {
+     "id": "b",
+     "text": "Use a long PIN or a biometric lock"
+    },
+    {
+     "id": "c",
+     "text": "Turn on automatic updates"
+    },
+    {
+     "id": "d",
+     "text": "Only install apps from the official store"
+    }
+   ],
+   "answer": [
+    "b",
+    "c",
+    "d"
+   ],
+   "wrong": {
+    "a": "No lock lets anyone open the phone."
+   }
+  },
+  {
+   "id": "cy-sec-045",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Device security",
+   "subtopic": "Updates and backups",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What does 'patch' mean in cybersecurity?",
+   "explanation": "Patching closes known holes before attackers can use them.",
+   "objective": "Keep devices updated and data backed up.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "An update that fixes a security flaw"
+    },
+    {
+     "id": "b",
+     "text": "A sticker on a laptop"
+    },
+    {
+     "id": "c",
+     "text": "A type of virus"
+    },
+    {
+     "id": "d",
+     "text": "A strong password"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "That is a physical patch, not software.",
+    "c": "A patch fixes problems; it is not malware.",
+    "d": "A patch is a software update."
+   }
+  },
+  {
+   "id": "cy-sec-046",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Device security",
+   "subtopic": "Updates and backups",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why is it risky to jailbreak or root your phone?",
+   "explanation": "Jailbreaking disables protections that keep malicious apps contained.",
+   "objective": "Keep devices updated and data backed up.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "It makes the screen crack"
+    },
+    {
+     "id": "b",
+     "text": "It removes built-in security protections"
+    },
+    {
+     "id": "c",
+     "text": "It always deletes your photos"
+    },
+    {
+     "id": "d",
+     "text": "It is required for updates"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "It does not damage hardware.",
+    "c": "It may not delete photos, but it weakens security.",
+    "d": "Official updates do not need jailbreaking."
+   }
+  },
+  {
+   "id": "cy-sec-047",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Device security",
+   "subtopic": "Updates and backups",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "true_false",
+   "prompt": "True or false: Screen locks protect your data if your phone is lost or stolen.",
+   "explanation": "A lock is your first defence if the phone leaves your hands.",
+   "objective": "Keep devices updated and data backed up.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": "true",
+   "wrong": {
+    "false": "Without a lock, anyone can open your accounts and messages."
+   }
+  },
+  {
+   "id": "cy-sec-048",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Device security",
+   "subtopic": "Updates and backups",
+   "difficulty": 4,
+   "bloom": "evaluate",
+   "type": "mcq",
+   "prompt": "Which backup plan best protects your school project from ransomware?",
+   "explanation": "Version history and an offline copy let you recover even if current files are locked.",
+   "objective": "Keep devices updated and data backed up.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "One copy on the same laptop"
+    },
+    {
+     "id": "b",
+     "text": "Emailing it to yourself once"
+    },
+    {
+     "id": "c",
+     "text": "Saving it in two folders on the same drive"
+    },
+    {
+     "id": "d",
+     "text": "An automatic cloud backup with version history, plus a copy on an external drive you unplug"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Ransomware would lock this copy too.",
+    "b": "A single old copy is better than nothing but quickly goes out of date.",
+    "c": "Both folders can be encrypted at once."
+   }
+  },
+  {
+   "id": "cy-sec-049",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Device security",
+   "subtopic": "Updates and backups",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "A torch (flashlight) app asks to read your contacts and messages. What should you do?",
+   "explanation": "Permissions should match what an app does. Too many is a warning sign.",
+   "objective": "Keep devices updated and data backed up.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Deny the permissions and consider deleting the app"
+    },
+    {
+     "id": "b",
+     "text": "Allow everything so the torch works"
+    },
+    {
+     "id": "c",
+     "text": "Allow it, because apps always need these"
+    },
+    {
+     "id": "d",
+     "text": "Restart your phone and allow it"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "A torch does not need contacts or messages.",
+    "c": "Many apps ask for more than they need.",
+    "d": "Restarting does not make the request reasonable."
+   }
+  },
+  {
+   "id": "cy-sec-050",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Wi-Fi and connections",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why is using public Wi-Fi at a café risky?",
+   "explanation": "Shared networks can be watched or faked, so be careful what you do on them.",
+   "objective": "Use networks and encryption safely.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "It always gives your phone a virus"
+    },
+    {
+     "id": "b",
+     "text": "Others on the same network may be able to spy on unprotected traffic"
+    },
+    {
+     "id": "c",
+     "text": "It uses more battery than mobile data"
+    },
+    {
+     "id": "d",
+     "text": "It is illegal to use"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Public Wi-Fi does not automatically infect devices.",
+    "c": "Battery is not the security risk.",
+    "d": "Using public Wi-Fi is legal."
+   }
+  },
+  {
+   "id": "cy-sec-051",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Wi-Fi and connections",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "Which task is best saved for a trusted network or a VPN?",
+   "explanation": "Even with HTTPS, a fake hotspot or careless click can expose a login, so keep sensitive tasks for trusted networks.",
+   "objective": "Use networks and encryption safely.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Reading a news website"
+    },
+    {
+     "id": "b",
+     "text": "Checking the weather"
+    },
+    {
+     "id": "c",
+     "text": "Logging in to online banking"
+    },
+    {
+     "id": "d",
+     "text": "Looking at a map"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Reading public news is low risk.",
+    "b": "Weather pages are low risk.",
+    "d": "Maps are low risk."
+   }
+  },
+  {
+   "id": "cy-sec-052",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Wi-Fi and connections",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "true_false",
+   "prompt": "True or false: A VPN encrypts traffic between your device and the VPN server.",
+   "explanation": "A VPN hides your traffic from the local network you are connected to.",
+   "objective": "Use networks and encryption safely.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": "true",
+   "wrong": {
+    "false": "That encryption is the main reason people use a VPN on untrusted networks."
+   }
+  },
+  {
+   "id": "cy-sec-053",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Wi-Fi and connections",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is an 'evil twin' Wi-Fi network?",
+   "explanation": "Attackers copy a real network name to trick devices into connecting.",
+   "objective": "Use networks and encryption safely.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A fake hotspot with the same name as a real one"
+    },
+    {
+     "id": "b",
+     "text": "Two routers in the same house"
+    },
+    {
+     "id": "c",
+     "text": "A Wi-Fi network for twins"
+    },
+    {
+     "id": "d",
+     "text": "A very fast Wi-Fi network"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "That is just a home network.",
+    "c": "It is not about people.",
+    "d": "Speed is not what makes it an evil twin."
+   }
+  },
+  {
+   "id": "cy-sec-054",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Wi-Fi and connections",
+   "difficulty": 1,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What does HTTPS do?",
+   "explanation": "HTTPS protects data in transit; it does not vouch for the website itself.",
+   "objective": "Use networks and encryption safely.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Proves the website is honest"
+    },
+    {
+     "id": "b",
+     "text": "Encrypts the connection between your browser and the website"
+    },
+    {
+     "id": "c",
+     "text": "Blocks all adverts"
+    },
+    {
+     "id": "d",
+     "text": "Lets the website work offline"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Scam sites can use HTTPS too.",
+    "c": "HTTPS does not block adverts.",
+    "d": "HTTPS needs the internet."
+   }
+  },
+  {
+   "id": "cy-sec-055",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Wi-Fi and connections",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is a firewall?",
+   "explanation": "Firewalls allow or block traffic according to rules.",
+   "objective": "Use networks and encryption safely.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A wall that stops computer fires"
+    },
+    {
+     "id": "b",
+     "text": "A type of virus"
+    },
+    {
+     "id": "c",
+     "text": "A barrier that controls which network traffic is allowed in or out"
+    },
+    {
+     "id": "d",
+     "text": "A faster router"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "It is a network control, not a physical wall.",
+    "b": "A firewall is a protection, not malware.",
+    "d": "A firewall filters traffic; it does not speed it up."
+   }
+  },
+  {
+   "id": "cy-sec-056",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Wi-Fi and connections",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is encryption?",
+   "explanation": "Encryption keeps data private from anyone without the key.",
+   "objective": "Use networks and encryption safely.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Deleting data permanently"
+    },
+    {
+     "id": "b",
+     "text": "Making files smaller"
+    },
+    {
+     "id": "c",
+     "text": "Copying data to the cloud"
+    },
+    {
+     "id": "d",
+     "text": "Scrambling data so only people with the key can read it"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Encrypted data can be decrypted with the key.",
+    "b": "That is compression.",
+    "c": "That is a backup or sync."
+   }
+  },
+  {
+   "id": "cy-sec-057",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Wi-Fi and connections",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "true_false",
+   "prompt": "True or false: End-to-end encrypted messages can be read by the app company in the middle.",
+   "explanation": "End-to-end encryption keeps messages private even from the service provider.",
+   "objective": "Use networks and encryption safely.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": "false",
+   "wrong": {
+    "true": "With end-to-end encryption only the sender and receiver have the keys."
+   }
+  },
+  {
+   "id": "cy-sec-058",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Wi-Fi and connections",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "true_false",
+   "prompt": "True or false: Incognito or private browsing hides your activity from your school or internet provider.",
+   "explanation": "Private browsing is about your own device, not about the network.",
+   "objective": "Use networks and encryption safely.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": "false",
+   "wrong": {
+    "true": "Private mode only stops your browser saving history on the device; networks can still see the traffic."
+   }
+  },
+  {
+   "id": "cy-sec-059",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Wi-Fi and connections",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What are cookies on a website?",
+   "explanation": "Cookies keep you logged in and remember settings; some also track you for adverts.",
+   "objective": "Use networks and encryption safely.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Viruses that eat your data"
+    },
+    {
+     "id": "b",
+     "text": "Adverts shown at the side of the page"
+    },
+    {
+     "id": "c",
+     "text": "Small files that remember information about your visit"
+    },
+    {
+     "id": "d",
+     "text": "Pictures stored by the browser"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Cookies are not viruses.",
+    "b": "Cookies may be used for adverts but are not adverts.",
+    "d": "Those are cached images."
+   }
+  },
+  {
+   "id": "cy-sec-060",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Privacy",
+   "subtopic": "Digital footprint",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is a digital footprint?",
+   "explanation": "Posts, searches, likes and accounts all add to your footprint.",
+   "objective": "Manage your digital footprint and personal data.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "The size of your phone"
+    },
+    {
+     "id": "b",
+     "text": "A fingerprint scanner"
+    },
+    {
+     "id": "c",
+     "text": "A list of websites that are blocked"
+    },
+    {
+     "id": "d",
+     "text": "The trail of information you leave online"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "It is about information, not devices.",
+    "b": "That is a biometric sensor.",
+    "c": "That is a block list."
+   }
+  },
+  {
+   "id": "cy-sec-061",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Privacy",
+   "subtopic": "Digital footprint",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "true_false",
+   "prompt": "True or false: Employers and universities sometimes look at applicants’ public social media.",
+   "explanation": "Think about who might read a public post in the future.",
+   "objective": "Manage your digital footprint and personal data.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": "true",
+   "wrong": {
+    "false": "Public posts can be seen by anyone, including future schools and employers."
+   }
+  },
+  {
+   "id": "cy-sec-062",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Privacy",
+   "subtopic": "Digital footprint",
+   "difficulty": 3,
+   "bloom": "analyze",
+   "type": "mcq",
+   "prompt": "Which post reveals the most risky information?",
+   "explanation": "Booking codes and barcodes can let others view or change your booking.",
+   "objective": "Manage your digital footprint and personal data.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A photo of a sunset"
+    },
+    {
+     "id": "b",
+     "text": "A boarding pass photo showing your name and booking code"
+    },
+    {
+     "id": "c",
+     "text": "A drawing you made"
+    },
+    {
+     "id": "d",
+     "text": "Your favourite song"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "A sunset reveals nothing personal.",
+    "c": "A drawing is not sensitive data.",
+    "d": "A favourite song is harmless to share."
+   }
+  },
+  {
+   "id": "cy-sec-063",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Privacy",
+   "subtopic": "Digital footprint",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why think twice before an online quiz like 'Your superhero name is your first pet plus your street'?",
+   "explanation": "Pets, streets and schools are classic security-question answers.",
+   "objective": "Manage your digital footprint and personal data.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Quizzes always contain viruses"
+    },
+    {
+     "id": "b",
+     "text": "They use too much data"
+    },
+    {
+     "id": "c",
+     "text": "The answers can match common security questions"
+    },
+    {
+     "id": "d",
+     "text": "They are banned in Malaysia"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "The main risk is giving away answers, not viruses.",
+    "b": "Data use is not the risk.",
+    "d": "They are not banned; they are just risky."
+   }
+  },
+  {
+   "id": "cy-sec-064",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Privacy",
+   "subtopic": "Digital footprint",
+   "difficulty": 2,
+   "bloom": "evaluate",
+   "type": "multi_select",
+   "prompt": "Select all the information that is risky to post publicly.",
+   "explanation": "Identity numbers, live location and key photos (keys can be copied from pictures) can all be misused.",
+   "objective": "Manage your digital footprint and personal data.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A review of a movie you liked"
+    },
+    {
+     "id": "b",
+     "text": "Your IC number"
+    },
+    {
+     "id": "c",
+     "text": "Your exact location in real time"
+    },
+    {
+     "id": "d",
+     "text": "A clear photo of your house keys"
+    }
+   ],
+   "answer": [
+    "b",
+    "c",
+    "d"
+   ],
+   "wrong": {
+    "a": "A movie review is safe to share."
+   }
+  },
+  {
+   "id": "cy-sec-065",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Privacy",
+   "subtopic": "Digital footprint",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is 'doxxing'?",
+   "explanation": "Doxxing exposes people to harassment and is never okay.",
+   "objective": "Manage your digital footprint and personal data.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Publishing someone's private details online without permission"
+    },
+    {
+     "id": "b",
+     "text": "Downloading documents"
+    },
+    {
+     "id": "c",
+     "text": "Writing a document together"
+    },
+    {
+     "id": "d",
+     "text": "Scanning for viruses"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "That is just downloading.",
+    "c": "That is collaboration.",
+    "d": "That is antivirus scanning."
+   }
+  },
+  {
+   "id": "cy-sec-066",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Privacy",
+   "subtopic": "Digital footprint",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "true_false",
+   "prompt": "True or false: Sharing your location publicly in real time can help someone follow you.",
+   "explanation": "Share live location only with people you trust, and only when needed.",
+   "objective": "Manage your digital footprint and personal data.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": "true",
+   "wrong": {
+    "false": "Live location shows exactly where you are."
+   }
+  },
+  {
+   "id": "cy-sec-067",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Privacy",
+   "subtopic": "Digital footprint",
+   "difficulty": 4,
+   "bloom": "evaluate",
+   "type": "mcq",
+   "prompt": "Which option gives the best privacy for a public social media account?",
+   "explanation": "Less personal detail and regular reviews shrink what strangers can learn.",
+   "objective": "Manage your digital footprint and personal data.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Post more often so old posts get buried"
+    },
+    {
+     "id": "b",
+     "text": "Use your full name and school so friends find you"
+    },
+    {
+     "id": "c",
+     "text": "Remove location tags, limit personal details and review old posts"
+    },
+    {
+     "id": "d",
+     "text": "Accept every follower to look popular"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Old posts can still be found.",
+    "b": "That also helps strangers find you.",
+    "d": "Strangers can then see more about you."
+   }
+  },
+  {
+   "id": "cy-sec-068",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Privacy",
+   "subtopic": "Digital footprint",
+   "difficulty": 3,
+   "bloom": "evaluate",
+   "type": "mcq",
+   "prompt": "Your friend wants to log in to your account on their phone 'just once'. What is the best reason to say no?",
+   "explanation": "Devices remember logins, so only sign in on devices you control.",
+   "objective": "Manage your digital footprint and personal data.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Phones cannot open other people’s accounts"
+    },
+    {
+     "id": "b",
+     "text": "It will use up your data"
+    },
+    {
+     "id": "c",
+     "text": "Accounts only work on one phone"
+    },
+    {
+     "id": "d",
+     "text": "Their phone may save your login or password"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "They can, which is the risk.",
+    "b": "Data use is not the security risk.",
+    "c": "Most accounts work on many devices."
+   }
+  },
+  {
+   "id": "cy-sec-069",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Privacy",
+   "subtopic": "Digital footprint",
+   "difficulty": 3,
+   "bloom": "evaluate",
+   "type": "multi_select",
+   "prompt": "Select all good habits for using a shared school computer.",
+   "explanation": "Shared computers remember things: log out and save nothing personal.",
+   "objective": "Manage your digital footprint and personal data.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Log out when you finish"
+    },
+    {
+     "id": "b",
+     "text": "Do not save your password in the browser"
+    },
+    {
+     "id": "c",
+     "text": "Use private or guest browsing if allowed"
+    },
+    {
+     "id": "d",
+     "text": "Leave your email open for the next class"
+    }
+   ],
+   "answer": [
+    "a",
+    "b",
+    "c"
+   ],
+   "wrong": {
+    "d": "The next user could read or send your emails."
+   }
+  },
+  {
+   "id": "cy-sec-070",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Scams",
+   "subtopic": "Scams and fakes",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "true_false",
+   "prompt": "True or false: Deepfake videos can make it look like someone said something they never said.",
+   "explanation": "Check surprising videos against trusted sources before believing or sharing them.",
+   "objective": "Recognise online scams and deepfakes, and report them.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": "true",
+   "wrong": {
+    "false": "AI tools can create realistic fake videos and voices."
+   }
+  },
+  {
+   "id": "cy-sec-071",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Scams",
+   "subtopic": "Scams and fakes",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "A video of a celebrity promising free money if you send RM100 first goes viral. What is it most likely to be?",
+   "explanation": "Paying first for a promised reward is the scam; a faked celebrity makes it convincing.",
+   "objective": "Recognise online scams and deepfakes, and report them.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A genuine giveaway"
+    },
+    {
+     "id": "b",
+     "text": "A news report"
+    },
+    {
+     "id": "c",
+     "text": "A deepfake scam"
+    },
+    {
+     "id": "d",
+     "text": "A game advert"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Real giveaways never ask you to pay first.",
+    "b": "News does not ask you to send money.",
+    "d": "It asks for money with a false promise."
+   }
+  },
+  {
+   "id": "cy-sec-072",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Scams",
+   "subtopic": "Scams and fakes",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "true_false",
+   "prompt": "True or false: If a deal seems too good to be true, it is often a scam.",
+   "explanation": "Pause and check unusually generous offers.",
+   "objective": "Recognise online scams and deepfakes, and report them.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": "true",
+   "wrong": {
+    "false": "Scams use unrealistic offers to make people act without thinking."
+   }
+  },
+  {
+   "id": "cy-sec-073",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Scams",
+   "subtopic": "Scams and fakes",
+   "difficulty": 3,
+   "bloom": "analyze",
+   "type": "mcq",
+   "prompt": "A part-time job offer says you can earn RM500 a day just by 'liking' videos, after paying a small fee. What is the main red flag?",
+   "explanation": "Real employers pay you; they do not charge you to start.",
+   "objective": "Recognise online scams and deepfakes, and report them.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Being asked to pay before you earn anything"
+    },
+    {
+     "id": "b",
+     "text": "The job uses social media"
+    },
+    {
+     "id": "c",
+     "text": "It is part-time"
+    },
+    {
+     "id": "d",
+     "text": "It pays in ringgit"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "Many real jobs use social media.",
+    "c": "Part-time work is normal.",
+    "d": "Payment in ringgit is normal in Malaysia."
+   }
+  },
+  {
+   "id": "cy-sec-074",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Scams",
+   "subtopic": "Scams and fakes",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "true_false",
+   "prompt": "True or false: Malaysia's Personal Data Protection Act (PDPA) sets rules for how organisations handle personal data.",
+   "explanation": "The PDPA gives you rights over how businesses use your personal data.",
+   "objective": "Recognise online scams and deepfakes, and report them.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "answer": "true",
+   "wrong": {
+    "false": "The PDPA 2010 governs how businesses collect and use personal data in Malaysia."
+   }
+  },
+  {
+   "id": "cy-sec-075",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "lower_secondary",
+    "upper_secondary"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Scams",
+   "subtopic": "Scams and fakes",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "Where should you report an online scam in Malaysia?",
+   "explanation": "Report quickly: the NSRC (997) can act fast to freeze funds sent to scammers.",
+   "objective": "Recognise online scams and deepfakes, and report them.",
+   "alignment": "Secondary-school cybersecurity and digital citizenship (ages 13 to 17).",
+   "options": [
+    {
+     "id": "a",
+     "text": "The scammer's own website"
+    },
+    {
+     "id": "b",
+     "text": "Only an online forum"
+    },
+    {
+     "id": "c",
+     "text": "The National Scam Response Centre (NSRC) on 997, or the police"
+    },
+    {
+     "id": "d",
+     "text": "Nowhere, because it cannot be stopped"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Scammers will not help you.",
+    "b": "Forums cannot freeze money or investigate.",
+    "d": "Quick reports can help freeze stolen money."
+   }
+  }
+ ]
+}

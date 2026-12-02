@@ -778,7 +778,7 @@
       "name": "Raja Rafflesia",
       "title": "Boss battle: Raja Rafflesia",
       "intro": {
-        "r1": "Round 1: Raja Rafflesia blooms! Three correct science answers clear the round.",
+        "r1": "Round 1: Raja Rafflesia blooms! Three correct cybersecurity answers clear the round.",
         "r2": "Round 2: the petals open wider. The questions get harder.",
         "r3": "Round 3: the glowing heart. Show what you know!",
         "final": "Final round: science mixed with everything. Three more and the bloom bows!"
@@ -792,7 +792,7 @@
       "name": "Abacus Titan",
       "title": "Boss battle: Abacus Titan",
       "intro": {
-        "r1": "Round 1: the Abacus Titan slides its beads. Three correct maths answers clear the round.",
+        "r1": "Round 1: the Abacus Titan slides its beads. Three correct cybersecurity answers clear the round.",
         "r2": "Round 2: the beads move faster. The questions get harder.",
         "r3": "Round 3: the Titan's toughest sums!",
         "final": "Final round: maths mixed with everything. Three more and the Titan bows!"
@@ -806,7 +806,7 @@
       "name": "Glitch Golem",
       "title": "Boss battle: Glitch Golem",
       "intro": {
-        "r1": "Round 1: the Glitch Golem flickers to life! Three correct coding answers clear the round.",
+        "r1": "Round 1: the Glitch Golem flickers to life! Three correct cybersecurity answers clear the round.",
         "r2": "Round 2: its pixels scramble faster. The questions get harder.",
         "r3": "Round 3: debug the Golem's toughest glitches!",
         "final": "Final round: code mixed with everything. Three more and the Golem reboots!"
@@ -820,7 +820,7 @@
       "name": "Lexicon Dragon",
       "title": "Boss battle: Lexicon Dragon",
       "intro": {
-        "r1": "Round 1: the Lexicon Dragon opens its book! Three correct language answers clear the round.",
+        "r1": "Round 1: the Lexicon Dragon opens its book! Three correct cybersecurity answers clear the round.",
         "r2": "Round 2: the pages turn faster. The questions get harder.",
         "r3": "Round 3: the dragon's trickiest words!",
         "final": "Final round: language mixed with everything. Three more and the dragon closes its book!"
@@ -1715,7 +1715,7 @@
         "talk": {
           "1": [
             "Raja Rafflesia, the biggest flower in the world, has been corrupted by the fog.",
-            "Win its rounds of science questions to heal it. It is strong: heroes need to be level 5 to face it."
+            "Win its rounds of cybersecurity questions to heal it. It is strong: heroes need to be level 5 to face it."
           ],
           "3": [
             "The forest is breathing again! Look at the colours coming back.",
@@ -1781,7 +1781,7 @@
         "talk": {
           "1": [
             "The Abacus Titan once helped every climber count their way up. Now the fog spins his beads.",
-            "Win his rounds of maths questions. Heroes need to be level 5 to face him."
+            "Win his rounds of cybersecurity questions. Heroes need to be level 5 to face him."
           ],
           "3": [
             "Listen: the beads click in order again. Well done, Mountain Sage.",
@@ -1913,7 +1913,7 @@
         "talk": {
           "1": [
             "The Lexicon Dragon loves words more than anything, and the fog made it greedy.",
-            "Win its rounds of language questions. Heroes need to be level 5 to face it."
+            "Win its rounds of cybersecurity questions. Heroes need to be level 5 to face it."
           ],
           "3": [
             "The dragon has returned every word! The last of the fog is gone.",

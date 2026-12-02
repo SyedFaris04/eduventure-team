@@ -1,0 +1,2382 @@
+{
+ "_meta": {
+  "set": "cyber-preu",
+  "author": "Eduventure (original questions)",
+  "license": "CC BY 4.0",
+  "note": "Introductory cybersecurity: principles, cryptography, networks, web flaws, social engineering, incident handling and Malaysian law. In review until approved in /admin. Contains answers: never imported by src/."
+ },
+ "questions": [
+  {
+   "id": "cy-pre-001",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Principles",
+   "subtopic": "The CIA triad",
+   "difficulty": 1,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What does the 'C' in the CIA triad stand for?",
+   "explanation": "The CIA triad is Confidentiality, Integrity and Availability.",
+   "objective": "Apply the CIA triad to real situations.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Confidentiality"
+    },
+    {
+     "id": "b",
+     "text": "Control"
+    },
+    {
+     "id": "c",
+     "text": "Compliance"
+    },
+    {
+     "id": "d",
+     "text": "Cryptography"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "Control matters, but the triad is Confidentiality, Integrity and Availability.",
+    "c": "Compliance is about following rules, not part of the triad.",
+    "d": "Cryptography is a tool, not a principle of the triad."
+   }
+  },
+  {
+   "id": "cy-pre-002",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Principles",
+   "subtopic": "The CIA triad",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "matching",
+   "prompt": "Match each part of the CIA triad to an example.",
+   "explanation": "Confidentiality limits who can read, integrity protects against changes, availability keeps services up.",
+   "objective": "Apply the CIA triad to real situations.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": {
+    "left": [
+     {
+      "id": "a",
+      "text": "Confidentiality"
+     },
+     {
+      "id": "b",
+      "text": "Integrity"
+     },
+     {
+      "id": "c",
+      "text": "Availability"
+     }
+    ],
+    "right": [
+     {
+      "id": "x",
+      "text": "Exam marks cannot be changed without authorisation"
+     },
+     {
+      "id": "y",
+      "text": "The online banking site stays up during a busy holiday"
+     },
+     {
+      "id": "w",
+      "text": "Only the patient and doctor can read a medical record"
+     }
+    ]
+   },
+   "answer": {
+    "a": "w",
+    "b": "x",
+    "c": "y"
+   }
+  },
+  {
+   "id": "cy-pre-003",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Principles",
+   "subtopic": "The CIA triad",
+   "difficulty": 4,
+   "bloom": "analyze",
+   "type": "mcq",
+   "prompt": "A shop's website stores customer card numbers in plain text 'for convenience'. Which CIA property is most at risk?",
+   "explanation": "Plain-text storage means anyone who reaches the database can read the cards.",
+   "objective": "Apply the CIA triad to real situations.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Availability"
+    },
+    {
+     "id": "b",
+     "text": "Integrity"
+    },
+    {
+     "id": "c",
+     "text": "Confidentiality"
+    },
+    {
+     "id": "d",
+     "text": "None, if the site uses HTTPS"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "The site can stay up; the problem is who can read the data.",
+    "b": "The numbers are not being changed; they are exposed.",
+    "d": "HTTPS protects data in transit, not stored data."
+   }
+  },
+  {
+   "id": "cy-pre-004",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Principles",
+   "subtopic": "Risk",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Which of these is a vulnerability?",
+   "explanation": "A vulnerability is a weakness that a threat could exploit.",
+   "objective": "Distinguish threats, vulnerabilities and risk.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A hacker group that targets banks"
+    },
+    {
+     "id": "b",
+     "text": "The chance a breach costs RM1 million"
+    },
+    {
+     "id": "c",
+     "text": "A firewall blocking traffic"
+    },
+    {
+     "id": "d",
+     "text": "A web server running software with a known, unpatched flaw"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "That is a threat.",
+    "b": "That is closer to risk.",
+    "c": "That is a control."
+   }
+  },
+  {
+   "id": "cy-pre-005",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Principles",
+   "subtopic": "Risk",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "In security, risk is best described as…",
+   "explanation": "Risk combines likelihood and impact.",
+   "objective": "Distinguish threats, vulnerabilities and risk.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "The likelihood of a threat exploiting a vulnerability, and the impact if it does"
+    },
+    {
+     "id": "b",
+     "text": "Any person who uses a computer"
+    },
+    {
+     "id": "c",
+     "text": "A piece of malware"
+    },
+    {
+     "id": "d",
+     "text": "The cost of antivirus software"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "Users are not risk itself.",
+    "c": "Malware is a threat.",
+    "d": "That is a cost, not risk."
+   }
+  },
+  {
+   "id": "cy-pre-006",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Principles",
+   "subtopic": "Risk",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What does 'defence in depth' mean?",
+   "explanation": "Layers such as MFA, patching, monitoring and backups back each other up.",
+   "objective": "Distinguish threats, vulnerabilities and risk.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Using one very strong firewall"
+    },
+    {
+     "id": "b",
+     "text": "Using several layers of security so one failure is not fatal"
+    },
+    {
+     "id": "c",
+     "text": "Hiding the server underground"
+    },
+    {
+     "id": "d",
+     "text": "Only protecting the deepest data"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Relying on one control is the opposite.",
+    "c": "It is about layers of controls, not location.",
+    "d": "All layers are protected."
+   }
+  },
+  {
+   "id": "cy-pre-007",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Principles",
+   "subtopic": "Risk",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is a 'zero-day' vulnerability?",
+   "explanation": "Defenders have had zero days to fix it, so other layers must protect them.",
+   "objective": "Distinguish threats, vulnerabilities and risk.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A bug found on the first day of the month"
+    },
+    {
+     "id": "b",
+     "text": "A vulnerability with zero risk"
+    },
+    {
+     "id": "c",
+     "text": "A flaw that attackers know about before a fix is available"
+    },
+    {
+     "id": "d",
+     "text": "A computer that was never switched on"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "It is about the lack of a fix, not the date.",
+    "b": "Zero-days are often high risk.",
+    "d": "It is a software flaw."
+   }
+  },
+  {
+   "id": "cy-pre-008",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Hashing and encryption",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is the main difference between hashing and encryption?",
+   "explanation": "Hash to check or store passwords; encrypt to keep data secret but recoverable.",
+   "objective": "Choose between hashing and encryption and use them correctly.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hashing is faster to reverse than encryption"
+    },
+    {
+     "id": "b",
+     "text": "Encryption only works on passwords"
+    },
+    {
+     "id": "c",
+     "text": "They are the same thing"
+    },
+    {
+     "id": "d",
+     "text": "Hashing is one-way; encryption can be reversed with a key"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Hashes are designed not to be reversed.",
+    "b": "Encryption works on any data.",
+    "c": "They have different purposes."
+   }
+  },
+  {
+   "id": "cy-pre-009",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Hashing and encryption",
+   "difficulty": 2,
+   "bloom": "apply",
+   "type": "true_false",
+   "prompt": "True or false: Passwords should be stored as salted hashes, not as plain text.",
+   "explanation": "Never store passwords in a form that can be read back.",
+   "objective": "Choose between hashing and encryption and use them correctly.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "answer": "true",
+   "wrong": {
+    "false": "If the database leaks, salted hashes are much harder to turn back into passwords."
+   }
+  },
+  {
+   "id": "cy-pre-010",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Hashing and encryption",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What does a 'salt' do in password hashing?",
+   "explanation": "Salts defeat precomputed tables and hide reused passwords.",
+   "objective": "Choose between hashing and encryption and use them correctly.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Encrypts the password with a public key"
+    },
+    {
+     "id": "b",
+     "text": "Adds random data so identical passwords produce different hashes"
+    },
+    {
+     "id": "c",
+     "text": "Makes the password shorter"
+    },
+    {
+     "id": "d",
+     "text": "Shows the password to admins"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "A salt is random data, not a key.",
+    "c": "It does not change the password length.",
+    "d": "Salting does not reveal anything."
+   }
+  },
+  {
+   "id": "cy-pre-011",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Hashing and encryption",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "fill_blank",
+   "prompt": "Old MD5 hashing is a poor choice for passwords because it is very ___ to compute, which helps attackers try many guesses.",
+   "explanation": "Password hashes should be deliberately slow, such as bcrypt or Argon2.",
+   "objective": "Choose between hashing and encryption and use them correctly.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "answer": {
+    "accept": [
+     "fast",
+     "quick"
+    ]
+   }
+  },
+  {
+   "id": "cy-pre-012",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Hashing and encryption",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "In symmetric encryption…",
+   "explanation": "AES is a common symmetric cipher.",
+   "objective": "Choose between hashing and encryption and use them correctly.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A public key encrypts and a private key decrypts"
+    },
+    {
+     "id": "b",
+     "text": "No key is needed"
+    },
+    {
+     "id": "c",
+     "text": "Data is hashed instead"
+    },
+    {
+     "id": "d",
+     "text": "The same key encrypts and decrypts the data"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "That is asymmetric encryption.",
+    "b": "All encryption needs a key.",
+    "c": "Hashing is not encryption."
+   }
+  },
+  {
+   "id": "cy-pre-013",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Hashing and encryption",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "In asymmetric encryption, which key do you share with others?",
+   "explanation": "Public keys are shared; private keys never leave their owner.",
+   "objective": "Choose between hashing and encryption and use them correctly.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "The public key"
+    },
+    {
+     "id": "b",
+     "text": "The private key"
+    },
+    {
+     "id": "c",
+     "text": "Both keys"
+    },
+    {
+     "id": "d",
+     "text": "Neither key"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "The private key must stay secret.",
+    "c": "Sharing the private key breaks the security.",
+    "d": "Others need your public key to encrypt messages to you."
+   }
+  },
+  {
+   "id": "cy-pre-014",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Cryptography",
+   "subtopic": "Hashing and encryption",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What does a website's TLS certificate prove?",
+   "explanation": "Certificates tie a public key to a domain; they do not vouch for the business.",
+   "objective": "Choose between hashing and encryption and use them correctly.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "That the company is honest"
+    },
+    {
+     "id": "b",
+     "text": "That the server controls the domain name it claims"
+    },
+    {
+     "id": "c",
+     "text": "That the site has no malware"
+    },
+    {
+     "id": "d",
+     "text": "That the government approved the site"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "A certificate does not prove honesty.",
+    "c": "Certificates do not scan for malware.",
+    "d": "Certificates come from certificate authorities, not the government."
+   }
+  },
+  {
+   "id": "cy-pre-015",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Protocols and network security",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "matching",
+   "prompt": "Match each protocol to its usual port.",
+   "explanation": "Knowing default ports helps when reading firewall rules and scan results.",
+   "objective": "Explain common protocols, ports and network defences.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": {
+    "left": [
+     {
+      "id": "a",
+      "text": "HTTPS"
+     },
+     {
+      "id": "b",
+      "text": "SSH"
+     },
+     {
+      "id": "c",
+      "text": "DNS"
+     }
+    ],
+    "right": [
+     {
+      "id": "x",
+      "text": "22"
+     },
+     {
+      "id": "y",
+      "text": "53"
+     },
+     {
+      "id": "w",
+      "text": "443"
+     }
+    ]
+   },
+   "answer": {
+    "a": "w",
+    "b": "x",
+    "c": "y"
+   }
+  },
+  {
+   "id": "cy-pre-016",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Protocols and network security",
+   "difficulty": 2,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "Which protocol should replace Telnet for remote administration?",
+   "explanation": "Telnet sends everything, including passwords, in clear text; SSH encrypts the session.",
+   "objective": "Explain common protocols, ports and network defences.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "FTP"
+    },
+    {
+     "id": "b",
+     "text": "HTTP"
+    },
+    {
+     "id": "c",
+     "text": "SMTP"
+    },
+    {
+     "id": "d",
+     "text": "SSH"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "FTP transfers files and is also unencrypted.",
+    "b": "HTTP is for web pages and is unencrypted.",
+    "c": "SMTP sends email."
+   }
+  },
+  {
+   "id": "cy-pre-017",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Protocols and network security",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is the difference between an IDS and an IPS?",
+   "explanation": "Detection systems watch and alert; prevention systems sit inline and can drop traffic.",
+   "objective": "Explain common protocols, ports and network defences.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "An IDS alerts on suspicious traffic; an IPS can also block it"
+    },
+    {
+     "id": "b",
+     "text": "An IDS blocks traffic; an IPS only alerts"
+    },
+    {
+     "id": "c",
+     "text": "They are both antivirus programs"
+    },
+    {
+     "id": "d",
+     "text": "An IPS only works offline"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "It is the other way round.",
+    "c": "They watch network traffic, not files on one computer.",
+    "d": "An IPS works inline on live traffic."
+   }
+  },
+  {
+   "id": "cy-pre-018",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Protocols and network security",
+   "difficulty": 2,
+   "bloom": "evaluate",
+   "type": "mcq",
+   "prompt": "Which Wi-Fi security setting is the most secure choice?",
+   "explanation": "WPA3 is the current standard; avoid WEP and open networks.",
+   "objective": "Explain common protocols, ports and network defences.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "WEP"
+    },
+    {
+     "id": "b",
+     "text": "WPA3"
+    },
+    {
+     "id": "c",
+     "text": "Open network"
+    },
+    {
+     "id": "d",
+     "text": "WPA (first version)"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "WEP is broken and can be cracked in minutes.",
+    "c": "An open network has no encryption.",
+    "d": "WPA is outdated; WPA3 is stronger."
+   }
+  },
+  {
+   "id": "cy-pre-019",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Protocols and network security",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What does a VPN NOT do?",
+   "explanation": "The VPN provider and logged-in accounts can still identify you.",
+   "objective": "Explain common protocols, ports and network defences.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Encrypt traffic to the VPN server"
+    },
+    {
+     "id": "b",
+     "text": "Hide your traffic from the local Wi-Fi owner"
+    },
+    {
+     "id": "c",
+     "text": "Make you completely anonymous online"
+    },
+    {
+     "id": "d",
+     "text": "Change the IP address websites see"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "This is what a VPN does.",
+    "b": "A VPN does hide the content from the local network.",
+    "d": "Websites usually see the VPN’s address."
+   }
+  },
+  {
+   "id": "cy-pre-020",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Protocols and network security",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "true_false",
+   "prompt": "True or false: Changing a router's default admin password is an important security step.",
+   "explanation": "Change default credentials on every device you install.",
+   "objective": "Explain common protocols, ports and network defences.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "answer": "true",
+   "wrong": {
+    "false": "Default passwords are published online and tried by attackers."
+   }
+  },
+  {
+   "id": "cy-pre-021",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Protocols and network security",
+   "difficulty": 4,
+   "bloom": "evaluate",
+   "type": "mcq",
+   "prompt": "A company must choose between WEP and WPA2-Enterprise for staff Wi-Fi. Which is better and why?",
+   "explanation": "Per-user credentials can be revoked individually and are much harder to attack.",
+   "objective": "Explain common protocols, ports and network defences.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "WPA2-Enterprise, because each user signs in with their own credentials"
+    },
+    {
+     "id": "b",
+     "text": "WEP, because it is simpler"
+    },
+    {
+     "id": "c",
+     "text": "Either, because they are equally secure"
+    },
+    {
+     "id": "d",
+     "text": "WEP, because older devices support it"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "WEP can be cracked in minutes.",
+    "c": "WEP is far weaker.",
+    "d": "Compatibility does not outweigh broken security."
+   }
+  },
+  {
+   "id": "cy-pre-022",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Protocols and network security",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why should a home Wi-Fi password be strong?",
+   "explanation": "Anyone on your network can try to reach your devices.",
+   "objective": "Explain common protocols, ports and network defences.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "To make the Wi-Fi faster"
+    },
+    {
+     "id": "b",
+     "text": "To stop outsiders joining and watching your network"
+    },
+    {
+     "id": "c",
+     "text": "To save electricity"
+    },
+    {
+     "id": "d",
+     "text": "To block adverts"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Passwords do not change speed.",
+    "c": "There is no effect on electricity.",
+    "d": "Wi-Fi passwords do not block adverts."
+   }
+  },
+  {
+   "id": "cy-pre-023",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Networks",
+   "subtopic": "Protocols and network security",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is a 'honeypot' in security?",
+   "explanation": "Honeypots reveal attacker tools and behaviour safely.",
+   "objective": "Explain common protocols, ports and network defences.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A jar of real honey in the server room"
+    },
+    {
+     "id": "b",
+     "text": "A strong encryption key"
+    },
+    {
+     "id": "c",
+     "text": "A decoy system designed to attract and study attackers"
+    },
+    {
+     "id": "d",
+     "text": "A list of passwords"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "It is a decoy system.",
+    "b": "It is not a key.",
+    "d": "It is a decoy, not a list."
+   }
+  },
+  {
+   "id": "cy-pre-024",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Web security",
+   "subtopic": "Injection and scripting",
+   "difficulty": 3,
+   "bloom": "analyze",
+   "type": "mcq",
+   "prompt": "A login form builds the query SELECT * FROM users WHERE name = '<input>' by pasting in what the user typed. What attack is this open to?",
+   "explanation": "Mixing user input into SQL text lets attackers change the query.",
+   "objective": "Recognise and prevent common web application flaws.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cross-site scripting"
+    },
+    {
+     "id": "b",
+     "text": "Phishing"
+    },
+    {
+     "id": "c",
+     "text": "DDoS"
+    },
+    {
+     "id": "d",
+     "text": "SQL injection"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "XSS injects scripts into web pages, not database queries.",
+    "b": "Phishing tricks people; this is a code flaw.",
+    "c": "DDoS floods a service with traffic."
+   }
+  },
+  {
+   "id": "cy-pre-025",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Web security",
+   "subtopic": "Injection and scripting",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "What is the best defence against SQL injection?",
+   "explanation": "Parameters keep data separate from the SQL command.",
+   "objective": "Recognise and prevent common web application flaws.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Parameterised queries (prepared statements)"
+    },
+    {
+     "id": "b",
+     "text": "Hiding the login page"
+    },
+    {
+     "id": "c",
+     "text": "Longer passwords"
+    },
+    {
+     "id": "d",
+     "text": "Using HTTPS"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "Hiding does not fix the flaw.",
+    "c": "Passwords do not stop injection.",
+    "d": "HTTPS protects traffic, not the query."
+   }
+  },
+  {
+   "id": "cy-pre-026",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Web security",
+   "subtopic": "Injection and scripting",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What does cross-site scripting (XSS) allow an attacker to do?",
+   "explanation": "XSS can steal sessions or change what users see.",
+   "objective": "Recognise and prevent common web application flaws.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Take down a server with traffic"
+    },
+    {
+     "id": "b",
+     "text": "Run their own script in other users' browsers on a trusted site"
+    },
+    {
+     "id": "c",
+     "text": "Read the database directly with SQL"
+    },
+    {
+     "id": "d",
+     "text": "Guess passwords quickly"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "That is DDoS.",
+    "c": "That is SQL injection.",
+    "d": "That is brute force."
+   }
+  },
+  {
+   "id": "cy-pre-027",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Web security",
+   "subtopic": "Injection and scripting",
+   "difficulty": 3,
+   "bloom": "analyze",
+   "type": "multi_select",
+   "prompt": "Select all signs that a website may be fake.",
+   "explanation": "Lookalike domains, free-prize payments and countdowns are common on fake sites.",
+   "objective": "Recognise and prevent common web application flaws.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "The page pressures you with a countdown timer"
+    },
+    {
+     "id": "b",
+     "text": "It uses HTTPS"
+    },
+    {
+     "id": "c",
+     "text": "The domain name has a spelling error"
+    },
+    {
+     "id": "d",
+     "text": "It asks for card details to claim a 'free' prize"
+    }
+   ],
+   "answer": [
+    "a",
+    "c",
+    "d"
+   ],
+   "wrong": {
+    "b": "Real and fake sites both use HTTPS, so it is not a sign of a fake."
+   }
+  },
+  {
+   "id": "cy-pre-028",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Social engineering",
+   "subtopic": "Attack techniques",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is 'tailgating' in physical security?",
+   "explanation": "Badge doors only work if people do not hold them open for strangers.",
+   "objective": "Name and recognise social engineering techniques.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Driving too close to another car"
+    },
+    {
+     "id": "b",
+     "text": "Reading someone's screen"
+    },
+    {
+     "id": "c",
+     "text": "Calling to ask for a password"
+    },
+    {
+     "id": "d",
+     "text": "Following an authorised person through a secure door"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "That is road tailgating, not security.",
+    "b": "That is shoulder surfing.",
+    "c": "That is vishing."
+   }
+  },
+  {
+   "id": "cy-pre-029",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Social engineering",
+   "subtopic": "Attack techniques",
+   "difficulty": 2,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "Leaving infected USB drives in a car park for staff to find is called…",
+   "explanation": "Baiting uses curiosity or greed to get victims to run malware.",
+   "objective": "Name and recognise social engineering techniques.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Baiting"
+    },
+    {
+     "id": "b",
+     "text": "Pretexting"
+    },
+    {
+     "id": "c",
+     "text": "Tailgating"
+    },
+    {
+     "id": "d",
+     "text": "Whaling"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "Pretexting uses a made-up story.",
+    "c": "Tailgating is following someone through a door.",
+    "d": "Whaling targets senior executives."
+   }
+  },
+  {
+   "id": "cy-pre-030",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Social engineering",
+   "subtopic": "Attack techniques",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is 'pretexting'?",
+   "explanation": "Pretexters pose as auditors, suppliers or IT staff with a convincing reason.",
+   "objective": "Name and recognise social engineering techniques.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sending texts before a meeting"
+    },
+    {
+     "id": "b",
+     "text": "Inventing a believable story to get information"
+    },
+    {
+     "id": "c",
+     "text": "Encrypting a text file"
+    },
+    {
+     "id": "d",
+     "text": "Testing a password before use"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "It is a social engineering method.",
+    "c": "That is encryption.",
+    "d": "That is not pretexting."
+   }
+  },
+  {
+   "id": "cy-pre-031",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Social engineering",
+   "subtopic": "Attack techniques",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is 'spear phishing'?",
+   "explanation": "Spear phishing uses personal details to look convincing.",
+   "objective": "Name and recognise social engineering techniques.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Phishing by phone call"
+    },
+    {
+     "id": "b",
+     "text": "Mass spam sent to millions"
+    },
+    {
+     "id": "c",
+     "text": "A phishing message targeted at a specific person or group"
+    },
+    {
+     "id": "d",
+     "text": "Phishing that uses fishing games"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "That is vishing.",
+    "b": "That is ordinary phishing.",
+    "d": "It is not about games."
+   }
+  },
+  {
+   "id": "cy-pre-032",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Social engineering",
+   "subtopic": "Attack techniques",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "Phishing that targets a company's senior executives is called…",
+   "explanation": "Executives have high authority, so they are valuable targets.",
+   "objective": "Name and recognise social engineering techniques.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Smishing"
+    },
+    {
+     "id": "b",
+     "text": "Baiting"
+    },
+    {
+     "id": "c",
+     "text": "Pharming"
+    },
+    {
+     "id": "d",
+     "text": "Whaling"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Smishing uses SMS.",
+    "b": "Baiting uses tempting items like USB drives.",
+    "c": "Pharming redirects users to fake websites."
+   }
+  },
+  {
+   "id": "cy-pre-033",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Social engineering",
+   "subtopic": "Attack techniques",
+   "difficulty": 4,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is 'pharming'?",
+   "explanation": "Pharming can send users to a fake site even when they type the right address.",
+   "objective": "Name and recognise social engineering techniques.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Redirecting users from a real website to a fake one, for example by poisoning DNS"
+    },
+    {
+     "id": "b",
+     "text": "Phishing on farming websites"
+    },
+    {
+     "id": "c",
+     "text": "Collecting cookies from users"
+    },
+    {
+     "id": "d",
+     "text": "Sending SMS scams"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "It has nothing to do with farms.",
+    "c": "That is not pharming.",
+    "d": "That is smishing."
+   }
+  },
+  {
+   "id": "cy-pre-034",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Social engineering",
+   "subtopic": "Attack techniques",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why should you check the sender's email address, not just the display name?",
+   "explanation": "A display name of \"IT Support\" can sit on any address.",
+   "objective": "Name and recognise social engineering techniques.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Email addresses are always fake"
+    },
+    {
+     "id": "b",
+     "text": "Display names can be set to anything by the sender"
+    },
+    {
+     "id": "c",
+     "text": "Display names cannot be read on phones"
+    },
+    {
+     "id": "d",
+     "text": "It makes the email load faster"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Most addresses are real; they just need checking.",
+    "c": "They can; the issue is that they are easy to fake.",
+    "d": "Checking has nothing to do with speed."
+   }
+  },
+  {
+   "id": "cy-pre-035",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Social engineering",
+   "subtopic": "Attack techniques",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "An email claims to be from your college but links to college-portal-verify.net instead of the college's own domain. What should you do?",
+   "explanation": "Go to known addresses yourself instead of following links.",
+   "objective": "Name and recognise social engineering techniques.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Log in through the link quickly"
+    },
+    {
+     "id": "b",
+     "text": "Click it first, then warn classmates"
+    },
+    {
+     "id": "c",
+     "text": "Report it as phishing and open the portal by typing its known address"
+    },
+    {
+     "id": "d",
+     "text": "Reply with your student ID to check"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "The link goes to a lookalike domain.",
+    "b": "Clicking risks your account.",
+    "d": "Replying gives information to the attacker."
+   }
+  },
+  {
+   "id": "cy-pre-036",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Social engineering",
+   "subtopic": "Attack techniques",
+   "difficulty": 3,
+   "bloom": "analyze",
+   "type": "mcq",
+   "prompt": "Which file in an unexpected email attachment is the biggest warning sign?",
+   "explanation": "A double extension hides a program behind a harmless-looking name.",
+   "objective": "Name and recognise social engineering techniques.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "notes.txt"
+    },
+    {
+     "id": "b",
+     "text": "photo.jpg"
+    },
+    {
+     "id": "c",
+     "text": "timetable.png"
+    },
+    {
+     "id": "d",
+     "text": "invoice.pdf.exe"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Plain text cannot run code.",
+    "b": "An ordinary image is lower risk.",
+    "c": "An ordinary image is lower risk."
+   }
+  },
+  {
+   "id": "cy-pre-037",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Access control",
+   "subtopic": "Identity and access",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "The principle of least privilege means…",
+   "explanation": "Less access means less damage if an account is misused.",
+   "objective": "Apply access-control principles.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Each user gets only the access needed for their job"
+    },
+    {
+     "id": "b",
+     "text": "Everyone gets admin rights to save time"
+    },
+    {
+     "id": "c",
+     "text": "Managers can see everything"
+    },
+    {
+     "id": "d",
+     "text": "Access is removed every day"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "This greatly increases risk.",
+    "c": "Seniority does not decide access.",
+    "d": "That is not the principle."
+   }
+  },
+  {
+   "id": "cy-pre-038",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Access control",
+   "subtopic": "Identity and access",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is 'separation of duties'?",
+   "explanation": "Requiring two people makes fraud and mistakes harder.",
+   "objective": "Apply access-control principles.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Giving each person a separate computer"
+    },
+    {
+     "id": "b",
+     "text": "Splitting critical tasks so no one person can complete them alone"
+    },
+    {
+     "id": "c",
+     "text": "Keeping staff in different offices"
+    },
+    {
+     "id": "d",
+     "text": "Encrypting each department's data"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "It is about tasks, not hardware.",
+    "c": "Location is not the point.",
+    "d": "That is not separation of duties."
+   }
+  },
+  {
+   "id": "cy-pre-039",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Access control",
+   "subtopic": "Identity and access",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "true_false",
+   "prompt": "True or false: Multi-factor authentication requires factors from different categories.",
+   "explanation": "Combine different kinds of factor for real MFA.",
+   "objective": "Apply access-control principles.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "answer": "true",
+   "wrong": {
+    "false": "Two passwords are the same category; MFA needs something you know, have or are."
+   }
+  },
+  {
+   "id": "cy-pre-040",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Access control",
+   "subtopic": "Identity and access",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What does AAA stand for in access control?",
+   "explanation": "AAA: who you are, what you may do, and a record of what you did.",
+   "objective": "Apply access-control principles.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Access, Alerts, Antivirus"
+    },
+    {
+     "id": "b",
+     "text": "Admin, Audit, Approve"
+    },
+    {
+     "id": "c",
+     "text": "Attack, Analyse, Alert"
+    },
+    {
+     "id": "d",
+     "text": "Authentication, Authorisation, Accounting"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "These are not the three As.",
+    "b": "Close, but the standard is Authentication, Authorisation, Accounting.",
+    "c": "Those describe incident work, not access control."
+   }
+  },
+  {
+   "id": "cy-pre-041",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Access control",
+   "subtopic": "Identity and access",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "matching",
+   "prompt": "Match each access-control term to its meaning.",
+   "explanation": "Authentication comes first, then authorisation, with accounting keeping the record.",
+   "objective": "Apply access-control principles.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": {
+    "left": [
+     {
+      "id": "a",
+      "text": "Authentication"
+     },
+     {
+      "id": "b",
+      "text": "Authorisation"
+     },
+     {
+      "id": "c",
+      "text": "Accounting"
+     }
+    ],
+    "right": [
+     {
+      "id": "x",
+      "text": "Deciding what you may do"
+     },
+     {
+      "id": "y",
+      "text": "Recording what you did"
+     },
+     {
+      "id": "w",
+      "text": "Proving who you are"
+     }
+    ]
+   },
+   "answer": {
+    "a": "w",
+    "b": "x",
+    "c": "y"
+   }
+  },
+  {
+   "id": "cy-pre-042",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Access control",
+   "subtopic": "Identity and access",
+   "difficulty": 4,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "Which control best reduces damage if a staff member clicks a phishing link and enters their password?",
+   "explanation": "With MFA, a stolen password alone does not unlock the account.",
+   "objective": "Apply access-control principles.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "A bigger monitor for staff"
+    },
+    {
+     "id": "b",
+     "text": "MFA on all accounts"
+    },
+    {
+     "id": "c",
+     "text": "Turning off email entirely"
+    },
+    {
+     "id": "d",
+     "text": "Longer lunch breaks"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "Monitor size does not stop account takeover.",
+    "c": "This is impractical and not the best answer.",
+    "d": "There is no security benefit."
+   }
+  },
+  {
+   "id": "cy-pre-043",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Operations",
+   "subtopic": "Logging, patching and incidents",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is a log file useful for in security?",
+   "explanation": "Logs are the evidence trail for detection and investigation.",
+   "objective": "Use logging, patching and incident response basics.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Making the computer faster"
+    },
+    {
+     "id": "b",
+     "text": "Storing users' passwords"
+    },
+    {
+     "id": "c",
+     "text": "Recording events so incidents can be detected and investigated"
+    },
+    {
+     "id": "d",
+     "text": "Blocking viruses"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Logs do not speed up systems.",
+    "b": "Passwords should never be logged.",
+    "d": "Logs record; they do not block."
+   }
+  },
+  {
+   "id": "cy-pre-044",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Operations",
+   "subtopic": "Logging, patching and incidents",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "true_false",
+   "prompt": "True or false: Passwords should never be written into log files.",
+   "explanation": "Mask or omit secrets before logging.",
+   "objective": "Use logging, patching and incident response basics.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "answer": "true",
+   "wrong": {
+    "false": "Logs are read by many people and tools, so secrets in them can leak."
+   }
+  },
+  {
+   "id": "cy-pre-045",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Operations",
+   "subtopic": "Logging, patching and incidents",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is a patch management process mainly for?",
+   "explanation": "Many breaches use flaws that already had patches available.",
+   "objective": "Use logging, patching and incident response basics.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Testing and installing updates in time to close known flaws"
+    },
+    {
+     "id": "b",
+     "text": "Buying new computers every year"
+    },
+    {
+     "id": "c",
+     "text": "Removing all user accounts"
+    },
+    {
+     "id": "d",
+     "text": "Writing new passwords"
+    }
+   ],
+   "answer": "a",
+   "wrong": {
+    "b": "Patching keeps existing systems safe.",
+    "c": "Patching is about software fixes.",
+    "d": "That is not patch management."
+   }
+  },
+  {
+   "id": "cy-pre-046",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Operations",
+   "subtopic": "Logging, patching and incidents",
+   "difficulty": 3,
+   "bloom": "apply",
+   "type": "ordering",
+   "prompt": "Put the steps of a basic incident response in order.",
+   "explanation": "Detect, contain, eradicate, recover, then learn so it does not happen again.",
+   "objective": "Use logging, patching and incident response basics.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "b",
+     "text": "Contain the damage"
+    },
+    {
+     "id": "c",
+     "text": "Remove the cause"
+    },
+    {
+     "id": "d",
+     "text": "Recover and restore systems"
+    },
+    {
+     "id": "e",
+     "text": "Review the lessons learned"
+    },
+    {
+     "id": "a",
+     "text": "Detect the incident"
+    }
+   ],
+   "answer": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+   ]
+  },
+  {
+   "id": "cy-pre-047",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Operations",
+   "subtopic": "Logging, patching and incidents",
+   "difficulty": 2,
+   "bloom": "apply",
+   "type": "mcq",
+   "prompt": "What is the most suitable first action if you think your work laptop has malware?",
+   "explanation": "Isolate first to stop spread, then let IT investigate.",
+   "objective": "Use logging, patching and incident response basics.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Keep working and see what happens"
+    },
+    {
+     "id": "b",
+     "text": "Delete random files"
+    },
+    {
+     "id": "c",
+     "text": "Disconnect it from the network and report to IT"
+    },
+    {
+     "id": "d",
+     "text": "Post about it on social media"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "Malware may spread or steal more data.",
+    "b": "This may destroy evidence and not remove the malware.",
+    "d": "IT needs to handle it first."
+   }
+  },
+  {
+   "id": "cy-pre-048",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Operations",
+   "subtopic": "Logging, patching and incidents",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "Why should backups be tested?",
+   "explanation": "A backup you cannot restore is not a backup.",
+   "objective": "Use logging, patching and incident response basics.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "To make backups smaller"
+    },
+    {
+     "id": "b",
+     "text": "Because untested backups are illegal"
+    },
+    {
+     "id": "c",
+     "text": "To delete old files"
+    },
+    {
+     "id": "d",
+     "text": "To be sure data can really be restored when needed"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Testing does not change their size.",
+    "b": "It is good practice, not a legal rule.",
+    "c": "Testing restores; it does not delete."
+   }
+  },
+  {
+   "id": "cy-pre-049",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Operations",
+   "subtopic": "Logging, patching and incidents",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "short_answer",
+   "prompt": "What is the name for software that records every key you press?",
+   "explanation": "Keyloggers capture typing, including passwords.",
+   "objective": "Use logging, patching and incident response basics.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "answer": {
+    "accept": [
+     "keylogger",
+     "a keylogger",
+     "key logger",
+     "keystroke logger"
+    ]
+   }
+  },
+  {
+   "id": "cy-pre-050",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Operations",
+   "subtopic": "Logging, patching and incidents",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "matching",
+   "prompt": "Match each malware type to how it usually behaves.",
+   "explanation": "Spreading, disguise and stealth are different malware tricks.",
+   "objective": "Use logging, patching and incident response basics.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": {
+    "left": [
+     {
+      "id": "a",
+      "text": "Worm"
+     },
+     {
+      "id": "b",
+      "text": "Trojan"
+     },
+     {
+      "id": "c",
+      "text": "Rootkit"
+     }
+    ],
+    "right": [
+     {
+      "id": "x",
+      "text": "Hides inside software that looks useful"
+     },
+     {
+      "id": "y",
+      "text": "Hides deep in the system to avoid detection"
+     },
+     {
+      "id": "w",
+      "text": "Spreads across networks by itself"
+     }
+    ]
+   },
+   "answer": {
+    "a": "w",
+    "b": "x",
+    "c": "y"
+   }
+  },
+  {
+   "id": "cy-pre-051",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Operations",
+   "subtopic": "Logging, patching and incidents",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "mcq",
+   "prompt": "What is OSINT?",
+   "explanation": "Attackers and defenders both use public information; limit what you publish.",
+   "objective": "Use logging, patching and incident response basics.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Breaking into private databases"
+    },
+    {
+     "id": "b",
+     "text": "An operating system for hackers"
+    },
+    {
+     "id": "c",
+     "text": "Gathering information from public sources"
+    },
+    {
+     "id": "d",
+     "text": "A type of antivirus"
+    }
+   ],
+   "answer": "c",
+   "wrong": {
+    "a": "That is unauthorised access, not open-source intelligence.",
+    "b": "It is a method, not an operating system.",
+    "d": "It is information gathering."
+   }
+  },
+  {
+   "id": "cy-pre-052",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Operations",
+   "subtopic": "Logging, patching and incidents",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is the purpose of a security awareness programme?",
+   "explanation": "People are a key layer of defence when they know what to look for.",
+   "objective": "Use logging, patching and incident response basics.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "To replace all technical controls"
+    },
+    {
+     "id": "b",
+     "text": "To punish staff who click links"
+    },
+    {
+     "id": "c",
+     "text": "To advertise the company"
+    },
+    {
+     "id": "d",
+     "text": "To train people to recognise and avoid attacks"
+    }
+   ],
+   "answer": "d",
+   "wrong": {
+    "a": "Training adds to controls; it does not replace them.",
+    "b": "The aim is learning, not punishment.",
+    "c": "It is internal training."
+   }
+  },
+  {
+   "id": "cy-pre-053",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Law and ethics",
+   "subtopic": "Malaysian law and ethical hacking",
+   "difficulty": 3,
+   "bloom": "remember",
+   "type": "true_false",
+   "prompt": "True or false: Under Malaysia's Computer Crimes Act 1997, accessing a computer without authorisation is an offence.",
+   "explanation": "Always get written permission before testing systems you do not own.",
+   "objective": "Explain the legal and ethical limits of security work in Malaysia.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "answer": "true",
+   "wrong": {
+    "false": "Unauthorised access is an offence under the Act, even if no damage is done."
+   }
+  },
+  {
+   "id": "cy-pre-054",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Law and ethics",
+   "subtopic": "Malaysian law and ethical hacking",
+   "difficulty": 3,
+   "bloom": "understand",
+   "type": "mcq",
+   "prompt": "What is 'ethical hacking'?",
+   "explanation": "Permission and an agreed scope are what make testing ethical and legal.",
+   "objective": "Explain the legal and ethical limits of security work in Malaysia.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hacking only small companies"
+    },
+    {
+     "id": "b",
+     "text": "Testing systems for weaknesses with the owner's permission"
+    },
+    {
+     "id": "c",
+     "text": "Hacking but not stealing anything"
+    },
+    {
+     "id": "d",
+     "text": "Hacking to teach someone a lesson"
+    }
+   ],
+   "answer": "b",
+   "wrong": {
+    "a": "The size of a company does not make it ethical.",
+    "c": "Without permission it is still illegal.",
+    "d": "That is not authorised testing."
+   }
+  },
+  {
+   "id": "cy-pre-055",
+   "version": 1,
+   "status": "in_review",
+   "level_ids": [
+    "pre_university",
+    "diploma",
+    "vocational",
+    "lifelong"
+   ],
+   "subject": "cybersecurity",
+   "topic": "Law and ethics",
+   "subtopic": "Malaysian law and ethical hacking",
+   "difficulty": 2,
+   "bloom": "understand",
+   "type": "true_false",
+   "prompt": "True or false: Personal data under Malaysia's PDPA includes a person's name and phone number.",
+   "explanation": "Handle identifying information carefully and only for its stated purpose.",
+   "objective": "Explain the legal and ethical limits of security work in Malaysia.",
+   "alignment": "Introductory cybersecurity (pre-university, diploma and vocational level).",
+   "answer": "true",
+   "wrong": {
+    "false": "Information that identifies a person, such as name and phone number, is personal data."
+   }
+  }
+ ]
+}

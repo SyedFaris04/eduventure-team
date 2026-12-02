@@ -674,3 +674,25 @@ The owner wanted their friends to keep building EDUVENTURE without ever touching
   opens this copy's game, and its download link and QR code point to this repository's releases. It needs its own
   signing key.
 - Setup steps: `SETUP-YOUR-COPY.md`.
+
+## 83. Every battle asks cybersecurity (team copy, 2026-12-02)
+The team wants every monster question to be about cybersecurity. The Code Academy and the Language Hall stay as they
+are. The players are everyone, from primary school to university.
+- **250 new original questions** (`content/questions/cyber-*.json`, CC BY 4.0, all in review), on top of the 6 there
+  were, in four bands:
+  - kids (early childhood and primary): 55;
+  - teens (lower and upper secondary): 75;
+  - pre-university, diploma, vocational and lifelong: 55;
+  - university (undergraduate, postgraduate, doctoral and lifelong): 65.
+
+  Mostly multiple choice and true/false (duels use only those two), plus matching, ordering, fill-in, short-answer and
+  one numeric question. Every wrong option has its own explanation.
+- **No change to how questions are picked.** Battles, bosses and duels look for their island's or round's subject
+  first, then fall back to any published question at the player's level. So publishing only cybersecurity questions
+  makes every battle a cybersecurity battle.
+  - In `/admin`, set **Subject: Cybersecurity**, select all and **Approve + Publish**.
+  - Publishing another subject would bring it back into battles.
+- **Cybersecurity is offered at every level**: a migration for the team database, plus `scripts/gen-seed.mjs` for fresh
+  ones.
+- **The four island bosses' first-round lines and their quest lines say "cybersecurity"** instead of science, maths,
+  coding or language, in all 7 languages. Island names, characters and lessons are unchanged.

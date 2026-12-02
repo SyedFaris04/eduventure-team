@@ -27,16 +27,31 @@ Until step 2 is done, every push runs the tests but **publishes nothing**.
 1. At supabase.com, create a project, then open **Project Settings → API** (or **Connect**). Copy the **Project URL** and
    the **publishable** key. Never use the `service_role` or secret key in the app.
 2. Put both in `.env.local` as `VITE_SUPABASE_URL=` and `VITE_SUPABASE_PUBLISHABLE_KEY=`.
-3. Load the whole database (tables, rules, functions and all 630 questions) into your project:
+3. Load the whole database (tables, rules, functions and all 630 questions) into your project.
+   **Already done** for the team's project `ffatluwsbeakgnsdfyvn` on 2 Dec 2026. These steps are for another fresh database:
    - `npx supabase login` (your own Supabase account);
    - `npx supabase link --project-ref <your-project-ref>`;
-   - `npx supabase db push`.
-4. In Supabase, go to **Authentication → Sign In / Providers**. Turn on **Anonymous sign-ins** (the game's "Start Your
+   - `npx supabase db push`. On a fresh database this stops at the 4th file, because the questions need the subject
+     list first;
+   - `npx supabase db query --linked --yes -f supabase/seed.sql` loads the reference lists (levels, countries,
+     curricula, grades, subjects and safe names);
+   - `npx supabase db push` again loads the rest.
+4. The questions and lessons load as **in review**: a person has to approve them before players see them (step 8).
+5. In Supabase, go to **Authentication → Sign In / Providers**. Turn on **Anonymous sign-ins** (the game's "Start Your
    Adventure" uses them) and **Email**.
-5. Go to **Authentication → URL Configuration** and add `https://syedfaris04.github.io/eduventure-team/play/**` to the
+6. Go to **Authentication → URL Configuration** and add `https://syedfaris04.github.io/eduventure-team/play/**` to the
    **Redirect URLs**.
-6. On GitHub, the repository owner opens **Settings → Secrets and variables → Actions → Variables** and adds
+7. On GitHub, the repository owner opens **Settings → Secrets and variables → Actions → Variables** and adds
    `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` with the same values. Only the owner can open Settings.
+
+8. Make yourself an admin, then publish the questions:
+   - In the game, use **Create Account** with an email (an admin needs a real account, not a guest).
+   - In Supabase, open **SQL Editor** and run this, with your email:
+     ```sql
+     insert into public.admin_roles (user_id, role) select id, 'admin' from auth.users where email = 'you@example.com';
+     ```
+   - In the game, open `/admin`. Select all the questions and click **Approve + Publish**.
+   - Open the **Lessons** page and approve, then publish, each lesson.
 
 ## 3. Publishing the website and game (GitHub Pages)
 

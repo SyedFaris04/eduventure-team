@@ -31,15 +31,15 @@
 .cy-btn:hover { filter: brightness(1.08); }
 .cy-btn:active { transform: translateY(2px); }
 .cy-btn:disabled { opacity: 0.45; pointer-events: none; }
-.cy-btn.ghost { color: var(--cy-text); background: rgb(96 165 250 / 0.14); box-shadow: inset 0 0 0 1.5px var(--cy-line); }
+.cy-btn.ghost { color: var(--cy-text); background: #14204f; box-shadow: inset 0 0 0 1.5px var(--cy-line); }
 .cy-btn.danger { color: #2b0410; background: linear-gradient(180deg, #ffb1ba, var(--cy-red)); box-shadow: 0 0 18px rgb(255 107 125 / 0.3), 0 3px 0 #a12c3e; }
 .cy-btn.gold { color: #2f1d00; background: linear-gradient(180deg, #fff0b3, var(--cy-gold) 55%, #f2a93b); box-shadow: 0 0 20px rgb(255 210 87 / 0.4), 0 3px 0 #a86a12; }
-.cy-chip { border-radius: 0.8rem; border: 1.5px solid var(--cy-line); background: rgb(96 165 250 / 0.1); text-align: start; transition: background 140ms, border-color 140ms, transform 140ms, box-shadow 140ms; }
-button.cy-chip:hover:not(:disabled) { background: rgb(96 165 250 / 0.22); transform: translateY(-1px); }
-.cy-chip[aria-pressed='true'], .cy-chip.on { border-color: var(--cy-cyan); background: rgb(53 224 255 / 0.2); box-shadow: 0 0 14px rgb(53 224 255 / 0.3); }
-.cy-chip.flag[aria-pressed='true'] { border-color: var(--cy-pink); background: rgb(255 95 176 / 0.2); box-shadow: 0 0 14px rgb(255 95 176 / 0.3); }
-.cy-chip.right { border-color: var(--cy-mint); background: rgb(63 242 168 / 0.16); }
-.cy-chip.wrong { border-color: var(--cy-red); background: rgb(255 107 125 / 0.16); }
+.cy-chip { border-radius: 0.8rem; border: 1.5px solid var(--cy-line); background: #14204f; text-align: start; transition: background 140ms, border-color 140ms, transform 140ms, box-shadow 140ms; }
+button.cy-chip:hover:not(:disabled) { background: #1f3070; transform: translateY(-1px); }
+.cy-chip[aria-pressed='true'], .cy-chip.on { border-color: var(--cy-cyan); background: #0f4468; box-shadow: 0 0 14px rgb(53 224 255 / 0.3); }
+.cy-chip.flag[aria-pressed='true'] { border-color: var(--cy-pink); background: #4d1f4f; box-shadow: 0 0 14px rgb(255 95 176 / 0.3); }
+.cy-chip.right { border-color: var(--cy-mint); background: #0f4a45; }
+.cy-chip.wrong { border-color: var(--cy-red); background: #4a1d3a; }
 .cy-input { width: 100%; min-height: 2.6rem; padding: 0.4rem 0.8rem; border-radius: 0.7rem; border: 1.5px solid var(--cy-line); background: rgb(3 7 24 / 0.75); color: var(--cy-text); }
 .cy-input option { color: #04122b; }
 .cy-title { font-family: var(--font-display); font-weight: 700; background: linear-gradient(90deg, #c9f7ff, var(--cy-cyan) 40%, #a78bff); -webkit-background-clip: text; background-clip: text; color: transparent; }

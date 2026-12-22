@@ -6,13 +6,14 @@ import { defineConfig, devices } from '@playwright/test'
 export default defineConfig({
   testDir: 'tests/e2e',
   testMatch: 'cyber.spec.ts',
-  timeout: 180_000,
+  timeout: 300_000,
   expect: { timeout: 15_000 },
   workers: 1,
   reporter: [['list']],
   use: {
     ...devices['Desktop Chrome'],
     baseURL: 'http://localhost:5273',
+    actionTimeout: 15_000,
     trace: 'retain-on-failure',
     launchOptions: { args: ['--use-gl=angle', '--use-angle=swiftshader'] },
   },

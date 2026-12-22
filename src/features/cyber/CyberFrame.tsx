@@ -16,7 +16,7 @@ const TOWERS = [
 export function CyberBackdrop() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden cy-sky">
-      <svg className="absolute inset-x-0 bottom-[34%] h-[46%] w-full" viewBox="0 0 100 60" preserveAspectRatio="none">
+      <svg className="absolute inset-x-0 bottom-[34%] h-[46%] w-full opacity-45" viewBox="0 0 100 60" preserveAspectRatio="none">
         {TOWERS.map(([x, w, h, fill], i) => (
           <g key={i}>
             <rect x={x} y={60 - h} width={w} height={h} fill={fill} />
@@ -50,7 +50,8 @@ export function CyberFrame({ title, back = '/home', actions, children }: Props) 
           <h1 className="flex min-w-0 items-center gap-2 text-2xl leading-tight font-bold short:text-lg">{title}</h1>
           <div className="ms-auto flex flex-wrap items-center gap-2 short:flex-nowrap">{actions}</div>
         </header>
-        {short ? <FitToScreen className="flex-1">{children}</FitToScreen> : children}
+        {/* The same element at every size: a different one would restart the mission whenever a phone is turned. */}
+        <FitToScreen className={short ? 'flex-1' : 'overflow-visible!'}>{children}</FitToScreen>
       </div>
     </main>
   )

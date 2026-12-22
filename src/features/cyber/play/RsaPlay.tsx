@@ -30,7 +30,7 @@ export function RsaPlay({ payload: q, busy, result, onAnswer }: PlayProps<'rsa'>
         <div className="flex flex-col gap-3 short:gap-2">
           <dl className="grid grid-cols-6 gap-2 text-center">
             {facts.map(([k, v]) => (
-              <div key={k} className={`cy-chip px-1 py-1.5 text-center! ${v === '?' ? 'opacity-55' : 'on'}`}>
+              <div key={k} className={`cy-chip px-1 py-1.5 text-center! ${v === '?' ? '' : 'on'}`}>
                 <dt className="text-xs font-bold text-[var(--cy-dim)]">{k}</dt>
                 <dd className="font-display text-xl font-bold short:text-base">{v}</dd>
               </div>

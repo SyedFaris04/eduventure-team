@@ -1,9 +1,9 @@
 // Every word on the website, in English and Malay. Keep both in step (site/copy.test.ts checks).
-// Numbers, names and features here are the game's real ones (checked 1 Dec 2026; decision #80).
+// Numbers, names and features here are the game's real ones (checked 22 Dec 2026; decisions #80 and #84).
 export type Lang = 'en' | 'ms'
 
 const en = {
-  meta: { title: 'EDUVENTURE: learn by playing', description: 'An educational fantasy adventure: explore islands, answer questions to win battles, grow your knowledge pet and build your own island. Free in your browser and on Android.' },
+  meta: { title: 'EDUVENTURE: the cybersecurity adventure', description: 'A 3D adventure that teaches you to spot scams, build strong passwords and stop hackers. Battle monsters, pass four Cyber HQ missions and earn a signed certificate. Free in your browser and on Android.' },
   nav: {
     label: 'Main',
     features: 'Features',
@@ -23,8 +23,8 @@ const en = {
     line1: 'Learn.',
     line2: 'Explore.',
     line3: 'Level up.',
-    power: 'Your knowledge is your greatest power.',
-    lead: 'Enter a magical world where learning becomes an adventure. Explore islands, beat monsters by answering questions, finish quests and become a Knowledge Guardian.',
+    power: 'Outsmart the hackers.',
+    lead: 'A 3D world where cybersecurity becomes an adventure. Spot phishing, build strong passwords, turn an RSA key and stop ransomware, then earn your Cyber Defender Certificate.',
     play: 'Play for free',
     download: 'Download Android APK',
     platforms: 'Play on Web · Android',
@@ -33,8 +33,8 @@ const en = {
   },
   stats: {
     label: 'EDUVENTURE in numbers',
-    questions: 'questions, each checked by a person',
-    subjects: 'subjects',
+    questions: 'cybersecurity questions',
+    subjects: 'Cyber HQ missions',
     places: 'places to explore',
     monsters: 'monsters',
     bosses: 'bosses',
@@ -43,11 +43,11 @@ const en = {
     title: 'More than a game. A world of discovery.',
     lead: 'Everything you do in EDUVENTURE is learning in disguise.',
     items: {
-      explore: { title: 'Explore the world', text: 'Walk through a kampung, a rainforest, mountains of numbers, a robot city and a castle of letters. Find hidden chests and harvest wood and stone.' },
-      quests: { title: 'Learn through quests', text: 'Elder Rowan and the islanders send you on a story. Every step is a challenge you solve with what you know.' },
-      battles: { title: 'Battle monsters', text: 'Monsters are beaten by right answers, not button mashing. A wrong answer shows you why, then the topic comes back later.' },
+      explore: { title: 'Explore the world', text: 'Walk through a kampung, a rainforest, mountains, a robot city and a castle, each behind its own firewall. Find hidden chests and harvest wood and stone.' },
+      quests: { title: 'Four Cyber HQ missions', text: 'Inspect suspicious emails, forge a strong password, unlock a message with RSA and stop ransomware from reaching the backup.' },
+      battles: { title: 'Battle monsters', text: 'Malware monsters are beaten by right answers, not button mashing. A wrong answer shows you why, then the topic comes back later.' },
       progress: { title: 'Level up your hero', text: 'Earn XP and gold, unlock titles and gear, and dress your hero your way. No real money, ever.' },
-      pet: { title: 'Raise a knowledge pet', text: 'Your pet hatches from an egg and grows as you learn, taking its form from the subject you study most.' },
+      pet: { title: 'Raise a knowledge pet', text: 'Your pet hatches from an egg and grows as you learn.' },
       island: { title: 'Build your own island', text: 'Decorate My island, build a lumber camp, a quarry, a herb garden and a gold mine, and let friends visit.' },
     },
   },
@@ -59,9 +59,9 @@ const en = {
     list: {
       greenhaven: { name: 'Greenhaven Kampung', line: 'A cosy kampung by the sea where every journey begins.' },
       science: { name: 'Science Island', line: 'Hutan Borneo: rainforest, mangroves and curious creatures.' },
-      maths: { name: 'Mathematics Mountains', line: 'Climb peaks of numbers, patterns and puzzles.' },
-      tech: { name: 'Technology City', line: 'Friendly robots and the Code Academy for Python and JavaScript.' },
-      language: { name: 'Language Kingdom', line: 'A castle of letters with lessons in English and Bahasa Melayu.' },
+      maths: { name: 'Mathematics Mountains', line: 'Numbers keep secrets safe: meet the primes behind RSA.' },
+      tech: { name: 'Technology City', line: 'Glowing circuit roads, server towers and a gate to Cyber HQ.' },
+      language: { name: 'Language Kingdom', line: 'A castle of letters where passwords open every door.' },
       mine: { name: 'My island', line: 'Your own island to build, decorate and share.' },
     },
   },
@@ -73,21 +73,21 @@ const en = {
     items: {
       explore: { title: 'Exploration', text: 'Walk the islands with your quest, gold and materials always in view.' },
       battle: { title: 'Question battles', text: 'Answer to attack. Helpers, combos and a clear explanation for every answer.' },
-      boss: { title: 'Boss battles', text: 'Each island has a guardian with rounds of harder and harder questions.' },
-      hall: { title: 'Language Hall', text: 'Lessons in English and Bahasa Melayu with Cikgu Lina: read, listen and practise.' },
+      phishing: { title: 'Phishing Inbox', text: 'Tap everything that looks wrong in an email, then decide: report it, or trust it.' },
+      certificate: { title: 'Signed certificate', text: 'Pass every mission to earn a certificate signed with RSA. Change one letter and the check fails.' },
       creator: { title: 'Your hero', text: 'Hair, faces, outfits and gear, including a hijab. All free.' },
-      academy: { title: 'Code Academy', text: 'Write and run real Python and JavaScript, step by step.' },
+      missions: { title: 'Cyber HQ', text: 'Four hands-on missions about phishing, passwords, RSA and ransomware.' },
     },
   },
   learn: {
-    title: 'Turn knowledge into power',
-    lead: 'Every subject is a road through the world. 630 questions in 25 subjects, from primary school to university.',
+    title: 'What you will learn',
+    lead: 'Skills that protect you every day, with questions for every age from primary school to university.',
     example: 'In the game',
     subjects: {
-      maths: { name: 'Mathematics', text: 'Numbers, patterns and puzzles on the way up Mathematics Mountains.', example: 'Answer to clear the Abacus Titan’s rounds.' },
-      science: { name: 'Science', text: 'Living things, forces and the Earth in the Borneo rainforest.', example: 'Calm Science Island’s creatures with the right facts.' },
-      tech: { name: 'Technology', text: 'Coding and computers in Technology City.', example: 'Write real Python in the Code Academy with Cikgu Byte.' },
-      language: { name: 'Languages', text: 'English and Bahasa Melayu in the Language Kingdom.', example: 'Read, listen and practise in the Language Hall with Cikgu Lina.' },
+      phishing: { name: 'Phishing', text: 'Fake addresses, false deadlines and links that lead somewhere else.', example: 'Flag the clues in six emails, then report them or trust them.' },
+      passwords: { name: 'Passwords', text: 'Passphrases, second steps and what to do after a leak.', example: 'Forge a passphrase that a stranger can’t guess.' },
+      encryption: { name: 'Encryption', text: 'How a public key locks a message and a private key opens it.', example: 'Make an RSA key pair and turn it in the vault.' },
+      malware: { name: 'Malware', text: 'How ransomware spreads, and why backups win.', example: 'Unplug the right computers before the backup is lost.' },
     },
   },
   quiz: {
@@ -185,7 +185,7 @@ const en = {
 type Copy = typeof en
 
 const ms: Copy = {
-  meta: { title: 'EDUVENTURE: belajar sambil bermain', description: 'Pengembaraan fantasi pendidikan: jelajah pulau, jawab soalan untuk menang pertarungan, besarkan haiwan ilmu dan bina pulau anda sendiri. Percuma di pelayar dan Android.' },
+  meta: { title: 'EDUVENTURE: pengembaraan keselamatan siber', description: 'Pengembaraan 3D yang mengajar anda mengesan penipuan, membina kata laluan kuat dan menghentikan penggodam. Lawan raksasa, lulus empat misi Ibu Pejabat Siber dan dapatkan sijil bertandatangan. Percuma di pelayar dan Android.' },
   nav: {
     label: 'Utama',
     features: 'Ciri',
@@ -205,8 +205,8 @@ const ms: Copy = {
     line1: 'Belajar.',
     line2: 'Jelajah.',
     line3: 'Naik tahap.',
-    power: 'Ilmu ialah kuasa terbesar anda.',
-    lead: 'Masuki dunia ajaib di mana belajar menjadi pengembaraan. Jelajah pulau, kalahkan raksasa dengan menjawab soalan, selesaikan misi dan jadilah Penjaga Ilmu.',
+    power: 'Kalahkan helah penggodam.',
+    lead: 'Dunia 3D di mana keselamatan siber menjadi pengembaraan. Kesan pancingan data, bina kata laluan kuat, putar kunci RSA dan hentikan perisian tebusan, kemudian dapatkan Sijil Pembela Siber anda.',
     play: 'Main percuma',
     download: 'Muat turun APK Android',
     platforms: 'Main di Web · Android',
@@ -215,8 +215,8 @@ const ms: Copy = {
   },
   stats: {
     label: 'EDUVENTURE dalam angka',
-    questions: 'soalan, setiap satu disemak oleh manusia',
-    subjects: 'subjek',
+    questions: 'soalan keselamatan siber',
+    subjects: 'misi Ibu Pejabat Siber',
     places: 'tempat untuk diterokai',
     monsters: 'raksasa',
     bosses: 'bos',
@@ -225,11 +225,11 @@ const ms: Copy = {
     title: 'Lebih daripada permainan. Dunia penemuan.',
     lead: 'Semua yang anda lakukan dalam EDUVENTURE ialah belajar secara menyeronokkan.',
     items: {
-      explore: { title: 'Jelajah dunia', text: 'Berjalan melalui kampung, hutan hujan, gunung nombor, bandar robot dan istana huruf. Cari peti tersembunyi dan kumpul kayu serta batu.' },
-      quests: { title: 'Belajar melalui misi', text: 'Tok Rowan dan penduduk pulau menghantar anda dalam sebuah cerita. Setiap langkah ialah cabaran yang anda selesaikan dengan ilmu.' },
-      battles: { title: 'Lawan raksasa', text: 'Raksasa dikalahkan dengan jawapan betul, bukan dengan menekan butang. Jawapan salah menerangkan sebabnya, dan topik itu kembali kemudian.' },
+      explore: { title: 'Jelajah dunia', text: 'Berjalan melalui kampung, hutan hujan, pergunungan, bandar robot dan istana, setiap satu di sebalik tembok apinya sendiri. Cari peti tersembunyi dan kumpul kayu serta batu.' },
+      quests: { title: 'Empat misi Ibu Pejabat Siber', text: 'Periksa e-mel yang mencurigakan, tempa kata laluan kuat, buka mesej dengan RSA dan halang perisian tebusan daripada sampai ke sandaran.' },
+      battles: { title: 'Lawan raksasa', text: 'Raksasa perisian hasad dikalahkan dengan jawapan betul, bukan dengan menekan butang. Jawapan salah menerangkan sebabnya, dan topik itu kembali kemudian.' },
       progress: { title: 'Naikkan tahap wira', text: 'Kumpul XP dan emas, buka gelaran dan kelengkapan, dan hias wira anda mengikut citarasa. Tiada wang sebenar, selama-lamanya.' },
-      pet: { title: 'Besarkan haiwan ilmu', text: 'Haiwan anda menetas daripada telur dan membesar ketika anda belajar, mengambil bentuk daripada subjek yang paling banyak anda pelajari.' },
+      pet: { title: 'Besarkan haiwan ilmu', text: 'Haiwan anda menetas daripada telur dan membesar ketika anda belajar.' },
       island: { title: 'Bina pulau sendiri', text: 'Hias Pulau saya, bina kem kayu, kuari, kebun herba dan lombong emas, dan biarkan rakan melawat.' },
     },
   },
@@ -241,9 +241,9 @@ const ms: Copy = {
     list: {
       greenhaven: { name: 'Kampung Greenhaven', line: 'Kampung yang selesa di tepi laut, tempat setiap pengembaraan bermula.' },
       science: { name: 'Pulau Sains', line: 'Hutan Borneo: hutan hujan, bakau dan makhluk yang ingin tahu.' },
-      maths: { name: 'Pergunungan Matematik', line: 'Daki puncak nombor, corak dan teka-teki.' },
-      tech: { name: 'Bandar Teknologi', line: 'Robot yang mesra dan Akademi Kod untuk Python dan JavaScript.' },
-      language: { name: 'Kerajaan Bahasa', line: 'Istana huruf dengan pelajaran bahasa Inggeris dan Bahasa Melayu.' },
+      maths: { name: 'Pergunungan Matematik', line: 'Nombor menjaga rahsia: kenali nombor perdana di sebalik RSA.' },
+      tech: { name: 'Bandar Teknologi', line: 'Jalan litar bercahaya, menara pelayan dan pintu ke Ibu Pejabat Siber.' },
+      language: { name: 'Kerajaan Bahasa', line: 'Istana huruf tempat kata laluan membuka setiap pintu.' },
       mine: { name: 'Pulau saya', line: 'Pulau anda sendiri untuk dibina, dihias dan dikongsi.' },
     },
   },
@@ -255,21 +255,21 @@ const ms: Copy = {
     items: {
       explore: { title: 'Penjelajahan', text: 'Jelajah pulau dengan misi, emas dan bahan anda sentiasa kelihatan.' },
       battle: { title: 'Pertarungan soalan', text: 'Jawab untuk menyerang. Bantuan, kombo dan penerangan yang jelas untuk setiap jawapan.' },
-      boss: { title: 'Pertarungan bos', text: 'Setiap pulau ada penjaga dengan pusingan soalan yang semakin sukar.' },
-      hall: { title: 'Dewan Bahasa', text: 'Pelajaran bahasa Inggeris dan Bahasa Melayu bersama Cikgu Lina: baca, dengar dan berlatih.' },
+      phishing: { title: 'Peti Masuk Pancingan Data', text: 'Sentuh semua yang kelihatan salah dalam e-mel, kemudian buat keputusan: lapor atau percaya.' },
+      certificate: { title: 'Sijil bertandatangan', text: 'Lulus semua misi untuk mendapat sijil yang ditandatangani dengan RSA. Tukar satu huruf dan semakan akan gagal.' },
       creator: { title: 'Wira anda', text: 'Rambut, wajah, pakaian dan kelengkapan, termasuk tudung. Semuanya percuma.' },
-      academy: { title: 'Akademi Kod', text: 'Tulis dan jalankan Python dan JavaScript sebenar, langkah demi langkah.' },
+      missions: { title: 'Ibu Pejabat Siber', text: 'Empat misi praktikal tentang pancingan data, kata laluan, RSA dan perisian tebusan.' },
     },
   },
   learn: {
-    title: 'Jadikan ilmu satu kuasa',
-    lead: 'Setiap subjek ialah jalan melalui dunia. 630 soalan dalam 25 subjek, dari sekolah rendah hingga universiti.',
+    title: 'Apa yang anda akan pelajari',
+    lead: 'Kemahiran yang melindungi anda setiap hari, dengan soalan untuk semua peringkat dari sekolah rendah hingga universiti.',
     example: 'Dalam permainan',
     subjects: {
-      maths: { name: 'Matematik', text: 'Nombor, corak dan teka-teki dalam perjalanan mendaki Pergunungan Matematik.', example: 'Jawab untuk melepasi pusingan Titan Sempoa.' },
-      science: { name: 'Sains', text: 'Benda hidup, daya dan Bumi di hutan hujan Borneo.', example: 'Tenangkan makhluk Pulau Sains dengan fakta yang betul.' },
-      tech: { name: 'Teknologi', text: 'Pengekodan dan komputer di Bandar Teknologi.', example: 'Tulis Python sebenar di Akademi Kod bersama Cikgu Byte.' },
-      language: { name: 'Bahasa', text: 'Bahasa Inggeris dan Bahasa Melayu di Kerajaan Bahasa.', example: 'Baca, dengar dan berlatih di Dewan Bahasa bersama Cikgu Lina.' },
+      phishing: { name: 'Pancingan data', text: 'Alamat palsu, tarikh akhir rekaan dan pautan yang menuju ke tempat lain.', example: 'Tandakan petunjuk dalam enam e-mel, kemudian lapor atau percaya.' },
+      passwords: { name: 'Kata laluan', text: 'Frasa laluan, langkah kedua dan apa yang perlu dibuat selepas kebocoran.', example: 'Tempa frasa laluan yang tidak dapat diteka oleh orang asing.' },
+      encryption: { name: 'Penyulitan', text: 'Bagaimana kunci awam mengunci mesej dan kunci peribadi membukanya.', example: 'Cipta sepasang kunci RSA dan putarkannya di bilik kebal.' },
+      malware: { name: 'Perisian hasad', text: 'Bagaimana perisian tebusan merebak, dan sebab sandaran menang.', example: 'Cabut komputer yang betul sebelum sandaran hilang.' },
     },
   },
   quiz: {

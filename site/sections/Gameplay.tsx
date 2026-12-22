@@ -8,10 +8,10 @@ type Key = keyof SiteCopy['gameplay']['items']
 const ITEMS: { key: Key; shot: string }[] = [
   { key: 'explore', shot: 'play-explore' },
   { key: 'battle', shot: 'play-battle' },
-  { key: 'boss', shot: 'play-boss' },
+  { key: 'phishing', shot: 'play-phishing' },
   { key: 'creator', shot: 'play-creator' },
-  { key: 'academy', shot: 'play-academy' },
-  { key: 'hall', shot: 'play-hall' },
+  { key: 'missions', shot: 'play-cyber' },
+  { key: 'certificate', shot: 'play-certificate' },
 ]
 
 /** A large screenshot and a row of thumbnails to choose from (click, tap or the arrow keys). */

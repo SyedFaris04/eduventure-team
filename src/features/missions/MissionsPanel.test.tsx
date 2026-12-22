@@ -42,4 +42,16 @@ describe('MissionsPanel festival section', () => {
     await screen.findByRole('region', { name: 'Today' })
     expect(screen.queryByRole('region', { name: 'Chinese New Year' })).toBeNull()
   })
+  it('leaves out missions about the hidden lessons and other subjects, unless they are already done', async () => {
+    rows.missions = [
+      row({ id: '1', template_id: 'd_correct_10', period: 'daily', target: 10 }),
+      row({ id: '2', template_id: 'd_subject_5', period: 'daily', subject: 'mathematics', target: 5 }),
+      row({ id: '3', template_id: 'd_subject_5', period: 'daily', subject: 'cybersecurity', target: 5 }),
+      row({ id: '4', template_id: 'f_cny_lessons', period: 'festival', festival: 'cny', target: 3 }),
+      row({ id: '5', template_id: 'f_cny_lessons', period: 'festival', festival: 'cny', target: 3, progress: 3, completed: true }),
+    ]
+    show()
+    expect(within(await screen.findByRole('region', { name: 'Chinese New Year' })).getAllByRole('progressbar')).toHaveLength(1)
+    expect(within(screen.getByRole('region', { name: 'Today' })).getAllByRole('progressbar')).toHaveLength(2)
+  })
 })

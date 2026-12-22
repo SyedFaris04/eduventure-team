@@ -696,3 +696,19 @@ are. The players are everyone, from primary school to university.
   ones.
 - **The four island bosses' first-round lines and their quest lines say "cybersecurity"** instead of science, maths,
   coding or language, in all 7 languages. Island names, characters and lessons are unchanged.
+
+## 84. Cyber HQ on Cloudflare D1 with Drizzle, RSA, and cybersecurity only (team copy, 2026-12-22)
+The team project (SSE3308, "Cybersecurity Awareness Game") is marked on security, backend and database design, and the
+lecturer asked for Cloudflare, an ORM and RSA. The design is in
+`docs/superpowers/specs/2026-12-22-cyber-defender-design.md`; the evidence for each mark is in `docs/project/RUBRIC.md`.
+- **A new API, not a move.** `server/api` is a Cloudflare Worker (Hono) with a D1 database reached only through Drizzle ORM.
+  Supabase stays for sign-in and the existing world. Moving 100+ database functions to D1 would have risked the whole game
+  for no extra marks.
+- **One sign-in.** The Worker checks Supabase's ES256 token and asks Supabase for the admin role on every admin request.
+- **RSA, 3072 bits, two key pairs.** RSA-PSS signs certificates, which anyone can check in their browser. RSA-OAEP with
+  AES-256-GCM seals scam reports. **Hard to reverse:** losing or replacing the keys breaks old certificates and reports.
+- **Accounts end after 30 idle minutes**, in the browser and on the Worker. Guests don't, because they could never get
+  their hero back.
+- **Only cybersecurity is shown.** `/academy` and `/hall` go to `/cyber`, and both teachers open Cyber HQ. The lessons' code
+  and database rows stay, so this can be undone. Their browser tests no longer run. Island names and the story are unchanged.
+- **The look:** a night "firewall" sky, neon data cables on the roads and floating malware, all off on Low quality.

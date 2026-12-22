@@ -1,8 +1,14 @@
-# EDUVENTURE
+# EDUVENTURE: the cybersecurity adventure
 
-Learn. Explore. Grow. Conquer.
+A 3D browser game that teaches people to recognise and respond to online threats. SSE3308 K1, group **Fastapper**.
 
-An educational multiplayer RPG. See `docs/ROADMAP.md` for the full plan.
+- **Play:** https://syedfaris04.github.io/eduventure-team/play/
+- **Battles** ask only cybersecurity questions, from primary school to university.
+- **Cyber HQ** has four missions (phishing, strong logins, RSA, ransomware) and a certificate signed with RSA.
+- **Built with** React, Three.js, a Cloudflare Worker, Cloudflare D1 through Drizzle ORM, and Supabase sign-in.
+
+Read next: the [project report and rubric evidence](docs/project/RUBRIC.md), the [Cyber HQ server guide](server/api/README.md) and
+[setting up your copy](SETUP-YOUR-COPY.md).
 
 ## Setup
 
@@ -29,8 +35,7 @@ Requires Node.js 22+ and a free Supabase project.
 Players see each other through a small free Cloudflare room server in `server/rooms` (see its README).
 Without it the game works exactly as before, solo.
 
-**Live since 30 Nov 2026:** `wss://eduventure-rooms.eduventure-game.workers.dev`. That address is the GitHub
-Actions variable `VITE_ROOMS_URL` and a line in `.env.local`. After changing `server/rooms`, redeploy with step 2.
+This copy has no room server yet, so it plays solo. To add one:
 
 1. Create a free account at cloudflare.com. In `server/rooms`, run `npx wrangler login` and click **Allow** in the
    browser. (An API token from the **Edit Cloudflare Workers** template also works, as `CLOUDFLARE_API_TOKEN=...` in
@@ -45,7 +50,7 @@ Actions variable `VITE_ROOMS_URL` and a line in `.env.local`. After changing `se
 - a 3D hero with the game's own heroes and pet;
 - the game's real numbers;
 - the features, the six places and a gallery of real gameplay screenshots;
-- the subjects with a demo battle, progression with the real pet, and the community;
+- the cybersecurity topics with a demo battle, progression with the real pet, and the community;
 - safety for children, and both ways to play (the browser, or the Android APK with install steps and a QR code).
 
 It's in English and Malay. It lives in `site/` (all its words are in `site/copy.ts`), reuses the game's 3D models, and is

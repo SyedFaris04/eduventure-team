@@ -32,6 +32,9 @@ export const ACHIEVEMENTS: { id: string; category: Category; goal: number }[] = 
   { id: 'treasure_hunter', category: 'exploration', goal: 5 },
 ]
 
+/** Need lessons, or subjects other than cybersecurity, so they can't be earned in this game (#84). */
+export const UNREACHABLE = new Set(['bookworm', 'code_master', 'math_genius', 'maths_explorer', 'science_explorer', 'language_explorer'])
+
 /** What my_achievements returns for each: progress (capped at the goal), when it was earned, and whether just now. */
 export type Achievement = { id: string; category: Category; goal: number; progress: number; earned_at: string | null; new: boolean }
 
@@ -45,7 +48,7 @@ export function useAchievements(uid: string | undefined, onNew?: (ids: string[])
     queryFn: async () => {
       const { data, error } = await supabase!.rpc('my_achievements')
       if (error) throw error
-      const list = data as Achievement[]
+      const list = (data as Achievement[]).filter((a) => a.earned_at || !UNREACHABLE.has(a.id))
       const fresh = list.filter((a) => a.new).map((a) => a.id)
       if (fresh.length) onNew?.(fresh)
       return list

@@ -78,11 +78,11 @@
     },
     "knowledge_forest": {
       "name": "Forêt du Savoir",
-      "blurb": "Des arbres anciens murmurent des énigmes sur la lecture et la langue."
+      "blurb": "Des arbres anciens murmurent des énigmes sur les secrets et les codes."
     },
     "mathematics_mountains": {
       "name": "Montagnes des Mathématiques",
-      "blurb": "Gravis des sommets de nombres, de motifs et d'énigmes."
+      "blurb": "Gravis des sommets de nombres et de motifs : ils gardent les secrets."
     },
     "science_island": {
       "name": "Île des Sciences",
@@ -183,7 +183,6 @@
     "curriculumHint": "Tu ne trouves pas le tien ? Choisis International. D'autres programmes nationaux arrivent.",
     "gradeSkip": "Je ne sais pas / passer",
     "languageHint": "Les questions restent dans leur langue d'origine. D'autres langues seront ajoutées avec le temps.",
-    "subjectsHint": "Choisis-en au moins une. Tu pourras changer plus tard.",
     "goalsHint": "Facultatif. Choisis ceux qui te correspondent.",
     "steps": {
       "age": "En quelle année es-tu né ?",
@@ -192,7 +191,6 @@
       "curriculum": "Quel programme ou système d'examens ?",
       "grade": "Quelle année ou classe ?",
       "language": "Dans quelle langue veux-tu apprendre ?",
-      "subjects": "Choisis tes matières",
       "goals": "Quels sont tes objectifs ?",
       "difficulty": "Quel niveau de défi ?"
     },
@@ -409,7 +407,6 @@
     "gold": "Or",
     "learningProfile": "Profil d'apprentissage",
     "change": "Modifier",
-    "subjects": "Matières choisies : {{count}}",
     "enterWorld": "Entrer dans le monde",
     "opensPhase2": "Le monde ouvre en phase 2",
     "signOut": "Se déconnecter",
@@ -599,7 +596,8 @@
       "mathematics": "Mathématiques",
       "science": "Sciences",
       "english": "Anglais",
-      "general_knowledge": "Culture générale"
+      "general_knowledge": "Culture générale",
+      "cybersecurity": "Cybersécurité"
     },
     "errors": {
       "tooFast": "Prends le temps de lire la question, puis réessaie.",
@@ -678,18 +676,18 @@
     "progress": "{{n}} sur {{total}} justes dans cette manche",
     "hearts": "Il reste {{n}} cœurs",
     "rounds": {
-      "maths": "Maths",
-      "science": "Sciences",
-      "wisdom": "Sagesse",
+      "maths": "Échauffement",
+      "science": "Plus dur",
+      "wisdom": "Défi",
       "final": "Finale",
       "r1": "Échauffement",
       "r2": "Plus dur",
       "r3": "Défi"
     },
     "intro": {
-      "maths": "Manche 1 : le Gardien teste tes calculs. Trois bonnes réponses pour passer la manche.",
-      "science": "Manche 2 : sciences ! Montre au Gardien comment fonctionne le monde.",
-      "wisdom": "Manche 3 : mots et sagesse.",
+      "maths": "Manche 1 : le Gardien teste tes réflexes cyber. Trois bonnes réponses pour passer la manche.",
+      "science": "Manche 2 : les pièges sont plus malins. Regarde deux fois avant de répondre !",
+      "wisdom": "Manche 3 : le défi de cybersécurité le plus difficile du Gardien.",
       "final": "Manche finale : tout est permis. Encore trois et le Gardien s'incline !"
     },
     "victory": "Le Gardien s'incline !",
@@ -781,7 +779,7 @@
         "r1": "Manche 1 : Raja Rafflesia fleurit ! Trois bonnes réponses de cybersécurité pour passer la manche.",
         "r2": "Manche 2 : les pétales s'ouvrent davantage. Les questions deviennent plus difficiles.",
         "r3": "Manche 3 : le cœur lumineux. Montre ce que tu sais !",
-        "final": "Manche finale : les sciences mêlées à tout le reste. Encore trois et la fleur s'incline !"
+        "final": "Manche finale : tous les thèmes de cybersécurité mélangés. Encore trois et la fleur s'incline !"
       },
       "victory": "Raja Rafflesia s'incline !",
       "victoryText": "Tu as passé les quatre manches. Hutan Borneo est fière de toi !",
@@ -795,7 +793,7 @@
         "r1": "Manche 1 : le Titan Boulier fait glisser ses perles. Trois bonnes réponses de cybersécurité pour passer la manche.",
         "r2": "Manche 2 : les perles vont plus vite. Les questions deviennent plus difficiles.",
         "r3": "Manche 3 : les calculs les plus durs du Titan !",
-        "final": "Manche finale : les maths mêlées à tout le reste. Encore trois et le Titan s'incline !"
+        "final": "Manche finale : tous les thèmes de cybersécurité mélangés. Encore trois et le Titan s'incline !"
       },
       "victory": "Le Titan Boulier s'incline !",
       "victoryText": "Tu as passé les quatre manches. Les montagnes résonnent de ton nom !",
@@ -809,7 +807,7 @@
         "r1": "Manche 1 : le Golem Bug s'allume en clignotant ! Trois bonnes réponses de cybersécurité pour passer la manche.",
         "r2": "Manche 2 : ses pixels se brouillent plus vite. Les questions deviennent plus difficiles.",
         "r3": "Manche 3 : corrige les pires bugs du Golem !",
-        "final": "Manche finale : le code mêlé à tout le reste. Encore trois et le Golem redémarre !"
+        "final": "Manche finale : tous les thèmes de cybersécurité mélangés. Encore trois et le Golem redémarre !"
       },
       "victory": "Le Golem Bug redémarre !",
       "victoryText": "Tu as passé les quatre manches. La Cité Technologique tourne à nouveau sans accroc !",
@@ -823,7 +821,7 @@
         "r1": "Manche 1 : le Dragon Lexique ouvre son livre ! Trois bonnes réponses de cybersécurité pour passer la manche.",
         "r2": "Manche 2 : les pages tournent plus vite. Les questions deviennent plus difficiles.",
         "r3": "Manche 3 : les mots les plus rusés du dragon !",
-        "final": "Manche finale : les langues mêlées à tout le reste. Encore trois et le dragon referme son livre !"
+        "final": "Manche finale : tous les thèmes de cybersécurité mélangés. Encore trois et le dragon referme son livre !"
       },
       "victory": "Le Dragon Lexique referme son livre !",
       "victoryText": "Tu as passé les quatre manches. Le Royaume des Langues acclame ton nom !",
@@ -956,7 +954,7 @@
       "seimbang": "Forme Seimbang (équilibrée)"
     },
     "heading": "En route vers : {{form}}",
-    "howToGrow": "Ton compagnon grandit quand tu apprends : +1 par bonne réponse (jusqu’à 30 par jour), +5 par nouvelle leçon et +3 par jour de jeu. Il n’est jamais malade ni triste quand tu es absent.",
+    "howToGrow": "Ton compagnon grandit quand tu apprends : +1 par bonne réponse (jusqu’à 30 par jour) et +3 par jour de jeu. Il n’est jamais malade ni triste quand tu es absent.",
     "dress": "Habiller",
     "slot": {
       "hat": "Chapeau",
@@ -982,7 +980,6 @@
     "souvenirTitle": "{{name}} a rapporté ceci de {{place}} :",
     "souvenirPoints": "+{{n}} points de compagnon",
     "souvenirs": "Souvenirs ({{n}})",
-    "noSouvenirs": "Termine trois nouvelles leçons et ton compagnon partira explorer, puis rapportera une anecdote.",
     "personalityLabel": "Caractère : {{p}}",
     "play": "Jouer",
     "memories": "Souvenirs",
@@ -1089,7 +1086,6 @@
     "week": "Cette semaine",
     "reportDays": "A joué {{n}} jours",
     "reportQuestions": "{{correct}} bonnes réponses sur {{n}}",
-    "reportLessons": "{{n}} leçons terminées",
     "reportStreak": "Série : {{n}} jours",
     "strong": "Ça va bien",
     "practise": "À travailler",
@@ -1393,7 +1389,7 @@
       "p01": "Super idée !",
       "p02": "Bonjour à tous !",
       "p03": "J’ai appris quelque chose de nouveau aujourd’hui.",
-      "p04": "Qui veut réviser les maths ensemble ?",
+      "p04": "Qui veut s’entraîner à la cybersécurité ?",
       "p05": "Bonne chance pour ton examen !",
       "p06": "Merci !",
       "p07": "Quelqu’un peut m’aider ?",
@@ -1401,10 +1397,10 @@
       "p09": "Construisons le camp ensemble !",
       "p10": "Bravo !",
       "p11": "Continue, tu peux le faire !",
-      "p12": "Les sciences, c’est amusant !",
+      "p12": "Réfléchis avant de cliquer !",
       "p13": "J’adore lire.",
       "p14": "Pratiquons les langues !",
-      "p15": "Coder, c’est génial !",
+      "p15": "Les longues phrases de passe, c’est génial !",
       "p16": "J’ai besoin de plus de bois.",
       "p17": "J’ai besoin de plus de pierre.",
       "p18": "À demain !",
@@ -1413,7 +1409,7 @@
     },
     "q": {
       "0": "Qu’as-tu appris aujourd’hui ?",
-      "1": "Dans quelle matière veux-tu progresser ?",
+      "1": "Quel danger en ligne veux-tu mieux comprendre ?",
       "2": "Quel fait amusant connais-tu ?",
       "3": "Qu’est-ce qui t’aide le plus à étudier ?",
       "4": "Quelle est ton île préférée, et pourquoi ?",

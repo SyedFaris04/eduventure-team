@@ -70,7 +70,6 @@ export function HomePage() {
             {curriculum?.id === 'international' ? t('onboarding.international') : curriculum?.name}
             {grade ? ` · ${grade.name}` : ''}
           </p>
-          <p className="text-sm text-ink/80">{t('home.subjects', { count: academic.data.subject_ids.length })}</p>
         </>
       )}
       <Link to="/settings/academic" className="self-start text-sm font-bold text-water-dark underline">

@@ -31,8 +31,6 @@ export async function newPlayer(page: Page, opts: { year?: string; name?: string
   await page.getByRole('button', { name: 'Not sure / skip' }).click()
   await next()
   await next()
-  await page.getByRole('button', { name: 'Science', exact: true }).click()
-  await next()
   await next()
   await page.getByRole('button', { name: 'Save and continue' }).click()
   if (opts.name) {

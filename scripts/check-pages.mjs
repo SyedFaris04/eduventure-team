@@ -56,7 +56,7 @@ try {
   await page.getByRole('button', { name: /Bahasa Melayu|BM/ }).first().click()
   if (!(await page.getByRole('link', { name: 'Muat turun APK Android' }).isVisible())) fail('the language switch did not change the page to Malay')
   await page.getByRole('button', { name: /English|EN/ }).first().click()
-  await page.getByRole('button', { name: /Sunlight/ }).click()
+  await page.getByRole('button', { name: /courier/ }).click()
   if (!(await page.getByText('Right! The Sproutling takes a hit.').isVisible())) fail('the demo question did not answer')
   // Scroll the whole page so every lazy picture loads, then check they all did.
   for (let y = 0, h = await page.evaluate(() => document.documentElement.scrollHeight); y < h; y += 600) {

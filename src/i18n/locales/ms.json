@@ -78,11 +78,11 @@
     },
     "knowledge_forest": {
       "name": "Hutan Ilmu",
-      "blurb": "Pokok-pokok purba membisikkan teka-teki tentang membaca dan bahasa."
+      "blurb": "Pokok-pokok purba membisikkan teka-teki tentang rahsia dan kod."
     },
     "mathematics_mountains": {
       "name": "Pergunungan Matematik",
-      "blurb": "Daki puncak nombor, corak dan teka-teki."
+      "blurb": "Daki puncak nombor dan corak: kedua-duanya menjaga rahsia."
     },
     "science_island": {
       "name": "Pulau Sains",
@@ -183,7 +183,6 @@
     "curriculumHint": "Tiada kurikulum anda? Pilih Antarabangsa. Lebih banyak kurikulum kebangsaan akan ditambah.",
     "gradeSkip": "Tidak pasti / langkau",
     "languageHint": "Soalan kekal dalam bahasa asalnya. Lebih banyak bahasa akan ditambah dari semasa ke semasa.",
-    "subjectsHint": "Pilih sekurang-kurangnya satu. Anda boleh menukarnya kemudian.",
     "goalsHint": "Pilihan. Pilih mana-mana yang sesuai.",
     "steps": {
       "age": "Bilakah anda dilahirkan?",
@@ -192,7 +191,6 @@
       "curriculum": "Kurikulum atau sistem peperiksaan yang mana?",
       "grade": "Tahun atau tingkatan berapa?",
       "language": "Dalam bahasa apakah anda mahu belajar?",
-      "subjects": "Pilih mata pelajaran anda",
       "goals": "Apakah matlamat anda?",
       "difficulty": "Sejauh mana cabarannya?"
     },
@@ -409,7 +407,6 @@
     "gold": "Emas",
     "learningProfile": "Profil pembelajaran",
     "change": "Tukar",
-    "subjects": "Mata pelajaran dipilih: {{count}}",
     "enterWorld": "Masuk ke Dunia",
     "opensPhase2": "Dunia dibuka dalam Fasa 2",
     "signOut": "Log keluar",
@@ -599,7 +596,8 @@
       "mathematics": "Matematik",
       "science": "Sains",
       "english": "Bahasa Inggeris",
-      "general_knowledge": "Pengetahuan am"
+      "general_knowledge": "Pengetahuan am",
+      "cybersecurity": "Keselamatan siber"
     },
     "errors": {
       "tooFast": "Luangkan masa membaca soalan, kemudian cuba lagi.",
@@ -678,18 +676,18 @@
     "progress": "{{n}} daripada {{total}} betul dalam pusingan ini",
     "hearts": "{{n}} nyawa lagi",
     "rounds": {
-      "maths": "Matematik",
-      "science": "Sains",
-      "wisdom": "Hikmah",
+      "maths": "Memanaskan badan",
+      "science": "Lebih susah",
+      "wisdom": "Cabaran",
       "final": "Akhir",
       "r1": "Memanaskan badan",
       "r2": "Lebih susah",
       "r3": "Cabaran"
     },
     "intro": {
-      "maths": "Pusingan 1: Penjaga menguji nombor anda. Tiga jawapan betul untuk lepas pusingan.",
-      "science": "Pusingan 2: sains! Tunjukkan kepada Penjaga cara dunia berfungsi.",
-      "wisdom": "Pusingan 3: kata-kata dan hikmah.",
+      "maths": "Pusingan 1: Penjaga menguji naluri siber anda. Tiga jawapan betul untuk lepas pusingan.",
+      "science": "Pusingan 2: perangkapnya makin licik. Lihat dua kali sebelum menjawab!",
+      "wisdom": "Pusingan 3: cabaran siber paling sukar daripada Penjaga.",
       "final": "Pusingan akhir: apa sahaja. Tiga lagi dan Penjaga akan tunduk!"
     },
     "victory": "Penjaga tunduk!",
@@ -781,7 +779,7 @@
         "r1": "Pusingan 1: Raja Rafflesia mekar! Tiga jawapan keselamatan siber yang betul melepasi pusingan ini.",
         "r2": "Pusingan 2: kelopak terbuka lebih luas. Soalan semakin sukar.",
         "r3": "Pusingan 3: jantung yang bercahaya. Tunjukkan apa yang anda tahu!",
-        "final": "Pusingan akhir: sains bercampur semua. Tiga lagi dan bunga itu tunduk!"
+        "final": "Pusingan akhir: semua topik siber bercampur. Tiga lagi dan bunga itu tunduk!"
       },
       "victory": "Raja Rafflesia tunduk!",
       "victoryText": "Anda melepasi keempat-empat pusingan. Hutan Borneo bangga dengan anda!",
@@ -795,7 +793,7 @@
         "r1": "Pusingan 1: Titan Sempoa menggerakkan manik-maniknya. Tiga jawapan keselamatan siber yang betul melepasi pusingan ini.",
         "r2": "Pusingan 2: manik bergerak lebih laju. Soalan semakin sukar.",
         "r3": "Pusingan 3: kira-kira paling sukar sang Titan!",
-        "final": "Pusingan akhir: matematik bercampur semua. Tiga lagi dan Titan itu tunduk!"
+        "final": "Pusingan akhir: semua topik siber bercampur. Tiga lagi dan Titan itu tunduk!"
       },
       "victory": "Titan Sempoa tunduk!",
       "victoryText": "Anda melepasi keempat-empat pusingan. Gunung-ganang menyebut nama anda!",
@@ -809,7 +807,7 @@
         "r1": "Pusingan 1: Golem Glic berkelip hidup! Tiga jawapan keselamatan siber yang betul melepasi pusingan ini.",
         "r2": "Pusingan 2: pikselnya berserabut lebih laju. Soalan semakin sukar.",
         "r3": "Pusingan 3: nyahpepijat glic paling sukar sang Golem!",
-        "final": "Pusingan akhir: kod bercampur semua. Tiga lagi dan Golem itu dimulakan semula!"
+        "final": "Pusingan akhir: semua topik siber bercampur. Tiga lagi dan Golem itu dimulakan semula!"
       },
       "victory": "Golem Glic dimulakan semula!",
       "victoryText": "Anda melepasi keempat-empat pusingan. Bandar Teknologi berjalan lancar semula!",
@@ -823,7 +821,7 @@
         "r1": "Pusingan 1: Naga Leksikon membuka bukunya! Tiga jawapan keselamatan siber yang betul melepasi pusingan ini.",
         "r2": "Pusingan 2: halaman diselak lebih laju. Soalan semakin sukar.",
         "r3": "Pusingan 3: perkataan paling licik sang naga!",
-        "final": "Pusingan akhir: bahasa bercampur semua. Tiga lagi dan naga itu menutup bukunya!"
+        "final": "Pusingan akhir: semua topik siber bercampur. Tiga lagi dan naga itu menutup bukunya!"
       },
       "victory": "Naga Leksikon menutup bukunya!",
       "victoryText": "Anda melepasi keempat-empat pusingan. Kerajaan Bahasa menyorakkan nama anda!",
@@ -956,7 +954,7 @@
       "seimbang": "Bentuk Seimbang"
     },
     "heading": "Menuju: {{form}}",
-    "howToGrow": "Haiwan peliharaan anda membesar apabila anda belajar: +1 bagi setiap jawapan betul (hingga 30 sehari), +5 bagi setiap pelajaran baharu dan +3 bagi setiap hari anda bermain. Ia tidak pernah sakit atau sedih semasa anda tiada.",
+    "howToGrow": "Haiwan peliharaan anda membesar apabila anda belajar: +1 bagi setiap jawapan betul (hingga 30 sehari) dan +3 bagi setiap hari anda bermain. Ia tidak pernah sakit atau sedih semasa anda tiada.",
     "dress": "Hias",
     "slot": {
       "hat": "Topi",
@@ -982,7 +980,6 @@
     "souvenirTitle": "{{name}} membawa pulang ini dari {{place}}:",
     "souvenirPoints": "+{{n}} mata peliharaan",
     "souvenirs": "Cenderamata ({{n}})",
-    "noSouvenirs": "Selesaikan tiga pelajaran baharu dan haiwan peliharaan anda akan menjelajah, kemudian membawa pulang fakta menarik.",
     "personalityLabel": "Perwatakan: {{p}}",
     "play": "Main",
     "memories": "Kenangan",
@@ -1089,7 +1086,6 @@
     "week": "Minggu ini",
     "reportDays": "Bermain {{n}} hari",
     "reportQuestions": "{{correct}} daripada {{n}} soalan betul",
-    "reportLessons": "{{n}} pelajaran selesai",
     "reportStreak": "Rentetan: {{n}} hari",
     "strong": "Baik",
     "practise": "Perlu latihan",
@@ -1393,7 +1389,7 @@
       "p01": "Idea yang bagus!",
       "p02": "Hai, semua!",
       "p03": "Saya belajar sesuatu yang baharu hari ini.",
-      "p04": "Siapa mahu belajar matematik bersama?",
+      "p04": "Siapa mahu berlatih keselamatan siber bersama?",
       "p05": "Semoga berjaya dalam peperiksaan!",
       "p06": "Terima kasih!",
       "p07": "Boleh sesiapa tolong saya?",
@@ -1401,10 +1397,10 @@
       "p09": "Jom bina kem bersama!",
       "p10": "Syabas!",
       "p11": "Teruskan, anda boleh!",
-      "p12": "Sains itu seronok!",
+      "p12": "Fikir sebelum klik!",
       "p13": "Saya suka membaca.",
       "p14": "Jom berlatih bahasa!",
-      "p15": "Pengekodan memang hebat!",
+      "p15": "Frasa laluan panjang memang hebat!",
       "p16": "Saya perlukan lebih banyak kayu.",
       "p17": "Saya perlukan lebih banyak batu.",
       "p18": "Jumpa esok!",
@@ -1413,7 +1409,7 @@
     },
     "q": {
       "0": "Apakah satu perkara yang anda pelajari hari ini?",
-      "1": "Subjek mana yang anda mahu kuasai dengan lebih baik?",
+      "1": "Bahaya dalam talian manakah yang anda mahu lebih faham?",
       "2": "Apakah fakta menarik yang anda tahu?",
       "3": "Apakah yang membantu anda belajar dengan baik?",
       "4": "Pulau mana kegemaran anda, dan kenapa?",

@@ -80,9 +80,11 @@ describe('BuildPanel', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Build' }))
     fireEvent.click(screen.getByRole('tab', { name: 'Museum' }))
     expect((screen.getByRole('button', { name: /Golden Abacus/ }) as HTMLButtonElement).disabled).toBe(false)
-    const microscope = screen.getByRole('button', { name: /Crystal Microscope/ }) as HTMLButtonElement
-    expect(microscope.disabled).toBe(true)
-    expect(microscope.textContent).toMatch(/Earn Science Explorer/)
+    const robot = screen.getByRole('button', { name: /Mini Robot/ }) as HTMLButtonElement
+    expect(robot.disabled).toBe(true)
+    expect(robot.textContent).toMatch(/Earn Tech/)
+    // Needs science questions, which this game doesn't ask (#84).
+    expect(screen.queryByRole('button', { name: /Crystal Microscope/ })).toBeNull()
     state.earned = []
   })
 

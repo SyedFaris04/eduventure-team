@@ -13,7 +13,7 @@ import { useProgression } from '../character/useCharacter'
 import { materialsKey, useMaterials, type Materials, type MyMaterials } from '../harvest/harvestApi'
 import { MATERIAL_ICON } from '../harvest/materialIcons'
 import { IslandError, islandKey, moveItem, placeItem, removeItem, useIslandItems, useWonBosses } from './islandApi'
-import { useAchievements } from '../journal/achievements'
+import { UNREACHABLE, useAchievements } from '../journal/achievements'
 import { blocksHero, CATEGORIES, centredAt, fits, footprint, ITEM, ITEMS, type Category, type Placed } from './rules'
 
 const CLOSED = { open: false, item: null, rot: 0, mode: 'place' as const, moving: null }
@@ -147,7 +147,7 @@ export function BuildPanel() {
         ))}
       </div>
       <ul className="flex min-h-0 gap-1.5 overflow-x-auto pb-1">
-        {ITEMS.filter((i) => i.category === tab).map((i) => {
+        {ITEMS.filter((i) => i.category === tab && !(i.achievement && UNREACHABLE.has(i.achievement) && !earned.has(i.achievement))).map((i) => {
           // A trophy needs its boss beaten and stands once (the server checks both, decision #64).
           const needsBoss = i.boss !== undefined && !won?.has(i.boss)
           const needsMilestone = i.achievement !== undefined && !earned.has(i.achievement)

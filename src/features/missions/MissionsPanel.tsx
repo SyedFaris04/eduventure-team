@@ -24,6 +24,9 @@ export type Mission = {
   ends_on: string | null
 }
 
+/** Leaves out missions nobody can finish here: this game has only cybersecurity questions and hides the lessons (#84). */
+export const canDo = (m: Pick<Mission, 'template_id' | 'subject' | 'completed'>) => m.completed || (!m.template_id.endsWith('_lessons') && (!m.subject || m.subject === 'cybersecurity'))
+
 /** Keeps the server's idea of "today" in the player's own time zone. */
 function useSyncTimezone(uid: string | undefined) {
   useEffect(() => {
@@ -46,7 +49,7 @@ export function MissionsPanel({ uid, columns = false }: { uid: string; columns?:
     queryFn: async () => {
       const { data, error } = await supabase!.rpc('my_missions')
       if (error) throw error
-      return data as Mission[]
+      return (data as Mission[]).filter(canDo)
     },
   })
   const streak = useQuery({

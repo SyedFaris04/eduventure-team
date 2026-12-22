@@ -78,11 +78,11 @@
     },
     "knowledge_forest": {
       "name": "Bosque del Saber",
-      "blurb": "Árboles antiguos susurran acertijos sobre lectura y lenguaje."
+      "blurb": "Árboles antiguos susurran acertijos sobre secretos y códigos."
     },
     "mathematics_mountains": {
       "name": "Montañas de las Matemáticas",
-      "blurb": "Escala cumbres de números, patrones y acertijos."
+      "blurb": "Escala cumbres de números y patrones: guardan los secretos."
     },
     "science_island": {
       "name": "Isla de las Ciencias",
@@ -183,7 +183,6 @@
     "curriculumHint": "¿No ves el tuyo? Elige Internacional. Pronto habrá más currículos nacionales.",
     "gradeSkip": "No estoy seguro / omitir",
     "languageHint": "Las preguntas se mantienen en el idioma en que se escribieron. Se añadirán más idiomas con el tiempo.",
-    "subjectsHint": "Elige al menos una. Puedes cambiarlas después.",
     "goalsHint": "Opcional. Elige las que encajen contigo.",
     "steps": {
       "age": "¿Cuándo naciste?",
@@ -192,7 +191,6 @@
       "curriculum": "¿Qué currículo o sistema de exámenes?",
       "grade": "¿Qué curso o grado?",
       "language": "¿En qué idioma quieres aprender?",
-      "subjects": "Elige tus asignaturas",
       "goals": "¿Cuáles son tus objetivos?",
       "difficulty": "¿Qué tan difícil debe ser?"
     },
@@ -409,7 +407,6 @@
     "gold": "Oro",
     "learningProfile": "Perfil de aprendizaje",
     "change": "Cambiar",
-    "subjects": "Asignaturas elegidas: {{count}}",
     "enterWorld": "Entrar al mundo",
     "opensPhase2": "El mundo se abre en la fase 2",
     "signOut": "Cerrar sesión",
@@ -599,7 +596,8 @@
       "mathematics": "Matemáticas",
       "science": "Ciencias",
       "english": "Inglés",
-      "general_knowledge": "Cultura general"
+      "general_knowledge": "Cultura general",
+      "cybersecurity": "Ciberseguridad"
     },
     "errors": {
       "tooFast": "Tómate un momento para leer la pregunta y vuelve a intentarlo.",
@@ -678,18 +676,18 @@
     "progress": "{{n}} de {{total}} correctas en esta ronda",
     "hearts": "Te quedan {{n}} corazones",
     "rounds": {
-      "maths": "Matemáticas",
-      "science": "Ciencias",
-      "wisdom": "Sabiduría",
+      "maths": "Calentamiento",
+      "science": "Más difícil",
+      "wisdom": "Desafío",
       "final": "Final",
       "r1": "Calentamiento",
       "r2": "Más difícil",
       "r3": "Desafío"
     },
     "intro": {
-      "maths": "Ronda 1: el Guardián pone a prueba tus números. Tres respuestas correctas superan la ronda.",
-      "science": "Ronda 2: ¡ciencias! Muéstrale al Guardián cómo funciona el mundo.",
-      "wisdom": "Ronda 3: palabras y sabiduría.",
+      "maths": "Ronda 1: el Guardián pone a prueba tu instinto digital. Tres respuestas correctas superan la ronda.",
+      "science": "Ronda 2: las trampas son más astutas. ¡Mira dos veces antes de responder!",
+      "wisdom": "Ronda 3: el reto de ciberseguridad más difícil del Guardián.",
       "final": "Ronda final: vale todo. ¡Tres más y el Guardián se inclina!"
     },
     "victory": "¡El Guardián se inclina!",
@@ -781,7 +779,7 @@
         "r1": "Ronda 1: ¡Raja Rafflesia florece! Tres respuestas correctas de ciberseguridad superan la ronda.",
         "r2": "Ronda 2: los pétalos se abren más. Las preguntas se vuelven más difíciles.",
         "r3": "Ronda 3: el corazón brillante. ¡Demuestra lo que sabes!",
-        "final": "Ronda final: ciencias mezcladas con todo. ¡Tres más y la flor se inclina!"
+        "final": "Ronda final: todos los temas de ciberseguridad mezclados. ¡Tres más y la flor se inclina!"
       },
       "victory": "¡Raja Rafflesia se inclina!",
       "victoryText": "Superaste las cuatro rondas. ¡Hutan Borneo está orgulloso de ti!",
@@ -795,7 +793,7 @@
         "r1": "Ronda 1: el Titán del Ábaco mueve sus cuentas. Tres respuestas correctas de ciberseguridad superan la ronda.",
         "r2": "Ronda 2: las cuentas se mueven más rápido. Las preguntas se vuelven más difíciles.",
         "r3": "Ronda 3: ¡las sumas más duras del Titán!",
-        "final": "Ronda final: matemáticas mezcladas con todo. ¡Tres más y el Titán se inclina!"
+        "final": "Ronda final: todos los temas de ciberseguridad mezclados. ¡Tres más y el Titán se inclina!"
       },
       "victory": "¡El Titán del Ábaco se inclina!",
       "victoryText": "Superaste las cuatro rondas. ¡Las montañas repiten tu nombre!",
@@ -809,7 +807,7 @@
         "r1": "Ronda 1: ¡el Gólem Glitch cobra vida parpadeando! Tres respuestas correctas de ciberseguridad superan la ronda.",
         "r2": "Ronda 2: sus píxeles se mezclan más rápido. Las preguntas se vuelven más difíciles.",
         "r3": "Ronda 3: ¡depura los fallos más duros del Gólem!",
-        "final": "Ronda final: código mezclado con todo. ¡Tres más y el Gólem se reinicia!"
+        "final": "Ronda final: todos los temas de ciberseguridad mezclados. ¡Tres más y el Gólem se reinicia!"
       },
       "victory": "¡El Gólem Glitch se reinicia!",
       "victoryText": "Superaste las cuatro rondas. ¡La Ciudad Tecnológica funciona bien otra vez!",
@@ -823,7 +821,7 @@
         "r1": "Ronda 1: ¡el Dragón Léxico abre su libro! Tres respuestas correctas de ciberseguridad superan la ronda.",
         "r2": "Ronda 2: las páginas pasan más rápido. Las preguntas se vuelven más difíciles.",
         "r3": "Ronda 3: ¡las palabras más difíciles del dragón!",
-        "final": "Ronda final: idiomas mezclados con todo. ¡Tres más y el dragón cierra su libro!"
+        "final": "Ronda final: todos los temas de ciberseguridad mezclados. ¡Tres más y el dragón cierra su libro!"
       },
       "victory": "¡El Dragón Léxico cierra su libro!",
       "victoryText": "Superaste las cuatro rondas. ¡El Reino de los Idiomas aclama tu nombre!",
@@ -956,7 +954,7 @@
       "seimbang": "Forma Seimbang (equilibrada)"
     },
     "heading": "Rumbo a: {{form}}",
-    "howToGrow": "Tu mascota crece cuando aprendes: +1 por cada respuesta correcta (hasta 30 al día), +5 por cada lección nueva y +3 por cada día que juegas. Nunca enferma ni se pone triste cuando no estás.",
+    "howToGrow": "Tu mascota crece cuando aprendes: +1 por cada respuesta correcta (hasta 30 al día) y +3 por cada día que juegas. Nunca enferma ni se pone triste cuando no estás.",
     "dress": "Vestir",
     "slot": {
       "hat": "Sombrero",
@@ -982,7 +980,6 @@
     "souvenirTitle": "{{name}} ha traído esto de {{place}}:",
     "souvenirPoints": "+{{n}} puntos de mascota",
     "souvenirs": "Recuerdos ({{n}})",
-    "noSouvenirs": "Termina tres lecciones nuevas y tu mascota saldrá a explorar y traerá un dato curioso.",
     "personalityLabel": "Personalidad: {{p}}",
     "play": "Jugar",
     "memories": "Recuerdos",
@@ -1089,7 +1086,6 @@
     "week": "Esta semana",
     "reportDays": "Jugó {{n}} días",
     "reportQuestions": "{{correct}} de {{n}} preguntas bien",
-    "reportLessons": "{{n}} lecciones terminadas",
     "reportStreak": "Racha: {{n}} días",
     "strong": "Va bien",
     "practise": "Para practicar",
@@ -1393,7 +1389,7 @@
       "p01": "¡Gran idea!",
       "p02": "¡Hola a todos!",
       "p03": "Hoy aprendí algo nuevo.",
-      "p04": "¿Quién quiere estudiar matemáticas juntos?",
+      "p04": "¿Quién quiere practicar ciberseguridad?",
       "p05": "¡Suerte en tu examen!",
       "p06": "¡Gracias!",
       "p07": "¿Alguien me puede ayudar?",
@@ -1401,10 +1397,10 @@
       "p09": "¡Construyamos el campamento juntos!",
       "p10": "¡Bien hecho!",
       "p11": "¡Sigue así, tú puedes!",
-      "p12": "¡La ciencia es divertida!",
+      "p12": "¡Piensa antes de hacer clic!",
       "p13": "Me encanta leer.",
       "p14": "¡Practiquemos idiomas!",
-      "p15": "¡Programar mola!",
+      "p15": "¡Las frases de contraseña largas molan!",
       "p16": "Necesito más madera.",
       "p17": "Necesito más piedra.",
       "p18": "¡Hasta mañana!",
@@ -1413,7 +1409,7 @@
     },
     "q": {
       "0": "¿Qué es algo que aprendiste hoy?",
-      "1": "¿En qué asignatura quieres mejorar?",
+      "1": "¿Qué peligro de internet quieres entender mejor?",
       "2": "¿Qué dato curioso conoces?",
       "3": "¿Qué te ayuda a estudiar mejor?",
       "4": "¿Cuál es tu isla favorita y por qué?",

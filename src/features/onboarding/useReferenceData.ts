@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '../../services/supabase'
-import type { Country, Curriculum, Grade, Level, Subject } from './schema'
+import type { Country, Curriculum, Grade, Level } from './schema'
 import type { OnboardingValues } from './schema'
 
 function db() {
@@ -14,20 +14,18 @@ export function useReferenceData() {
     queryKey: ['reference'],
     staleTime: Infinity,
     queryFn: async () => {
-      const [levels, countries, curricula, grades, subjects] = await Promise.all([
+      const [levels, countries, curricula, grades] = await Promise.all([
         db().from('education_levels').select('id, isced, sort').order('sort'),
         db().from('countries').select('code, name'),
         db().from('curricula').select('id, country_code, name, level_ids'),
         db().from('grades').select('id, curriculum_id, level_id, name, sort'),
-        db().from('subjects').select('id, name, level_ids').order('name'),
       ])
-      for (const r of [levels, countries, curricula, grades, subjects]) if (r.error) throw r.error
+      for (const r of [levels, countries, curricula, grades]) if (r.error) throw r.error
       return {
         levels: levels.data as Level[],
         countries: countries.data as Country[],
         curricula: curricula.data as Curriculum[],
         grades: grades.data as Grade[],
-        subjects: subjects.data as Subject[],
       }
     },
   })

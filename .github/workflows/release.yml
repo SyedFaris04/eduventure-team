@@ -29,6 +29,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Cyber API (types, rules and routes on a real SQLite database)
+        run: npm ci && npm run typecheck && npm test
+        working-directory: server/api
 
   pages:
     needs: test
@@ -56,6 +59,7 @@ jobs:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
           VITE_ROOMS_URL: ${{ vars.VITE_ROOMS_URL || secrets.VITE_ROOMS_URL }}
+          VITE_CYBER_API_URL: ${{ vars.VITE_CYBER_API_URL }} # server/api/README.md; unset = Cyber HQ says it isn't connected
           VITE_APP_VERSION: ${{ github.sha }} # shown with player feedback, so a bug report names its build
       - name: Check the site (download page, deep links, assets)
         run: |

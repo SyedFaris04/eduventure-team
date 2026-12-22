@@ -1,16 +1,16 @@
-import { Calculator, Cpu, Languages, Leaf, Sparkles, type LucideIcon } from 'lucide-react'
+import { Bug, Fingerprint, KeyRound, Mail, Sparkles, type LucideIcon } from 'lucide-react'
 import type { SiteCopy } from '../App'
 import { Section } from '../ui'
 
 type Key = keyof SiteCopy['learn']['subjects']
 const SUBJECTS: { key: Key; Icon: LucideIcon; from: string; to: string }[] = [
-  { key: 'maths', Icon: Calculator, from: '#ffb12b', to: '#a04a0c' },
-  { key: 'science', Icon: Leaf, from: '#2fd38a', to: '#0d6b41' },
-  { key: 'tech', Icon: Cpu, from: '#3ee6ff', to: '#1d4fd6' },
-  { key: 'language', Icon: Languages, from: '#b57cff', to: '#5a23b8' },
+  { key: 'phishing', Icon: Mail, from: '#ffb12b', to: '#a04a0c' },
+  { key: 'passwords', Icon: Fingerprint, from: '#2fd38a', to: '#0d6b41' },
+  { key: 'encryption', Icon: KeyRound, from: '#3ee6ff', to: '#1d4fd6' },
+  { key: 'malware', Icon: Bug, from: '#b57cff', to: '#5a23b8' },
 ]
 
-/** The four big subject roads, each with what it looks like in the game. */
+/** The four cybersecurity topics, each with what it looks like in the game. */
 export function Learn({ t }: { t: SiteCopy }) {
   return (
     <Section id="learn" title={t.learn.title} lead={t.learn.lead}>

@@ -56,7 +56,7 @@ try {
   await page.getByRole('button', { name: /Bahasa Melayu|BM/ }).first().click()
   if (!(await page.getByRole('link', { name: 'Muat turun APK Android' }).isVisible())) fail('the language switch did not change the page to Malay')
   await page.getByRole('button', { name: /English|EN/ }).first().click()
-  await page.getByRole('button', { name: /Sunlight/ }).click()
+  await page.getByRole('button', { name: /courier/ }).click()
   if (!(await page.getByText('Right! The Sproutling takes a hit.').isVisible())) fail('the demo question did not answer')
   // Scroll the whole page so every lazy picture loads, then check they all did.
   for (let y = 0, h = await page.evaluate(() => document.documentElement.scrollHeight); y < h; y += 600) {
@@ -72,7 +72,9 @@ try {
   // Software 3D (CI and this check) is slow: one 3D page at a time, or the next tabs starve.
   await page.goto('about:blank')
   // On a phone, a vertical swipe over a 3D scene scrolls the page (only sideways drags would turn it).
-  const phone = await browser.newPage({ viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true })
+  // Its own browser: the desktop page above can leave software 3D up to a minute of unfinished drawing.
+  const phoneBrowser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+  const phone = await phoneBrowser.newPage({ viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true })
   await phone.goto(`${base}/eduventure-team/`)
   // Phones show the hero as a still picture (light on low-end phones); the quiz monster is still 3D.
   if (!(await phone.locator('[data-testid="hero-scene"] img').isVisible())) fail('a phone does not get the still hero picture')
@@ -89,7 +91,7 @@ try {
   await phone.getByRole('button', { name: 'Open the menu' }).click()
   await phone.locator('#site-menu').getByRole('link', { name: 'Worlds' }).click()
   if (await phone.locator('#site-menu').isVisible()) fail('the phone menu did not close after choosing a section')
-  await phone.close()
+  await phoneBrowser.close()
 
   // No sideways scrolling from the narrowest phones to a wide laptop, in either language (stills, not 3D: layout only).
   for (const width of [320, 360, 768, 1024, 1440]) for (const lang of ['en', 'ms']) {

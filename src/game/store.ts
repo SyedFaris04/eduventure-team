@@ -69,8 +69,8 @@ type GameState = {
   travel: { to: PlaceId } | null
   /** Name of the area the player is standing in, for the banner. */
   area: string | null
-  /** A teacher was asked to open their school (Cikgu Byte: code, Cikgu Lina: language); the world page navigates there. */
-  academy: 'code' | 'language' | null
+  /** A teacher (Cikgu Byte or Cikgu Lina) was asked to open Cyber HQ; the world page navigates there. */
+  hq: boolean
   /** Another player's card is open (their public id). */
   playerCard: string | null
 }
@@ -104,7 +104,7 @@ export const useGame = create<GameState>(() => ({
   customising: false,
   travel: null,
   area: null,
-  academy: null,
+  hq: false,
   playerCard: null,
 }))
 

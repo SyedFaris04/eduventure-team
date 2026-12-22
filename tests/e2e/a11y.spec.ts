@@ -22,7 +22,7 @@ test('signed-out pages have no serious accessibility problems', async ({ page })
 test('the main signed-in pages have no serious accessibility problems', async ({ page }) => {
   test.setTimeout(240_000)
   await newPlayer(page)
-  for (const path of ['/home', '/library', '/learning', '/journal', '/friends', '/arena', '/academy', '/hall', '/shop', '/pet', '/settings/academic']) {
+  for (const path of ['/home', '/library', '/learning', '/journal', '/friends', '/arena', '/cyber', '/shop', '/pet', '/settings/academic']) {
     await page.goto(path)
     await audit(page, path)
   }

@@ -38,27 +38,28 @@ test('website screenshots', async ({ browser }) => {
     await shot(page, `world-${name}`)
   }
 
-  // Playing: the world with its HUD, a battle question, and the first boss.
+  // Playing: the world with its HUD, and a battle question.
   await page.goto('/home')
   await enterWorld(page)
   await skipTips(page)
   await page.waitForTimeout(6000)
   await shot(page, 'play-explore')
-  const monster = await page.evaluate(() => (window as unknown as { __game: Store }).__game.getState().monsters[0])
-  await set(page, { battle: { monsterId: monster.id, monster: monster.kind } })
-  await page.getByRole('dialog').getByRole('button').nth(2).waitFor({ timeout: 30_000 })
-  await page.waitForTimeout(2500)
+  // A Technology City monster, whose island asks cybersecurity first. Runs away from any other subject.
+  for (let i = 0; i < 12; i++) {
+    await set(page, { battle: { monsterId: 'bugsy', monster: 'bugsy' } })
+    await page.getByRole('dialog').getByRole('button').nth(2).waitFor({ timeout: 30_000 })
+    await page.waitForTimeout(2500)
+    if (await page.getByRole('dialog').getByText('Cybersecurity', { exact: true }).isVisible()) break
+    await page.getByRole('dialog').getByRole('button', { name: 'Run away' }).click()
+    await page.getByRole('dialog').waitFor({ state: 'hidden', timeout: 15_000 }).catch(() => undefined)
+    await set(page, { battle: null })
+  }
   await shot(page, 'play-battle')
   await set(page, { battle: null })
-  await set(page, { boss: 'guardian' })
-  await page.getByRole('dialog').first().waitFor({ timeout: 30_000 })
-  await page.waitForTimeout(2500)
-  await shot(page, 'play-boss')
-  await set(page, { boss: null })
 
-  // The hero creator, the Code Academy and the Language Hall (the pet has its own live 3D section).
+  // The hero creator and Cyber HQ (the pet has its own live 3D section).
   await page.evaluate(() => localStorage.removeItem('eduventure-team.camera'))
-  for (const [path, name] of [['/character', 'play-creator'], ['/academy', 'play-academy'], ['/hall', 'play-hall']] as const) {
+  for (const [path, name] of [['/character', 'play-creator'], ['/cyber', 'play-cyber']] as const) {
     await page.goto(path)
     await page.waitForTimeout(6000)
     await shot(page, name)

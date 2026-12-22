@@ -3,10 +3,10 @@ import { useInView } from '../useInView'
 import { useCountUp } from '../useCountUp'
 import { BrandIcon } from '../ui'
 
-// The game's real numbers, checked against the live database on 1 Dec 2026 (decision #80). Never player counts.
+// The game's real numbers, checked on 22 Dec 2026 (decisions #80 and #84). Never player counts.
 const STATS = [
-  { key: 'questions', value: 630, icon: 'book' },
-  { key: 'subjects', value: 25, icon: 'cap' },
+  { key: 'questions', value: 250, icon: 'book' },
+  { key: 'subjects', value: 4, icon: 'cap' },
   { key: 'places', value: 6, icon: 'island' },
   { key: 'monsters', value: 15, icon: 'swords' },
   { key: 'bosses', value: 5, icon: 'trophy' },

@@ -42,18 +42,18 @@
       "Activa el sonido con el botón del altavoz de la esquina."
     ],
     "facts": [
-      "Los pulpos tienen tres corazones.",
-      "La luz del Sol tarda unos 8 minutos en llegar a la Tierra.",
-      "Un día en Venus dura más que un año en Venus.",
-      "El esqueleto de una persona adulta tiene 206 huesos.",
-      "El agua se expande al congelarse; por eso el hielo flota.",
-      "Los ángulos de cualquier triángulo en una superficie plana suman 180 grados.",
-      "El monte Kinabalu, en Sabah (Malasia), mide unos 4095 metros.",
-      "El sonido viaja a unos 343 metros por segundo en el aire a 20 °C.",
-      "Las plantas fabrican su propio alimento con luz solar, agua y dióxido de carbono.",
-      "El Pacífico es el océano más grande y profundo de la Tierra.",
-      "Las aves son descendientes vivos de los dinosaurios.",
-      "Júpiter es el planeta más grande de nuestro sistema solar."
+      "Cuatro palabras al azar forman una contraseña más fuerte que una sola palabra corta e ingeniosa.",
+      "Un banco nunca te pedirá tu PIN ni un código de un solo uso.",
+      "La mayoría de los ataques empieza con una persona que pulsa un enlace.",
+      "Un segundo paso al iniciar sesión frena al ladrón que ya sabe tu contraseña.",
+      "«https» significa que la conexión es privada, no que el sitio sea honrado.",
+      "Las actualizaciones cierran los agujeros que los atacantes ya conocen.",
+      "Un código QR es un enlace que no puedes leer. Mira adónde lleva antes de abrirlo.",
+      "La palabra «phishing» viene de «fishing» (pescar): el mensaje es el cebo.",
+      "El primer gusano informático que se extendió mucho, en 1988, ralentizó cerca de uno de cada diez ordenadores de internet.",
+      "Usar la misma contraseña en todas partes hace que una sola filtración abra todas las puertas.",
+      "Cualquiera puede crear una red wifi gratuita con el nombre que quiera. Para el banco, usa una red de confianza.",
+      "Denunciar una estafa protege a la siguiente persona a la que habría llegado."
     ]
   },
   "welcome": {
@@ -62,7 +62,7 @@
     "signup": "Crear cuenta",
     "explore": "Explora el mundo",
     "offline": "No se puede conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
-    "subtitle": "Un mundo de aventuras donde cada pregunta que respondes te hace más fuerte."
+    "subtitle": "Aprende a detectar estafas, crear contraseñas fuertes y detener a los hackers, batalla a batalla."
   },
   "explore": {
     "title": "Explora el mundo",
@@ -78,11 +78,11 @@
     },
     "knowledge_forest": {
       "name": "Bosque del Saber",
-      "blurb": "Árboles antiguos susurran acertijos sobre lectura y lenguaje."
+      "blurb": "Árboles antiguos susurran acertijos sobre secretos y códigos."
     },
     "mathematics_mountains": {
       "name": "Montañas de las Matemáticas",
-      "blurb": "Escala cumbres de números, patrones y acertijos."
+      "blurb": "Escala cumbres de números y patrones: guardan los secretos."
     },
     "science_island": {
       "name": "Isla de las Ciencias",
@@ -90,7 +90,7 @@
     },
     "language_kingdom": {
       "name": "Reino de los Idiomas",
-      "blurb": "Un pueblo-castillo de letras con el Salón de Idiomas, donde aprendes inglés y malayo."
+      "blurb": "Un pueblo-castillo de letras con una puerta al Cuartel Ciber. Aquí las contraseñas abren todas las puertas."
     },
     "history_ruins": {
       "name": "Ruinas de la Historia",
@@ -98,7 +98,7 @@
     },
     "technology_city": {
       "name": "Ciudad Tecnológica",
-      "blurb": "Calles de circuitos brillantes, robots amistosos y la Academia de Código, donde aprendes Python y JavaScript."
+      "blurb": "Calles de circuitos brillantes, robots amistosos y una puerta al Cuartel Ciber, donde se entrenan los defensores."
     },
     "university_district": {
       "name": "Distrito Universitario",
@@ -183,7 +183,6 @@
     "curriculumHint": "¿No ves el tuyo? Elige Internacional. Pronto habrá más currículos nacionales.",
     "gradeSkip": "No estoy seguro / omitir",
     "languageHint": "Las preguntas se mantienen en el idioma en que se escribieron. Se añadirán más idiomas con el tiempo.",
-    "subjectsHint": "Elige al menos una. Puedes cambiarlas después.",
     "goalsHint": "Opcional. Elige las que encajen contigo.",
     "steps": {
       "age": "¿Cuándo naciste?",
@@ -192,7 +191,6 @@
       "curriculum": "¿Qué currículo o sistema de exámenes?",
       "grade": "¿Qué curso o grado?",
       "language": "¿En qué idioma quieres aprender?",
-      "subjects": "Elige tus asignaturas",
       "goals": "¿Cuáles son tus objetivos?",
       "difficulty": "¿Qué tan difícil debe ser?"
     },
@@ -409,7 +407,6 @@
     "gold": "Oro",
     "learningProfile": "Perfil de aprendizaje",
     "change": "Cambiar",
-    "subjects": "Asignaturas elegidas: {{count}}",
     "enterWorld": "Entrar al mundo",
     "opensPhase2": "El mundo se abre en la fase 2",
     "signOut": "Cerrar sesión",
@@ -478,41 +475,41 @@
     "teacher": {
       "name": "Cikgu Byte",
       "pages": [
-        "¡Bienvenido a la Academia de Código! Entra y escribe tu primer programa."
+        "¡Hola, defensor! El Cuartel Ciber está abierto. Entra y entrénate con amenazas reales."
       ]
     },
     "linguist": {
       "name": "Cikgu Lina",
       "pages": [
-        "¡Bienvenido al Salón de Idiomas! Entra y aprende un idioma nuevo conmigo."
+        "¡Hola! Entra en el Cuartel Ciber y aprende a ver el truco antes de caer en él."
       ]
     },
     "scientist": {
       "name": "Dra. Aisyah",
       "pages": [
-        "¡Bienvenido a la estación de investigación, {{name}}! Estudio cómo se mantiene sana la selva.",
-        "Cada planta y animal de aquí depende de los demás. La ciencia nos ayuda a entender cómo."
+        "¡Te doy la bienvenida a la estación de investigación, {{name}}! Estudio los virus, los vivos y los informáticos.",
+        "Ambos se propagan copiándose. Las actualizaciones y el antivirus mantienen sano un ordenador."
       ]
     },
     "mathematician": {
       "name": "Sifu Mei",
       "pages": [
-        "Bienvenido a las Montañas Matemáticas, {{name}}. Llevo sesenta años enseñando el ábaco aquí.",
-        "Cada patrón de esta montaña cuenta una historia, si cuentas con cuidado."
+        "Te doy la bienvenida a las montañas, {{name}}. Llevo sesenta años enseñando números aquí, y los números guardan secretos.",
+        "RSA usa dos números primos enormes. Multiplicarlos es fácil; volver a encontrarlos es casi imposible."
       ]
     },
     "engineer": {
       "name": "Dr. Arjun",
       "pages": [
-        "¡Hola, {{name}}! Soy el Dr. Arjun. Construyo las máquinas que mueven la Ciudad Tecnológica.",
-        "Todo programa son pequeños pasos en el orden correcto."
+        "¡Hola, {{name}}! Soy el Dr. Arjun. Mantengo los servidores de la ciudad tras un cortafuegos sólido.",
+        "Guarda lo importante en tres sitios. Así el ransomware no tendrá nada que venderte."
       ]
     },
     "poet": {
       "name": "Tok Pujangga",
       "pages": [
-        "Bienvenido, {{name}}. Soy Tok Pujangga, guardián de las historias del Reino de las Lenguas.",
-        "Las palabras son puentes entre las personas. Cada idioma es un tesoro."
+        "Te doy la bienvenida, {{name}}. Soy Tok Pujangga y he leído mil mentiras ingeniosas.",
+        "Una estafa es un cuento que te mete prisa. Para y comprueba quién lo cuenta de verdad."
       ]
     }
   },
@@ -599,7 +596,8 @@
       "mathematics": "Matemáticas",
       "science": "Ciencias",
       "english": "Inglés",
-      "general_knowledge": "Cultura general"
+      "general_knowledge": "Cultura general",
+      "cybersecurity": "Ciberseguridad"
     },
     "errors": {
       "tooFast": "Tómate un momento para leer la pregunta y vuelve a intentarlo.",
@@ -678,18 +676,18 @@
     "progress": "{{n}} de {{total}} correctas en esta ronda",
     "hearts": "Te quedan {{n}} corazones",
     "rounds": {
-      "maths": "Matemáticas",
-      "science": "Ciencias",
-      "wisdom": "Sabiduría",
+      "maths": "Calentamiento",
+      "science": "Más difícil",
+      "wisdom": "Desafío",
       "final": "Final",
       "r1": "Calentamiento",
       "r2": "Más difícil",
       "r3": "Desafío"
     },
     "intro": {
-      "maths": "Ronda 1: el Guardián pone a prueba tus números. Tres respuestas correctas superan la ronda.",
-      "science": "Ronda 2: ¡ciencias! Muéstrale al Guardián cómo funciona el mundo.",
-      "wisdom": "Ronda 3: palabras y sabiduría.",
+      "maths": "Ronda 1: el Guardián pone a prueba tu instinto digital. Tres respuestas correctas superan la ronda.",
+      "science": "Ronda 2: las trampas son más astutas. ¡Mira dos veces antes de responder!",
+      "wisdom": "Ronda 3: el reto de ciberseguridad más difícil del Guardián.",
       "final": "Ronda final: vale todo. ¡Tres más y el Guardián se inclina!"
     },
     "victory": "¡El Guardián se inclina!",
@@ -781,7 +779,7 @@
         "r1": "Ronda 1: ¡Raja Rafflesia florece! Tres respuestas correctas de ciberseguridad superan la ronda.",
         "r2": "Ronda 2: los pétalos se abren más. Las preguntas se vuelven más difíciles.",
         "r3": "Ronda 3: el corazón brillante. ¡Demuestra lo que sabes!",
-        "final": "Ronda final: ciencias mezcladas con todo. ¡Tres más y la flor se inclina!"
+        "final": "Ronda final: todos los temas de ciberseguridad mezclados. ¡Tres más y la flor se inclina!"
       },
       "victory": "¡Raja Rafflesia se inclina!",
       "victoryText": "Superaste las cuatro rondas. ¡Hutan Borneo está orgulloso de ti!",
@@ -795,7 +793,7 @@
         "r1": "Ronda 1: el Titán del Ábaco mueve sus cuentas. Tres respuestas correctas de ciberseguridad superan la ronda.",
         "r2": "Ronda 2: las cuentas se mueven más rápido. Las preguntas se vuelven más difíciles.",
         "r3": "Ronda 3: ¡las sumas más duras del Titán!",
-        "final": "Ronda final: matemáticas mezcladas con todo. ¡Tres más y el Titán se inclina!"
+        "final": "Ronda final: todos los temas de ciberseguridad mezclados. ¡Tres más y el Titán se inclina!"
       },
       "victory": "¡El Titán del Ábaco se inclina!",
       "victoryText": "Superaste las cuatro rondas. ¡Las montañas repiten tu nombre!",
@@ -809,7 +807,7 @@
         "r1": "Ronda 1: ¡el Gólem Glitch cobra vida parpadeando! Tres respuestas correctas de ciberseguridad superan la ronda.",
         "r2": "Ronda 2: sus píxeles se mezclan más rápido. Las preguntas se vuelven más difíciles.",
         "r3": "Ronda 3: ¡depura los fallos más duros del Gólem!",
-        "final": "Ronda final: código mezclado con todo. ¡Tres más y el Gólem se reinicia!"
+        "final": "Ronda final: todos los temas de ciberseguridad mezclados. ¡Tres más y el Gólem se reinicia!"
       },
       "victory": "¡El Gólem Glitch se reinicia!",
       "victoryText": "Superaste las cuatro rondas. ¡La Ciudad Tecnológica funciona bien otra vez!",
@@ -823,7 +821,7 @@
         "r1": "Ronda 1: ¡el Dragón Léxico abre su libro! Tres respuestas correctas de ciberseguridad superan la ronda.",
         "r2": "Ronda 2: las páginas pasan más rápido. Las preguntas se vuelven más difíciles.",
         "r3": "Ronda 3: ¡las palabras más difíciles del dragón!",
-        "final": "Ronda final: idiomas mezclados con todo. ¡Tres más y el dragón cierra su libro!"
+        "final": "Ronda final: todos los temas de ciberseguridad mezclados. ¡Tres más y el dragón cierra su libro!"
       },
       "victory": "¡El Dragón Léxico cierra su libro!",
       "victoryText": "Superaste las cuatro rondas. ¡El Reino de los Idiomas aclama tu nombre!",
@@ -956,7 +954,7 @@
       "seimbang": "Forma Seimbang (equilibrada)"
     },
     "heading": "Rumbo a: {{form}}",
-    "howToGrow": "Tu mascota crece cuando aprendes: +1 por cada respuesta correcta (hasta 30 al día), +5 por cada lección nueva y +3 por cada día que juegas. Nunca enferma ni se pone triste cuando no estás.",
+    "howToGrow": "Tu mascota crece cuando aprendes: +1 por cada respuesta correcta (hasta 30 al día) y +3 por cada día que juegas. Nunca enferma ni se pone triste cuando no estás.",
     "dress": "Vestir",
     "slot": {
       "hat": "Sombrero",
@@ -982,7 +980,6 @@
     "souvenirTitle": "{{name}} ha traído esto de {{place}}:",
     "souvenirPoints": "+{{n}} puntos de mascota",
     "souvenirs": "Recuerdos ({{n}})",
-    "noSouvenirs": "Termina tres lecciones nuevas y tu mascota saldrá a explorar y traerá un dato curioso.",
     "personalityLabel": "Personalidad: {{p}}",
     "play": "Jugar",
     "memories": "Recuerdos",
@@ -1089,7 +1086,6 @@
     "week": "Esta semana",
     "reportDays": "Jugó {{n}} días",
     "reportQuestions": "{{correct}} de {{n}} preguntas bien",
-    "reportLessons": "{{n}} lecciones terminadas",
     "reportStreak": "Racha: {{n}} días",
     "strong": "Va bien",
     "practise": "Para practicar",
@@ -1393,7 +1389,7 @@
       "p01": "¡Gran idea!",
       "p02": "¡Hola a todos!",
       "p03": "Hoy aprendí algo nuevo.",
-      "p04": "¿Quién quiere estudiar matemáticas juntos?",
+      "p04": "¿Quién quiere practicar ciberseguridad?",
       "p05": "¡Suerte en tu examen!",
       "p06": "¡Gracias!",
       "p07": "¿Alguien me puede ayudar?",
@@ -1401,10 +1397,10 @@
       "p09": "¡Construyamos el campamento juntos!",
       "p10": "¡Bien hecho!",
       "p11": "¡Sigue así, tú puedes!",
-      "p12": "¡La ciencia es divertida!",
+      "p12": "¡Piensa antes de hacer clic!",
       "p13": "Me encanta leer.",
       "p14": "¡Practiquemos idiomas!",
-      "p15": "¡Programar mola!",
+      "p15": "¡Las frases de contraseña largas molan!",
       "p16": "Necesito más madera.",
       "p17": "Necesito más piedra.",
       "p18": "¡Hasta mañana!",
@@ -1413,7 +1409,7 @@
     },
     "q": {
       "0": "¿Qué es algo que aprendiste hoy?",
-      "1": "¿En qué asignatura quieres mejorar?",
+      "1": "¿Qué peligro de internet quieres entender mejor?",
       "2": "¿Qué dato curioso conoces?",
       "3": "¿Qué te ayuda a estudiar mejor?",
       "4": "¿Cuál es tu isla favorita y por qué?",
@@ -1601,7 +1597,7 @@
         "talk": {
           "1": [
             "¡Ah, {{name}}! Llegas justo a tiempo. Soy el Anciano Rowan.",
-            "Algo va mal. Una niebla extraña llamada la Corrupción del Saber se extiende, y nuestro Cristal del Saber se apaga.",
+            "Algo va mal. Unos hackers han soltado una niebla de malware llamada la Corrupción del Saber, y nuestro Cristal del Saber se apaga.",
             "Los monstruos del prado están confundidos. Responde a sus preguntas para calmar a uno y luego vuelve conmigo."
           ],
           "3": [
@@ -2390,6 +2386,133 @@
       "home": "Inicio",
       "settings": "Ajustes",
       "pet": "Mi mascota"
+    }
+  },
+  "cyber": {
+    "title": "Cuartel Ciber",
+    "intro": "Cuatro misiones y un objetivo: detectar la amenaza, detenerla y ayudar a los demás.",
+    "start": "Empezar misión",
+    "best": "Mejor: {{percent}}%",
+    "passedBest": "Superada · {{percent}}%",
+    "noMissions": "No hay misiones abiertas ahora.",
+    "notConnected": "El Cuartel Ciber aún no está conectado. El resto del juego funciona.",
+    "tabs": {
+      "missions": "Misiones",
+      "reports": "Denunciar una estafa",
+      "devices": "Mis dispositivos"
+    },
+    "cert": {
+      "title": "Certificado de Ciberdefensa",
+      "body": "ha superado todas las misiones del Cuartel Ciber y sabe reconocer las amenazas en línea y responder a ellas.",
+      "progress": "Supera todas las misiones para conseguirlo: {{passed}} de {{total}}.",
+      "have": "Ya es tuyo. Su firma RSA demuestra que es auténtico.",
+      "claim": "Obtener certificado",
+      "view": "Ver certificado"
+    },
+    "idle": {
+      "title": "¿Sigues ahí?",
+      "body": "Para proteger tu cuenta, la sesión se cerrará en {{seconds}} segundos.",
+      "stay": "Sigo aquí",
+      "endedIdle": "Se cerró la sesión porque nadie usó el juego durante 30 minutos.",
+      "endedOther": "Se cerró la sesión en este dispositivo. Inicia sesión para continuar."
+    },
+    "play": {
+      "emailHelp": "Toca todo lo que parezca sospechoso y decide: denunciar o confiar.",
+      "flagged": "Sospechoso",
+      "report": "Denunciar phishing",
+      "trust": "Es seguro",
+      "forge": "Forjar contraseña",
+      "forgeEmpty": "Toca bloques para crear una contraseña",
+      "letters": "{{n}} caracteres",
+      "lockIn": "Confirmar respuesta",
+      "up": "Subir: {{text}}",
+      "down": "Bajar: {{text}}",
+      "keyMachine": "Máquina de claves",
+      "tryD": "Prueba un valor para d",
+      "turnKey": "Girar la llave",
+      "network": "Red de ordenadores",
+      "infected": "infectado",
+      "unplugged": "desconectado",
+      "clean": "limpio",
+      "netScore": "Ordenadores a salvo: {{clean}} de {{total}}",
+      "restart": "Empezar de nuevo",
+      "contain": "Confirmar plan",
+      "progress": "Paso {{n}} de {{total}}",
+      "correct": "¡Bien visto!",
+      "incorrect": "Casi",
+      "points": "{{points}} de {{total}} puntos",
+      "next": "Siguiente",
+      "finish": "Ver resultado",
+      "passed": "¡Misión superada!",
+      "passedBody": "Has ganado un escudo. Un paso más hacia tu certificado.",
+      "failed": "Misión no superada todavía",
+      "failedBody": "Necesitas {{percent}}% para superarla. Lee las explicaciones e inténtalo otra vez.",
+      "again": "Jugar otra vez"
+    },
+    "report": {
+      "new": "Nueva denuncia",
+      "edit": "Editar denuncia",
+      "category": "¿De qué tipo?",
+      "titleField": "Título breve",
+      "details": "¿Qué ha pasado?",
+      "advice": "No incluyas contraseñas, datos bancarios ni información privada de nadie. Si estás en peligro, díselo a un adulto de confianza.",
+      "send": "Cifrar y enviar",
+      "save": "Cifrar y guardar",
+      "sealed": "Enviada. Esto es lo único que alguien podría ver por el camino:",
+      "mine": "Mis denuncias",
+      "none": "Aún no has denunciado nada.",
+      "unreadable": "Esta denuncia no se puede abrir.",
+      "editOne": "Editar: {{title}}",
+      "deleteOne": "Eliminar: {{title}}",
+      "sure": "¿Eliminar esta denuncia para siempre?",
+      "delete": "Eliminar",
+      "categories": {
+        "phishing": "Phishing",
+        "scam": "Estafa",
+        "bullying": "Ciberacoso",
+        "malware": "Virus o malware",
+        "account": "Cuenta robada",
+        "other": "Otra cosa"
+      },
+      "status": {
+        "new": "Nueva",
+        "reviewing": "En revisión",
+        "closed": "Cerrada"
+      }
+    },
+    "devices": {
+      "intro": "Estos dispositivos tienen abierta tu cuenta. Si no reconoces alguno, cierra su sesión y cambia tu contraseña.",
+      "this": "este dispositivo",
+      "seen": "Visto por última vez: {{when}}",
+      "endOthers": "Cerrar sesión en los demás"
+    },
+    "verify": {
+      "title": "Comprobar un certificado",
+      "intro": "Escribe el código de un certificado para comprobar si es auténtico. Tu propio navegador verifica la firma RSA.",
+      "code": "Código del certificado",
+      "check": "Comprobar",
+      "none": "Ningún certificado tiene ese código.",
+      "valid": "Certificado auténtico",
+      "invalid": "¡Falso! La firma no coincide.",
+      "revoked": "Este certificado fue retirado.",
+      "forge": "Intenta falsificarlo: cambia el nombre",
+      "forgeHelp": "Cambia una sola letra y la firma RSA deja de coincidir. Así se descubre una falsificación.",
+      "undo": "Restaurar el nombre real",
+      "signature": "Firma RSA",
+      "copy": "Copiar enlace",
+      "copied": "¡Copiado!",
+      "print": "Imprimir"
+    },
+    "errors": {
+      "offline": "No se puede conectar con el Cuartel Ciber. Revisa tu conexión.",
+      "slow_down": "Demasiado rápido. Espera un minuto e inténtalo otra vez.",
+      "missions_left": "Supera primero todas las misiones.",
+      "too_many_reports": "Tienes demasiadas denuncias abiertas. Elimina una primero.",
+      "being_reviewed": "Esta denuncia ya se está revisando y no se puede cambiar.",
+      "not_found": "No se ha encontrado. Puede que se haya eliminado.",
+      "already_answered": "Ya has respondido a esta.",
+      "finished": "Este intento ya ha terminado.",
+      "server": "Algo ha salido mal. Inténtalo otra vez."
     }
   }
 }

@@ -20,7 +20,7 @@ for (const [size, viewport] of [['laptop', { width: 1440, height: 900 }], ['phon
     test(`the website passes the accessibility scan (${size}, ${lang})`, async ({ page }) => {
       test.setTimeout(240_000)
       await page.setViewportSize(viewport)
-      await page.goto('/eduventure/')
+      await page.goto('/eduventure-team/')
       await page.evaluate((l) => localStorage.setItem('eduventure-team.site.lang', l), lang)
       await page.reload()
       await revealAll(page)
@@ -30,7 +30,7 @@ for (const [size, viewport] of [['laptop', { width: 1440, height: 900 }], ['phon
 
 test('every visible control can be reached with the keyboard, and focus shows', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/eduventure/')
+  await page.goto('/eduventure-team/')
   const seen = new Set<string>()
   for (let i = 0; i < 12; i++) {
     await page.keyboard.press('Tab')

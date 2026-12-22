@@ -42,18 +42,18 @@
       "Turn the sound on with the speaker button in the corner."
     ],
     "facts": [
-      "Octopuses have three hearts.",
-      "Light from the Sun takes about 8 minutes to reach Earth.",
-      "A day on Venus is longer than a year on Venus.",
-      "An adult human skeleton has 206 bones.",
-      "Water expands when it freezes, which is why ice floats.",
-      "The angles of any triangle on a flat surface add up to 180 degrees.",
-      "Mount Kinabalu in Sabah, Malaysia, is about 4,095 metres tall.",
-      "Sound travels about 343 metres per second through air at 20 °C.",
-      "Plants make their own food from sunlight, water and carbon dioxide.",
-      "The Pacific is the largest and deepest ocean on Earth.",
-      "Birds are living descendants of dinosaurs.",
-      "Jupiter is the largest planet in our solar system."
+      "Four random words make a stronger password than one short, clever one.",
+      "A bank will never ask for your PIN or a one-time code.",
+      "Most break-ins start with one person clicking one link.",
+      "A second step at login stops a thief who already knows your password.",
+      "“https” means the connection is private. It doesn't mean the site is honest.",
+      "Updates close the holes that attackers already know about.",
+      "A QR code is a link you can't read. Check where it goes before you open it.",
+      "The word “phishing” comes from “fishing”: the message is the bait.",
+      "The first computer worm to spread widely, in 1988, slowed down about one in ten computers on the internet.",
+      "Using the same password everywhere means one leak opens every door.",
+      "Free Wi-Fi can be set up by anyone, under any name. Save banking for a network you trust.",
+      "Reporting a scam protects the next person it would have reached."
     ]
   },
   "welcome": {
@@ -62,7 +62,7 @@
     "signup": "Create Account",
     "explore": "Explore the World",
     "offline": "Can't reach the server. Check your connection and try again.",
-    "subtitle": "An adventure world where every question you answer makes you stronger."
+    "subtitle": "Learn to spot scams, build strong passwords and stop hackers, one battle at a time."
   },
   "explore": {
     "title": "Explore the World",
@@ -78,11 +78,11 @@
     },
     "knowledge_forest": {
       "name": "Knowledge Forest",
-      "blurb": "Ancient trees whisper riddles about reading and language."
+      "blurb": "Ancient trees whisper riddles about secrets and codes."
     },
     "mathematics_mountains": {
       "name": "Mathematics Mountains",
-      "blurb": "Climb peaks of numbers, patterns and puzzles."
+      "blurb": "Climb peaks of numbers and patterns: they keep secrets safe."
     },
     "science_island": {
       "name": "Science Island",
@@ -90,7 +90,7 @@
     },
     "language_kingdom": {
       "name": "Language Kingdom",
-      "blurb": "A castle town of letters with the Language Hall, where you learn English and Bahasa Melayu."
+      "blurb": "A castle town of letters with a gate to Cyber HQ. Passwords open every door here."
     },
     "history_ruins": {
       "name": "History Ruins",
@@ -98,7 +98,7 @@
     },
     "technology_city": {
       "name": "Technology City",
-      "blurb": "Glowing circuit roads, friendly robots and the Code Academy, where you learn Python and JavaScript."
+      "blurb": "Glowing circuit roads, friendly robots and a gate to Cyber HQ, where defenders train."
     },
     "university_district": {
       "name": "University District",
@@ -183,7 +183,6 @@
     "curriculumHint": "Don't see yours? Choose International. More national curricula are on the way.",
     "gradeSkip": "Not sure / skip",
     "languageHint": "Questions stay in the language they were written in. More languages will be added over time.",
-    "subjectsHint": "Choose at least one. You can change these later.",
     "goalsHint": "Optional. Pick any that fit you.",
     "steps": {
       "age": "When were you born?",
@@ -192,7 +191,6 @@
       "curriculum": "Which curriculum or exam system?",
       "grade": "Which year or grade?",
       "language": "Which language do you want to learn in?",
-      "subjects": "Pick your subjects",
       "goals": "What are your goals?",
       "difficulty": "How challenging should it be?"
     },
@@ -409,7 +407,6 @@
     "gold": "Gold",
     "learningProfile": "Learning profile",
     "change": "Change",
-    "subjects": "Subjects chosen: {{count}}",
     "enterWorld": "Enter the World",
     "opensPhase2": "The world opens in Phase 2",
     "signOut": "Sign out",
@@ -478,41 +475,41 @@
     "teacher": {
       "name": "Cikgu Byte",
       "pages": [
-        "Welcome to the Code Academy! Come in and write your first program."
+        "Welcome, defender! Cyber HQ is open. Come in and train on real threats."
       ]
     },
     "linguist": {
       "name": "Cikgu Lina",
       "pages": [
-        "Selamat datang to the Language Hall! Come in and learn a new language with me."
+        "Selamat datang! Come into Cyber HQ and learn to spot a trick before it spots you."
       ]
     },
     "scientist": {
       "name": "Dr. Aisyah",
       "pages": [
-        "Selamat datang to the research station, {{name}}! I study how the rainforest stays healthy.",
-        "Every plant and animal here depends on the others. Science helps us understand how."
+        "Selamat datang to the research station, {{name}}! I study viruses, both the living kind and the computer kind.",
+        "Both spread by copying themselves. Updates and antivirus are how a computer stays healthy."
       ]
     },
     "mathematician": {
       "name": "Sifu Mei",
       "pages": [
-        "Welcome to the Mathematics Mountains, {{name}}. I have taught the abacus here for sixty years.",
-        "Every pattern on this mountain tells a story, if you count carefully."
+        "Welcome to the mountains, {{name}}. I have taught numbers here for sixty years, and numbers keep secrets safe.",
+        "RSA uses two big prime numbers. Multiplying them is easy; finding them again is almost impossible."
       ]
     },
     "engineer": {
       "name": "Dr. Arjun",
       "pages": [
-        "Hello, {{name}}! I'm Dr. Arjun. I build the machines that keep Technology City running.",
-        "Every program is just small steps in the right order."
+        "Hello, {{name}}! I'm Dr. Arjun. I keep the city's servers running behind a strong firewall.",
+        "Back up what matters in three places. Then ransomware has nothing to sell you."
       ]
     },
     "poet": {
       "name": "Tok Pujangga",
       "pages": [
-        "Selamat datang, {{name}}. I am Tok Pujangga, keeper of stories in the Language Kingdom.",
-        "Words are bridges between people. Every language is a treasure."
+        "Selamat datang, {{name}}. I am Tok Pujangga, and I have read a thousand clever lies.",
+        "A scam is a story that hurries you. Slow down, and check who is really telling it."
       ]
     }
   },
@@ -599,7 +596,8 @@
       "mathematics": "Mathematics",
       "science": "Science",
       "english": "English",
-      "general_knowledge": "General knowledge"
+      "general_knowledge": "General knowledge",
+      "cybersecurity": "Cybersecurity"
     },
     "errors": {
       "tooFast": "Take a moment to read the question, then try again.",
@@ -678,18 +676,18 @@
     "progress": "{{n}} of {{total}} correct this round",
     "hearts": "{{n}} hearts left",
     "rounds": {
-      "maths": "Maths",
-      "science": "Science",
-      "wisdom": "Wisdom",
+      "maths": "Warm-up",
+      "science": "Harder",
+      "wisdom": "Challenge",
       "final": "Final",
       "r1": "Warm-up",
       "r2": "Harder",
       "r3": "Challenge"
     },
     "intro": {
-      "maths": "Round 1: the Guardian tests your numbers. Three correct answers clear the round.",
-      "science": "Round 2: science! Show the Guardian how the world works.",
-      "wisdom": "Round 3: words and wisdom.",
+      "maths": "Round 1: the Guardian tests your cyber sense. Three correct answers clear the round.",
+      "science": "Round 2: the traps get trickier. Look twice before you answer!",
+      "wisdom": "Round 3: the Guardian's toughest cyber challenge.",
       "final": "Final round: anything goes. Three more and the Guardian bows!"
     },
     "victory": "The Guardian bows!",
@@ -781,7 +779,7 @@
         "r1": "Round 1: Raja Rafflesia blooms! Three correct cybersecurity answers clear the round.",
         "r2": "Round 2: the petals open wider. The questions get harder.",
         "r3": "Round 3: the glowing heart. Show what you know!",
-        "final": "Final round: science mixed with everything. Three more and the bloom bows!"
+        "final": "Final round: every cyber topic mixed together. Three more and the bloom bows!"
       },
       "victory": "Raja Rafflesia bows!",
       "victoryText": "You cleared all four rounds. Hutan Borneo is proud of you!",
@@ -795,7 +793,7 @@
         "r1": "Round 1: the Abacus Titan slides its beads. Three correct cybersecurity answers clear the round.",
         "r2": "Round 2: the beads move faster. The questions get harder.",
         "r3": "Round 3: the Titan's toughest sums!",
-        "final": "Final round: maths mixed with everything. Three more and the Titan bows!"
+        "final": "Final round: every cyber topic mixed together. Three more and the Titan bows!"
       },
       "victory": "The Abacus Titan bows!",
       "victoryText": "You cleared all four rounds. The mountains echo your name!",
@@ -809,7 +807,7 @@
         "r1": "Round 1: the Glitch Golem flickers to life! Three correct cybersecurity answers clear the round.",
         "r2": "Round 2: its pixels scramble faster. The questions get harder.",
         "r3": "Round 3: debug the Golem's toughest glitches!",
-        "final": "Final round: code mixed with everything. Three more and the Golem reboots!"
+        "final": "Final round: every cyber topic mixed together. Three more and the Golem reboots!"
       },
       "victory": "The Glitch Golem reboots!",
       "victoryText": "You cleared all four rounds. Technology City runs smoothly again!",
@@ -823,7 +821,7 @@
         "r1": "Round 1: the Lexicon Dragon opens its book! Three correct cybersecurity answers clear the round.",
         "r2": "Round 2: the pages turn faster. The questions get harder.",
         "r3": "Round 3: the dragon's trickiest words!",
-        "final": "Final round: language mixed with everything. Three more and the dragon closes its book!"
+        "final": "Final round: every cyber topic mixed together. Three more and the dragon closes its book!"
       },
       "victory": "The Lexicon Dragon closes its book!",
       "victoryText": "You cleared all four rounds. The Language Kingdom cheers your name!",
@@ -956,7 +954,7 @@
       "seimbang": "Seimbang (balanced) form"
     },
     "heading": "Heading for: {{form}}",
-    "howToGrow": "Your pet grows when you learn: +1 for each right answer (up to 30 a day), +5 for each new lesson and +3 for each day you play. It never gets sick or sad while you are away.",
+    "howToGrow": "Your pet grows when you learn: +1 for each right answer (up to 30 a day) and +3 for each day you play. It never gets sick or sad while you are away.",
     "dress": "Dress up",
     "slot": {
       "hat": "Hat",
@@ -982,7 +980,6 @@
     "souvenirTitle": "{{name}} brought this back from {{place}}:",
     "souvenirPoints": "+{{n}} pet points",
     "souvenirs": "Souvenirs ({{n}})",
-    "noSouvenirs": "Finish three new lessons and your pet will go exploring, then bring back a fun fact.",
     "personalityLabel": "Personality: {{p}}",
     "play": "Play",
     "memories": "Memories",
@@ -1089,7 +1086,6 @@
     "week": "This week",
     "reportDays": "Played on {{n}} days",
     "reportQuestions": "{{correct}} of {{n}} questions right",
-    "reportLessons": "{{n}} lessons finished",
     "reportStreak": "Streak: {{n}} days",
     "strong": "Going well",
     "practise": "To practise",
@@ -1393,7 +1389,7 @@
       "p01": "Great idea!",
       "p02": "Hello, everyone!",
       "p03": "I learned something new today.",
-      "p04": "Who wants to study maths together?",
+      "p04": "Who wants to practise cybersecurity together?",
       "p05": "Good luck in your exam!",
       "p06": "Thank you!",
       "p07": "Can someone help me?",
@@ -1401,10 +1397,10 @@
       "p09": "Let's build the camp together!",
       "p10": "Well done!",
       "p11": "Keep going, you can do it!",
-      "p12": "Science is fun!",
+      "p12": "Think before you click!",
       "p13": "I love reading.",
       "p14": "Let's practise languages!",
-      "p15": "Coding is cool!",
+      "p15": "Long passphrases are cool!",
       "p16": "I need more wood.",
       "p17": "I need more stone.",
       "p18": "See you tomorrow!",
@@ -1413,7 +1409,7 @@
     },
     "q": {
       "0": "What's one thing you learned today?",
-      "1": "Which subject do you want to get better at?",
+      "1": "Which online danger do you want to understand better?",
       "2": "What's a fun fact you know?",
       "3": "What helps you study best?",
       "4": "Which island is your favourite, and why?",
@@ -1601,7 +1597,7 @@
         "talk": {
           "1": [
             "Ah, {{name}}! You've come just in time. I'm Elder Rowan.",
-            "Something is wrong. A strange fog called the Knowledge Corruption is spreading, and our Knowledge Crystal is fading.",
+            "Something is wrong. Hackers have released a malware fog called the Knowledge Corruption, and our Knowledge Crystal is fading.",
             "The monsters in the meadow are confused by it. Answer their questions to calm one, then come back to me."
           ],
           "3": [
@@ -2390,6 +2386,133 @@
       "home": "Home",
       "settings": "Settings",
       "pet": "My pet"
+    }
+  },
+  "cyber": {
+    "title": "Cyber HQ",
+    "intro": "Four missions, one goal: spot the threat, stop it, and help others do the same.",
+    "start": "Start mission",
+    "best": "Best: {{percent}}%",
+    "passedBest": "Passed · {{percent}}%",
+    "noMissions": "No missions are open right now.",
+    "notConnected": "Cyber HQ isn't connected yet. The rest of the game still works.",
+    "tabs": {
+      "missions": "Missions",
+      "reports": "Report a scam",
+      "devices": "My devices"
+    },
+    "cert": {
+      "title": "Cyber Defender Certificate",
+      "body": "passed every Cyber HQ mission and knows how to recognise and respond to online threats.",
+      "progress": "Pass every mission to earn it: {{passed}} of {{total}} done.",
+      "have": "You've earned it. Its RSA signature proves that it's real.",
+      "claim": "Claim certificate",
+      "view": "View certificate"
+    },
+    "idle": {
+      "title": "Are you still there?",
+      "body": "To keep your account safe, you'll be signed out in {{seconds}} seconds.",
+      "stay": "I'm still here",
+      "endedIdle": "You were signed out because nobody used the game for 30 minutes.",
+      "endedOther": "You were signed out of this device. Log in to carry on."
+    },
+    "play": {
+      "emailHelp": "Tap everything that looks suspicious, then decide: report it or trust it.",
+      "flagged": "Suspicious",
+      "report": "Report phishing",
+      "trust": "It's safe",
+      "forge": "Forge password",
+      "forgeEmpty": "Tap blocks to build a password",
+      "letters": "{{n}} characters",
+      "lockIn": "Lock in answer",
+      "up": "Move up: {{text}}",
+      "down": "Move down: {{text}}",
+      "keyMachine": "Key machine",
+      "tryD": "Try a value for d",
+      "turnKey": "Turn the key",
+      "network": "Computer network",
+      "infected": "infected",
+      "unplugged": "unplugged",
+      "clean": "clean",
+      "netScore": "Safe computers: {{clean}} of {{total}}",
+      "restart": "Start again",
+      "contain": "Confirm plan",
+      "progress": "Step {{n}} of {{total}}",
+      "correct": "Well spotted!",
+      "incorrect": "Not quite",
+      "points": "{{points}} of {{total}} points",
+      "next": "Next",
+      "finish": "See result",
+      "passed": "Mission passed!",
+      "passedBody": "You've earned a shield. One step closer to your certificate.",
+      "failed": "Mission not passed yet",
+      "failedBody": "You need {{percent}}% to pass. Read the explanations and try again.",
+      "again": "Play again"
+    },
+    "report": {
+      "new": "New report",
+      "edit": "Edit report",
+      "category": "What kind?",
+      "titleField": "Short title",
+      "details": "What happened?",
+      "advice": "Never include passwords, bank details or anyone's private information. If you're in danger, tell an adult you trust.",
+      "send": "Encrypt and send",
+      "save": "Encrypt and save",
+      "sealed": "Sent. This is all that anyone on the way could see:",
+      "mine": "My reports",
+      "none": "You haven't reported anything yet.",
+      "unreadable": "This report can't be opened.",
+      "editOne": "Edit: {{title}}",
+      "deleteOne": "Delete: {{title}}",
+      "sure": "Delete this report for good?",
+      "delete": "Delete",
+      "categories": {
+        "phishing": "Phishing",
+        "scam": "Scam",
+        "bullying": "Cyberbullying",
+        "malware": "Virus or malware",
+        "account": "Stolen account",
+        "other": "Something else"
+      },
+      "status": {
+        "new": "New",
+        "reviewing": "Being checked",
+        "closed": "Closed"
+      }
+    },
+    "devices": {
+      "intro": "These devices are signed in to your account. If you don't recognise one, sign it out and change your password.",
+      "this": "this device",
+      "seen": "Last seen {{when}}",
+      "endOthers": "Sign out all other devices"
+    },
+    "verify": {
+      "title": "Check a certificate",
+      "intro": "Type a certificate code to check that it's real. Your browser checks the RSA signature itself.",
+      "code": "Certificate code",
+      "check": "Check",
+      "none": "No certificate has that code.",
+      "valid": "Genuine certificate",
+      "invalid": "Fake! The signature doesn't match.",
+      "revoked": "This certificate was withdrawn.",
+      "forge": "Try to forge it: change the name",
+      "forgeHelp": "Change a single letter and the RSA signature no longer matches. That's how a fake is caught.",
+      "undo": "Put the real name back",
+      "signature": "RSA signature",
+      "copy": "Copy link",
+      "copied": "Copied!",
+      "print": "Print"
+    },
+    "errors": {
+      "offline": "Can't reach Cyber HQ. Check your connection.",
+      "slow_down": "That was too fast. Wait a minute and try again.",
+      "missions_left": "Pass every mission first.",
+      "too_many_reports": "You have too many open reports. Delete one first.",
+      "being_reviewed": "This report is already being checked, so it can't be changed.",
+      "not_found": "That wasn't found. It may have been removed.",
+      "already_answered": "You've already answered this one.",
+      "finished": "This mission attempt is already finished.",
+      "server": "Something went wrong. Please try again."
     }
   }
 }

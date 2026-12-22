@@ -101,7 +101,7 @@ export function PetView({ level, gold, pet, owned, busy, onHatch, onEvolve, onDr
 
   return (
     // Phones held sideways: two panels per page (the pet and its growth, then souvenirs and dressing up).
-    <Paged items={[0, 1, 2, 3, 4]} perPage={short ? 2 : Infinity} label={petName} className="grid gap-5 md:grid-cols-2 short:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] short:gap-3">
+    <Paged items={souvenirs.length ? [0, 1, 2, 3, 4] : [0, 1, 3, 4]} perPage={short ? 2 : Infinity} label={petName} className="grid gap-5 md:grid-cols-2 short:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] short:gap-3">
       {(n) => (
         <Fragment key={n}>
           {n === 0 && (
@@ -168,18 +168,14 @@ export function PetView({ level, gold, pet, owned, busy, onHatch, onEvolve, onDr
           {n === 2 && (
             <Panel className="flex flex-col gap-2 md:col-span-2 short:col-span-1">
               <h2 className="font-display text-xl font-semibold">{t('pet.souvenirs', { n: souvenirs.length })}</h2>
-              {souvenirs.length === 0 ? (
-                <p className="text-sm">{t('pet.noSouvenirs')}</p>
-              ) : (
-                <Paged list items={souvenirs} perPage={short ? 3 : Infinity} label={t('pet.souvenirs', { n: souvenirs.length })} className="flex flex-col gap-1 text-sm short:text-xs">
-                  {(f) => (
-                    <li key={f.id} className="rounded-lg bg-white/70 px-2 py-1">
-                      <span className="me-1 text-xs font-bold text-path-dark">{t(`regions.${f.island}.name`)} ·</span>
-                      {factText(f, i18n.language)}
-                    </li>
-                  )}
-                </Paged>
-              )}
+              <Paged list items={souvenirs} perPage={short ? 3 : Infinity} label={t('pet.souvenirs', { n: souvenirs.length })} className="flex flex-col gap-1 text-sm short:text-xs">
+                {(f) => (
+                  <li key={f.id} className="rounded-lg bg-white/70 px-2 py-1">
+                    <span className="me-1 text-xs font-bold text-path-dark">{t(`regions.${f.island}.name`)} ·</span>
+                    {factText(f, i18n.language)}
+                  </li>
+                )}
+              </Paged>
             </Panel>
           )}
           {n === 3 && (

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Coins, Gift, Sparkles, Star } from 'lucide-react'
-import { Button, Panel, ProgressBar } from '../../components/ui'
+import { Button, Paged, Panel, ProgressBar } from '../../components/ui'
+import { useShortScreen } from '../../app/useShortScreen'
 import { supabase } from '../../services/supabase'
 import { festivalsKey } from '../festival/festivalApi'
 import { untilLabel, type FestivalKind } from '../festival/festivalRules'
@@ -24,6 +25,9 @@ export type Mission = {
   ends_on: string | null
 }
 
+/** Leaves out missions nobody can finish here: this game has only cybersecurity questions and hides the lessons (#84). */
+export const canDo = (m: Pick<Mission, 'template_id' | 'subject' | 'completed'>) => m.completed || (!m.template_id.endsWith('_lessons') && (!m.subject || m.subject === 'cybersecurity'))
+
 /** Keeps the server's idea of "today" in the player's own time zone. */
 function useSyncTimezone(uid: string | undefined) {
   useEffect(() => {
@@ -39,6 +43,7 @@ export function MissionsPanel({ uid, columns = false }: { uid: string; columns?:
   const queryClient = useQueryClient()
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const short = useShortScreen()
   useSyncTimezone(uid)
 
   const missions = useQuery({
@@ -46,7 +51,7 @@ export function MissionsPanel({ uid, columns = false }: { uid: string; columns?:
     queryFn: async () => {
       const { data, error } = await supabase!.rpc('my_missions')
       if (error) throw error
-      return data as Mission[]
+      return (data as Mission[]).filter(canDo)
     },
   })
   const streak = useQuery({
@@ -114,25 +119,48 @@ export function MissionsPanel({ uid, columns = false }: { uid: string; columns?:
       {m.ends_on && <p className="mt-1 text-xs font-semibold text-wood-dark/80">{t('festival.until', { date: untilLabel(m.ends_on, i18n.language) })}</p>}
     </div>
   )
-  const section = (id: string, heading: string, list: Mission[]) => (
+  const section = (id: string, heading: string, list: Mission[], cards = 'flex flex-col gap-2') => (
     <section key={id} aria-labelledby={`missions-${id}`} className="flex flex-col gap-2">
       <h3 id={`missions-${id}`} className="font-display text-sm font-bold tracking-wide text-wood-dark uppercase">
         {heading}
       </h3>
-      {list.map(row)}
+      <div className={cards}>{list.map(row)}</div>
     </section>
   )
 
+  const now = (['daily', 'weekly'] as const).map((period) => section(period, t(`missions.${period}`), normal.filter((m) => m.period === period)))
+  const festival = (f: FestivalKind, cards?: string) => section(`festival-${f}`, t(`festival.name.${f}`), missions.data!.filter((m) => m.festival === f), cards)
+  // A sideways phone has no room for festival missions under the others: each festival gets its own page.
+  const paged = columns && short && festivals.length > 0
+  const threeColumns = 'short:grid short:grid-cols-3 short:items-start short:gap-2'
+
   return (
-    <Panel title={t('missions.title')} className={`flex flex-col gap-3 ${columns ? 'short:grid short:grid-cols-3 short:items-start short:gap-2' : ''}`}>
-      {streak.data && <StreakBox streak={streak.data} onToggleView={() => void toggleView(streak.data!)} />}
+    <Panel title={t('missions.title')} className={`flex flex-col gap-3 ${columns && !paged ? threeColumns : ''}`}>
+      {!paged && streak.data && <StreakBox streak={streak.data} onToggleView={() => void toggleView(streak.data!)} />}
       {error && (
         <p role="alert" className="text-sm font-semibold text-danger">
           {error}
         </p>
       )}
-      {(['daily', 'weekly'] as const).map((period) => section(period, t(`missions.${period}`), normal.filter((m) => m.period === period)))}
-      {festivals.map((f) => section(`festival-${f}`, t(`festival.name.${f}`), missions.data!.filter((m) => m.festival === f)))}
+      {paged ? (
+        <Paged items={['now' as const, ...festivals]} perPage={1} label={t('missions.title')}>
+          {(p) =>
+            p === 'now' ? (
+              <div key={p} className={threeColumns}>
+                {streak.data && <StreakBox streak={streak.data} onToggleView={() => void toggleView(streak.data!)} />}
+                {now}
+              </div>
+            ) : (
+              festival(p, 'grid grid-cols-2 gap-2')
+            )
+          }
+        </Paged>
+      ) : (
+        <>
+          {now}
+          {festivals.map((f) => festival(f))}
+        </>
+      )}
     </Panel>
   )
 }

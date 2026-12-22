@@ -27,7 +27,7 @@ describe('FestivalChip', () => {
     show()
     const link = screen.getByRole('link')
     expect(link.getAttribute('href')).toBe('/shop#festival')
-    expect(link.getAttribute('aria-label')).toBe('Chinese New Year · Hari Raya: 12 festival tokens. Open the festival stall')
+    expect(screen.getByRole('link', { name: 'Chinese New Year · Hari Raya: 12 festival tokens. Open the festival stall' })).toBe(link)
     expect(screen.getByText('Chinese New Year · Hari Raya')).toBeTruthy()
     expect(screen.getByText('12')).toBeTruthy()
   })

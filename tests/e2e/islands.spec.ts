@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { clickGrid, enterWorld, newPlayer, place, promptIs, sail, state, walkUntil } from './helpers'
 
-const SCIENCE = ['science', 'biology', 'chemistry', 'physics', 'environmental_science']
+// Cybersecurity once migration 20261222090000 has run; the science family while drafts are still let in.
+const SCIENCE = ['cybersecurity', 'science', 'biology', 'chemistry', 'physics', 'environmental_science']
 test('sail to Science Island and fight', async ({ page }) => {
   test.setTimeout(480_000) // two boat rides and long walks on software rendering
   await newPlayer(page)
@@ -13,7 +14,7 @@ test('sail to Science Island and fight', async ({ page }) => {
   await sail(page, /Sail to Science Island/, 'science_island')
   await expect(page.locator('[data-area-banner]')).toHaveText('Pekan Kuching', { timeout: 10_000 })
 
-  // Fight the nearest island monster: its question comes from the science family, chosen by the server.
+  // Fight the nearest island monster: its question is chosen by the server.
   for (let i = 0; i < 14 && (await state(page)).prompt?.kind !== 'monster'; i++) {
     const s = await state(page)
     const m = [...s.monsters].sort((a, b) => Math.hypot(a.x - s.player.x, a.y - s.player.y) - Math.hypot(b.x - s.player.x, b.y - s.player.y))[0]

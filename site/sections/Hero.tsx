@@ -38,7 +38,7 @@ export function Hero({ t }: { t: SiteCopy }) {
           {/* Real numbers only (checked against the live game). */}
           <div aria-hidden data-overlay className="float glass absolute top-2 left-0 flex items-center gap-2 rounded-2xl px-3 py-2 sm:left-2">
             <BrandIcon name="book" size={32} />
-            <span className="font-display text-lg leading-tight font-bold">630<span className="block text-xs font-bold text-mist">{t.stats.questions.split(',')[0]}</span></span>
+            <span className="font-display text-lg leading-tight font-bold">250<span className="block text-xs font-bold text-mist">{t.stats.questions.split(',')[0]}</span></span>
           </div>
           <div aria-hidden data-overlay className="float-slow glass absolute top-10 right-0 flex items-center gap-2 rounded-2xl px-3 py-2 sm:right-2">
             <BrandIcon name="swords" size={32} />

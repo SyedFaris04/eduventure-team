@@ -52,7 +52,7 @@ Until step 2 is done, every push runs the tests but **publishes nothing**.
      ```
    - In the game, open `/admin` and set **Subject: Cybersecurity**. Select all of them and click **Approve + Publish**.
      This copy's battles ask **only cybersecurity** (decision #83). Leave the other subjects unpublished, or they come back into battles.
-   - Open the **Lessons** page and approve, then publish, each lesson.
+   - Leave the **Lessons** page alone: this copy hides the language and coding lessons (decision #84).
 
 ## 3. Publishing the website and game (GitHub Pages)
 
@@ -80,6 +80,13 @@ Players see each other through a small Cloudflare room server in `server/rooms`.
    publishable key.
 4. As owner, add the printed `wss://…workers.dev` address as the repository variable `VITE_ROOMS_URL` (and in
    `.env.local`).
+
+## 6. Cyber HQ (Cloudflare Worker, D1 and RSA)
+
+The four missions, the signed certificate and the encrypted reports need the team's own free Cloudflare account. The
+steps are in [`server/api/README.md`](server/api/README.md): log in, create the D1 database, deploy, add three secrets, then add the
+printed address as the repository variable `VITE_CYBER_API_URL`. Until then, Cyber HQ says that it isn't connected and the
+rest of the game works as usual. You can run all of it on your own computer without an account.
 
 ## Good to know
 

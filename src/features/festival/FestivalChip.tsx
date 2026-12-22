@@ -13,12 +13,14 @@ export function FestivalChip() {
   return (
     <Link
       to="/shop#festival"
-      aria-label={t('festival.chipLabel', { names, n: data.tokens })}
       className="pointer-events-auto flex items-center gap-2 rounded-full border-2 border-gold bg-cream/95 px-3 py-1 text-xs font-bold text-wood-dark"
     >
+      <span className="sr-only">{t('festival.chipLabel', { names, n: data.tokens })}</span>
       <Star size={14} className="text-gold" aria-hidden />
-      <span>{names}</span>
-      <span className="rounded-full bg-gold/40 px-1.5">{data.tokens}</span>
+      <span aria-hidden>{names}</span>
+      <span aria-hidden className="rounded-full bg-gold/40 px-1.5">
+        {data.tokens}
+      </span>
     </Link>
   )
 }

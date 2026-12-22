@@ -131,10 +131,8 @@ test("each page's main button is on a sideways phone screen without scrolling", 
   await expectInView(page, 'learning profile', page.getByRole('button', { name: 'Next', exact: true }))
   await page.goto('/shop')
   await expectInView(page, 'shop', page.getByRole('button', { name: /Buy/ }))
-  await page.goto('/academy')
-  await expectInView(page, 'code academy', page.getByRole('link', { name: /Python Basics/ }))
-  await page.goto('/hall')
-  await expectInView(page, 'language hall', page.getByRole('link', { name: /English for Malaysian students/ }))
+  await page.goto('/cyber') // Cyber HQ's own pages are measured in cyber.spec.ts
+  await expectInView(page, 'cyber hq', page.getByRole('link', { name: 'Back' }))
 })
 
 // The longest question of each hard type, so the check uses the worst case the game really shows.

@@ -99,7 +99,6 @@ export function ParentView({ session, code, kids, reports, classes, busy, onAppr
                     {t('parents.reportDays', { n: r.week.filter((d) => d.played).length })} · {t('parents.reportStreak', { n: r.streak })}
                   </p>
                   <p>{t('parents.reportQuestions', { correct: r.correct, n: r.questions })}</p>
-                  <p>{t('parents.reportLessons', { n: r.lessons })}</p>
                   <p className="flex flex-wrap items-center gap-1">
                     <ThumbsUp size={14} className="text-grass-dark" aria-hidden /> {t('parents.strong')}:{' '}
                     {r.strong.length

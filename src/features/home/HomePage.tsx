@@ -9,11 +9,10 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
-import { BarChart3, BookMarked, BookOpen, ClipboardCheck, Code2, Coins, Globe2, GraduationCap, Languages, LogOut, PawPrint, Pencil, ShoppingBag, Sparkles, Star, Swords, Volume2, VolumeX } from 'lucide-react'
+import { BarChart3, BookMarked, BookOpen, ClipboardCheck, Coins, Globe2, GraduationCap, LogOut, PawPrint, Pencil, ShieldCheck, ShoppingBag, Sparkles, Star, Swords, Volume2, VolumeX } from 'lucide-react'
 import { useMyRoles } from '../admin/review'
 import { MissionsPanel } from '../missions/MissionsPanel'
 import { TitlePicker, useMyTitle } from '../character/TitlePicker'
-import { setAcademyOrigin } from '../academy/origin'
 import { Button, buttonClasses, Modal, Panel } from '../../components/ui'
 import { GuestUpgrade } from './GuestUpgrade'
 import { HomeLobby } from './HomeLobby'
@@ -71,7 +70,6 @@ export function HomePage() {
             {curriculum?.id === 'international' ? t('onboarding.international') : curriculum?.name}
             {grade ? ` · ${grade.name}` : ''}
           </p>
-          <p className="text-sm text-ink/80">{t('home.subjects', { count: academic.data.subject_ids.length })}</p>
         </>
       )}
       <Link to="/settings/academic" className="self-start text-sm font-bold text-water-dark underline">
@@ -198,11 +196,8 @@ export function HomePage() {
                 <PawPrint size={18} aria-hidden /> {t('pet.title')}
               </Link>
             </div>
-            <Link to="/academy" onClick={() => setAcademyOrigin('home')} className={buttonClasses('secondary', 'md', 'w-full')}>
-              <Code2 size={18} aria-hidden /> {t('home.academy')}
-            </Link>
-            <Link to="/hall" onClick={() => setAcademyOrigin('home')} className={buttonClasses('secondary', 'md', 'w-full')}>
-              <Languages size={18} aria-hidden /> {t('home.hall')}
+            <Link to="/cyber" className={buttonClasses('primary', 'lg', 'w-full')}>
+              <ShieldCheck size={22} aria-hidden /> {t('cyber.title')}
             </Link>
             {roles.data && roles.data.length > 0 && (
               <Link to="/admin" className={buttonClasses('secondary', 'md', 'w-full')}>

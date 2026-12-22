@@ -42,18 +42,18 @@
       "Hidupkan bunyi dengan butang pembesar suara di penjuru."
     ],
     "facts": [
-      "Sotong kurita mempunyai tiga jantung.",
-      "Cahaya dari Matahari mengambil masa kira-kira 8 minit untuk sampai ke Bumi.",
-      "Sehari di Zuhrah lebih panjang daripada setahun di Zuhrah.",
-      "Rangka manusia dewasa mempunyai 206 tulang.",
-      "Air mengembang apabila membeku, sebab itulah ais terapung.",
-      "Jumlah sudut mana-mana segi tiga pada permukaan rata ialah 180 darjah.",
-      "Gunung Kinabalu di Sabah, Malaysia, setinggi kira-kira 4,095 meter.",
-      "Bunyi bergerak kira-kira 343 meter sesaat di udara pada suhu 20 °C.",
-      "Tumbuhan membuat makanan sendiri daripada cahaya matahari, air dan karbon dioksida.",
-      "Lautan Pasifik ialah lautan terbesar dan terdalam di Bumi.",
-      "Burung ialah keturunan dinosaur yang masih hidup.",
-      "Musytari ialah planet terbesar dalam sistem suria kita."
+      "Empat perkataan rawak membentuk kata laluan yang lebih kuat daripada satu perkataan pendek yang bijak.",
+      "Bank tidak akan sekali-kali meminta PIN atau kod sekali guna anda.",
+      "Kebanyakan pencerobohan bermula apabila seorang mengklik satu pautan.",
+      "Langkah kedua semasa log masuk menghalang pencuri yang sudah tahu kata laluan anda.",
+      "“https” bermaksud sambungan itu peribadi. Ia tidak bermaksud laman itu jujur.",
+      "Kemas kini menutup lubang yang sudah diketahui oleh penyerang.",
+      "Kod QR ialah pautan yang tidak dapat anda baca. Semak destinasinya sebelum membukanya.",
+      "Perkataan “phishing” berasal daripada “fishing” (memancing): mesej itu ialah umpannya.",
+      "Cecacing komputer pertama yang merebak secara meluas, pada 1988, melambatkan kira-kira satu daripada sepuluh komputer di internet.",
+      "Menggunakan kata laluan yang sama di semua tempat bermakna satu kebocoran membuka setiap pintu.",
+      "Sesiapa sahaja boleh menyediakan Wi-Fi percuma dengan sebarang nama. Buat urusan bank di rangkaian yang anda percayai.",
+      "Melaporkan penipuan melindungi orang seterusnya yang bakal menjadi mangsa."
     ]
   },
   "welcome": {
@@ -62,7 +62,7 @@
     "signup": "Cipta Akaun",
     "explore": "Teroka Dunia",
     "offline": "Tidak dapat menghubungi pelayan. Semak sambungan anda dan cuba lagi.",
-    "subtitle": "Dunia pengembaraan di mana setiap soalan yang anda jawab menjadikan anda lebih kuat."
+    "subtitle": "Belajar mengesan penipuan, membina kata laluan kuat dan menghentikan penggodam, satu pertarungan pada satu masa."
   },
   "explore": {
     "title": "Teroka Dunia",
@@ -78,11 +78,11 @@
     },
     "knowledge_forest": {
       "name": "Hutan Ilmu",
-      "blurb": "Pokok-pokok purba membisikkan teka-teki tentang membaca dan bahasa."
+      "blurb": "Pokok-pokok purba membisikkan teka-teki tentang rahsia dan kod."
     },
     "mathematics_mountains": {
       "name": "Pergunungan Matematik",
-      "blurb": "Daki puncak nombor, corak dan teka-teki."
+      "blurb": "Daki puncak nombor dan corak: kedua-duanya menjaga rahsia."
     },
     "science_island": {
       "name": "Pulau Sains",
@@ -90,7 +90,7 @@
     },
     "language_kingdom": {
       "name": "Kerajaan Bahasa",
-      "blurb": "Kota istana huruf dengan Dewan Bahasa, tempat anda belajar bahasa Inggeris dan Bahasa Melayu."
+      "blurb": "Kota istana huruf dengan pintu ke Ibu Pejabat Siber. Di sini, kata laluan membuka setiap pintu."
     },
     "history_ruins": {
       "name": "Runtuhan Sejarah",
@@ -98,7 +98,7 @@
     },
     "technology_city": {
       "name": "Bandar Teknologi",
-      "blurb": "Jalan litar bercahaya, robot yang mesra dan Akademi Kod, tempat anda belajar Python dan JavaScript."
+      "blurb": "Jalan litar bercahaya, robot yang mesra dan pintu ke Ibu Pejabat Siber, tempat para pembela berlatih."
     },
     "university_district": {
       "name": "Daerah Universiti",
@@ -183,7 +183,6 @@
     "curriculumHint": "Tiada kurikulum anda? Pilih Antarabangsa. Lebih banyak kurikulum kebangsaan akan ditambah.",
     "gradeSkip": "Tidak pasti / langkau",
     "languageHint": "Soalan kekal dalam bahasa asalnya. Lebih banyak bahasa akan ditambah dari semasa ke semasa.",
-    "subjectsHint": "Pilih sekurang-kurangnya satu. Anda boleh menukarnya kemudian.",
     "goalsHint": "Pilihan. Pilih mana-mana yang sesuai.",
     "steps": {
       "age": "Bilakah anda dilahirkan?",
@@ -192,7 +191,6 @@
       "curriculum": "Kurikulum atau sistem peperiksaan yang mana?",
       "grade": "Tahun atau tingkatan berapa?",
       "language": "Dalam bahasa apakah anda mahu belajar?",
-      "subjects": "Pilih mata pelajaran anda",
       "goals": "Apakah matlamat anda?",
       "difficulty": "Sejauh mana cabarannya?"
     },
@@ -409,7 +407,6 @@
     "gold": "Emas",
     "learningProfile": "Profil pembelajaran",
     "change": "Tukar",
-    "subjects": "Mata pelajaran dipilih: {{count}}",
     "enterWorld": "Masuk ke Dunia",
     "opensPhase2": "Dunia dibuka dalam Fasa 2",
     "signOut": "Log keluar",
@@ -478,41 +475,41 @@
     "teacher": {
       "name": "Cikgu Byte",
       "pages": [
-        "Selamat datang ke Akademi Kod! Masuklah dan tulis program pertama anda."
+        "Selamat datang, pembela! Ibu Pejabat Siber dibuka. Masuklah dan berlatih menghadapi ancaman sebenar."
       ]
     },
     "linguist": {
       "name": "Cikgu Lina",
       "pages": [
-        "Selamat datang ke Dewan Bahasa! Masuklah dan belajar bahasa baharu bersama saya."
+        "Selamat datang! Masuklah ke Ibu Pejabat Siber dan belajar mengesan tipu helah sebelum anda terpedaya."
       ]
     },
     "scientist": {
       "name": "Dr. Aisyah",
       "pages": [
-        "Selamat datang ke stesen penyelidikan, {{name}}! Saya mengkaji bagaimana hutan hujan kekal sihat.",
-        "Setiap tumbuhan dan haiwan di sini bergantung antara satu sama lain. Sains membantu kita memahaminya."
+        "Selamat datang ke stesen penyelidikan, {{name}}! Saya mengkaji virus, yang hidup dan juga yang menyerang komputer.",
+        "Kedua-duanya merebak dengan menyalin diri. Kemas kini dan antivirus menjaga kesihatan komputer."
       ]
     },
     "mathematician": {
       "name": "Sifu Mei",
       "pages": [
-        "Selamat datang ke Pergunungan Matematik, {{name}}. Saya sudah mengajar sempoa di sini selama enam puluh tahun.",
-        "Setiap corak di gunung ini ada ceritanya, jika anda mengira dengan teliti."
+        "Selamat datang ke pergunungan, {{name}}. Saya sudah mengajar nombor di sini selama enam puluh tahun, dan nombor menjaga rahsia.",
+        "RSA menggunakan dua nombor perdana yang besar. Mendarabnya mudah; mencarinya semula hampir mustahil."
       ]
     },
     "engineer": {
       "name": "Dr. Arjun",
       "pages": [
-        "Hai, {{name}}! Saya Dr. Arjun. Saya membina mesin yang menggerakkan Bandar Teknologi.",
-        "Setiap aturcara hanyalah langkah kecil dalam susunan yang betul."
+        "Hai, {{name}}! Saya Dr. Arjun. Saya menjaga pelayan bandar ini di sebalik tembok api yang kukuh.",
+        "Simpan salinan perkara penting di tiga tempat. Dengan itu, perisian tebusan tidak dapat mengugut anda."
       ]
     },
     "poet": {
       "name": "Tok Pujangga",
       "pages": [
-        "Selamat datang, {{name}}. Saya Tok Pujangga, penjaga cerita di Kerajaan Bahasa.",
-        "Kata-kata ialah jambatan antara manusia. Setiap bahasa ialah harta."
+        "Selamat datang, {{name}}. Saya Tok Pujangga, dan saya telah membaca seribu pembohongan yang bijak.",
+        "Penipuan ialah cerita yang menggesa anda. Bertenang, dan semak siapa sebenarnya yang bercerita."
       ]
     }
   },
@@ -599,7 +596,8 @@
       "mathematics": "Matematik",
       "science": "Sains",
       "english": "Bahasa Inggeris",
-      "general_knowledge": "Pengetahuan am"
+      "general_knowledge": "Pengetahuan am",
+      "cybersecurity": "Keselamatan siber"
     },
     "errors": {
       "tooFast": "Luangkan masa membaca soalan, kemudian cuba lagi.",
@@ -678,18 +676,18 @@
     "progress": "{{n}} daripada {{total}} betul dalam pusingan ini",
     "hearts": "{{n}} nyawa lagi",
     "rounds": {
-      "maths": "Matematik",
-      "science": "Sains",
-      "wisdom": "Hikmah",
+      "maths": "Memanaskan badan",
+      "science": "Lebih susah",
+      "wisdom": "Cabaran",
       "final": "Akhir",
       "r1": "Memanaskan badan",
       "r2": "Lebih susah",
       "r3": "Cabaran"
     },
     "intro": {
-      "maths": "Pusingan 1: Penjaga menguji nombor anda. Tiga jawapan betul untuk lepas pusingan.",
-      "science": "Pusingan 2: sains! Tunjukkan kepada Penjaga cara dunia berfungsi.",
-      "wisdom": "Pusingan 3: kata-kata dan hikmah.",
+      "maths": "Pusingan 1: Penjaga menguji naluri siber anda. Tiga jawapan betul untuk lepas pusingan.",
+      "science": "Pusingan 2: perangkapnya makin licik. Lihat dua kali sebelum menjawab!",
+      "wisdom": "Pusingan 3: cabaran siber paling sukar daripada Penjaga.",
       "final": "Pusingan akhir: apa sahaja. Tiga lagi dan Penjaga akan tunduk!"
     },
     "victory": "Penjaga tunduk!",
@@ -781,7 +779,7 @@
         "r1": "Pusingan 1: Raja Rafflesia mekar! Tiga jawapan keselamatan siber yang betul melepasi pusingan ini.",
         "r2": "Pusingan 2: kelopak terbuka lebih luas. Soalan semakin sukar.",
         "r3": "Pusingan 3: jantung yang bercahaya. Tunjukkan apa yang anda tahu!",
-        "final": "Pusingan akhir: sains bercampur semua. Tiga lagi dan bunga itu tunduk!"
+        "final": "Pusingan akhir: semua topik siber bercampur. Tiga lagi dan bunga itu tunduk!"
       },
       "victory": "Raja Rafflesia tunduk!",
       "victoryText": "Anda melepasi keempat-empat pusingan. Hutan Borneo bangga dengan anda!",
@@ -795,7 +793,7 @@
         "r1": "Pusingan 1: Titan Sempoa menggerakkan manik-maniknya. Tiga jawapan keselamatan siber yang betul melepasi pusingan ini.",
         "r2": "Pusingan 2: manik bergerak lebih laju. Soalan semakin sukar.",
         "r3": "Pusingan 3: kira-kira paling sukar sang Titan!",
-        "final": "Pusingan akhir: matematik bercampur semua. Tiga lagi dan Titan itu tunduk!"
+        "final": "Pusingan akhir: semua topik siber bercampur. Tiga lagi dan Titan itu tunduk!"
       },
       "victory": "Titan Sempoa tunduk!",
       "victoryText": "Anda melepasi keempat-empat pusingan. Gunung-ganang menyebut nama anda!",
@@ -809,7 +807,7 @@
         "r1": "Pusingan 1: Golem Glic berkelip hidup! Tiga jawapan keselamatan siber yang betul melepasi pusingan ini.",
         "r2": "Pusingan 2: pikselnya berserabut lebih laju. Soalan semakin sukar.",
         "r3": "Pusingan 3: nyahpepijat glic paling sukar sang Golem!",
-        "final": "Pusingan akhir: kod bercampur semua. Tiga lagi dan Golem itu dimulakan semula!"
+        "final": "Pusingan akhir: semua topik siber bercampur. Tiga lagi dan Golem itu dimulakan semula!"
       },
       "victory": "Golem Glic dimulakan semula!",
       "victoryText": "Anda melepasi keempat-empat pusingan. Bandar Teknologi berjalan lancar semula!",
@@ -823,7 +821,7 @@
         "r1": "Pusingan 1: Naga Leksikon membuka bukunya! Tiga jawapan keselamatan siber yang betul melepasi pusingan ini.",
         "r2": "Pusingan 2: halaman diselak lebih laju. Soalan semakin sukar.",
         "r3": "Pusingan 3: perkataan paling licik sang naga!",
-        "final": "Pusingan akhir: bahasa bercampur semua. Tiga lagi dan naga itu menutup bukunya!"
+        "final": "Pusingan akhir: semua topik siber bercampur. Tiga lagi dan naga itu menutup bukunya!"
       },
       "victory": "Naga Leksikon menutup bukunya!",
       "victoryText": "Anda melepasi keempat-empat pusingan. Kerajaan Bahasa menyorakkan nama anda!",
@@ -956,7 +954,7 @@
       "seimbang": "Bentuk Seimbang"
     },
     "heading": "Menuju: {{form}}",
-    "howToGrow": "Haiwan peliharaan anda membesar apabila anda belajar: +1 bagi setiap jawapan betul (hingga 30 sehari), +5 bagi setiap pelajaran baharu dan +3 bagi setiap hari anda bermain. Ia tidak pernah sakit atau sedih semasa anda tiada.",
+    "howToGrow": "Haiwan peliharaan anda membesar apabila anda belajar: +1 bagi setiap jawapan betul (hingga 30 sehari) dan +3 bagi setiap hari anda bermain. Ia tidak pernah sakit atau sedih semasa anda tiada.",
     "dress": "Hias",
     "slot": {
       "hat": "Topi",
@@ -982,7 +980,6 @@
     "souvenirTitle": "{{name}} membawa pulang ini dari {{place}}:",
     "souvenirPoints": "+{{n}} mata peliharaan",
     "souvenirs": "Cenderamata ({{n}})",
-    "noSouvenirs": "Selesaikan tiga pelajaran baharu dan haiwan peliharaan anda akan menjelajah, kemudian membawa pulang fakta menarik.",
     "personalityLabel": "Perwatakan: {{p}}",
     "play": "Main",
     "memories": "Kenangan",
@@ -1089,7 +1086,6 @@
     "week": "Minggu ini",
     "reportDays": "Bermain {{n}} hari",
     "reportQuestions": "{{correct}} daripada {{n}} soalan betul",
-    "reportLessons": "{{n}} pelajaran selesai",
     "reportStreak": "Rentetan: {{n}} hari",
     "strong": "Baik",
     "practise": "Perlu latihan",
@@ -1393,7 +1389,7 @@
       "p01": "Idea yang bagus!",
       "p02": "Hai, semua!",
       "p03": "Saya belajar sesuatu yang baharu hari ini.",
-      "p04": "Siapa mahu belajar matematik bersama?",
+      "p04": "Siapa mahu berlatih keselamatan siber bersama?",
       "p05": "Semoga berjaya dalam peperiksaan!",
       "p06": "Terima kasih!",
       "p07": "Boleh sesiapa tolong saya?",
@@ -1401,10 +1397,10 @@
       "p09": "Jom bina kem bersama!",
       "p10": "Syabas!",
       "p11": "Teruskan, anda boleh!",
-      "p12": "Sains itu seronok!",
+      "p12": "Fikir sebelum klik!",
       "p13": "Saya suka membaca.",
       "p14": "Jom berlatih bahasa!",
-      "p15": "Pengekodan memang hebat!",
+      "p15": "Frasa laluan panjang memang hebat!",
       "p16": "Saya perlukan lebih banyak kayu.",
       "p17": "Saya perlukan lebih banyak batu.",
       "p18": "Jumpa esok!",
@@ -1413,7 +1409,7 @@
     },
     "q": {
       "0": "Apakah satu perkara yang anda pelajari hari ini?",
-      "1": "Subjek mana yang anda mahu kuasai dengan lebih baik?",
+      "1": "Bahaya dalam talian manakah yang anda mahu lebih faham?",
       "2": "Apakah fakta menarik yang anda tahu?",
       "3": "Apakah yang membantu anda belajar dengan baik?",
       "4": "Pulau mana kegemaran anda, dan kenapa?",
@@ -1601,7 +1597,7 @@
         "talk": {
           "1": [
             "Ah, {{name}}! Anda datang tepat pada masanya. Saya Tok Rowan.",
-            "Ada sesuatu yang tidak kena. Kabus aneh bernama Kerosakan Ilmu sedang merebak, dan Kristal Ilmu kita semakin malap.",
+            "Ada sesuatu yang tidak kena. Penggodam telah melepaskan kabus perisian hasad bernama Kerosakan Ilmu, dan Kristal Ilmu kita semakin malap.",
             "Raksasa di padang menjadi keliru kerananya. Jawab soalan mereka untuk menenangkan seekor, kemudian kembali kepada saya."
           ],
           "3": [
@@ -2390,6 +2386,133 @@
       "home": "Laman utama",
       "settings": "Tetapan",
       "pet": "Haiwan peliharaan saya"
+    }
+  },
+  "cyber": {
+    "title": "Ibu Pejabat Siber",
+    "intro": "Empat misi, satu matlamat: kesan ancaman, hentikannya dan bantu orang lain.",
+    "start": "Mula misi",
+    "best": "Terbaik: {{percent}}%",
+    "passedBest": "Lulus · {{percent}}%",
+    "noMissions": "Tiada misi dibuka sekarang.",
+    "notConnected": "Ibu Pejabat Siber belum disambungkan. Bahagian lain permainan masih berfungsi.",
+    "tabs": {
+      "missions": "Misi",
+      "reports": "Lapor penipuan",
+      "devices": "Peranti saya"
+    },
+    "cert": {
+      "title": "Sijil Pembela Siber",
+      "body": "lulus semua misi Ibu Pejabat Siber dan tahu cara mengenali serta bertindak balas terhadap ancaman dalam talian.",
+      "progress": "Lulus semua misi untuk mendapatkannya: {{passed}} daripada {{total}} selesai.",
+      "have": "Anda telah memperolehnya. Tandatangan RSA membuktikan ia tulen.",
+      "claim": "Tuntut sijil",
+      "view": "Lihat sijil"
+    },
+    "idle": {
+      "title": "Anda masih di sini?",
+      "body": "Untuk menjaga akaun anda, anda akan dilog keluar dalam {{seconds}} saat.",
+      "stay": "Saya masih di sini",
+      "endedIdle": "Anda dilog keluar kerana permainan tidak digunakan selama 30 minit.",
+      "endedOther": "Anda telah dilog keluar daripada peranti ini. Log masuk untuk teruskan."
+    },
+    "play": {
+      "emailHelp": "Ketik semua yang mencurigakan, kemudian buat keputusan: lapor atau percaya.",
+      "flagged": "Mencurigakan",
+      "report": "Lapor pancingan data",
+      "trust": "Ia selamat",
+      "forge": "Tempa kata laluan",
+      "forgeEmpty": "Ketik blok untuk membina kata laluan",
+      "letters": "{{n}} aksara",
+      "lockIn": "Kunci jawapan",
+      "up": "Alih ke atas: {{text}}",
+      "down": "Alih ke bawah: {{text}}",
+      "keyMachine": "Mesin kunci",
+      "tryD": "Cuba nilai d",
+      "turnKey": "Putar kunci",
+      "network": "Rangkaian komputer",
+      "infected": "dijangkiti",
+      "unplugged": "dicabut",
+      "clean": "bersih",
+      "netScore": "Komputer selamat: {{clean}} daripada {{total}}",
+      "restart": "Mula semula",
+      "contain": "Sahkan pelan",
+      "progress": "Langkah {{n}} daripada {{total}}",
+      "correct": "Bagus, anda nampak!",
+      "incorrect": "Belum tepat",
+      "points": "{{points}} daripada {{total}} mata",
+      "next": "Seterusnya",
+      "finish": "Lihat keputusan",
+      "passed": "Misi lulus!",
+      "passedBody": "Anda mendapat satu perisai. Selangkah lagi ke arah sijil anda.",
+      "failed": "Misi belum lulus",
+      "failedBody": "Anda perlukan {{percent}}% untuk lulus. Baca penerangan dan cuba lagi.",
+      "again": "Main lagi"
+    },
+    "report": {
+      "new": "Laporan baharu",
+      "edit": "Sunting laporan",
+      "category": "Jenis apa?",
+      "titleField": "Tajuk ringkas",
+      "details": "Apa yang berlaku?",
+      "advice": "Jangan masukkan kata laluan, butiran bank atau maklumat peribadi sesiapa. Jika anda dalam bahaya, beritahu orang dewasa yang anda percayai.",
+      "send": "Sulitkan dan hantar",
+      "save": "Sulitkan dan simpan",
+      "sealed": "Dihantar. Hanya ini yang boleh dilihat oleh orang lain semasa penghantaran:",
+      "mine": "Laporan saya",
+      "none": "Anda belum melaporkan apa-apa.",
+      "unreadable": "Laporan ini tidak dapat dibuka.",
+      "editOne": "Sunting: {{title}}",
+      "deleteOne": "Padam: {{title}}",
+      "sure": "Padam laporan ini selama-lamanya?",
+      "delete": "Padam",
+      "categories": {
+        "phishing": "Pancingan data",
+        "scam": "Penipuan",
+        "bullying": "Buli siber",
+        "malware": "Virus atau perisian hasad",
+        "account": "Akaun dicuri",
+        "other": "Lain-lain"
+      },
+      "status": {
+        "new": "Baharu",
+        "reviewing": "Sedang disemak",
+        "closed": "Ditutup"
+      }
+    },
+    "devices": {
+      "intro": "Peranti ini dilog masuk ke akaun anda. Jika ada yang tidak dikenali, log keluarkannya dan tukar kata laluan anda.",
+      "this": "peranti ini",
+      "seen": "Kali terakhir dilihat {{when}}",
+      "endOthers": "Log keluar semua peranti lain"
+    },
+    "verify": {
+      "title": "Semak sijil",
+      "intro": "Taip kod sijil untuk menyemak ketulenannya. Pelayar anda sendiri menyemak tandatangan RSA.",
+      "code": "Kod sijil",
+      "check": "Semak",
+      "none": "Tiada sijil dengan kod itu.",
+      "valid": "Sijil tulen",
+      "invalid": "Palsu! Tandatangan tidak sepadan.",
+      "revoked": "Sijil ini telah ditarik balik.",
+      "forge": "Cuba palsukan: tukar nama",
+      "forgeHelp": "Tukar satu huruf sahaja dan tandatangan RSA tidak lagi sepadan. Begitulah sijil palsu dikesan.",
+      "undo": "Kembalikan nama sebenar",
+      "signature": "Tandatangan RSA",
+      "copy": "Salin pautan",
+      "copied": "Disalin!",
+      "print": "Cetak"
+    },
+    "errors": {
+      "offline": "Ibu Pejabat Siber tidak dapat dihubungi. Semak sambungan anda.",
+      "slow_down": "Terlalu cepat. Tunggu seminit dan cuba lagi.",
+      "missions_left": "Lulus semua misi dahulu.",
+      "too_many_reports": "Anda mempunyai terlalu banyak laporan terbuka. Padam satu dahulu.",
+      "being_reviewed": "Laporan ini sedang disemak, jadi ia tidak boleh diubah.",
+      "not_found": "Tidak dijumpai. Mungkin telah dibuang.",
+      "already_answered": "Anda sudah menjawab yang ini.",
+      "finished": "Percubaan misi ini sudah tamat.",
+      "server": "Ada masalah berlaku. Sila cuba lagi."
     }
   }
 }

@@ -43,6 +43,7 @@ export function LoginPage() {
     <AuthLayout title={t('auth.loginTitle')}>
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4 short:grid short:grid-cols-2 short:gap-x-3 short:gap-y-2 short:[&>*]:col-span-2">
         {params.has('verified') && <FormMessage kind="success">{t('auth.verified')}</FormMessage>}
+        {params.has('ended') && !formError && <FormMessage kind="success">{t(params.get('ended') === 'idle' ? 'cyber.idle.endedIdle' : 'cyber.idle.endedOther')}</FormMessage>}
         {formError && <FormMessage kind="error">{t(formError)}</FormMessage>}
         <Field label={t('auth.email')} type="email" autoComplete="email" error={err(formState.errors.email?.message)} className="short:col-span-1!" {...register('email')} />
         <Field

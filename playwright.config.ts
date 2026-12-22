@@ -12,7 +12,9 @@ export default defineConfig({
   projects: [
     {
       name: 'online',
-      testMatch: ['first-run.spec.ts', 'world.spec.ts', 'islands.spec.ts', 'academy.spec.ts', 'hall.spec.ts', 'pet.spec.ts', 'parents.spec.ts', 'harvest.spec.ts', 'board.spec.ts', 'landscape.spec.ts', 'island.spec.ts', 'phone-fit.spec.ts', 'story.spec.ts', 'visits.spec.ts', 'a11y.spec.ts', 'treasure.spec.ts'],
+      // academy.spec.ts and hall.spec.ts are left out: this game hides those lessons (decision #84). Cyber HQ has its
+      // own config (playwright.cyber.config.ts), because it needs the local Worker.
+      testMatch: ['first-run.spec.ts', 'world.spec.ts', 'islands.spec.ts', 'pet.spec.ts', 'parents.spec.ts', 'harvest.spec.ts', 'board.spec.ts', 'landscape.spec.ts', 'island.spec.ts', 'phone-fit.spec.ts', 'story.spec.ts', 'visits.spec.ts', 'a11y.spec.ts', 'treasure.spec.ts'],
       // Software WebGL so the 3D world renders in headless runs.
       use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:5173', launchOptions: { args: ['--use-gl=angle', '--use-angle=swiftshader'] } },
     },
@@ -24,7 +26,7 @@ export default defineConfig({
   ],
   webServer: [
     { command: 'npx vite --port 5173 --strictPort', url: 'http://localhost:5173', reuseExistingServer: true },
-    { command: 'npx vite -c vite.site.config.ts --port 5175 --strictPort', url: 'http://localhost:5175/eduventure/', reuseExistingServer: true },
+    { command: 'npx vite -c vite.site.config.ts --port 5175 --strictPort', url: 'http://localhost:5175/eduventure-team/', reuseExistingServer: true },
     {
       command: 'npx vite --port 5174 --strictPort',
       url: 'http://localhost:5174',

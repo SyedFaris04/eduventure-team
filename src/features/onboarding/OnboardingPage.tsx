@@ -35,7 +35,7 @@ import {
   gradesFor,
   onboardingSchema,
   STEPS,
-  subjectsFor,
+  SUBJECTS,
   type OnboardingValues,
   type Step,
 } from './schema'
@@ -99,6 +99,7 @@ export function OnboardingPage({ mode = 'create' }: { mode?: 'create' | 'edit' }
     difficulty: 3,
     grade_id: null,
     ...(mode === 'create' ? readDraft() : {}),
+    subject_ids: SUBJECTS,
   }))
   const [birthYear, setBirthYearInput] = useState('')
   const [busy, setBusy] = useState(false)
@@ -106,7 +107,7 @@ export function OnboardingPage({ mode = 'create' }: { mode?: 'create' | 'edit' }
 
   // Edit mode starts from the saved profile.
   useEffect(() => {
-    if (existing.data) setValues(existing.data)
+    if (existing.data) setValues({ ...existing.data, subject_ids: SUBJECTS })
   }, [existing.data])
 
   useEffect(() => {
@@ -139,7 +140,6 @@ export function OnboardingPage({ mode = 'create' }: { mode?: 'create' | 'edit' }
     curriculum: Boolean(values.curriculum_id),
     grade: true,
     language: Boolean(values.language),
-    subjects: Boolean(values.subject_ids?.length),
     goals: true,
     difficulty: Boolean(values.difficulty),
   }
@@ -206,7 +206,7 @@ export function OnboardingPage({ mode = 'create' }: { mode?: 'create' | 'edit' }
                 <Card
                   key={l.id}
                   selected={values.level_id === l.id}
-                  onSelect={() => set({ level_id: l.id, curriculum_id: undefined, grade_id: null, subject_ids: [] })}
+                  onSelect={() => set({ level_id: l.id, curriculum_id: undefined, grade_id: null })}
                 >
                   <div className="flex items-start gap-3">
                     <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-grass/25 text-grass-dark short:size-8">
@@ -267,17 +267,6 @@ export function OnboardingPage({ mode = 'create' }: { mode?: 'create' | 'edit' }
             </div>
             <p className="text-sm text-ink/70 short:text-xs">{t('onboarding.languageHint')}</p>
           </div>
-        )
-      case 'subjects':
-        return (
-          <Chips
-            options={subjectsFor(data.subjects, values.level_id).map((s) => ({ id: s.id, label: s.name }))}
-            selected={values.subject_ids ?? []}
-            onChange={(subject_ids) => set({ subject_ids })}
-            hint={t('onboarding.subjectsHint')}
-            short={short}
-            label={t('onboarding.steps.subjects')}
-          />
         )
       case 'goals':
         return (

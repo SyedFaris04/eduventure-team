@@ -8,7 +8,7 @@ import { useShortScreen } from '../../app/useShortScreen'
 import { LanguagePicker } from '../../i18n/LanguagePicker'
 import { AuthMessageError, startGuest } from '../authentication/authActions'
 import { useSession } from '../authentication/useSession'
-import { SceneBackdrop } from './SceneBackdrop'
+import { CyberBackdrop } from '../cyber/CyberFrame'
 import './landing.css'
 import { withBase } from '../../app/base'
 
@@ -61,7 +61,7 @@ export function WelcomePage() {
       <p className="mt-4 -rotate-1 rounded-xl border-[3px] border-wood bg-cream px-4 py-1.5 font-display text-lg font-semibold text-wood-dark shadow-[0_3px_0_var(--color-wood)] sm:text-xl short:mt-2 short:py-0.5 short:text-base">
         {t('common.tagline')}
       </p>
-      <p className="mt-4 max-w-md text-base font-semibold text-ink/80 sm:text-lg short:mt-2 short:text-sm short:leading-snug tiny:hidden">{t('welcome.subtitle')}</p>
+      <p className="mt-4 max-w-md text-base font-semibold text-[#dbe6ff] sm:text-lg short:mt-2 short:text-sm short:leading-snug tiny:hidden">{t('welcome.subtitle')}</p>
 
       {offline && (
         <div role="alert" className="mt-5 flex w-full max-w-sm items-center gap-3 rounded-2xl border-[3px] border-danger bg-cream p-3 text-start">
@@ -89,18 +89,18 @@ export function WelcomePage() {
           <Link to="/signup" className={buttonClasses('secondary', 'md', 'whitespace-nowrap px-3')}>
             <UserPlus size={18} aria-hidden /> {t('welcome.signup')}
           </Link>
-                        <Link to="/explore" className={buttonClasses('ghost', 'md', 'col-span-full bg-cream/70 border-wood/40!')}>
+          <Link to="/explore" className={buttonClasses('secondary', 'md', 'col-span-full')}>
             <Compass size={18} aria-hidden /> {t('welcome.explore')}
           </Link>
         </div>
-        <PrivacyLink className="self-center short:text-xs" />
+        <PrivacyLink className="self-center text-[#dbe6ff]! short:text-xs" />
       </nav>
     </div>
   )
 
   return (
-    <main className="relative min-h-dvh overflow-hidden short:h-dvh">
-      <SceneBackdrop />
+    <main className="relative min-h-dvh overflow-hidden bg-[#060a1e] short:h-dvh">
+      <CyberBackdrop />
       <LanguagePicker className="absolute top-4 end-4 z-10" />
 
       <div className="relative mx-auto grid min-h-dvh max-w-6xl items-center gap-4 px-4 pt-16 pb-10 short:h-dvh short:min-h-0 short:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] short:items-stretch short:gap-4 short:pt-3 short:pb-3 md:grid-cols-2 md:gap-8 md:pt-6">

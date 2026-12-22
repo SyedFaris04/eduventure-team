@@ -5,7 +5,8 @@ export type Level = { id: string; isced: string; sort: number }
 export type Country = { code: string; name: string }
 export type Curriculum = { id: string; country_code: string | null; name: string; level_ids: string[] }
 export type Grade = { id: string; curriculum_id: string; level_id: string; name: string; sort: number }
-export type Subject = { id: string; name: string; level_ids: string[] }
+/** This game teaches only cybersecurity, so sign-up doesn't ask for subjects (#84). */
+export const SUBJECTS = ['cybersecurity']
 
 export const GOALS = ['exam_prep', 'homework_help', 'catch_up', 'get_ahead', 'curiosity', 'career_skills'] as const
 export const DIFFICULTIES = [1, 2, 3, 4, 5] as const
@@ -23,7 +24,7 @@ export const onboardingSchema = z.object({
 })
 export type OnboardingValues = z.infer<typeof onboardingSchema>
 
-export const STEPS = ['age', 'level', 'country', 'curriculum', 'grade', 'language', 'subjects', 'goals', 'difficulty'] as const
+export const STEPS = ['age', 'level', 'country', 'curriculum', 'grade', 'language', 'goals', 'difficulty'] as const
 export type Step = (typeof STEPS)[number]
 
 /** National curricula first (the player's own system), then the international option. */
@@ -38,16 +39,11 @@ export function gradesFor(all: Grade[], curriculumId: string | undefined, levelI
   return all.filter((g) => g.curriculum_id === curriculumId && g.level_id === levelId).sort((a, b) => a.sort - b.sort)
 }
 
-export function subjectsFor(all: Subject[], levelId: string | undefined) {
-  return levelId ? all.filter((s) => s.level_ids.includes(levelId)) : []
-}
-
 /** The first step whose required answer is missing, so a reload or deep link never skips ahead. */
 export function firstIncompleteStep(v: Partial<OnboardingValues>, opts: { needsAge: boolean }): Step | null {
   if (opts.needsAge) return 'age'
   if (!v.level_id) return 'level'
   if (!v.country_code) return 'country'
   if (!v.curriculum_id) return 'curriculum'
-  if (!v.subject_ids?.length) return 'subjects'
   return null
 }

@@ -17,12 +17,12 @@ describe('the gameplay gallery', () => {
   it('choosing a thumbnail shows that screenshot; the arrow keys move along', () => {
     render(<Gameplay t={t} />)
     const thumbs = within(screen.getByRole('group', { name: 'Choose a screenshot' }))
-    fireEvent.click(thumbs.getByRole('button', { name: 'Code Academy' }))
-    expect(screen.getByRole('img', { name: 'Code Academy' }).getAttribute('src')).toMatch(/play-academy\.jpg$/)
-    expect(thumbs.getByRole('button', { name: 'Code Academy' }).getAttribute('aria-pressed')).toBe('true')
-    fireEvent.keyDown(thumbs.getByRole('button', { name: 'Code Academy' }), { key: 'ArrowRight' })
-    expect(screen.getByRole('img', { name: 'Language Hall' })).toBeTruthy()
-    expect(document.activeElement).toBe(thumbs.getByRole('button', { name: 'Language Hall' }))
+    fireEvent.click(thumbs.getByRole('button', { name: 'Cyber HQ' }))
+    expect(screen.getByRole('img', { name: 'Cyber HQ' }).getAttribute('src')).toMatch(/play-cyber\.jpg$/)
+    expect(thumbs.getByRole('button', { name: 'Cyber HQ' }).getAttribute('aria-pressed')).toBe('true')
+    fireEvent.keyDown(thumbs.getByRole('button', { name: 'Cyber HQ' }), { key: 'ArrowRight' })
+    expect(screen.getByRole('img', { name: 'Signed certificate' })).toBeTruthy()
+    expect(document.activeElement).toBe(thumbs.getByRole('button', { name: 'Signed certificate' }))
     fireEvent.keyDown(document.activeElement!, { key: 'ArrowRight' }) // wraps round to the first
     expect(screen.getByRole('img', { name: 'Exploration' })).toBeTruthy()
   })

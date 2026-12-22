@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { curriculaFor, firstIncompleteStep, gradesFor, onboardingSchema, subjectsFor, type Curriculum, type Grade, type OnboardingValues, type Subject } from './schema'
+import { curriculaFor, firstIncompleteStep, gradesFor, onboardingSchema, type Curriculum, type Grade, type OnboardingValues } from './schema'
 
 const CURRICULA: Curriculum[] = [
   { id: 'international', country_code: null, name: 'International', level_ids: ['primary', 'lower_secondary', 'lifelong'] },
@@ -11,10 +11,6 @@ const GRADES: Grade[] = [
   { id: 'my_kssr_primary_1', curriculum_id: 'my_kssr', level_id: 'primary', name: 'Tahun 1', sort: 1 },
   { id: 'international_primary_1', curriculum_id: 'international', level_id: 'primary', name: 'Grade 1', sort: 1 },
 ]
-const SUBJECTS: Subject[] = [
-  { id: 'mathematics', name: 'Mathematics', level_ids: ['primary', 'lower_secondary'] },
-  { id: 'physics', name: 'Physics', level_ids: ['lower_secondary'] },
-]
 
 const valid: OnboardingValues = {
   level_id: 'primary',
@@ -22,7 +18,7 @@ const valid: OnboardingValues = {
   curriculum_id: 'my_kssr',
   grade_id: 'my_kssr_primary_1',
   language: 'ms',
-  subject_ids: ['mathematics'],
+  subject_ids: ['cybersecurity'],
   goals: ['homework_help'],
   difficulty: 2,
 }
@@ -49,12 +45,9 @@ describe('curriculaFor', () => {
   })
 })
 
-describe('gradesFor / subjectsFor', () => {
+describe('gradesFor', () => {
   it('returns grades of the curriculum and level in order', () => {
     expect(gradesFor(GRADES, 'my_kssr', 'primary').map((g) => g.name)).toEqual(['Tahun 1', 'Tahun 2'])
-  })
-  it('filters subjects by level', () => {
-    expect(subjectsFor(SUBJECTS, 'primary').map((s) => s.id)).toEqual(['mathematics'])
   })
 })
 
@@ -64,7 +57,7 @@ describe('firstIncompleteStep', () => {
   })
   it('sends a player who skipped ahead back to the first missing answer', () => {
     expect(firstIncompleteStep({ level_id: 'primary' }, { needsAge: false })).toBe('country')
-    expect(firstIncompleteStep({ level_id: 'primary', country_code: 'MY', curriculum_id: 'my_kssr' }, { needsAge: false })).toBe('subjects')
+    expect(firstIncompleteStep({ level_id: 'primary', country_code: 'MY' }, { needsAge: false })).toBe('curriculum')
   })
   it('returns null when everything required is answered', () => {
     expect(firstIncompleteStep(valid, { needsAge: false })).toBeNull()

@@ -41,6 +41,7 @@ async function expectFits(page: Page, name: string, { boxes = true, root = 'main
         const oy = css.overflowY
         // A deliberate line clamp (text ending in …) is not a clipped layout.
         if (css.webkitLineClamp && css.webkitLineClamp !== 'none') return false
+        if (el.closest('[aria-hidden="true"]')) return false // pure decoration, such as the night city, runs off the screen on purpose
         return oy !== 'visible' && el.clientHeight > 24 && el.scrollHeight > el.clientHeight + 2 && !el.closest('dialog') && !(el instanceof HTMLSelectElement)
       })
       .map((e) => `${e.tagName.toLowerCase()}.${(e as HTMLElement).className.toString().split(' ').slice(0, 4).join('.')} (${(e as HTMLElement).scrollHeight}>${(e as HTMLElement).clientHeight})`),
@@ -172,9 +173,6 @@ test.describe('phone fit', () => {
       await next()
       await expectFits(page, `${tag} onboarding language`)
       await next()
-      await expectFits(page, `${tag} onboarding subjects`)
-      await page.getByRole('button', { name: 'Science', exact: true }).click()
-      await next()
       await expectFits(page, `${tag} onboarding goals`)
       await next()
       await expectFits(page, `${tag} onboarding difficulty`)
@@ -202,7 +200,7 @@ test.describe('phone fit', () => {
       expect.soft(spill, `${tag} feedback sheet scrolls by ${spill}px`).toBeLessThanOrEqual(2)
       await page.keyboard.press('Escape')
 
-      for (const path of ['/shop', '/pet', '/library', '/academy', '/academy/python-basics', '/hall', '/settings/academic']) {
+      for (const path of ['/shop', '/pet', '/library', '/cyber', '/settings/academic']) {
         await page.goto(path)
         await page.waitForTimeout(1200)
         await expectFits(page, `${tag} ${path}`)
@@ -276,18 +274,6 @@ test.describe('phone fit', () => {
       await expectFits(page, `${tag} duel`)
       await page.unroute('**/rest/v1/rpc/arena_leaderboard*')
       await page.unroute('**/rest/v1/rpc/duel_state*')
-
-      // A code lesson (the editor, its output and the buttons) fits without scrolling.
-      await page.goto('/academy/python-basics/py-u1-l1')
-      await expect(page.getByRole('button', { name: /Run/ })).toBeVisible({ timeout: 30_000 })
-      await expectFits(page, `${tag} code lesson`, { boxes: false })
-      await expectInView(page, `${tag} code lesson Continue`, page.getByRole('button', { name: /Continue|Next/ }).last())
-
-      // A language lesson's word card leaves its Continue button on screen.
-      await page.goto('/hall/japanese-basics')
-      await page.getByRole('link', { name: /Greetings/ }).first().click()
-      await expect(page.getByText('こんにちは')).toBeVisible()
-      await expectInView(page, `${tag} lesson continue`, page.getByRole('button', { name: 'Continue' }))
 
       // The egg picker appears at level 2: stand in a level-2 answer for the player's XP row and look at it.
       await page.route('**/rest/v1/player_xp*', (route) => route.fulfill({ json: { xp: 150, level: 2 } }))

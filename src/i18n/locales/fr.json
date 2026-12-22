@@ -42,18 +42,18 @@
       "Active le son avec le bouton haut-parleur dans le coin."
     ],
     "facts": [
-      "Les pieuvres ont trois cœurs.",
-      "La lumière du Soleil met environ 8 minutes à atteindre la Terre.",
-      "Sur Vénus, un jour dure plus longtemps qu'une année.",
-      "Le squelette d'un adulte compte 206 os.",
-      "L'eau se dilate en gelant, c'est pourquoi la glace flotte.",
-      "Sur une surface plane, la somme des angles d'un triangle est de 180 degrés.",
-      "Le mont Kinabalu, à Sabah (Malaisie), culmine à environ 4 095 mètres.",
-      "Dans l'air à 20 °C, le son parcourt environ 343 mètres par seconde.",
-      "Les plantes fabriquent leur nourriture à partir de lumière, d'eau et de dioxyde de carbone.",
-      "Le Pacifique est l'océan le plus grand et le plus profond de la Terre.",
-      "Les oiseaux sont des descendants vivants des dinosaures.",
-      "Jupiter est la plus grande planète de notre système solaire."
+      "Quatre mots au hasard forment un mot de passe plus solide qu'un seul mot court et malin.",
+      "Une banque ne te demandera jamais ton code secret ni un code à usage unique.",
+      "La plupart des intrusions commencent par une personne qui clique sur un lien.",
+      "Une seconde étape à la connexion arrête un voleur qui connaît déjà ton mot de passe.",
+      "« https » signifie que la connexion est privée, pas que le site est honnête.",
+      "Les mises à jour ferment les failles que les attaquants connaissent déjà.",
+      "Un code QR est un lien que tu ne peux pas lire. Vérifie où il mène avant de l'ouvrir.",
+      "Le mot « phishing » vient de « fishing » (pêcher) : le message est l'appât.",
+      "Le premier ver informatique à se répandre largement, en 1988, a ralenti environ un ordinateur sur dix sur Internet.",
+      "Utiliser partout le même mot de passe, c'est laisser une seule fuite ouvrir toutes les portes.",
+      "N'importe qui peut créer un Wi-Fi gratuit sous n'importe quel nom. Pour la banque, choisis un réseau de confiance.",
+      "Signaler une arnaque protège la prochaine personne qu'elle aurait touchée."
     ]
   },
   "welcome": {
@@ -62,7 +62,7 @@
     "signup": "Créer un compte",
     "explore": "Explorer le monde",
     "offline": "Impossible de joindre le serveur. Vérifie ta connexion et réessaie.",
-    "subtitle": "Un monde d'aventure où chaque question à laquelle tu réponds te rend plus fort."
+    "subtitle": "Apprends à repérer les arnaques, à créer des mots de passe solides et à arrêter les pirates, un combat à la fois."
   },
   "explore": {
     "title": "Explorer le monde",
@@ -78,11 +78,11 @@
     },
     "knowledge_forest": {
       "name": "Forêt du Savoir",
-      "blurb": "Des arbres anciens murmurent des énigmes sur la lecture et la langue."
+      "blurb": "Des arbres anciens murmurent des énigmes sur les secrets et les codes."
     },
     "mathematics_mountains": {
       "name": "Montagnes des Mathématiques",
-      "blurb": "Gravis des sommets de nombres, de motifs et d'énigmes."
+      "blurb": "Gravis des sommets de nombres et de motifs : ils gardent les secrets."
     },
     "science_island": {
       "name": "Île des Sciences",
@@ -90,7 +90,7 @@
     },
     "language_kingdom": {
       "name": "Royaume des Langues",
-      "blurb": "Une ville-château de lettres avec la Salle des langues, où tu apprends l'anglais et le malais."
+      "blurb": "Une ville-château de lettres avec une porte vers le QG Cyber. Ici, les mots de passe ouvrent toutes les portes."
     },
     "history_ruins": {
       "name": "Ruines de l'Histoire",
@@ -98,7 +98,7 @@
     },
     "technology_city": {
       "name": "Cité Technologique",
-      "blurb": "Des routes de circuits lumineux, des robots sympathiques et l'Académie du code, où tu apprends Python et JavaScript."
+      "blurb": "Des routes de circuits lumineux, des robots sympathiques et une porte vers le QG Cyber, où s'entraînent les défenseurs."
     },
     "university_district": {
       "name": "Quartier Universitaire",
@@ -183,7 +183,6 @@
     "curriculumHint": "Tu ne trouves pas le tien ? Choisis International. D'autres programmes nationaux arrivent.",
     "gradeSkip": "Je ne sais pas / passer",
     "languageHint": "Les questions restent dans leur langue d'origine. D'autres langues seront ajoutées avec le temps.",
-    "subjectsHint": "Choisis-en au moins une. Tu pourras changer plus tard.",
     "goalsHint": "Facultatif. Choisis ceux qui te correspondent.",
     "steps": {
       "age": "En quelle année es-tu né ?",
@@ -192,7 +191,6 @@
       "curriculum": "Quel programme ou système d'examens ?",
       "grade": "Quelle année ou classe ?",
       "language": "Dans quelle langue veux-tu apprendre ?",
-      "subjects": "Choisis tes matières",
       "goals": "Quels sont tes objectifs ?",
       "difficulty": "Quel niveau de défi ?"
     },
@@ -409,7 +407,6 @@
     "gold": "Or",
     "learningProfile": "Profil d'apprentissage",
     "change": "Modifier",
-    "subjects": "Matières choisies : {{count}}",
     "enterWorld": "Entrer dans le monde",
     "opensPhase2": "Le monde ouvre en phase 2",
     "signOut": "Se déconnecter",
@@ -478,41 +475,41 @@
     "teacher": {
       "name": "Cikgu Byte",
       "pages": [
-        "Bienvenue à l'Académie du code ! Entre et écris ton premier programme."
+        "Salut, défenseur ! Le QG Cyber est ouvert. Entre et entraîne-toi face à de vraies menaces."
       ]
     },
     "linguist": {
       "name": "Cikgu Lina",
       "pages": [
-        "Bienvenue dans la Salle des langues ! Entre et apprends une nouvelle langue avec moi."
+        "Salut ! Entre au QG Cyber et apprends à repérer le piège avant d'y tomber."
       ]
     },
     "scientist": {
       "name": "Dr Aisyah",
       "pages": [
-        "Bienvenue à la station de recherche, {{name}} ! J’étudie comment la forêt tropicale reste en bonne santé.",
-        "Chaque plante et chaque animal d’ici dépend des autres. La science nous aide à comprendre comment."
+        "Bienvenue à la station de recherche, {{name}} ! J'étudie les virus, les vivants comme ceux des ordinateurs.",
+        "Tous se propagent en se copiant. Les mises à jour et l'antivirus gardent un ordinateur en bonne santé."
       ]
     },
     "mathematician": {
       "name": "Sifu Mei",
       "pages": [
-        "Bienvenue dans les Montagnes des Maths, {{name}}. J’enseigne le boulier ici depuis soixante ans.",
-        "Chaque motif de cette montagne raconte une histoire, si tu comptes bien."
+        "Bienvenue dans les montagnes, {{name}}. J'enseigne les nombres ici depuis soixante ans, et les nombres gardent les secrets.",
+        "RSA utilise deux très grands nombres premiers. Les multiplier est facile ; les retrouver est presque impossible."
       ]
     },
     "engineer": {
       "name": "Dr Arjun",
       "pages": [
-        "Bonjour, {{name}} ! Je suis le Dr Arjun. Je construis les machines qui font tourner la Ville Techno.",
-        "Tout programme n’est qu’une suite de petites étapes dans le bon ordre."
+        "Bonjour, {{name}} ! Je suis le Dr Arjun. Je protège les serveurs de la ville derrière un pare-feu solide.",
+        "Sauvegarde ce qui compte à trois endroits. Un rançongiciel n'aura alors rien à te vendre."
       ]
     },
     "poet": {
       "name": "Tok Pujangga",
       "pages": [
-        "Bienvenue, {{name}}. Je suis Tok Pujangga, gardien des histoires du Royaume des Langues.",
-        "Les mots sont des ponts entre les gens. Chaque langue est un trésor."
+        "Bienvenue, {{name}}. Je suis Tok Pujangga, et j'ai lu mille mensonges habiles.",
+        "Une arnaque est une histoire qui te presse. Ralentis et vérifie qui la raconte vraiment."
       ]
     }
   },
@@ -599,7 +596,8 @@
       "mathematics": "Mathématiques",
       "science": "Sciences",
       "english": "Anglais",
-      "general_knowledge": "Culture générale"
+      "general_knowledge": "Culture générale",
+      "cybersecurity": "Cybersécurité"
     },
     "errors": {
       "tooFast": "Prends le temps de lire la question, puis réessaie.",
@@ -678,18 +676,18 @@
     "progress": "{{n}} sur {{total}} justes dans cette manche",
     "hearts": "Il reste {{n}} cœurs",
     "rounds": {
-      "maths": "Maths",
-      "science": "Sciences",
-      "wisdom": "Sagesse",
+      "maths": "Échauffement",
+      "science": "Plus dur",
+      "wisdom": "Défi",
       "final": "Finale",
       "r1": "Échauffement",
       "r2": "Plus dur",
       "r3": "Défi"
     },
     "intro": {
-      "maths": "Manche 1 : le Gardien teste tes calculs. Trois bonnes réponses pour passer la manche.",
-      "science": "Manche 2 : sciences ! Montre au Gardien comment fonctionne le monde.",
-      "wisdom": "Manche 3 : mots et sagesse.",
+      "maths": "Manche 1 : le Gardien teste tes réflexes cyber. Trois bonnes réponses pour passer la manche.",
+      "science": "Manche 2 : les pièges sont plus malins. Regarde deux fois avant de répondre !",
+      "wisdom": "Manche 3 : le défi de cybersécurité le plus difficile du Gardien.",
       "final": "Manche finale : tout est permis. Encore trois et le Gardien s'incline !"
     },
     "victory": "Le Gardien s'incline !",
@@ -781,7 +779,7 @@
         "r1": "Manche 1 : Raja Rafflesia fleurit ! Trois bonnes réponses de cybersécurité pour passer la manche.",
         "r2": "Manche 2 : les pétales s'ouvrent davantage. Les questions deviennent plus difficiles.",
         "r3": "Manche 3 : le cœur lumineux. Montre ce que tu sais !",
-        "final": "Manche finale : les sciences mêlées à tout le reste. Encore trois et la fleur s'incline !"
+        "final": "Manche finale : tous les thèmes de cybersécurité mélangés. Encore trois et la fleur s'incline !"
       },
       "victory": "Raja Rafflesia s'incline !",
       "victoryText": "Tu as passé les quatre manches. Hutan Borneo est fière de toi !",
@@ -795,7 +793,7 @@
         "r1": "Manche 1 : le Titan Boulier fait glisser ses perles. Trois bonnes réponses de cybersécurité pour passer la manche.",
         "r2": "Manche 2 : les perles vont plus vite. Les questions deviennent plus difficiles.",
         "r3": "Manche 3 : les calculs les plus durs du Titan !",
-        "final": "Manche finale : les maths mêlées à tout le reste. Encore trois et le Titan s'incline !"
+        "final": "Manche finale : tous les thèmes de cybersécurité mélangés. Encore trois et le Titan s'incline !"
       },
       "victory": "Le Titan Boulier s'incline !",
       "victoryText": "Tu as passé les quatre manches. Les montagnes résonnent de ton nom !",
@@ -809,7 +807,7 @@
         "r1": "Manche 1 : le Golem Bug s'allume en clignotant ! Trois bonnes réponses de cybersécurité pour passer la manche.",
         "r2": "Manche 2 : ses pixels se brouillent plus vite. Les questions deviennent plus difficiles.",
         "r3": "Manche 3 : corrige les pires bugs du Golem !",
-        "final": "Manche finale : le code mêlé à tout le reste. Encore trois et le Golem redémarre !"
+        "final": "Manche finale : tous les thèmes de cybersécurité mélangés. Encore trois et le Golem redémarre !"
       },
       "victory": "Le Golem Bug redémarre !",
       "victoryText": "Tu as passé les quatre manches. La Cité Technologique tourne à nouveau sans accroc !",
@@ -823,7 +821,7 @@
         "r1": "Manche 1 : le Dragon Lexique ouvre son livre ! Trois bonnes réponses de cybersécurité pour passer la manche.",
         "r2": "Manche 2 : les pages tournent plus vite. Les questions deviennent plus difficiles.",
         "r3": "Manche 3 : les mots les plus rusés du dragon !",
-        "final": "Manche finale : les langues mêlées à tout le reste. Encore trois et le dragon referme son livre !"
+        "final": "Manche finale : tous les thèmes de cybersécurité mélangés. Encore trois et le dragon referme son livre !"
       },
       "victory": "Le Dragon Lexique referme son livre !",
       "victoryText": "Tu as passé les quatre manches. Le Royaume des Langues acclame ton nom !",
@@ -956,7 +954,7 @@
       "seimbang": "Forme Seimbang (équilibrée)"
     },
     "heading": "En route vers : {{form}}",
-    "howToGrow": "Ton compagnon grandit quand tu apprends : +1 par bonne réponse (jusqu’à 30 par jour), +5 par nouvelle leçon et +3 par jour de jeu. Il n’est jamais malade ni triste quand tu es absent.",
+    "howToGrow": "Ton compagnon grandit quand tu apprends : +1 par bonne réponse (jusqu’à 30 par jour) et +3 par jour de jeu. Il n’est jamais malade ni triste quand tu es absent.",
     "dress": "Habiller",
     "slot": {
       "hat": "Chapeau",
@@ -982,7 +980,6 @@
     "souvenirTitle": "{{name}} a rapporté ceci de {{place}} :",
     "souvenirPoints": "+{{n}} points de compagnon",
     "souvenirs": "Souvenirs ({{n}})",
-    "noSouvenirs": "Termine trois nouvelles leçons et ton compagnon partira explorer, puis rapportera une anecdote.",
     "personalityLabel": "Caractère : {{p}}",
     "play": "Jouer",
     "memories": "Souvenirs",
@@ -1089,7 +1086,6 @@
     "week": "Cette semaine",
     "reportDays": "A joué {{n}} jours",
     "reportQuestions": "{{correct}} bonnes réponses sur {{n}}",
-    "reportLessons": "{{n}} leçons terminées",
     "reportStreak": "Série : {{n}} jours",
     "strong": "Ça va bien",
     "practise": "À travailler",
@@ -1393,7 +1389,7 @@
       "p01": "Super idée !",
       "p02": "Bonjour à tous !",
       "p03": "J’ai appris quelque chose de nouveau aujourd’hui.",
-      "p04": "Qui veut réviser les maths ensemble ?",
+      "p04": "Qui veut s’entraîner à la cybersécurité ?",
       "p05": "Bonne chance pour ton examen !",
       "p06": "Merci !",
       "p07": "Quelqu’un peut m’aider ?",
@@ -1401,10 +1397,10 @@
       "p09": "Construisons le camp ensemble !",
       "p10": "Bravo !",
       "p11": "Continue, tu peux le faire !",
-      "p12": "Les sciences, c’est amusant !",
+      "p12": "Réfléchis avant de cliquer !",
       "p13": "J’adore lire.",
       "p14": "Pratiquons les langues !",
-      "p15": "Coder, c’est génial !",
+      "p15": "Les longues phrases de passe, c’est génial !",
       "p16": "J’ai besoin de plus de bois.",
       "p17": "J’ai besoin de plus de pierre.",
       "p18": "À demain !",
@@ -1413,7 +1409,7 @@
     },
     "q": {
       "0": "Qu’as-tu appris aujourd’hui ?",
-      "1": "Dans quelle matière veux-tu progresser ?",
+      "1": "Quel danger en ligne veux-tu mieux comprendre ?",
       "2": "Quel fait amusant connais-tu ?",
       "3": "Qu’est-ce qui t’aide le plus à étudier ?",
       "4": "Quelle est ton île préférée, et pourquoi ?",
@@ -1601,7 +1597,7 @@
         "talk": {
           "1": [
             "Ah, {{name}} ! Tu arrives juste à temps. Je suis l'Ancien Rowan.",
-            "Quelque chose ne va pas. Une brume étrange, la Corruption du Savoir, se répand, et notre Cristal du Savoir s'éteint.",
+            "Quelque chose ne va pas. Des pirates ont lâché un brouillard de logiciels malveillants, la Corruption du Savoir, et notre Cristal du Savoir s'éteint.",
             "Les monstres de la prairie sont tout confus. Réponds à leurs questions pour en calmer un, puis reviens me voir."
           ],
           "3": [
@@ -2390,6 +2386,133 @@
       "home": "Accueil",
       "settings": "Réglages",
       "pet": "Mon compagnon"
+    }
+  },
+  "cyber": {
+    "title": "QG Cyber",
+    "intro": "Quatre missions, un but : repérer la menace, l'arrêter et aider les autres.",
+    "start": "Lancer la mission",
+    "best": "Record : {{percent}} %",
+    "passedBest": "Réussie · {{percent}} %",
+    "noMissions": "Aucune mission n'est ouverte pour le moment.",
+    "notConnected": "Le QG Cyber n'est pas encore connecté. Le reste du jeu fonctionne.",
+    "tabs": {
+      "missions": "Missions",
+      "reports": "Signaler une arnaque",
+      "devices": "Mes appareils"
+    },
+    "cert": {
+      "title": "Certificat de Cyberdéfense",
+      "body": "a réussi toutes les missions du QG Cyber et sait reconnaître les menaces en ligne et y répondre.",
+      "progress": "Réussis toutes les missions pour l'obtenir : {{passed}} sur {{total}}.",
+      "have": "Il est à toi. Sa signature RSA prouve qu'il est authentique.",
+      "claim": "Obtenir le certificat",
+      "view": "Voir le certificat"
+    },
+    "idle": {
+      "title": "Tu es toujours là ?",
+      "body": "Pour protéger ton compte, tu seras déconnecté(e) dans {{seconds}} secondes.",
+      "stay": "Je suis là",
+      "endedIdle": "Tu as été déconnecté(e) car le jeu est resté inutilisé pendant 30 minutes.",
+      "endedOther": "Tu as été déconnecté(e) de cet appareil. Connecte-toi pour continuer."
+    },
+    "play": {
+      "emailHelp": "Touche tout ce qui semble suspect, puis décide : signaler ou faire confiance.",
+      "flagged": "Suspect",
+      "report": "Signaler l'hameçonnage",
+      "trust": "C'est sûr",
+      "forge": "Forger le mot de passe",
+      "forgeEmpty": "Touche des blocs pour créer un mot de passe",
+      "letters": "{{n}} caractères",
+      "lockIn": "Valider la réponse",
+      "up": "Monter : {{text}}",
+      "down": "Descendre : {{text}}",
+      "keyMachine": "Machine à clés",
+      "tryD": "Essaie une valeur de d",
+      "turnKey": "Tourner la clé",
+      "network": "Réseau d'ordinateurs",
+      "infected": "infecté",
+      "unplugged": "débranché",
+      "clean": "sain",
+      "netScore": "Ordinateurs sains : {{clean}} sur {{total}}",
+      "restart": "Recommencer",
+      "contain": "Valider le plan",
+      "progress": "Étape {{n}} sur {{total}}",
+      "correct": "Bien vu !",
+      "incorrect": "Pas tout à fait",
+      "points": "{{points}} points sur {{total}}",
+      "next": "Suivant",
+      "finish": "Voir le résultat",
+      "passed": "Mission réussie !",
+      "passedBody": "Tu as gagné un bouclier. Ton certificat se rapproche.",
+      "failed": "Mission pas encore réussie",
+      "failedBody": "Il faut {{percent}} % pour réussir. Lis les explications et réessaie.",
+      "again": "Rejouer"
+    },
+    "report": {
+      "new": "Nouveau signalement",
+      "edit": "Modifier le signalement",
+      "category": "Quel type ?",
+      "titleField": "Titre court",
+      "details": "Que s'est-il passé ?",
+      "advice": "N'indique jamais de mot de passe, de coordonnées bancaires ni d'informations privées. Si tu es en danger, parle à un adulte de confiance.",
+      "send": "Chiffrer et envoyer",
+      "save": "Chiffrer et enregistrer",
+      "sealed": "Envoyé. Voici tout ce qu'on pourrait voir en chemin :",
+      "mine": "Mes signalements",
+      "none": "Tu n'as encore rien signalé.",
+      "unreadable": "Ce signalement ne peut pas être ouvert.",
+      "editOne": "Modifier : {{title}}",
+      "deleteOne": "Supprimer : {{title}}",
+      "sure": "Supprimer ce signalement pour toujours ?",
+      "delete": "Supprimer",
+      "categories": {
+        "phishing": "Hameçonnage",
+        "scam": "Arnaque",
+        "bullying": "Cyberharcèlement",
+        "malware": "Virus ou logiciel malveillant",
+        "account": "Compte volé",
+        "other": "Autre chose"
+      },
+      "status": {
+        "new": "Nouveau",
+        "reviewing": "En cours d'examen",
+        "closed": "Clos"
+      }
+    },
+    "devices": {
+      "intro": "Ces appareils sont connectés à ton compte. Si tu n'en reconnais pas un, déconnecte-le et change ton mot de passe.",
+      "this": "cet appareil",
+      "seen": "Vu pour la dernière fois : {{when}}",
+      "endOthers": "Déconnecter les autres appareils"
+    },
+    "verify": {
+      "title": "Vérifier un certificat",
+      "intro": "Saisis le code d'un certificat pour vérifier qu'il est authentique. Ton navigateur contrôle lui-même la signature RSA.",
+      "code": "Code du certificat",
+      "check": "Vérifier",
+      "none": "Aucun certificat ne porte ce code.",
+      "valid": "Certificat authentique",
+      "invalid": "Faux ! La signature ne correspond pas.",
+      "revoked": "Ce certificat a été retiré.",
+      "forge": "Essaie de le falsifier : change le nom",
+      "forgeHelp": "Change une seule lettre et la signature RSA ne correspond plus. C'est ainsi qu'on repère un faux.",
+      "undo": "Remettre le vrai nom",
+      "signature": "Signature RSA",
+      "copy": "Copier le lien",
+      "copied": "Copié !",
+      "print": "Imprimer"
+    },
+    "errors": {
+      "offline": "Impossible de joindre le QG Cyber. Vérifie ta connexion.",
+      "slow_down": "Trop rapide. Attends une minute et réessaie.",
+      "missions_left": "Réussis d'abord toutes les missions.",
+      "too_many_reports": "Tu as trop de signalements ouverts. Supprimes-en un d'abord.",
+      "being_reviewed": "Ce signalement est déjà examiné et ne peut plus être modifié.",
+      "not_found": "Introuvable. Il a peut-être été supprimé.",
+      "already_answered": "Tu as déjà répondu à celle-ci.",
+      "finished": "Cette tentative est déjà terminée.",
+      "server": "Un problème est survenu. Réessaie."
     }
   }
 }

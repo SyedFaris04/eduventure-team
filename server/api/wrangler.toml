@@ -1,0 +1,28 @@
+# Cyber Defender API: Cloudflare Worker + D1 (through Drizzle ORM). Setup: README.md.
+name = "eduventure-cyber-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "eduventure-cyber"
+# Printed by `npx wrangler d1 create eduventure-cyber`. The zeros work for local development only.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Per person (or per address when signed out): 60 requests a minute, and 10 a minute for writing reports and certificates.
+[[ratelimits]]
+name = "LIMIT_ALL"
+namespace_id = "3308"
+simple = { limit = 60, period = 60 }
+
+[[ratelimits]]
+name = "LIMIT_WRITE"
+namespace_id = "3309"
+simple = { limit = 10, period = 60 }
+
+# Public values only. Secrets (`npx wrangler secret put NAME`): SUPABASE_PUBLISHABLE_KEY, RSA_SIGN_PRIVATE_JWK,
+# RSA_BOX_PRIVATE_JWK. Locally they live in .dev.vars, written by `npm run gen:keys`.
+[vars]
+SUPABASE_URL = "https://ffatluwsbeakgnsdfyvn.supabase.co"
+ALLOWED_ORIGINS = "https://syedfaris04.github.io,http://localhost:5173,http://localhost:5273"

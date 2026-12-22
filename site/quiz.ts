@@ -5,27 +5,30 @@ export type Question = { prompt: Text; options: { en: string[]; ms: string[] }; 
 
 export const QUESTIONS: Question[] = [
   {
-    prompt: { en: 'What do plants need to make their own food?', ms: 'Apakah yang diperlukan oleh tumbuhan untuk membuat makanan sendiri?' },
-    options: { en: ['Sunlight', 'Sand', 'Plastic', 'Salt'], ms: ['Cahaya matahari', 'Pasir', 'Plastik', 'Garam'] },
-    answer: 0,
+    prompt: { en: '“Your parcel is on hold. Pay RM1.50 here today.” What should you do?', ms: '“Bungkusan anda ditahan. Bayar RM1.50 di sini hari ini.” Apakah yang patut anda lakukan?' },
+    options: { en: ['Pay, it is only RM1.50', 'Check in the courier’s own app', 'Reply and ask', 'Send it to a friend'], ms: ['Bayar, hanya RM1.50', 'Semak dalam aplikasi kurier itu sendiri', 'Balas dan tanya', 'Hantar kepada rakan'] },
+    answer: 1,
     why: {
-      en: 'Plants use sunlight, water and carbon dioxide to make food. This is called photosynthesis.',
-      ms: 'Tumbuhan menggunakan cahaya matahari, air dan karbon dioksida untuk membuat makanan. Ini dipanggil fotosintesis.',
+      en: 'The small fee is bait: the real prize is your card number. Check in the official app, never through the link.',
+      ms: 'Bayaran kecil itu ialah umpan: sasaran sebenar ialah nombor kad anda. Semak dalam aplikasi rasmi, bukan melalui pautan.',
     },
   },
   {
-    prompt: { en: 'What is 7 × 8?', ms: 'Berapakah 7 × 8?' },
-    options: { en: ['54', '56', '63', '48'], ms: ['54', '56', '63', '48'] },
-    answer: 1,
-    why: { en: '7 × 8 = 56. A trick: 5, 6, 7, 8 → 56 = 7 × 8.', ms: '7 × 8 = 56. Petua: 5, 6, 7, 8 → 56 = 7 × 8.' },
+    prompt: { en: 'Which password is the hardest to guess?', ms: 'Kata laluan manakah yang paling sukar diteka?' },
+    options: { en: ['Aiman2011', 'P@ssw0rd', 'lantern-cactus-orbit-velvet', 'qwerty123'], ms: ['Aiman2011', 'P@ssw0rd', 'lantern-cactus-orbit-velvet', 'qwerty123'] },
+    answer: 2,
+    why: {
+      en: 'Four random words are long, and long beats clever. Names, birth years and common swaps like @ for a are tried first.',
+      ms: 'Empat perkataan rawak itu panjang, dan panjang lebih kuat daripada bijak. Nama, tahun lahir dan gantian biasa seperti @ untuk a dicuba dahulu.',
+    },
   },
   {
-    prompt: { en: 'Which is the longest river in Malaysia?', ms: 'Sungai manakah yang paling panjang di Malaysia?' },
-    options: { en: ['Sungai Pahang', 'Sungai Rajang', 'Sungai Klang', 'Sungai Perak'], ms: ['Sungai Pahang', 'Sungai Rajang', 'Sungai Klang', 'Sungai Perak'] },
-    answer: 1,
+    prompt: { en: 'A computer shows a ransom message. What do you do first?', ms: 'Sebuah komputer memaparkan mesej tebusan. Apakah yang anda lakukan dahulu?' },
+    options: { en: ['Disconnect it from the network', 'Pay quickly', 'Keep working', 'Delete some files'], ms: ['Putuskannya daripada rangkaian', 'Bayar dengan segera', 'Teruskan kerja', 'Padam beberapa fail'] },
+    answer: 0,
     why: {
-      en: 'Sungai Rajang in Sarawak is about 563 km long, the longest in Malaysia. Sungai Pahang is the longest in Peninsular Malaysia.',
-      ms: 'Sungai Rajang di Sarawak kira-kira 563 km panjang, yang terpanjang di Malaysia. Sungai Pahang ialah yang terpanjang di Semenanjung.',
+      en: 'Disconnecting stops the ransomware from reaching other computers and the backup. Then tell someone who can help.',
+      ms: 'Memutuskan sambungan menghalang perisian tebusan daripada sampai ke komputer lain dan sandaran. Kemudian beritahu orang yang boleh membantu.',
     },
   },
 ]

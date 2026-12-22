@@ -39,8 +39,6 @@ test('first run: loading → guest → onboarding → character → home, still 
   await next(page)
   await page.getByRole('button', { name: 'English', exact: true }).click()
   await next(page)
-  await page.getByRole('button', { name: 'Mathematics', exact: true }).click()
-  await next(page)
   await page.getByRole('button', { name: 'Prepare for exams' }).click()
   await next(page)
   await page.getByRole('button', { name: /Intermediate/ }).click()
@@ -108,8 +106,6 @@ test.describe('320 × 640 phone', () => {
     await page.getByRole('button', { name: /International/ }).click()
     await next(page)
     await next(page) // language
-    await page.getByRole('button', { name: 'Psychology', exact: true }).click()
-    await next(page)
     await next(page) // goals
     await page.getByRole('button', { name: 'Save and continue' }).click()
     await expect(page).toHaveURL(/\/character$/)

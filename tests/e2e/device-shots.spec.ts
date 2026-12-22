@@ -20,7 +20,7 @@ const LANDSCAPE = [
 ]
 const SIZES = process.env.DEVICE_SIZES === 'landscape' ? LANDSCAPE : ALL_SIZES
 const SIGNED_OUT = ['/welcome', '/login', '/signup', '/explore']
-const SIGNED_IN = ['/home', '/character', '/settings/academic', '/shop', '/pet', '/library', '/academy', '/hall', '/parent', '/dev/board?place=qa_camp']
+const SIGNED_IN = ['/home', '/character', '/settings/academic', '/shop', '/pet', '/library', '/cyber', '/parent', '/dev/board?place=qa_camp']
 
 test.skip(!OUT, 'set DEVICE_SHOTS to a folder')
 

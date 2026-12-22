@@ -42,18 +42,18 @@
       "Activa el sonido con el botón del altavoz de la esquina."
     ],
     "facts": [
-      "Los pulpos tienen tres corazones.",
-      "La luz del Sol tarda unos 8 minutos en llegar a la Tierra.",
-      "Un día en Venus dura más que un año en Venus.",
-      "El esqueleto de una persona adulta tiene 206 huesos.",
-      "El agua se expande al congelarse; por eso el hielo flota.",
-      "Los ángulos de cualquier triángulo en una superficie plana suman 180 grados.",
-      "El monte Kinabalu, en Sabah (Malasia), mide unos 4095 metros.",
-      "El sonido viaja a unos 343 metros por segundo en el aire a 20 °C.",
-      "Las plantas fabrican su propio alimento con luz solar, agua y dióxido de carbono.",
-      "El Pacífico es el océano más grande y profundo de la Tierra.",
-      "Las aves son descendientes vivos de los dinosaurios.",
-      "Júpiter es el planeta más grande de nuestro sistema solar."
+      "Cuatro palabras al azar forman una contraseña más fuerte que una sola palabra corta e ingeniosa.",
+      "Un banco nunca te pedirá tu PIN ni un código de un solo uso.",
+      "La mayoría de los ataques empieza con una persona que pulsa un enlace.",
+      "Un segundo paso al iniciar sesión frena al ladrón que ya sabe tu contraseña.",
+      "«https» significa que la conexión es privada, no que el sitio sea honrado.",
+      "Las actualizaciones cierran los agujeros que los atacantes ya conocen.",
+      "Un código QR es un enlace que no puedes leer. Mira adónde lleva antes de abrirlo.",
+      "La palabra «phishing» viene de «fishing» (pescar): el mensaje es el cebo.",
+      "El primer gusano informático que se extendió mucho, en 1988, ralentizó cerca de uno de cada diez ordenadores de internet.",
+      "Usar la misma contraseña en todas partes hace que una sola filtración abra todas las puertas.",
+      "Cualquiera puede crear una red wifi gratuita con el nombre que quiera. Para el banco, usa una red de confianza.",
+      "Denunciar una estafa protege a la siguiente persona a la que habría llegado."
     ]
   },
   "welcome": {
@@ -62,7 +62,7 @@
     "signup": "Crear cuenta",
     "explore": "Explora el mundo",
     "offline": "No se puede conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
-    "subtitle": "Un mundo de aventuras donde cada pregunta que respondes te hace más fuerte."
+    "subtitle": "Aprende a detectar estafas, crear contraseñas fuertes y detener a los hackers, batalla a batalla."
   },
   "explore": {
     "title": "Explora el mundo",
@@ -90,7 +90,7 @@
     },
     "language_kingdom": {
       "name": "Reino de los Idiomas",
-      "blurb": "Un pueblo-castillo de letras con el Salón de Idiomas, donde aprendes inglés y malayo."
+      "blurb": "Un pueblo-castillo de letras con una puerta al Cuartel Ciber. Aquí las contraseñas abren todas las puertas."
     },
     "history_ruins": {
       "name": "Ruinas de la Historia",
@@ -98,7 +98,7 @@
     },
     "technology_city": {
       "name": "Ciudad Tecnológica",
-      "blurb": "Calles de circuitos brillantes, robots amistosos y la Academia de Código, donde aprendes Python y JavaScript."
+      "blurb": "Calles de circuitos brillantes, robots amistosos y una puerta al Cuartel Ciber, donde se entrenan los defensores."
     },
     "university_district": {
       "name": "Distrito Universitario",
@@ -478,41 +478,41 @@
     "teacher": {
       "name": "Cikgu Byte",
       "pages": [
-        "¡Bienvenido a la Academia de Código! Entra y escribe tu primer programa."
+        "¡Hola, defensor! El Cuartel Ciber está abierto. Entra y entrénate con amenazas reales."
       ]
     },
     "linguist": {
       "name": "Cikgu Lina",
       "pages": [
-        "¡Bienvenido al Salón de Idiomas! Entra y aprende un idioma nuevo conmigo."
+        "¡Hola! Entra en el Cuartel Ciber y aprende a ver el truco antes de caer en él."
       ]
     },
     "scientist": {
       "name": "Dra. Aisyah",
       "pages": [
-        "¡Bienvenido a la estación de investigación, {{name}}! Estudio cómo se mantiene sana la selva.",
-        "Cada planta y animal de aquí depende de los demás. La ciencia nos ayuda a entender cómo."
+        "¡Te doy la bienvenida a la estación de investigación, {{name}}! Estudio los virus, los vivos y los informáticos.",
+        "Ambos se propagan copiándose. Las actualizaciones y el antivirus mantienen sano un ordenador."
       ]
     },
     "mathematician": {
       "name": "Sifu Mei",
       "pages": [
-        "Bienvenido a las Montañas Matemáticas, {{name}}. Llevo sesenta años enseñando el ábaco aquí.",
-        "Cada patrón de esta montaña cuenta una historia, si cuentas con cuidado."
+        "Te doy la bienvenida a las montañas, {{name}}. Llevo sesenta años enseñando números aquí, y los números guardan secretos.",
+        "RSA usa dos números primos enormes. Multiplicarlos es fácil; volver a encontrarlos es casi imposible."
       ]
     },
     "engineer": {
       "name": "Dr. Arjun",
       "pages": [
-        "¡Hola, {{name}}! Soy el Dr. Arjun. Construyo las máquinas que mueven la Ciudad Tecnológica.",
-        "Todo programa son pequeños pasos en el orden correcto."
+        "¡Hola, {{name}}! Soy el Dr. Arjun. Mantengo los servidores de la ciudad tras un cortafuegos sólido.",
+        "Guarda lo importante en tres sitios. Así el ransomware no tendrá nada que venderte."
       ]
     },
     "poet": {
       "name": "Tok Pujangga",
       "pages": [
-        "Bienvenido, {{name}}. Soy Tok Pujangga, guardián de las historias del Reino de las Lenguas.",
-        "Las palabras son puentes entre las personas. Cada idioma es un tesoro."
+        "Te doy la bienvenida, {{name}}. Soy Tok Pujangga y he leído mil mentiras ingeniosas.",
+        "Una estafa es un cuento que te mete prisa. Para y comprueba quién lo cuenta de verdad."
       ]
     }
   },
@@ -1601,7 +1601,7 @@
         "talk": {
           "1": [
             "¡Ah, {{name}}! Llegas justo a tiempo. Soy el Anciano Rowan.",
-            "Algo va mal. Una niebla extraña llamada la Corrupción del Saber se extiende, y nuestro Cristal del Saber se apaga.",
+            "Algo va mal. Unos hackers han soltado una niebla de malware llamada la Corrupción del Saber, y nuestro Cristal del Saber se apaga.",
             "Los monstruos del prado están confundidos. Responde a sus preguntas para calmar a uno y luego vuelve conmigo."
           ],
           "3": [

@@ -42,18 +42,18 @@
       "Turn the sound on with the speaker button in the corner."
     ],
     "facts": [
-      "Octopuses have three hearts.",
-      "Light from the Sun takes about 8 minutes to reach Earth.",
-      "A day on Venus is longer than a year on Venus.",
-      "An adult human skeleton has 206 bones.",
-      "Water expands when it freezes, which is why ice floats.",
-      "The angles of any triangle on a flat surface add up to 180 degrees.",
-      "Mount Kinabalu in Sabah, Malaysia, is about 4,095 metres tall.",
-      "Sound travels about 343 metres per second through air at 20 °C.",
-      "Plants make their own food from sunlight, water and carbon dioxide.",
-      "The Pacific is the largest and deepest ocean on Earth.",
-      "Birds are living descendants of dinosaurs.",
-      "Jupiter is the largest planet in our solar system."
+      "Four random words make a stronger password than one short, clever one.",
+      "A bank will never ask for your PIN or a one-time code.",
+      "Most break-ins start with one person clicking one link.",
+      "A second step at login stops a thief who already knows your password.",
+      "“https” means the connection is private. It doesn't mean the site is honest.",
+      "Updates close the holes that attackers already know about.",
+      "A QR code is a link you can't read. Check where it goes before you open it.",
+      "The word “phishing” comes from “fishing”: the message is the bait.",
+      "The first computer worm to spread widely, in 1988, slowed down about one in ten computers on the internet.",
+      "Using the same password everywhere means one leak opens every door.",
+      "Free Wi-Fi can be set up by anyone, under any name. Save banking for a network you trust.",
+      "Reporting a scam protects the next person it would have reached."
     ]
   },
   "welcome": {
@@ -62,7 +62,7 @@
     "signup": "Create Account",
     "explore": "Explore the World",
     "offline": "Can't reach the server. Check your connection and try again.",
-    "subtitle": "An adventure world where every question you answer makes you stronger."
+    "subtitle": "Learn to spot scams, build strong passwords and stop hackers, one battle at a time."
   },
   "explore": {
     "title": "Explore the World",
@@ -90,7 +90,7 @@
     },
     "language_kingdom": {
       "name": "Language Kingdom",
-      "blurb": "A castle town of letters with the Language Hall, where you learn English and Bahasa Melayu."
+      "blurb": "A castle town of letters with a gate to Cyber HQ. Passwords open every door here."
     },
     "history_ruins": {
       "name": "History Ruins",
@@ -98,7 +98,7 @@
     },
     "technology_city": {
       "name": "Technology City",
-      "blurb": "Glowing circuit roads, friendly robots and the Code Academy, where you learn Python and JavaScript."
+      "blurb": "Glowing circuit roads, friendly robots and a gate to Cyber HQ, where defenders train."
     },
     "university_district": {
       "name": "University District",
@@ -478,41 +478,41 @@
     "teacher": {
       "name": "Cikgu Byte",
       "pages": [
-        "Welcome to the Code Academy! Come in and write your first program."
+        "Welcome, defender! Cyber HQ is open. Come in and train on real threats."
       ]
     },
     "linguist": {
       "name": "Cikgu Lina",
       "pages": [
-        "Selamat datang to the Language Hall! Come in and learn a new language with me."
+        "Selamat datang! Come into Cyber HQ and learn to spot a trick before it spots you."
       ]
     },
     "scientist": {
       "name": "Dr. Aisyah",
       "pages": [
-        "Selamat datang to the research station, {{name}}! I study how the rainforest stays healthy.",
-        "Every plant and animal here depends on the others. Science helps us understand how."
+        "Selamat datang to the research station, {{name}}! I study viruses, both the living kind and the computer kind.",
+        "Both spread by copying themselves. Updates and antivirus are how a computer stays healthy."
       ]
     },
     "mathematician": {
       "name": "Sifu Mei",
       "pages": [
-        "Welcome to the Mathematics Mountains, {{name}}. I have taught the abacus here for sixty years.",
-        "Every pattern on this mountain tells a story, if you count carefully."
+        "Welcome to the mountains, {{name}}. I have taught numbers here for sixty years, and numbers keep secrets safe.",
+        "RSA uses two big prime numbers. Multiplying them is easy; finding them again is almost impossible."
       ]
     },
     "engineer": {
       "name": "Dr. Arjun",
       "pages": [
-        "Hello, {{name}}! I'm Dr. Arjun. I build the machines that keep Technology City running.",
-        "Every program is just small steps in the right order."
+        "Hello, {{name}}! I'm Dr. Arjun. I keep the city's servers running behind a strong firewall.",
+        "Back up what matters in three places. Then ransomware has nothing to sell you."
       ]
     },
     "poet": {
       "name": "Tok Pujangga",
       "pages": [
-        "Selamat datang, {{name}}. I am Tok Pujangga, keeper of stories in the Language Kingdom.",
-        "Words are bridges between people. Every language is a treasure."
+        "Selamat datang, {{name}}. I am Tok Pujangga, and I have read a thousand clever lies.",
+        "A scam is a story that hurries you. Slow down, and check who is really telling it."
       ]
     }
   },
@@ -1601,7 +1601,7 @@
         "talk": {
           "1": [
             "Ah, {{name}}! You've come just in time. I'm Elder Rowan.",
-            "Something is wrong. A strange fog called the Knowledge Corruption is spreading, and our Knowledge Crystal is fading.",
+            "Something is wrong. Hackers have released a malware fog called the Knowledge Corruption, and our Knowledge Crystal is fading.",
             "The monsters in the meadow are confused by it. Answer their questions to calm one, then come back to me."
           ],
           "3": [

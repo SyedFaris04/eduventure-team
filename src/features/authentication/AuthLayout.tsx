@@ -5,7 +5,7 @@ import { ArrowLeft, CircleAlert, CircleCheck } from 'lucide-react'
 import { buttonClasses, FitToScreen, Panel } from '../../components/ui'
 import { useShortScreen } from '../../app/useShortScreen'
 import { LanguagePicker } from '../../i18n/LanguagePicker'
-import { SceneBackdrop } from '../landing/SceneBackdrop'
+import { CyberBackdrop } from '../cyber/CyberFrame'
 
 export function AuthLayout({ title, children, back = '/welcome' }: { title: string; children: ReactNode; back?: string }) {
   const { t } = useTranslation()
@@ -13,7 +13,7 @@ export function AuthLayout({ title, children, back = '/welcome' }: { title: stri
   const panel = <Panel title={title}>{children}</Panel>
   return (
     <main className="relative min-h-dvh short:h-dvh short:overflow-hidden">
-      <SceneBackdrop />
+      <CyberBackdrop />
       <div className="relative mx-auto flex min-h-dvh max-w-md flex-col px-4 pt-4 pb-10 short:h-dvh short:max-w-none short:flex-row short:gap-4 short:px-4 short:pt-3 short:pb-3">
         <div className="flex items-center justify-between gap-3 short:flex-col short:items-start short:justify-start">
           <Link to={back} className={buttonClasses('secondary', 'md')}>

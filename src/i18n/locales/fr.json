@@ -42,18 +42,18 @@
       "Active le son avec le bouton haut-parleur dans le coin."
     ],
     "facts": [
-      "Les pieuvres ont trois cœurs.",
-      "La lumière du Soleil met environ 8 minutes à atteindre la Terre.",
-      "Sur Vénus, un jour dure plus longtemps qu'une année.",
-      "Le squelette d'un adulte compte 206 os.",
-      "L'eau se dilate en gelant, c'est pourquoi la glace flotte.",
-      "Sur une surface plane, la somme des angles d'un triangle est de 180 degrés.",
-      "Le mont Kinabalu, à Sabah (Malaisie), culmine à environ 4 095 mètres.",
-      "Dans l'air à 20 °C, le son parcourt environ 343 mètres par seconde.",
-      "Les plantes fabriquent leur nourriture à partir de lumière, d'eau et de dioxyde de carbone.",
-      "Le Pacifique est l'océan le plus grand et le plus profond de la Terre.",
-      "Les oiseaux sont des descendants vivants des dinosaures.",
-      "Jupiter est la plus grande planète de notre système solaire."
+      "Quatre mots au hasard forment un mot de passe plus solide qu'un seul mot court et malin.",
+      "Une banque ne te demandera jamais ton code secret ni un code à usage unique.",
+      "La plupart des intrusions commencent par une personne qui clique sur un lien.",
+      "Une seconde étape à la connexion arrête un voleur qui connaît déjà ton mot de passe.",
+      "« https » signifie que la connexion est privée, pas que le site est honnête.",
+      "Les mises à jour ferment les failles que les attaquants connaissent déjà.",
+      "Un code QR est un lien que tu ne peux pas lire. Vérifie où il mène avant de l'ouvrir.",
+      "Le mot « phishing » vient de « fishing » (pêcher) : le message est l'appât.",
+      "Le premier ver informatique à se répandre largement, en 1988, a ralenti environ un ordinateur sur dix sur Internet.",
+      "Utiliser partout le même mot de passe, c'est laisser une seule fuite ouvrir toutes les portes.",
+      "N'importe qui peut créer un Wi-Fi gratuit sous n'importe quel nom. Pour la banque, choisis un réseau de confiance.",
+      "Signaler une arnaque protège la prochaine personne qu'elle aurait touchée."
     ]
   },
   "welcome": {
@@ -62,7 +62,7 @@
     "signup": "Créer un compte",
     "explore": "Explorer le monde",
     "offline": "Impossible de joindre le serveur. Vérifie ta connexion et réessaie.",
-    "subtitle": "Un monde d'aventure où chaque question à laquelle tu réponds te rend plus fort."
+    "subtitle": "Apprends à repérer les arnaques, à créer des mots de passe solides et à arrêter les pirates, un combat à la fois."
   },
   "explore": {
     "title": "Explorer le monde",
@@ -90,7 +90,7 @@
     },
     "language_kingdom": {
       "name": "Royaume des Langues",
-      "blurb": "Une ville-château de lettres avec la Salle des langues, où tu apprends l'anglais et le malais."
+      "blurb": "Une ville-château de lettres avec une porte vers le QG Cyber. Ici, les mots de passe ouvrent toutes les portes."
     },
     "history_ruins": {
       "name": "Ruines de l'Histoire",
@@ -98,7 +98,7 @@
     },
     "technology_city": {
       "name": "Cité Technologique",
-      "blurb": "Des routes de circuits lumineux, des robots sympathiques et l'Académie du code, où tu apprends Python et JavaScript."
+      "blurb": "Des routes de circuits lumineux, des robots sympathiques et une porte vers le QG Cyber, où s'entraînent les défenseurs."
     },
     "university_district": {
       "name": "Quartier Universitaire",
@@ -478,41 +478,41 @@
     "teacher": {
       "name": "Cikgu Byte",
       "pages": [
-        "Bienvenue à l'Académie du code ! Entre et écris ton premier programme."
+        "Salut, défenseur ! Le QG Cyber est ouvert. Entre et entraîne-toi face à de vraies menaces."
       ]
     },
     "linguist": {
       "name": "Cikgu Lina",
       "pages": [
-        "Bienvenue dans la Salle des langues ! Entre et apprends une nouvelle langue avec moi."
+        "Salut ! Entre au QG Cyber et apprends à repérer le piège avant d'y tomber."
       ]
     },
     "scientist": {
       "name": "Dr Aisyah",
       "pages": [
-        "Bienvenue à la station de recherche, {{name}} ! J’étudie comment la forêt tropicale reste en bonne santé.",
-        "Chaque plante et chaque animal d’ici dépend des autres. La science nous aide à comprendre comment."
+        "Bienvenue à la station de recherche, {{name}} ! J'étudie les virus, les vivants comme ceux des ordinateurs.",
+        "Tous se propagent en se copiant. Les mises à jour et l'antivirus gardent un ordinateur en bonne santé."
       ]
     },
     "mathematician": {
       "name": "Sifu Mei",
       "pages": [
-        "Bienvenue dans les Montagnes des Maths, {{name}}. J’enseigne le boulier ici depuis soixante ans.",
-        "Chaque motif de cette montagne raconte une histoire, si tu comptes bien."
+        "Bienvenue dans les montagnes, {{name}}. J'enseigne les nombres ici depuis soixante ans, et les nombres gardent les secrets.",
+        "RSA utilise deux très grands nombres premiers. Les multiplier est facile ; les retrouver est presque impossible."
       ]
     },
     "engineer": {
       "name": "Dr Arjun",
       "pages": [
-        "Bonjour, {{name}} ! Je suis le Dr Arjun. Je construis les machines qui font tourner la Ville Techno.",
-        "Tout programme n’est qu’une suite de petites étapes dans le bon ordre."
+        "Bonjour, {{name}} ! Je suis le Dr Arjun. Je protège les serveurs de la ville derrière un pare-feu solide.",
+        "Sauvegarde ce qui compte à trois endroits. Un rançongiciel n'aura alors rien à te vendre."
       ]
     },
     "poet": {
       "name": "Tok Pujangga",
       "pages": [
-        "Bienvenue, {{name}}. Je suis Tok Pujangga, gardien des histoires du Royaume des Langues.",
-        "Les mots sont des ponts entre les gens. Chaque langue est un trésor."
+        "Bienvenue, {{name}}. Je suis Tok Pujangga, et j'ai lu mille mensonges habiles.",
+        "Une arnaque est une histoire qui te presse. Ralentis et vérifie qui la raconte vraiment."
       ]
     }
   },
@@ -1601,7 +1601,7 @@
         "talk": {
           "1": [
             "Ah, {{name}} ! Tu arrives juste à temps. Je suis l'Ancien Rowan.",
-            "Quelque chose ne va pas. Une brume étrange, la Corruption du Savoir, se répand, et notre Cristal du Savoir s'éteint.",
+            "Quelque chose ne va pas. Des pirates ont lâché un brouillard de logiciels malveillants, la Corruption du Savoir, et notre Cristal du Savoir s'éteint.",
             "Les monstres de la prairie sont tout confus. Réponds à leurs questions pour en calmer un, puis reviens me voir."
           ],
           "3": [

@@ -42,18 +42,18 @@
       "Hidupkan bunyi dengan butang pembesar suara di penjuru."
     ],
     "facts": [
-      "Sotong kurita mempunyai tiga jantung.",
-      "Cahaya dari Matahari mengambil masa kira-kira 8 minit untuk sampai ke Bumi.",
-      "Sehari di Zuhrah lebih panjang daripada setahun di Zuhrah.",
-      "Rangka manusia dewasa mempunyai 206 tulang.",
-      "Air mengembang apabila membeku, sebab itulah ais terapung.",
-      "Jumlah sudut mana-mana segi tiga pada permukaan rata ialah 180 darjah.",
-      "Gunung Kinabalu di Sabah, Malaysia, setinggi kira-kira 4,095 meter.",
-      "Bunyi bergerak kira-kira 343 meter sesaat di udara pada suhu 20 °C.",
-      "Tumbuhan membuat makanan sendiri daripada cahaya matahari, air dan karbon dioksida.",
-      "Lautan Pasifik ialah lautan terbesar dan terdalam di Bumi.",
-      "Burung ialah keturunan dinosaur yang masih hidup.",
-      "Musytari ialah planet terbesar dalam sistem suria kita."
+      "Empat perkataan rawak membentuk kata laluan yang lebih kuat daripada satu perkataan pendek yang bijak.",
+      "Bank tidak akan sekali-kali meminta PIN atau kod sekali guna anda.",
+      "Kebanyakan pencerobohan bermula apabila seorang mengklik satu pautan.",
+      "Langkah kedua semasa log masuk menghalang pencuri yang sudah tahu kata laluan anda.",
+      "“https” bermaksud sambungan itu peribadi. Ia tidak bermaksud laman itu jujur.",
+      "Kemas kini menutup lubang yang sudah diketahui oleh penyerang.",
+      "Kod QR ialah pautan yang tidak dapat anda baca. Semak destinasinya sebelum membukanya.",
+      "Perkataan “phishing” berasal daripada “fishing” (memancing): mesej itu ialah umpannya.",
+      "Cecacing komputer pertama yang merebak secara meluas, pada 1988, melambatkan kira-kira satu daripada sepuluh komputer di internet.",
+      "Menggunakan kata laluan yang sama di semua tempat bermakna satu kebocoran membuka setiap pintu.",
+      "Sesiapa sahaja boleh menyediakan Wi-Fi percuma dengan sebarang nama. Buat urusan bank di rangkaian yang anda percayai.",
+      "Melaporkan penipuan melindungi orang seterusnya yang bakal menjadi mangsa."
     ]
   },
   "welcome": {
@@ -62,7 +62,7 @@
     "signup": "Cipta Akaun",
     "explore": "Teroka Dunia",
     "offline": "Tidak dapat menghubungi pelayan. Semak sambungan anda dan cuba lagi.",
-    "subtitle": "Dunia pengembaraan di mana setiap soalan yang anda jawab menjadikan anda lebih kuat."
+    "subtitle": "Belajar mengesan penipuan, membina kata laluan kuat dan menghentikan penggodam, satu pertarungan pada satu masa."
   },
   "explore": {
     "title": "Teroka Dunia",
@@ -90,7 +90,7 @@
     },
     "language_kingdom": {
       "name": "Kerajaan Bahasa",
-      "blurb": "Kota istana huruf dengan Dewan Bahasa, tempat anda belajar bahasa Inggeris dan Bahasa Melayu."
+      "blurb": "Kota istana huruf dengan pintu ke Ibu Pejabat Siber. Di sini, kata laluan membuka setiap pintu."
     },
     "history_ruins": {
       "name": "Runtuhan Sejarah",
@@ -98,7 +98,7 @@
     },
     "technology_city": {
       "name": "Bandar Teknologi",
-      "blurb": "Jalan litar bercahaya, robot yang mesra dan Akademi Kod, tempat anda belajar Python dan JavaScript."
+      "blurb": "Jalan litar bercahaya, robot yang mesra dan pintu ke Ibu Pejabat Siber, tempat para pembela berlatih."
     },
     "university_district": {
       "name": "Daerah Universiti",
@@ -478,41 +478,41 @@
     "teacher": {
       "name": "Cikgu Byte",
       "pages": [
-        "Selamat datang ke Akademi Kod! Masuklah dan tulis program pertama anda."
+        "Selamat datang, pembela! Ibu Pejabat Siber dibuka. Masuklah dan berlatih menghadapi ancaman sebenar."
       ]
     },
     "linguist": {
       "name": "Cikgu Lina",
       "pages": [
-        "Selamat datang ke Dewan Bahasa! Masuklah dan belajar bahasa baharu bersama saya."
+        "Selamat datang! Masuklah ke Ibu Pejabat Siber dan belajar mengesan tipu helah sebelum anda terpedaya."
       ]
     },
     "scientist": {
       "name": "Dr. Aisyah",
       "pages": [
-        "Selamat datang ke stesen penyelidikan, {{name}}! Saya mengkaji bagaimana hutan hujan kekal sihat.",
-        "Setiap tumbuhan dan haiwan di sini bergantung antara satu sama lain. Sains membantu kita memahaminya."
+        "Selamat datang ke stesen penyelidikan, {{name}}! Saya mengkaji virus, yang hidup dan juga yang menyerang komputer.",
+        "Kedua-duanya merebak dengan menyalin diri. Kemas kini dan antivirus menjaga kesihatan komputer."
       ]
     },
     "mathematician": {
       "name": "Sifu Mei",
       "pages": [
-        "Selamat datang ke Pergunungan Matematik, {{name}}. Saya sudah mengajar sempoa di sini selama enam puluh tahun.",
-        "Setiap corak di gunung ini ada ceritanya, jika anda mengira dengan teliti."
+        "Selamat datang ke pergunungan, {{name}}. Saya sudah mengajar nombor di sini selama enam puluh tahun, dan nombor menjaga rahsia.",
+        "RSA menggunakan dua nombor perdana yang besar. Mendarabnya mudah; mencarinya semula hampir mustahil."
       ]
     },
     "engineer": {
       "name": "Dr. Arjun",
       "pages": [
-        "Hai, {{name}}! Saya Dr. Arjun. Saya membina mesin yang menggerakkan Bandar Teknologi.",
-        "Setiap aturcara hanyalah langkah kecil dalam susunan yang betul."
+        "Hai, {{name}}! Saya Dr. Arjun. Saya menjaga pelayan bandar ini di sebalik tembok api yang kukuh.",
+        "Simpan salinan perkara penting di tiga tempat. Dengan itu, perisian tebusan tidak dapat mengugut anda."
       ]
     },
     "poet": {
       "name": "Tok Pujangga",
       "pages": [
-        "Selamat datang, {{name}}. Saya Tok Pujangga, penjaga cerita di Kerajaan Bahasa.",
-        "Kata-kata ialah jambatan antara manusia. Setiap bahasa ialah harta."
+        "Selamat datang, {{name}}. Saya Tok Pujangga, dan saya telah membaca seribu pembohongan yang bijak.",
+        "Penipuan ialah cerita yang menggesa anda. Bertenang, dan semak siapa sebenarnya yang bercerita."
       ]
     }
   },
@@ -1601,7 +1601,7 @@
         "talk": {
           "1": [
             "Ah, {{name}}! Anda datang tepat pada masanya. Saya Tok Rowan.",
-            "Ada sesuatu yang tidak kena. Kabus aneh bernama Kerosakan Ilmu sedang merebak, dan Kristal Ilmu kita semakin malap.",
+            "Ada sesuatu yang tidak kena. Penggodam telah melepaskan kabus perisian hasad bernama Kerosakan Ilmu, dan Kristal Ilmu kita semakin malap.",
             "Raksasa di padang menjadi keliru kerananya. Jawab soalan mereka untuk menenangkan seekor, kemudian kembali kepada saya."
           ],
           "3": [

@@ -27,6 +27,7 @@ import { WeatherFx } from './WeatherFx'
 import { ProductionBuildings, type PlotLook } from './ProductionBuildings'
 import { qualityLevel, sampleAutoQuality, useQuality } from './qualityStore'
 import { Water } from './Water'
+import { CyberLayer } from './CyberLayer'
 import { Decor } from './Decor'
 import { FestivalDecor } from './FestivalDecor'
 import { OtherPlayers } from './OtherPlayers'
@@ -322,8 +323,8 @@ function Game({ sim, reduced }: { sim: WorldSim; reduced: boolean }) {
 
   return (
     <>
-      <hemisphereLight args={['#bfe6ff', '#8bc34a', 1.15]} />
-      <directionalLight ref={sun} color="#fff1d6" intensity={2.4} castShadow={level !== 'low'} shadow-radius={level === 'high' ? 4 : 1} shadow-mapSize={[2048, 2048]} shadow-camera-left={-16} shadow-camera-right={16} shadow-camera-top={16} shadow-camera-bottom={-16} shadow-camera-far={50} shadow-bias={-0.0006} />
+      <hemisphereLight args={['#b9ccff', '#6f8fd0', 1.2]} />
+      <directionalLight ref={sun} color="#ffe2bd" intensity={2.2} castShadow={level !== 'low'} shadow-radius={level === 'high' ? 4 : 1} shadow-mapSize={[2048, 2048]} shadow-camera-left={-16} shadow-camera-right={16} shadow-camera-top={16} shadow-camera-bottom={-16} shadow-camera-far={50} shadow-bias={-0.0006} />
       {/* The tap target: an invisible floor over the whole island. */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[sim.map.width / 2, 0.001, sim.map.height / 2]} onPointerDown={tap} onPointerUp={buildUp} onPointerMove={hover} visible={false}>
         <planeGeometry args={[sim.map.width, sim.map.height]} />
@@ -403,6 +404,7 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, op
       <ProductionBuildings map={map} plots={plots} reduced={reduced} />
       {!reduced && <SlashChips />}
       {!reduced && <DefeatBurst />}
+      {level !== 'low' && <CyberLayer map={map} sim={sim} moving={!reduced} />}
       <Decor map={map} fancy={level !== 'low' && !reduced} />
       {level === 'high' && !reduced && <Lively map={map} />}
       <WeatherFx sim={sim} theme={map.theme} level={level} reduced={reduced} />

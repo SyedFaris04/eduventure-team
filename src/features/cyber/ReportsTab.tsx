@@ -48,20 +48,22 @@ export function ReportsTab({ uid }: { uid: string }) {
         }}
       >
         <h2 className="text-lg font-bold short:text-base">{t(editing ? 'cyber.report.edit' : 'cyber.report.new')}</h2>
-        <label className="flex flex-col gap-1 font-semibold">
-          {t('cyber.report.category')}
-          <select className="cy-input" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as Category })}>
-            {CATEGORIES.map((c) => (
-              <option key={c} value={c}>
-                {t(`cyber.report.categories.${c}`)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex flex-col gap-1 font-semibold">
-          {t('cyber.report.titleField')}
-          <input className="cy-input" required maxLength={120} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
-        </label>
+        <div className="flex flex-col gap-3 short:grid short:grid-cols-2 short:gap-2">
+          <label className="flex flex-col gap-1 font-semibold">
+            {t('cyber.report.category')}
+            <select className="cy-input" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as Category })}>
+              {CATEGORIES.map((c) => (
+                <option key={c} value={c}>
+                  {t(`cyber.report.categories.${c}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex flex-col gap-1 font-semibold">
+            {t('cyber.report.titleField')}
+            <input className="cy-input" required maxLength={120} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+          </label>
+        </div>
         <label className="flex flex-col gap-1 font-semibold">
           {t('cyber.report.details')}
           <textarea className="cy-input min-h-28 resize-y short:min-h-14" required maxLength={2000} value={form.details} onChange={(e) => setForm({ ...form, details: e.target.value })} />

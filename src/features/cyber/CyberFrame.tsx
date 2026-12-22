@@ -51,7 +51,7 @@ export function CyberFrame({ title, back = '/home', actions, children }: Props) 
           <div className="ms-auto flex flex-wrap items-center gap-2 short:flex-nowrap">{actions}</div>
         </header>
         {/* The same element at every size: a different one would restart the mission whenever a phone is turned. */}
-        <FitToScreen className={short ? 'flex-1' : 'overflow-visible!'}>{children}</FitToScreen>
+        <FitToScreen className={short ? 'flex-1' : 'overflow-visible! [&>*]:m-0! [&>*]:transform-none!'}>{children}</FitToScreen>
       </div>
     </main>
   )

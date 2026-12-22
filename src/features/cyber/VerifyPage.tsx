@@ -71,7 +71,7 @@ function Checked({ cert }: { cert: Certificate }) {
 
   const good = valid === true && !cert.revoked
   return (
-    <div className="grid gap-4 lg:grid-cols-[3fr_2fr] short:grid-cols-[3fr_2fr] short:gap-2">
+    <div className="mt-4 grid gap-4 lg:grid-cols-[3fr_2fr] short:mt-2 short:grid-cols-[3fr_2fr] short:gap-2">
       <article className="cy-rise relative overflow-hidden rounded-3xl border-4 border-[var(--cy-gold)] bg-[linear-gradient(150deg,#16235f,#0a1236_55%,#2b1a5c)] p-8 text-center shadow-[0_0_40px_rgb(255_210_87/0.25)] short:p-3 print:border-black print:bg-none print:text-black print:shadow-none">
         <img src={withBase('/branding/logo/eduventure-symbol.svg')} alt="" className="mx-auto size-16 short:size-9" />
         <p className="mt-2 font-display text-sm font-semibold tracking-[0.3em] text-[var(--cy-cyan)] uppercase short:mt-0 short:text-xs print:text-black">{t('cyber.cert.title')}</p>

@@ -2,7 +2,7 @@
 // scene (shown without WebGL or with reduced motion) and the 1200 × 630 sharing image. Run: node scripts/site-images.mjs
 import { chromium } from 'playwright'
 
-const SITE = process.env.SITE_URL ?? 'http://localhost:5175/eduventure/'
+const SITE = process.env.SITE_URL ?? 'http://localhost:5175/eduventure-team/'
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader'] })
 
 // ?still draws the scene without movement; the picture keeps the night sky behind it.

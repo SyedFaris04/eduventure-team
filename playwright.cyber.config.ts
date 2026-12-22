@@ -15,7 +15,7 @@ export default defineConfig({
     baseURL: 'http://localhost:5273',
     actionTimeout: 15_000,
     trace: 'retain-on-failure',
-    launchOptions: { args: ['--use-gl=angle', '--use-angle=swiftshader'] },
+    launchOptions: { args: ['--enable-gpu', '--ignore-gpu-blocklist'] },
   },
   webServer: [
     { command: 'npm run dev --prefix server/api', url: 'http://localhost:8790/health', reuseExistingServer: true, timeout: 120_000 },

@@ -41,6 +41,7 @@ async function expectFits(page: Page, name: string, { boxes = true, root = 'main
         const oy = css.overflowY
         // A deliberate line clamp (text ending in …) is not a clipped layout.
         if (css.webkitLineClamp && css.webkitLineClamp !== 'none') return false
+        if (el.closest('[aria-hidden="true"]')) return false // pure decoration, such as the night city, runs off the screen on purpose
         return oy !== 'visible' && el.clientHeight > 24 && el.scrollHeight > el.clientHeight + 2 && !el.closest('dialog') && !(el instanceof HTMLSelectElement)
       })
       .map((e) => `${e.tagName.toLowerCase()}.${(e as HTMLElement).className.toString().split(' ').slice(0, 4).join('.')} (${(e as HTMLElement).scrollHeight}>${(e as HTMLElement).clientHeight})`),

@@ -99,7 +99,7 @@ export function WelcomePage() {
   )
 
   return (
-    <main className="relative min-h-dvh overflow-hidden short:h-dvh">
+    <main className="relative min-h-dvh overflow-hidden bg-[#060a1e] short:h-dvh">
       <CyberBackdrop />
       <LanguagePicker className="absolute top-4 end-4 z-10" />
 

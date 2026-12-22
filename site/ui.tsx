@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 
-/** A file in the website's public folder (the site lives under /eduventure/ on GitHub Pages). */
+/** A file in the website's public folder (the site lives under /eduventure-team/ on GitHub Pages). */
 export const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 export const shot = (name: string) => asset(`shots/${name}.jpg`)
 export const brandIcon = (name: string) => asset(`branding/icons/${name}.svg`)

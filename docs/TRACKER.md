@@ -4,6 +4,62 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 22 Dec 2026: Cyber HQ, and cybersecurity only
+
+**1. Current phase:** the team project for SSE3308 (group Fastapper), branch `cyber-api`, decision #84. The owner approved
+Cloudflare D1 with Drizzle, RSA, four missions, session security, better graphics and hiding the other lessons.
+
+**2. Implemented this session:**
+- **The API** (`server/api`): a Cloudflare Worker with D1 and Drizzle ORM. Nine tables, zod checks, rate limits, idle
+  timeout, admin role checks and an audit log.
+- **Cyber HQ** (`/cyber`): Phishing Inbox, Fortress Login, The RSA Vault and Ransomware Outbreak; a certificate signed with
+  RSA-PSS that anyone can check at `/verify`; scam reports sealed with RSA-OAEP and AES; the player's devices; an admin
+  control room.
+- **Sign-out after 30 idle minutes** for accounts, in the browser and on the Worker.
+- **Cybersecurity only:** the Academy and Hall are hidden; sign-up no longer asks for subjects; missions, achievements and
+  museum items that need other subjects are left out; boss, board and island wording changed in 7 languages.
+- **Graphics:** a firewall around the islands, data cables on the roads, malware bits, dusk light, a night welcome scene.
+- **The website:** cybersecurity words, numbers, quiz and new real screenshots, in English and Malay.
+- **CI** also type-checks and tests the API.
+
+**3. Tested and passed:**
+- 692 unit tests (1 skipped) and 63 API tests on a real SQLite database.
+- `npm run test:e2e:cyber`: every mission, the certificate and a forged one, a sealed report, devices, an admin page refused.
+- 36 other browser tests (a 37th is skipped because it needs an admin account), run on this computer's graphics card.
+- `npm run build:pages` and `npm run check:pages`.
+
+**4. Implemented but not fully tested:**
+- The control room as a real admin in a browser (the API tests cover its routes).
+- The 30-minute sign-out in a browser with a real account (its timing rule and the server side are tested).
+- The new look on a real phone.
+- Nothing runs on Cloudflare yet: the API has only run on this computer.
+
+**5. Existing features modified:** Welcome, sign-in, sign-up, Home, Journal missions, world settings, pet page, parent
+report, the world's lighting and roads, the website.
+
+**6. Bugs discovered and 7. fixed:**
+- Battles still asked other subjects: a development switch let unapproved questions in. The migration
+  `20261222090000_cyber_questions_only.sql` turns it off. **Not run yet: it needs the owner's approval.**
+- The battle label showed "cybersecurity" without a name in any language.
+- On small phones, settings shrank to a quarter size, and so did missions during a festival. Festival missions now have
+  their own page.
+- The festival badge's label didn't match its words (screen readers). The website tests used the original's address.
+
+**8. Remaining blockers:** the team's own Cloudflare account, and approval to run the migration.
+
+**9. Files modified:** `server/api/`, `src/features/cyber/`, `src/features/authentication/`, `src/world3d/`, `site/`,
+`src/i18n/locales/`, `tests/e2e/`, `.github/workflows/release.yml`, `docs/`.
+
+**10. Database and security changes:** the new D1 database (not deployed) and the migration above (not run).
+
+**11. Performance observations:** on this laptop's graphics (Intel UHD, 1280 × 720), the village went from 124 to 108
+frames a second and Technology City from 144 to 95. The slowest frame was 14 ms. Low quality turns the new effects off.
+
+**12. Next three tasks**
+1. **Owner:** approve the migration, and create the team's Cloudflare account so the API can go online.
+2. **Team:** read every mission text and correct anything wrong, then rehearse the demo in `docs/project/RUBRIC.md`.
+3. **Team:** try the game on real phones and as an admin.
+
 ## Session 2 Dec 2026: the brand in the game and the Android app
 
 **1. Current phase:** the brand rollout the owner agreed to after the website redesign (branch `game-brand`, decision

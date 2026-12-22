@@ -26,7 +26,7 @@ export default defineConfig({
   ],
   webServer: [
     { command: 'npx vite --port 5173 --strictPort', url: 'http://localhost:5173', reuseExistingServer: true },
-    { command: 'npx vite -c vite.site.config.ts --port 5175 --strictPort', url: 'http://localhost:5175/eduventure/', reuseExistingServer: true },
+    { command: 'npx vite -c vite.site.config.ts --port 5175 --strictPort', url: 'http://localhost:5175/eduventure-team/', reuseExistingServer: true },
     {
       command: 'npx vite --port 5174 --strictPort',
       url: 'http://localhost:5174',

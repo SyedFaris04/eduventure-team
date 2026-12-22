@@ -24,3 +24,7 @@ pages/
 *.keystore
 android/keystore.properties
 dist-site/
+
+# Cyber API: local secrets (RSA private keys) and local database
+server/api/.dev.vars
+server/api/.wrangler/

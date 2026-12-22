@@ -55,7 +55,7 @@ export const NPCS: Record<NpcId, { appearance: Appearance; pages: number }> = {
       backpack: 'none',
     },
   },
-  // Cikgu Byte, the coding teacher at the Code Academy door: talking opens the Academy.
+  // Cikgu Byte, the cyber coach in Technology City: talking opens Cyber HQ.
   teacher: {
     pages: 1,
     appearance: {
@@ -106,7 +106,7 @@ export const NPCS: Record<NpcId, { appearance: Appearance; pages: number }> = {
     pages: 2,
     appearance: { body: 'b', skin: '#c08356', hairStyle: 'buzz', hairColour: '#f4f1ea', eyes: 'happy', face: 'smile', top: 'scholar_coat', bottom: 'trousers_dark', shoes: 'sandals', accessory: 'headband', weapon: 'quill', backpack: 'book_bag' },
   },
-  // Cikgu Lina, the language teacher at the Language Hall door: talking opens the Hall.
+  // Cikgu Lina, the cyber coach in the Language Kingdom: talking opens Cyber HQ.
   linguist: {
     pages: 1,
     appearance: {

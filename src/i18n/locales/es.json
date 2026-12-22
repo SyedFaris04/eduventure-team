@@ -2391,5 +2391,132 @@
       "settings": "Ajustes",
       "pet": "Mi mascota"
     }
+  },
+  "cyber": {
+    "title": "Cuartel Ciber",
+    "intro": "Cuatro misiones y un objetivo: detectar la amenaza, detenerla y ayudar a los demás.",
+    "start": "Empezar misión",
+    "best": "Mejor: {{percent}}%",
+    "passedBest": "Superada · {{percent}}%",
+    "noMissions": "No hay misiones abiertas ahora.",
+    "notConnected": "El Cuartel Ciber aún no está conectado. El resto del juego funciona.",
+    "tabs": {
+      "missions": "Misiones",
+      "reports": "Denunciar una estafa",
+      "devices": "Mis dispositivos"
+    },
+    "cert": {
+      "title": "Certificado de Ciberdefensa",
+      "body": "ha superado todas las misiones del Cuartel Ciber y sabe reconocer las amenazas en línea y responder a ellas.",
+      "progress": "Supera todas las misiones para conseguirlo: {{passed}} de {{total}}.",
+      "have": "Ya es tuyo. Su firma RSA demuestra que es auténtico.",
+      "claim": "Obtener certificado",
+      "view": "Ver certificado"
+    },
+    "idle": {
+      "title": "¿Sigues ahí?",
+      "body": "Para proteger tu cuenta, la sesión se cerrará en {{seconds}} segundos.",
+      "stay": "Sigo aquí",
+      "endedIdle": "Se cerró la sesión porque nadie usó el juego durante 30 minutos.",
+      "endedOther": "Se cerró la sesión en este dispositivo. Inicia sesión para continuar."
+    },
+    "play": {
+      "emailHelp": "Toca todo lo que parezca sospechoso y decide: denunciar o confiar.",
+      "flagged": "Sospechoso",
+      "report": "Denunciar phishing",
+      "trust": "Es seguro",
+      "forge": "Forjar contraseña",
+      "forgeEmpty": "Toca bloques para crear una contraseña",
+      "letters": "{{n}} caracteres",
+      "lockIn": "Confirmar respuesta",
+      "up": "Subir: {{text}}",
+      "down": "Bajar: {{text}}",
+      "keyMachine": "Máquina de claves",
+      "tryD": "Prueba un valor para d",
+      "turnKey": "Girar la llave",
+      "network": "Red de ordenadores",
+      "infected": "infectado",
+      "unplugged": "desconectado",
+      "clean": "limpio",
+      "netScore": "Ordenadores a salvo: {{clean}} de {{total}}",
+      "restart": "Empezar de nuevo",
+      "contain": "Confirmar plan",
+      "progress": "Paso {{n}} de {{total}}",
+      "correct": "¡Bien visto!",
+      "incorrect": "Casi",
+      "points": "{{points}} de {{total}} puntos",
+      "next": "Siguiente",
+      "finish": "Ver resultado",
+      "passed": "¡Misión superada!",
+      "passedBody": "Has ganado un escudo. Un paso más hacia tu certificado.",
+      "failed": "Misión no superada todavía",
+      "failedBody": "Necesitas {{percent}}% para superarla. Lee las explicaciones e inténtalo otra vez.",
+      "again": "Jugar otra vez"
+    },
+    "report": {
+      "new": "Nueva denuncia",
+      "edit": "Editar denuncia",
+      "category": "¿De qué tipo?",
+      "titleField": "Título breve",
+      "details": "¿Qué ha pasado?",
+      "advice": "No incluyas contraseñas, datos bancarios ni información privada de nadie. Si estás en peligro, díselo a un adulto de confianza.",
+      "send": "Cifrar y enviar",
+      "save": "Cifrar y guardar",
+      "sealed": "Enviada. Esto es lo único que alguien podría ver por el camino:",
+      "mine": "Mis denuncias",
+      "none": "Aún no has denunciado nada.",
+      "unreadable": "Esta denuncia no se puede abrir.",
+      "editOne": "Editar: {{title}}",
+      "deleteOne": "Eliminar: {{title}}",
+      "sure": "¿Eliminar esta denuncia para siempre?",
+      "delete": "Eliminar",
+      "categories": {
+        "phishing": "Phishing",
+        "scam": "Estafa",
+        "bullying": "Ciberacoso",
+        "malware": "Virus o malware",
+        "account": "Cuenta robada",
+        "other": "Otra cosa"
+      },
+      "status": {
+        "new": "Nueva",
+        "reviewing": "En revisión",
+        "closed": "Cerrada"
+      }
+    },
+    "devices": {
+      "intro": "Estos dispositivos tienen abierta tu cuenta. Si no reconoces alguno, cierra su sesión y cambia tu contraseña.",
+      "this": "este dispositivo",
+      "seen": "Visto por última vez: {{when}}",
+      "endOthers": "Cerrar sesión en los demás"
+    },
+    "verify": {
+      "title": "Comprobar un certificado",
+      "intro": "Escribe el código de un certificado para comprobar si es auténtico. Tu propio navegador verifica la firma RSA.",
+      "code": "Código del certificado",
+      "check": "Comprobar",
+      "none": "Ningún certificado tiene ese código.",
+      "valid": "Certificado auténtico",
+      "invalid": "¡Falso! La firma no coincide.",
+      "revoked": "Este certificado fue retirado.",
+      "forge": "Intenta falsificarlo: cambia el nombre",
+      "forgeHelp": "Cambia una sola letra y la firma RSA deja de coincidir. Así se descubre una falsificación.",
+      "undo": "Restaurar el nombre real",
+      "signature": "Firma RSA",
+      "copy": "Copiar enlace",
+      "copied": "¡Copiado!",
+      "print": "Imprimir"
+    },
+    "errors": {
+      "offline": "No se puede conectar con el Cuartel Ciber. Revisa tu conexión.",
+      "slow_down": "Demasiado rápido. Espera un minuto e inténtalo otra vez.",
+      "missions_left": "Supera primero todas las misiones.",
+      "too_many_reports": "Tienes demasiadas denuncias abiertas. Elimina una primero.",
+      "being_reviewed": "Esta denuncia ya se está revisando y no se puede cambiar.",
+      "not_found": "No se ha encontrado. Puede que se haya eliminado.",
+      "already_answered": "Ya has respondido a esta.",
+      "finished": "Este intento ya ha terminado.",
+      "server": "Algo ha salido mal. Inténtalo otra vez."
+    }
   }
 }

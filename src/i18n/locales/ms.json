@@ -2391,5 +2391,132 @@
       "settings": "Tetapan",
       "pet": "Haiwan peliharaan saya"
     }
+  },
+  "cyber": {
+    "title": "Ibu Pejabat Siber",
+    "intro": "Empat misi, satu matlamat: kesan ancaman, hentikannya dan bantu orang lain.",
+    "start": "Mula misi",
+    "best": "Terbaik: {{percent}}%",
+    "passedBest": "Lulus · {{percent}}%",
+    "noMissions": "Tiada misi dibuka sekarang.",
+    "notConnected": "Ibu Pejabat Siber belum disambungkan. Bahagian lain permainan masih berfungsi.",
+    "tabs": {
+      "missions": "Misi",
+      "reports": "Lapor penipuan",
+      "devices": "Peranti saya"
+    },
+    "cert": {
+      "title": "Sijil Pembela Siber",
+      "body": "lulus semua misi Ibu Pejabat Siber dan tahu cara mengenali serta bertindak balas terhadap ancaman dalam talian.",
+      "progress": "Lulus semua misi untuk mendapatkannya: {{passed}} daripada {{total}} selesai.",
+      "have": "Anda telah memperolehnya. Tandatangan RSA membuktikan ia tulen.",
+      "claim": "Tuntut sijil",
+      "view": "Lihat sijil"
+    },
+    "idle": {
+      "title": "Anda masih di sini?",
+      "body": "Untuk menjaga akaun anda, anda akan dilog keluar dalam {{seconds}} saat.",
+      "stay": "Saya masih di sini",
+      "endedIdle": "Anda dilog keluar kerana permainan tidak digunakan selama 30 minit.",
+      "endedOther": "Anda telah dilog keluar daripada peranti ini. Log masuk untuk teruskan."
+    },
+    "play": {
+      "emailHelp": "Ketik semua yang mencurigakan, kemudian buat keputusan: lapor atau percaya.",
+      "flagged": "Mencurigakan",
+      "report": "Lapor pancingan data",
+      "trust": "Ia selamat",
+      "forge": "Tempa kata laluan",
+      "forgeEmpty": "Ketik blok untuk membina kata laluan",
+      "letters": "{{n}} aksara",
+      "lockIn": "Kunci jawapan",
+      "up": "Alih ke atas: {{text}}",
+      "down": "Alih ke bawah: {{text}}",
+      "keyMachine": "Mesin kunci",
+      "tryD": "Cuba nilai d",
+      "turnKey": "Putar kunci",
+      "network": "Rangkaian komputer",
+      "infected": "dijangkiti",
+      "unplugged": "dicabut",
+      "clean": "bersih",
+      "netScore": "Komputer selamat: {{clean}} daripada {{total}}",
+      "restart": "Mula semula",
+      "contain": "Sahkan pelan",
+      "progress": "Langkah {{n}} daripada {{total}}",
+      "correct": "Bagus, anda nampak!",
+      "incorrect": "Belum tepat",
+      "points": "{{points}} daripada {{total}} mata",
+      "next": "Seterusnya",
+      "finish": "Lihat keputusan",
+      "passed": "Misi lulus!",
+      "passedBody": "Anda mendapat satu perisai. Selangkah lagi ke arah sijil anda.",
+      "failed": "Misi belum lulus",
+      "failedBody": "Anda perlukan {{percent}}% untuk lulus. Baca penerangan dan cuba lagi.",
+      "again": "Main lagi"
+    },
+    "report": {
+      "new": "Laporan baharu",
+      "edit": "Sunting laporan",
+      "category": "Jenis apa?",
+      "titleField": "Tajuk ringkas",
+      "details": "Apa yang berlaku?",
+      "advice": "Jangan masukkan kata laluan, butiran bank atau maklumat peribadi sesiapa. Jika anda dalam bahaya, beritahu orang dewasa yang anda percayai.",
+      "send": "Sulitkan dan hantar",
+      "save": "Sulitkan dan simpan",
+      "sealed": "Dihantar. Hanya ini yang boleh dilihat oleh orang lain semasa penghantaran:",
+      "mine": "Laporan saya",
+      "none": "Anda belum melaporkan apa-apa.",
+      "unreadable": "Laporan ini tidak dapat dibuka.",
+      "editOne": "Sunting: {{title}}",
+      "deleteOne": "Padam: {{title}}",
+      "sure": "Padam laporan ini selama-lamanya?",
+      "delete": "Padam",
+      "categories": {
+        "phishing": "Pancingan data",
+        "scam": "Penipuan",
+        "bullying": "Buli siber",
+        "malware": "Virus atau perisian hasad",
+        "account": "Akaun dicuri",
+        "other": "Lain-lain"
+      },
+      "status": {
+        "new": "Baharu",
+        "reviewing": "Sedang disemak",
+        "closed": "Ditutup"
+      }
+    },
+    "devices": {
+      "intro": "Peranti ini dilog masuk ke akaun anda. Jika ada yang tidak dikenali, log keluarkannya dan tukar kata laluan anda.",
+      "this": "peranti ini",
+      "seen": "Kali terakhir dilihat {{when}}",
+      "endOthers": "Log keluar semua peranti lain"
+    },
+    "verify": {
+      "title": "Semak sijil",
+      "intro": "Taip kod sijil untuk menyemak ketulenannya. Pelayar anda sendiri menyemak tandatangan RSA.",
+      "code": "Kod sijil",
+      "check": "Semak",
+      "none": "Tiada sijil dengan kod itu.",
+      "valid": "Sijil tulen",
+      "invalid": "Palsu! Tandatangan tidak sepadan.",
+      "revoked": "Sijil ini telah ditarik balik.",
+      "forge": "Cuba palsukan: tukar nama",
+      "forgeHelp": "Tukar satu huruf sahaja dan tandatangan RSA tidak lagi sepadan. Begitulah sijil palsu dikesan.",
+      "undo": "Kembalikan nama sebenar",
+      "signature": "Tandatangan RSA",
+      "copy": "Salin pautan",
+      "copied": "Disalin!",
+      "print": "Cetak"
+    },
+    "errors": {
+      "offline": "Ibu Pejabat Siber tidak dapat dihubungi. Semak sambungan anda.",
+      "slow_down": "Terlalu cepat. Tunggu seminit dan cuba lagi.",
+      "missions_left": "Lulus semua misi dahulu.",
+      "too_many_reports": "Anda mempunyai terlalu banyak laporan terbuka. Padam satu dahulu.",
+      "being_reviewed": "Laporan ini sedang disemak, jadi ia tidak boleh diubah.",
+      "not_found": "Tidak dijumpai. Mungkin telah dibuang.",
+      "already_answered": "Anda sudah menjawab yang ini.",
+      "finished": "Percubaan misi ini sudah tamat.",
+      "server": "Ada masalah berlaku. Sila cuba lagi."
+    }
   }
 }

@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { BarChart3, BookMarked, BookOpen, ClipboardCheck, Code2, Coins, Globe2, GraduationCap, Languages, LogOut, MessageSquareHeart, MoreHorizontal, PawPrint, Pencil, Save, ShoppingBag, Swords, Target, Volume2, VolumeX } from 'lucide-react'
+import { BarChart3, BookMarked, BookOpen, ClipboardCheck, Coins, Globe2, GraduationCap, LogOut, MessageSquareHeart, MoreHorizontal, PawPrint, Pencil, Save, ShieldCheck, ShoppingBag, Swords, Target, Volume2, VolumeX } from 'lucide-react'
 import { Button, buttonClasses, FitToScreen, Modal, Panel, ProgressBar } from '../../components/ui'
 import { LanguagePicker } from '../../i18n/LanguagePicker'
 import { SceneBackdrop } from '../landing/SceneBackdrop'
@@ -12,7 +12,6 @@ import { TitlePicker } from '../character/TitlePicker'
 import { AdventureSlot } from '../pet/AdventureCard'
 import { ParentCardSlot } from '../parents/ParentCardSlot'
 import { ClassesSlot } from '../teacher/MyClassesCard'
-import { setAcademyOrigin } from '../academy/origin'
 import type { Appearance } from '../character/appearance'
 import { GuestUpgrade } from './GuestUpgrade'
 import { FeedbackForm } from '../feedback/FeedbackForm'
@@ -101,11 +100,8 @@ export function HomeLobby(p: LobbyProps) {
             <Link to="/arena" className={tile}>
               <Swords size={20} aria-hidden /> {t('duels.arena')}
             </Link>
-            <Link to="/academy" onClick={() => setAcademyOrigin('home')} className={tile}>
-              <Code2 size={20} aria-hidden /> {t('home.academy')}
-            </Link>
-            <Link to="/hall" onClick={() => setAcademyOrigin('home')} className={tile}>
-              <Languages size={20} aria-hidden /> {t('home.hall')}
+            <Link to="/cyber" className={tile}>
+              <ShieldCheck size={20} aria-hidden /> {t('cyber.title')}
             </Link>
             {p.canTeach && (
               <Link to="/teacher" className={tile}>

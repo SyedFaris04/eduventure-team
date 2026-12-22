@@ -6,7 +6,6 @@ import { Suspense, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useGame } from '../../game/store'
 import { usePlace } from '../../game/placeStore'
-import { setAcademyOrigin } from '../academy/origin'
 import { useTranslation } from 'react-i18next'
 import { House, PawPrint, Settings } from 'lucide-react'
 import { buttonClasses } from '../../components/ui'
@@ -66,7 +65,7 @@ export function WorldPage() {
   const settingsOpen = useGame((s) => s.settings)
   const setSettingsOpen = (open: boolean) => useGame.setState({ settings: open })
   const navigate = useNavigate()
-  const academy = useGame((s) => s.academy)
+  const hq = useGame((s) => s.hq)
   const home = placed('home', useSpot('home'), 'end-3 top-3')
   const gear = placed('settings', useSpot('settings'), 'end-3 top-16 short:top-[3.6rem]')
   const petButton = placed('pet', useSpot('pet'), 'end-3 top-[7.25rem] short:top-[6.4rem]')
@@ -81,15 +80,14 @@ export function WorldPage() {
     if (step?.kind === 'sail' && step.target === place) void storySync('sail', place).catch(() => undefined)
   }, [step, place])
 
-  // Cikgu Byte opens the Code Academy; remember the spot so "Back to the world" returns to the door.
+  // A cyber coach opens Cyber HQ; remember the spot, so coming back to the world returns to the door.
   useEffect(() => {
-    if (!academy) return
+    if (!hq) return
     const p = useGame.getState().player
     usePlace.setState({ resumeAt: { x: Math.floor(p.x), y: Math.floor(p.y) } })
-    useGame.setState({ academy: null })
-    setAcademyOrigin('world')
-    navigate(academy === 'language' ? '/hall' : '/academy')
-  }, [academy, navigate])
+    useGame.setState({ hq: false })
+    navigate('/cyber')
+  }, [hq, navigate])
 
   return (
     <main className="fixed inset-0 overflow-hidden bg-[#5fb3d9] select-none">

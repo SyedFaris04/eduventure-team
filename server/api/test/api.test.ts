@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
-import { seal, verifyText } from '../src/crypto'
+import { seal, verifyText } from '../src/game/sealing'
 import { IDLE_MS } from '../src/http/auth'
 import { SOLUTIONS } from './solve'
 import { startApi } from './setup'

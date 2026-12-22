@@ -85,10 +85,10 @@ function Game({ sim, reduced }: { sim: WorldSim; reduced: boolean }) {
       if (worldPaused() || performance.now() - panelClosedAt.current < 300) return
       const prompt = useGame.getState().prompt
       // The story's next conversation comes first; otherwise the boatman opens the list of places to sail to, the
-      // teachers open their schools and other villagers talk.
+      // the two teachers open Cyber HQ and other villagers talk.
       const story = prompt?.kind === 'npc' ? storyDialogue(useStoryStore.getState().state, prompt.id) : undefined
       if (prompt?.kind === 'npc' && story) useGame.setState({ dialogue: { npc: prompt.id, page: 0, story } })
-      else if (prompt?.kind === 'npc') useGame.setState(prompt.id === 'boatman' ? { jetty: true } : prompt.id === 'teacher' ? { academy: 'code' } : prompt.id === 'linguist' ? { academy: 'language' } : { dialogue: { npc: prompt.id, page: 0 } })
+      else if (prompt?.kind === 'npc') useGame.setState(prompt.id === 'boatman' ? { jetty: true } : prompt.id === 'teacher' || prompt.id === 'linguist' ? { hq: true } : { dialogue: { npc: prompt.id, page: 0 } })
       if (prompt?.kind === 'monster') useGame.setState({ battle: { monsterId: prompt.id, monster: prompt.monster, returning: prompt.returning } })
       if (prompt?.kind === 'boss') useGame.setState({ boss: prompt.id })
       if (prompt?.kind === 'harvest') useGame.setState((s) => ({ slashReq: { x: prompt.x, y: prompt.y, material: prompt.material, seq: (s.slashReq?.seq ?? 0) + 1 } }))

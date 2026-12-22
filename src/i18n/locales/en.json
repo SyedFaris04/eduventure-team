@@ -2391,5 +2391,132 @@
       "settings": "Settings",
       "pet": "My pet"
     }
+  },
+  "cyber": {
+    "title": "Cyber HQ",
+    "intro": "Four missions, one goal: spot the threat, stop it, and help others do the same.",
+    "start": "Start mission",
+    "best": "Best: {{percent}}%",
+    "passedBest": "Passed · {{percent}}%",
+    "noMissions": "No missions are open right now.",
+    "notConnected": "Cyber HQ isn't connected yet. The rest of the game still works.",
+    "tabs": {
+      "missions": "Missions",
+      "reports": "Report a scam",
+      "devices": "My devices"
+    },
+    "cert": {
+      "title": "Cyber Defender Certificate",
+      "body": "passed every Cyber HQ mission and knows how to recognise and respond to online threats.",
+      "progress": "Pass every mission to earn it: {{passed}} of {{total}} done.",
+      "have": "You've earned it. Its RSA signature proves that it's real.",
+      "claim": "Claim certificate",
+      "view": "View certificate"
+    },
+    "idle": {
+      "title": "Are you still there?",
+      "body": "To keep your account safe, you'll be signed out in {{seconds}} seconds.",
+      "stay": "I'm still here",
+      "endedIdle": "You were signed out because nobody used the game for 30 minutes.",
+      "endedOther": "You were signed out of this device. Log in to carry on."
+    },
+    "play": {
+      "emailHelp": "Tap everything that looks suspicious, then decide: report it or trust it.",
+      "flagged": "Suspicious",
+      "report": "Report phishing",
+      "trust": "It's safe",
+      "forge": "Forge password",
+      "forgeEmpty": "Tap blocks to build a password",
+      "letters": "{{n}} characters",
+      "lockIn": "Lock in answer",
+      "up": "Move up: {{text}}",
+      "down": "Move down: {{text}}",
+      "keyMachine": "Key machine",
+      "tryD": "Try a value for d",
+      "turnKey": "Turn the key",
+      "network": "Computer network",
+      "infected": "infected",
+      "unplugged": "unplugged",
+      "clean": "clean",
+      "netScore": "Safe computers: {{clean}} of {{total}}",
+      "restart": "Start again",
+      "contain": "Confirm plan",
+      "progress": "Step {{n}} of {{total}}",
+      "correct": "Well spotted!",
+      "incorrect": "Not quite",
+      "points": "{{points}} of {{total}} points",
+      "next": "Next",
+      "finish": "See result",
+      "passed": "Mission passed!",
+      "passedBody": "You've earned a shield. One step closer to your certificate.",
+      "failed": "Mission not passed yet",
+      "failedBody": "You need {{percent}}% to pass. Read the explanations and try again.",
+      "again": "Play again"
+    },
+    "report": {
+      "new": "New report",
+      "edit": "Edit report",
+      "category": "What kind?",
+      "titleField": "Short title",
+      "details": "What happened?",
+      "advice": "Never include passwords, bank details or anyone's private information. If you're in danger, tell an adult you trust.",
+      "send": "Encrypt and send",
+      "save": "Encrypt and save",
+      "sealed": "Sent. This is all that anyone on the way could see:",
+      "mine": "My reports",
+      "none": "You haven't reported anything yet.",
+      "unreadable": "This report can't be opened.",
+      "editOne": "Edit: {{title}}",
+      "deleteOne": "Delete: {{title}}",
+      "sure": "Delete this report for good?",
+      "delete": "Delete",
+      "categories": {
+        "phishing": "Phishing",
+        "scam": "Scam",
+        "bullying": "Cyberbullying",
+        "malware": "Virus or malware",
+        "account": "Stolen account",
+        "other": "Something else"
+      },
+      "status": {
+        "new": "New",
+        "reviewing": "Being checked",
+        "closed": "Closed"
+      }
+    },
+    "devices": {
+      "intro": "These devices are signed in to your account. If you don't recognise one, sign it out and change your password.",
+      "this": "this device",
+      "seen": "Last seen {{when}}",
+      "endOthers": "Sign out all other devices"
+    },
+    "verify": {
+      "title": "Check a certificate",
+      "intro": "Type a certificate code to check that it's real. Your browser checks the RSA signature itself.",
+      "code": "Certificate code",
+      "check": "Check",
+      "none": "No certificate has that code.",
+      "valid": "Genuine certificate",
+      "invalid": "Fake! The signature doesn't match.",
+      "revoked": "This certificate was withdrawn.",
+      "forge": "Try to forge it: change the name",
+      "forgeHelp": "Change a single letter and the RSA signature no longer matches. That's how a fake is caught.",
+      "undo": "Put the real name back",
+      "signature": "RSA signature",
+      "copy": "Copy link",
+      "copied": "Copied!",
+      "print": "Print"
+    },
+    "errors": {
+      "offline": "Can't reach Cyber HQ. Check your connection.",
+      "slow_down": "That was too fast. Wait a minute and try again.",
+      "missions_left": "Pass every mission first.",
+      "too_many_reports": "You have too many open reports. Delete one first.",
+      "being_reviewed": "This report is already being checked, so it can't be changed.",
+      "not_found": "That wasn't found. It may have been removed.",
+      "already_answered": "You've already answered this one.",
+      "finished": "This mission attempt is already finished.",
+      "server": "Something went wrong. Please try again."
+    }
   }
 }

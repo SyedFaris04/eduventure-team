@@ -2391,5 +2391,132 @@
       "settings": "设置",
       "pet": "我的宠物"
     }
+  },
+  "cyber": {
+    "title": "网络安全总部",
+    "intro": "四个任务，一个目标：发现威胁、阻止威胁，并帮助他人。",
+    "start": "开始任务",
+    "best": "最佳：{{percent}}%",
+    "passedBest": "已通过 · {{percent}}%",
+    "noMissions": "现在没有开放的任务。",
+    "notConnected": "网络安全总部尚未连接。游戏的其他部分仍可使用。",
+    "tabs": {
+      "missions": "任务",
+      "reports": "举报诈骗",
+      "devices": "我的设备"
+    },
+    "cert": {
+      "title": "网络卫士证书",
+      "body": "通过了网络安全总部的全部任务，懂得识别并应对网络威胁。",
+      "progress": "通过全部任务即可获得：已完成 {{passed}}/{{total}}。",
+      "have": "你已获得证书。它的 RSA 签名证明它是真的。",
+      "claim": "领取证书",
+      "view": "查看证书"
+    },
+    "idle": {
+      "title": "你还在吗？",
+      "body": "为保护你的账户，{{seconds}} 秒后将自动退出登录。",
+      "stay": "我还在",
+      "endedIdle": "游戏 30 分钟无人操作，已自动退出登录。",
+      "endedOther": "此设备已退出登录。请登录后继续。"
+    },
+    "play": {
+      "emailHelp": "点出所有可疑之处，然后决定：举报还是信任。",
+      "flagged": "可疑",
+      "report": "举报钓鱼邮件",
+      "trust": "它是安全的",
+      "forge": "打造密码",
+      "forgeEmpty": "点选词块来组成密码",
+      "letters": "{{n}} 个字符",
+      "lockIn": "确认答案",
+      "up": "上移：{{text}}",
+      "down": "下移：{{text}}",
+      "keyMachine": "密钥机",
+      "tryD": "试一个 d 的值",
+      "turnKey": "转动钥匙",
+      "network": "电脑网络",
+      "infected": "已感染",
+      "unplugged": "已断开",
+      "clean": "安全",
+      "netScore": "安全的电脑：{{clean}}/{{total}}",
+      "restart": "重新开始",
+      "contain": "确认方案",
+      "progress": "第 {{n}} 步，共 {{total}} 步",
+      "correct": "好眼力！",
+      "incorrect": "还差一点",
+      "points": "{{points}}/{{total}} 分",
+      "next": "下一题",
+      "finish": "查看结果",
+      "passed": "任务通过！",
+      "passedBody": "你获得了一面盾牌，离证书又近了一步。",
+      "failed": "任务还没通过",
+      "failedBody": "需要 {{percent}}% 才能通过。看看解释，再试一次。",
+      "again": "再玩一次"
+    },
+    "report": {
+      "new": "新举报",
+      "edit": "修改举报",
+      "category": "属于哪一类？",
+      "titleField": "简短标题",
+      "details": "发生了什么？",
+      "advice": "不要填写密码、银行资料或任何人的隐私。如果你有危险，请告诉你信任的大人。",
+      "send": "加密并发送",
+      "save": "加密并保存",
+      "sealed": "已发送。传送途中任何人只能看到这些：",
+      "mine": "我的举报",
+      "none": "你还没有举报过任何内容。",
+      "unreadable": "无法打开这份举报。",
+      "editOne": "修改：{{title}}",
+      "deleteOne": "删除：{{title}}",
+      "sure": "要永久删除这份举报吗？",
+      "delete": "删除",
+      "categories": {
+        "phishing": "网络钓鱼",
+        "scam": "诈骗",
+        "bullying": "网络欺凌",
+        "malware": "病毒或恶意软件",
+        "account": "账户被盗",
+        "other": "其他"
+      },
+      "status": {
+        "new": "新的",
+        "reviewing": "审核中",
+        "closed": "已关闭"
+      }
+    },
+    "devices": {
+      "intro": "这些设备已登录你的账户。如果有不认识的设备，请让它退出并更改密码。",
+      "this": "本设备",
+      "seen": "上次使用：{{when}}",
+      "endOthers": "退出所有其他设备"
+    },
+    "verify": {
+      "title": "验证证书",
+      "intro": "输入证书编号即可验证真伪。由你自己的浏览器检查 RSA 签名。",
+      "code": "证书编号",
+      "check": "验证",
+      "none": "没有这个编号的证书。",
+      "valid": "真实证书",
+      "invalid": "假的！签名不匹配。",
+      "revoked": "此证书已被撤销。",
+      "forge": "试着伪造：改一下名字",
+      "forgeHelp": "只要改动一个字，RSA 签名就不再匹配。假证书就是这样被发现的。",
+      "undo": "恢复真实姓名",
+      "signature": "RSA 签名",
+      "copy": "复制链接",
+      "copied": "已复制！",
+      "print": "打印"
+    },
+    "errors": {
+      "offline": "无法连接网络安全总部。请检查网络。",
+      "slow_down": "太快了。请等一分钟再试。",
+      "missions_left": "请先通过全部任务。",
+      "too_many_reports": "未处理的举报太多了。请先删除一份。",
+      "being_reviewed": "这份举报正在审核，不能修改。",
+      "not_found": "找不到，可能已被删除。",
+      "already_answered": "这一题你已经答过了。",
+      "finished": "这次任务已经结束。",
+      "server": "出了点问题，请再试一次。"
+    }
   }
 }

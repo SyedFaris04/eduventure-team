@@ -1,9 +1,10 @@
 import { startMusicDirector } from '../audio/director'
 import { Capacitor } from '@capacitor/core'
 import { useSyncExternalStore, type ComponentType } from 'react'
-import { createBrowserRouter, Link, RouterProvider, useNavigate } from 'react-router'
+import { createBrowserRouter, Link, Navigate, RouterProvider, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { LoadingScreen } from '../features/loading/LoadingScreen'
+import { IdleGuard } from '../features/authentication/IdleGuard'
 import { useSessionStore } from '../features/authentication/useSession'
 import { academicQuery } from '../features/onboarding/useReferenceData'
 import { characterQuery } from '../features/character/useCharacter'
@@ -104,18 +105,13 @@ const router = createBrowserRouter([
   { path: '/parent', ...page(async () => (await import('../features/parents/ParentPage')).ParentPage) },
   { path: '/teacher', ...page(async () => (await import('../features/teacher/TeacherPage')).TeacherPage) },
   { path: '/pet', ...page(async () => (await import('../features/pet/PetPage')).PetPage, true) },
-  { path: '/academy', ...page(async () => (await import('../features/academy/AcademyPages')).AcademyPage, true) },
-  { path: '/academy/:course', ...page(async () => (await import('../features/academy/AcademyPages')).CoursePage, true) },
-  { path: '/academy/:course/:lesson', ...page(async () => (await import('../features/academy/AcademyPages')).LessonPage, true) },
-  {
-    path: '/hall',
-    ...page(async () => {
-      const { AcademyPage } = await import('../features/academy/AcademyPages')
-      return () => <AcademyPage kind="language" />
-    }, true),
-  },
-  { path: '/hall/:course', ...page(async () => (await import('../features/academy/AcademyPages')).CoursePage, true) },
-  { path: '/hall/:course/:lesson', ...page(async () => (await import('../features/academy/AcademyPages')).LessonPage, true) },
+  // This game teaches cybersecurity only (decision #84). The Code Academy and Language Hall pages are kept in
+  // src/features/academy but have no route; old links to them arrive at Cyber HQ.
+  ...['/academy/*', '/hall/*'].map((path) => ({ path, element: <Navigate to="/cyber" replace /> })),
+  { path: '/cyber', ...page(async () => (await import('../features/cyber/CyberPage')).CyberPage, true) },
+  { path: '/cyber/control', ...page(async () => (await import('../features/cyber/ControlRoomPage')).ControlRoomPage) },
+  { path: '/cyber/:mission', ...page(async () => (await import('../features/cyber/MissionPage')).MissionPage, true) },
+  { path: '/verify/:code?', ...page(async () => (await import('../features/cyber/VerifyPage')).VerifyPage) },
   { path: '/admin', ...page(async () => (await import('../features/admin/AdminPage')).AdminPage) },
   { path: '/privacy', ...page(async () => (await import('../features/privacy/PrivacyPage')).PrivacyPage) },
   { path: '/styleguide', ...page(async () => (await import('../features/styleguide/StyleguidePage')).StyleguidePage) },
@@ -142,6 +138,7 @@ export function App() {
   return (
     <>
       <RouterProvider router={router} />
+      <IdleGuard />
       {/* The Android app is locked to landscape; browsers on phones are asked to turn sideways. */}
       {!Capacitor.isNativePlatform() && <RotatePrompt path={path} />}
     </>

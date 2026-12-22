@@ -2391,5 +2391,132 @@
       "settings": "Réglages",
       "pet": "Mon compagnon"
     }
+  },
+  "cyber": {
+    "title": "QG Cyber",
+    "intro": "Quatre missions, un but : repérer la menace, l'arrêter et aider les autres.",
+    "start": "Lancer la mission",
+    "best": "Record : {{percent}} %",
+    "passedBest": "Réussie · {{percent}} %",
+    "noMissions": "Aucune mission n'est ouverte pour le moment.",
+    "notConnected": "Le QG Cyber n'est pas encore connecté. Le reste du jeu fonctionne.",
+    "tabs": {
+      "missions": "Missions",
+      "reports": "Signaler une arnaque",
+      "devices": "Mes appareils"
+    },
+    "cert": {
+      "title": "Certificat de Cyberdéfense",
+      "body": "a réussi toutes les missions du QG Cyber et sait reconnaître les menaces en ligne et y répondre.",
+      "progress": "Réussis toutes les missions pour l'obtenir : {{passed}} sur {{total}}.",
+      "have": "Il est à toi. Sa signature RSA prouve qu'il est authentique.",
+      "claim": "Obtenir le certificat",
+      "view": "Voir le certificat"
+    },
+    "idle": {
+      "title": "Tu es toujours là ?",
+      "body": "Pour protéger ton compte, tu seras déconnecté(e) dans {{seconds}} secondes.",
+      "stay": "Je suis là",
+      "endedIdle": "Tu as été déconnecté(e) car le jeu est resté inutilisé pendant 30 minutes.",
+      "endedOther": "Tu as été déconnecté(e) de cet appareil. Connecte-toi pour continuer."
+    },
+    "play": {
+      "emailHelp": "Touche tout ce qui semble suspect, puis décide : signaler ou faire confiance.",
+      "flagged": "Suspect",
+      "report": "Signaler l'hameçonnage",
+      "trust": "C'est sûr",
+      "forge": "Forger le mot de passe",
+      "forgeEmpty": "Touche des blocs pour créer un mot de passe",
+      "letters": "{{n}} caractères",
+      "lockIn": "Valider la réponse",
+      "up": "Monter : {{text}}",
+      "down": "Descendre : {{text}}",
+      "keyMachine": "Machine à clés",
+      "tryD": "Essaie une valeur de d",
+      "turnKey": "Tourner la clé",
+      "network": "Réseau d'ordinateurs",
+      "infected": "infecté",
+      "unplugged": "débranché",
+      "clean": "sain",
+      "netScore": "Ordinateurs sains : {{clean}} sur {{total}}",
+      "restart": "Recommencer",
+      "contain": "Valider le plan",
+      "progress": "Étape {{n}} sur {{total}}",
+      "correct": "Bien vu !",
+      "incorrect": "Pas tout à fait",
+      "points": "{{points}} points sur {{total}}",
+      "next": "Suivant",
+      "finish": "Voir le résultat",
+      "passed": "Mission réussie !",
+      "passedBody": "Tu as gagné un bouclier. Ton certificat se rapproche.",
+      "failed": "Mission pas encore réussie",
+      "failedBody": "Il faut {{percent}} % pour réussir. Lis les explications et réessaie.",
+      "again": "Rejouer"
+    },
+    "report": {
+      "new": "Nouveau signalement",
+      "edit": "Modifier le signalement",
+      "category": "Quel type ?",
+      "titleField": "Titre court",
+      "details": "Que s'est-il passé ?",
+      "advice": "N'indique jamais de mot de passe, de coordonnées bancaires ni d'informations privées. Si tu es en danger, parle à un adulte de confiance.",
+      "send": "Chiffrer et envoyer",
+      "save": "Chiffrer et enregistrer",
+      "sealed": "Envoyé. Voici tout ce qu'on pourrait voir en chemin :",
+      "mine": "Mes signalements",
+      "none": "Tu n'as encore rien signalé.",
+      "unreadable": "Ce signalement ne peut pas être ouvert.",
+      "editOne": "Modifier : {{title}}",
+      "deleteOne": "Supprimer : {{title}}",
+      "sure": "Supprimer ce signalement pour toujours ?",
+      "delete": "Supprimer",
+      "categories": {
+        "phishing": "Hameçonnage",
+        "scam": "Arnaque",
+        "bullying": "Cyberharcèlement",
+        "malware": "Virus ou logiciel malveillant",
+        "account": "Compte volé",
+        "other": "Autre chose"
+      },
+      "status": {
+        "new": "Nouveau",
+        "reviewing": "En cours d'examen",
+        "closed": "Clos"
+      }
+    },
+    "devices": {
+      "intro": "Ces appareils sont connectés à ton compte. Si tu n'en reconnais pas un, déconnecte-le et change ton mot de passe.",
+      "this": "cet appareil",
+      "seen": "Vu pour la dernière fois : {{when}}",
+      "endOthers": "Déconnecter les autres appareils"
+    },
+    "verify": {
+      "title": "Vérifier un certificat",
+      "intro": "Saisis le code d'un certificat pour vérifier qu'il est authentique. Ton navigateur contrôle lui-même la signature RSA.",
+      "code": "Code du certificat",
+      "check": "Vérifier",
+      "none": "Aucun certificat ne porte ce code.",
+      "valid": "Certificat authentique",
+      "invalid": "Faux ! La signature ne correspond pas.",
+      "revoked": "Ce certificat a été retiré.",
+      "forge": "Essaie de le falsifier : change le nom",
+      "forgeHelp": "Change une seule lettre et la signature RSA ne correspond plus. C'est ainsi qu'on repère un faux.",
+      "undo": "Remettre le vrai nom",
+      "signature": "Signature RSA",
+      "copy": "Copier le lien",
+      "copied": "Copié !",
+      "print": "Imprimer"
+    },
+    "errors": {
+      "offline": "Impossible de joindre le QG Cyber. Vérifie ta connexion.",
+      "slow_down": "Trop rapide. Attends une minute et réessaie.",
+      "missions_left": "Réussis d'abord toutes les missions.",
+      "too_many_reports": "Tu as trop de signalements ouverts. Supprimes-en un d'abord.",
+      "being_reviewed": "Ce signalement est déjà examiné et ne peut plus être modifié.",
+      "not_found": "Introuvable. Il a peut-être été supprimé.",
+      "already_answered": "Tu as déjà répondu à celle-ci.",
+      "finished": "Cette tentative est déjà terminée.",
+      "server": "Un problème est survenu. Réessaie."
+    }
   }
 }

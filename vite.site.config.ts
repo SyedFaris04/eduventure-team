@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { csp } from './vite.csp.ts'
 
 // The hero scene dresses the game's own hero model (src/world3d/hero/useRig.ts asks for <base>/assets/models/rig.glb):
 // serve it in development and copy it into the build, so the site needs no second copy in the repository.
@@ -23,7 +24,7 @@ const heroModel: Plugin = {
 export default defineConfig({
   root: 'site',
   base: '/eduventure-team/',
-  plugins: [react(), tailwindcss(), heroModel],
+  plugins: [react(), tailwindcss(), heroModel, csp()],
   build: { outDir: '../dist-site', emptyOutDir: true },
   server: { port: 5175 },
 })

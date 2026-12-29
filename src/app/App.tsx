@@ -1,7 +1,7 @@
 import { startMusicDirector } from '../audio/director'
 import { Capacitor } from '@capacitor/core'
 import { useSyncExternalStore, type ComponentType } from 'react'
-import { createBrowserRouter, Link, Navigate, RouterProvider, useNavigate } from 'react-router'
+import { createBrowserRouter, Link, Navigate, RouterProvider, useNavigate, type RouteObject } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { LoadingScreen } from '../features/loading/LoadingScreen'
 import { IdleGuard } from '../features/authentication/IdleGuard'
@@ -14,6 +14,7 @@ import { RequireProgress } from './guards'
 import { nextRequiredRoute } from './progress'
 import { queryClient } from './providers'
 import { routerBasename } from './base'
+import { Crash } from './Crash'
 import { RotatePrompt } from './RotatePrompt'
 
 function NotFound() {
@@ -75,7 +76,7 @@ function page(load: () => Promise<ComponentType>, guarded = false) {
 }
 
 // Every page except the loading screen is its own chunk, so the first download stays small.
-const router = createBrowserRouter([
+const pages: RouteObject[] = [
   { path: '/', element: <BootRoute /> },
   { path: '/welcome', ...page(async () => (await import('../features/landing/WelcomePage')).WelcomePage) },
   { path: '/explore', ...page(async () => (await import('../features/landing/ExplorePage')).ExplorePage) },
@@ -123,7 +124,8 @@ const router = createBrowserRouter([
       ]
     : []),
   { path: '*', element: <NotFound /> },
-], { basename: routerBasename() })
+]
+const router = createBrowserRouter([{ errorElement: <Crash />, children: pages }], { basename: routerBasename() })
 
 // Calm music follows the page and the island; it starts on the first tap.
 startMusicDirector(router)

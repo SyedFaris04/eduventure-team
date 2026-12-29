@@ -5,7 +5,7 @@ import { defineConfig, devices } from '@playwright/test'
 // Run: npm run test:e2e:cyber   (creates a guest player on the live Supabase project)
 export default defineConfig({
   testDir: 'tests/e2e',
-  testMatch: 'cyber.spec.ts',
+  testMatch: /cyber|control/,
   timeout: 300_000,
   expect: { timeout: 15_000 },
   workers: 1,

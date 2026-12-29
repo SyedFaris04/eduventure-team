@@ -11,6 +11,8 @@
     "language": "言語",
     "sound": "サウンド",
     "notFound": "この道はどこにも通じていません",
+    "crashTitle": "問題が発生しました",
+    "crashBody": "この画面を開けませんでした。進行状況は保存されています。最初に戻ると最新版を読み込みます。",
     "backToStart": "最初に戻る",
     "prevPage": "前のページ",
     "nextPage": "次のページ",
@@ -132,7 +134,8 @@
     "guardianEmail": "保護者のメールアドレス",
     "password": "パスワード",
     "newPassword": "新しいパスワード",
-    "passwordHint": "10文字以上。",
+    "passwordHint": "10文字以上。ランダムな単語を3〜4個つなげるのがおすすめです。",
+    "strength": { "weak": "推測されやすい", "ok": "良い", "strong": "強い" },
     "birthYear": "生まれた年",
     "birthYearHint": "年少のプレイヤーを守るために使います。あなたにしか見えません。",
     "chooseYear": "年を選ぶ",
@@ -167,6 +170,7 @@
       "email": "有効なメールアドレスを入力してください。",
       "password": "10〜72文字にしてください。",
       "passwordRequired": "パスワードを入力してください。",
+      "passwordEasy": "攻撃者が最初に試すパスワードの一つです。別のものにしてください。",
       "birthYear": "生まれた年を選んでください。",
       "consent": "続けるには保護者の同意が必要です。"
     }

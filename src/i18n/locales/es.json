@@ -11,6 +11,8 @@
     "language": "Idioma",
     "sound": "Sonido",
     "notFound": "Este camino no lleva a ninguna parte",
+    "crashTitle": "Algo ha fallado",
+    "crashBody": "No se pudo abrir esta pantalla. Tu progreso está guardado. Vuelve al inicio para obtener la última versión.",
     "backToStart": "Volver al inicio",
     "prevPage": "Página anterior",
     "nextPage": "Página siguiente",
@@ -132,7 +134,8 @@
     "guardianEmail": "Correo del padre, madre o tutor",
     "password": "Contraseña",
     "newPassword": "Nueva contraseña",
-    "passwordHint": "Al menos 10 caracteres.",
+    "passwordHint": "Al menos 10 caracteres. Tres o cuatro palabras al azar funcionan bien.",
+    "strength": { "weak": "Muy fácil de adivinar", "ok": "Buena", "strong": "Fuerte" },
     "birthYear": "Año en que naciste",
     "birthYearHint": "Esto protege a los jugadores más jóvenes. Solo tú puedes verlo.",
     "chooseYear": "Elige un año",
@@ -167,6 +170,7 @@
       "email": "Escribe un correo válido.",
       "password": "Usa entre 10 y 72 caracteres.",
       "passwordRequired": "Escribe tu contraseña.",
+      "passwordEasy": "Es una de las primeras contraseñas que prueba un atacante. Elige otra.",
       "birthYear": "Elige el año en que naciste.",
       "consent": "Un padre, madre o tutor debe aceptar antes de continuar."
     }

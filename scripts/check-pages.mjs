@@ -28,6 +28,8 @@ const missing = []
 page.on('response', (r) => r.status() === 404 && r.url().includes('/assets/') && missing.push(r.url()))
 const errors = []
 page.on('pageerror', (e) => errors.push(e.message))
+// Anything the page's Content-Security-Policy stops is something the site itself needs, or something that shouldn't be there.
+page.on('console', (m) => /Content Security Policy/i.test(m.text()) && errors.push(m.text()))
 const fail = (msg) => {
   console.error('pages check failed:', msg)
   if (process.env.GITHUB_ACTIONS) console.log(`::error title=check-pages::${msg}`) // shows on the run's summary page

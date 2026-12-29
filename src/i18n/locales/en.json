@@ -11,6 +11,8 @@
     "language": "Language",
     "sound": "Sound",
     "notFound": "This path leads nowhere",
+    "crashTitle": "Something broke",
+    "crashBody": "This screen could not open. Your progress is saved. Go back to the start to get the newest version.",
     "backToStart": "Back to the start",
     "prevPage": "Previous page",
     "nextPage": "Next page",
@@ -132,7 +134,8 @@
     "guardianEmail": "Parent or guardian's email",
     "password": "Password",
     "newPassword": "New password",
-    "passwordHint": "At least 10 characters.",
+    "passwordHint": "At least 10 characters. Three or four random words work well.",
+    "strength": { "weak": "Too easy to guess", "ok": "Good", "strong": "Strong" },
     "birthYear": "Year you were born",
     "birthYearHint": "This keeps younger players safe. Only you can see it.",
     "chooseYear": "Choose a year",
@@ -167,6 +170,7 @@
       "email": "Enter a valid email address.",
       "password": "Use 10 to 72 characters.",
       "passwordRequired": "Enter your password.",
+      "passwordEasy": "That is one of the first passwords an attacker tries. Choose another.",
       "birthYear": "Choose the year you were born.",
       "consent": "A parent or guardian must agree before continuing."
     }

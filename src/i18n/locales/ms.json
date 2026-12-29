@@ -11,6 +11,8 @@
     "language": "Bahasa",
     "sound": "Bunyi",
     "notFound": "Jalan ini tidak menuju ke mana-mana",
+    "crashTitle": "Ada sesuatu yang rosak",
+    "crashBody": "Skrin ini tidak dapat dibuka. Kemajuan anda telah disimpan. Kembali ke permulaan untuk mendapatkan versi terbaharu.",
     "backToStart": "Kembali ke permulaan",
     "prevPage": "Halaman sebelumnya",
     "nextPage": "Halaman seterusnya",
@@ -132,7 +134,8 @@
     "guardianEmail": "E-mel ibu bapa atau penjaga",
     "password": "Kata laluan",
     "newPassword": "Kata laluan baharu",
-    "passwordHint": "Sekurang-kurangnya 10 aksara.",
+    "passwordHint": "Sekurang-kurangnya 10 aksara. Tiga atau empat perkataan rawak sangat sesuai.",
+    "strength": { "weak": "Terlalu mudah diteka", "ok": "Baik", "strong": "Kuat" },
     "birthYear": "Tahun anda dilahirkan",
     "birthYearHint": "Ini membantu melindungi pemain yang lebih muda. Hanya anda yang boleh melihatnya.",
     "chooseYear": "Pilih tahun",
@@ -167,6 +170,7 @@
       "email": "Masukkan alamat e-mel yang sah.",
       "password": "Gunakan 10 hingga 72 aksara.",
       "passwordRequired": "Masukkan kata laluan anda.",
+      "passwordEasy": "Itu antara kata laluan pertama yang dicuba oleh penggodam. Pilih yang lain.",
       "birthYear": "Pilih tahun anda dilahirkan.",
       "consent": "Ibu bapa atau penjaga mesti bersetuju sebelum meneruskan."
     }

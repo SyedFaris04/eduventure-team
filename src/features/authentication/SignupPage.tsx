@@ -10,6 +10,7 @@ import { AuthLayout, FormMessage, ShowPasswordToggle } from './AuthLayout'
 import { AuthMessageError, signUp } from './authActions'
 import { PrivacyLink } from '../privacy/PrivacyLink'
 import { ageBandFromBirthYear } from './ageBand'
+import { StrengthMeter } from './StrengthMeter'
 import { BIRTH_YEAR_SPAN, makeSignupSchema, type SignupValues } from './schemas'
 import { useSessionStore } from './useSession'
 
@@ -98,14 +99,17 @@ export function SignupPage() {
           error={err(formState.errors.email?.message)}
           {...register('email')}
         />
-        <Field
-          label={t('auth.password')}
-          type={showPassword ? 'text' : 'password'}
-          autoComplete="new-password"
-          hint={t('auth.passwordHint')}
-          error={err(formState.errors.password?.message)}
-          {...register('password')}
-        />
+        <div>
+          <Field
+            label={t('auth.password')}
+            type={showPassword ? 'text' : 'password'}
+            autoComplete="new-password"
+            hint={t('auth.passwordHint')}
+            error={err(formState.errors.password?.message)}
+            {...register('password')}
+          />
+          <StrengthMeter password={watch('password') ?? ''} />
+        </div>
         <ShowPasswordToggle checked={showPassword} onChange={setShowPassword} />
 
         {under13 && (

@@ -7,12 +7,12 @@ import { Section, Shot } from '../ui'
 type Key = keyof SiteCopy['worlds']['list']
 // The game's six places (src/game/places.ts), each with its own accent colour and a real screenshot.
 const WORLDS: { key: Key; shot: string; accent: string }[] = [
-  { key: 'greenhaven', shot: 'world-greenhaven', accent: '#2fd38a' },
-  { key: 'science', shot: 'world-science', accent: '#9be15d' },
-  { key: 'maths', shot: 'world-maths', accent: '#ffb12b' },
-  { key: 'tech', shot: 'world-tech', accent: '#3ee6ff' },
-  { key: 'language', shot: 'world-language', accent: '#b57cff' },
-  { key: 'mine', shot: 'world-my-island', accent: '#ff5fa8' },
+  { key: 'greenhaven', shot: 'world-greenhaven', accent: '#2c7434' },
+  { key: 'science', shot: 'world-science', accent: '#1f7a6a' },
+  { key: 'maths', shot: 'world-maths', accent: '#a04a0c' },
+  { key: 'tech', shot: 'world-tech', accent: '#4b46a8' },
+  { key: 'language', shot: 'world-language', accent: '#b0304f' },
+  { key: 'mine', shot: 'world-my-island', accent: '#8a5a3b' },
 ]
 
 /** The islands, each a card that opens the game. */
@@ -26,7 +26,7 @@ export function Worlds({ t }: { t: SiteCopy }) {
             <li key={key} style={{ '--accent': accent } as CSSProperties} className="glass lift group relative flex flex-col overflow-hidden rounded-3xl border-t-4! border-t-[var(--accent)]!">
               <div className="relative aspect-[16/10] overflow-hidden">
                 <Shot name={shot} alt={t.worlds.shot.replace('{{name}}', w.name)} className="zoom h-full w-full object-cover" />
-                <span className="absolute top-3 left-3 rounded-full bg-night-950/80 px-3 py-1 font-display text-sm font-bold" style={{ color: accent }}>
+                <span className="absolute top-3 left-3 rounded-full border-2 border-wood bg-cream px-3 py-0.5 font-display text-sm font-bold" style={{ color: accent }}>
                   {String(i + 1).padStart(2, '0')}
                 </span>
               </div>

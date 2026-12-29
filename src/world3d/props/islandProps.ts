@@ -1,4 +1,5 @@
-import { Group, Mesh } from 'three'
+import { Group, Matrix4, Mesh } from 'three'
+import { worldMaterial, worldShape } from '../art/world'
 import { glow, leaf as leafPaint, material } from '../hero/materials'
 import { toParts, type ModelPart, type Part } from './harvestProps'
 import { geometry } from '../hero/materials'
@@ -242,10 +243,27 @@ export const islandModelIds = () => Object.keys(MODELS)
 /** Raw parts (for the size test). */
 export const islandRawParts = (id: string): Part[] => (MODELS[id] ?? MODELS.bush_round)()
 
+/** Items that are one of our sculpted world models (art/world.py), at the size that fits their footprint. */
+const SCULPTED: Record<string, { model: string; size: number; tint?: string }> = {
+  house_kampung: { model: 'kampung_house', size: 1.22 },
+  house_twostorey: { model: 'house_b', size: 1.3 },
+  house_villa: { model: 'house_a', size: 1.42 },
+  tree_coconut: { model: 'palm', size: 0.75 },
+  tree_durian: { model: 'tree_b', size: 0.8 },
+  tree_rambutan: { model: 'fruit_tree', size: 0.85 },
+  tree_frangipani: { model: 'tree_c', size: 0.8 },
+  bush_round: { model: 'bush', size: 0.95 },
+  bush_pink: { model: 'bush_flowers', size: 0.95 },
+  grass_tuft: { model: 'grass_tall', size: 1.2, tint: '#76b94c' },
+  fence_wood: { model: 'fence', size: 0.95 },
+  well: { model: 'well', size: 0.95 },
+}
+
 const cache = new Map<string, ModelPart[]>()
 export function islandParts(id: string): ModelPart[] {
   let p = cache.get(id)
-  if (!p) cache.set(id, (p = toParts(islandRawParts(id))))
+  const s = SCULPTED[id]
+  if (!p) cache.set(id, (p = s ? [{ geometry: worldShape(s.model, s.tint), material: worldMaterial(s.model), local: new Matrix4().makeScale(s.size, s.size, s.size) }] : toParts(islandRawParts(id))))
   return p
 }
 

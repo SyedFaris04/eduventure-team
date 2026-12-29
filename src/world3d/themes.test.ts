@@ -24,7 +24,8 @@ describe('themes', () => {
   })
 })
 
-const WIDE: Partial<Record<CodePropKind, number>> = { kampung_house: 2.2, abacus_gate: 2.7, academy: 3.2, language_hall: 3.2 }
+// How wide each may be, in tiles. Crowns, eaves and flowers may lean a little over the neighbours.
+const WIDE: Partial<Record<CodePropKind, number>> = { kampung_house: 2.4, abacus_gate: 3, academy: 3.3, language_hall: 3.2, palm: 2, mangrove: 1.9, scroll_tree: 1.7 }
 
 describe('code-built props', () => {
   it('covers every new prop kind', () => {
@@ -43,8 +44,10 @@ describe('code-built props', () => {
       const wide = WIDE[kind] ?? 1.6
       expect(size.x, `${kind} width`).toBeLessThanOrEqual(wide)
       expect(size.z, `${kind} depth`).toBeLessThanOrEqual(Math.max(wide, 1.6))
-      expect(size.y, `${kind} height`).toBeLessThanOrEqual(3.5)
-      expect(Math.abs(box.min.y), `${kind} feet`).toBeLessThanOrEqual(0.05)
+      expect(size.y, `${kind} height`).toBeLessThanOrEqual(4)
+      // Nothing floats; round bases may sink a little into the ground.
+      expect(box.min.y, `${kind} feet`).toBeLessThanOrEqual(0.03)
+      expect(box.min.y, `${kind} feet`).toBeGreaterThanOrEqual(-0.2)
     })
 
   it('shares geometry between copies to save memory', () => {

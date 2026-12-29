@@ -1,6 +1,6 @@
 import { Clock, Radio, Smile, Swords, Trophy, Users, type LucideIcon } from 'lucide-react'
 import type { SiteCopy } from '../App'
-import { mascot, Section } from '../ui'
+import { Section, still } from '../ui'
 
 type Key = keyof SiteCopy['community']['items']
 // What is live in the game today (room server deployed 30 Nov 2026), and what is not built yet.
@@ -18,8 +18,8 @@ export function Community({ t }: { t: SiteCopy }) {
     <Section id="community" title={c.title} lead={c.lead}>
       <div className="grid items-center gap-8 lg:grid-cols-[1fr_2fr]">
         <div className="relative mx-auto w-56 sm:w-64">
-          <div aria-hidden className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgb(155_92_255/0.45),transparent_65%)] blur-xl" />
-          <img src={mascot('encouraging')} alt="" width={256} height={256} loading="lazy" className="float relative w-full" />
+          <div aria-hidden className="absolute inset-0 rounded-full bg-[radial-gradient(circle,#ffffff,transparent_68%)]" />
+          <img src={still('cat')} alt="" width={256} height={256} loading="lazy" className="float relative w-full" />
         </div>
         <ul className="grid gap-4 sm:grid-cols-2">
           {LIVE.map(({ key, Icon }) => (
@@ -33,8 +33,8 @@ export function Community({ t }: { t: SiteCopy }) {
               <p className="mt-1 text-mist">{c.items[key].text}</p>
             </li>
           ))}
-          <li className="rounded-3xl border border-dashed border-white/25 p-5 sm:col-span-2">
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-bold text-mist">
+          <li className="rounded-3xl border border-dashed border-wood/30 p-5 sm:col-span-2">
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-wood/10 px-2.5 py-0.5 text-xs font-bold text-mist">
               <Clock size={12} aria-hidden /> {c.soon}
             </p>
             <h3 className="mt-3 font-display text-xl font-bold text-star">{c.items.clans.title}</h3>

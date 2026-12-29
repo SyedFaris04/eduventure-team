@@ -125,8 +125,12 @@ def bush_flowers():
 
 
 def puff():
-    """One ball of leaves, a unit wide, for anything that needs a leafy lump."""
-    return foliage([((0, 0, 0), (0.44, 0.44, 0.44))], 96, 0.29, 6, ('#cfcfcf', '#f0f0f0', '#ffffff'))
+    """One ball of leaves, a unit wide, for anything that needs a leafy lump. The game gives it its green."""
+    core, leaves = foliage([((0, 0, 0), (0.44, 0.44, 0.44))], 96, 0.29, 6, ('#9c9c9c', '#d8d8d8', '#ffffff'))
+    paint = core.colour
+    core.colour, core.tint = lambda v, n: paint(v, n) * 0.7, True
+    v, n, f, c = leaves.data
+    return [core, Flat(v, n, f, c * 0.86, tint=True)]
 
 
 def rock(seed, *shapes, moss=True):
@@ -194,7 +198,7 @@ def fern():
         V, N, C, T = [], [], [], []
         side = v3(-math.sin(a), 0, math.cos(a))
         long = 0.42 + 0.08 * (i % 2)
-        pts = [d * long * t + v3(0, 0.36 * math.sin(min(1, t * 1.25) * PI / 1.7) + 0.02, 0) for t in np.linspace(0.05, 1, 8)]
+        pts = [d * long * t + v3(0, 0.36 * math.sin(min(1, t * 1.25) * PI / 1.7) - 0.05, 0) for t in np.linspace(0.05, 1, 8)]
         for j in range(7):
             w = 0.115 * math.sin((j + 1) / 8 * PI) + 0.015
             for s in SIDES:

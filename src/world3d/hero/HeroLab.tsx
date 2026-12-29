@@ -1,5 +1,6 @@
 import { Suspense, useMemo } from 'react'
 import { Canvas } from '@react-three/fiber'
+import { Mesh } from 'three'
 import { APPEARANCE_OPTIONS, DEFAULT_APPEARANCE, PART_ORDER, shopValues, type Appearance, type AppearancePart } from '../../features/character/appearance'
 import { buildCreature, ZOO } from '../art/creature'
 import { StoryLight } from '../art/StoryLight'
@@ -7,6 +8,7 @@ import StoryScene from '../art/StoryScene'
 import { buildWorld, WORLD } from '../art/world'
 import { buildPet } from '../pet/buildPet'
 import { HeroModel } from './HeroModel'
+import { faceMaterial } from './materials'
 import { Snapshot } from '../SnapshotImage'
 import { BOSS_IDS, MONSTER_KINDS } from '../monsters/buildMonster'
 import { CATALOGUE } from '../../features/shop/catalogue'
@@ -16,11 +18,26 @@ function KitSheet({ kind, only, turn, zoom, cols, step }: { kind: string; only?:
   const models = useMemo(() => {
     if (kind === 'pets') return PET_SPECIES.flatMap((s) => [buildPet(s, 'baby', null, {}), buildPet(s, 'young', null, { neck: 'pet_bell', hat: 'pet_shades' }), buildPet(s, 'adult', 'science', {}), buildPet(s, 'adult', 'maths', { hat: 'pet_songkok', dye: 'pet_dye_rose' })])
     const names = only ?? (kind === 'world' ? WORLD.names() : [...new Set(ZOO.names().filter((n) => !/^(hat|neck)/.test(n)).map((n) => n.split('/')[0]))])
-    return names.map((n) => (kind === 'world' ? buildWorld(n, { line: q('line') }) : buildCreature(n)))
+    return names.map((n) => {
+      if (kind === 'world') return buildWorld(n, { line: q('line') })
+      // pet-young (a stage of the mouse-deer) or slime-happy (a mascot with another expression)
+      const [who, how] = n.split('-')
+      if (who === 'pet') return how === 'egg' ? buildCreature('egg') : buildPet('kancil', how as Pet['stage'], how === 'adult' ? 'science' : null, {})
+      if (PET_SPECIES.some((s) => s === who)) return buildPet(who as Pet['species'], 'young', null, {})
+      const g = buildCreature(who)
+      if (how) {
+        const face = { happy: ['happy', 'smile'], celebrating: ['happy', 'grin'], thinking: ['sparkle', 'surprised'] }[how] ?? ['sparkle', 'smile']
+        g.traverse((o) => {
+          if (o instanceof Mesh && o.name === 'eyes') o.material = faceMaterial(`eyes:${face[0]}`)
+          if (o instanceof Mesh && o.name === 'mouth') o.material = faceMaterial(`mouth:${face[1]}`)
+        })
+      }
+      return g
+    })
   }, [kind, only])
   const rows = Math.ceil(models.length / cols)
   return (
-    <main style={{ position: 'fixed', inset: 0, background: '#cfe9f7' }}>
+    <main style={{ position: 'fixed', inset: 0, background: q('clear') ? 'transparent' : '#cfe9f7' }}>
       <Canvas orthographic camera={{ position: [0, 3.2, 10], zoom }} shadows flat>
         <StoryLight />
         {models.map((m, i) => (

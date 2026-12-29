@@ -4,7 +4,8 @@ import { useEffect, useRef, type ReactNode } from 'react'
 export const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 export const shot = (name: string) => asset(`shots/${name}.jpg`)
 export const brandIcon = (name: string) => asset(`branding/icons/${name}.svg`)
-export const mascot = (mood: 'happy' | 'excited' | 'thinking' | 'celebrating' | 'encouraging') => asset(`branding/mascot/mascot-${mood}.svg`)
+/** Pictures of the game's own characters (scripts/story-stills.mjs). */
+export const still = (name: string) => asset(`stills/${name}.webp`)
 
 /** Adds `.in` once the element reaches the screen, so it fades up (CSS keeps it visible when motion is reduced). */
 export function useReveal<T extends HTMLElement>() {
@@ -51,5 +52,5 @@ export function Shot({ name, alt, className = '', eager = false }: { name: strin
 
 /** A brand icon (site/brand/art.ts). Decorative unless given a label. */
 export function BrandIcon({ name, size = 48, label, className = '' }: { name: string; size?: number; label?: string; className?: string }) {
-  return <img src={brandIcon(name)} alt={label ?? ''} width={size} height={size} loading="lazy" decoding="async" className={`drop-shadow-[0_0_12px_rgb(62_230_255/0.35)] ${className}`} />
+  return <img src={brandIcon(name)} alt={label ?? ''} width={size} height={size} loading="lazy" decoding="async" className={`drop-shadow-[0_2px_2px_rgb(59_42_30/0.35)] ${className}`} />
 }

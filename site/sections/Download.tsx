@@ -19,10 +19,10 @@ export function DownloadSection({ t }: { t: SiteCopy }) {
         <article className="glass flex flex-col gap-5 rounded-3xl p-6">
           {/* A laptop drawn in CSS around a real screenshot. */}
           <div className="mx-auto w-full max-w-md">
-            <div className="rounded-t-2xl border-[6px] border-b-0 border-[#1b2340] bg-[#1b2340] p-1 shadow-[0_0_40px_rgb(62_230_255/0.25)]">
+            <div className="rounded-t-2xl border-[6px] border-b-0 border-wood-dark bg-wood-dark p-1 shadow-[0_8px_18px_rgb(59_42_30/0.3)]">
               <Shot name="play-explore" alt={d.web.shot} className="aspect-video w-full rounded-lg object-cover" />
             </div>
-            <div className="mx-auto h-3 w-[112%] -translate-x-[5.4%] rounded-b-xl bg-gradient-to-b from-[#3a4670] to-[#1b2340]" />
+            <div className="mx-auto h-3 w-[112%] -translate-x-[5.4%] rounded-b-xl bg-gradient-to-b from-wood to-wood-dark" />
           </div>
           <h3 className="font-display text-2xl font-bold text-star">{d.web.title}</h3>
           <p className="text-mist">{d.web.text}</p>
@@ -34,7 +34,7 @@ export function DownloadSection({ t }: { t: SiteCopy }) {
 
         <article className="glass flex flex-col gap-5 rounded-3xl p-6">
           {/* A phone held sideways, drawn in CSS, around a real screenshot from a phone. */}
-          <div className="mx-auto w-full max-w-md rounded-[1.6rem] border-[7px] border-[#151b33] bg-[#151b33] shadow-[0_0_40px_rgb(47_211_138/0.25)]">
+          <div className="mx-auto w-full max-w-md rounded-[1.6rem] border-[7px] border-wood-dark bg-wood-dark shadow-[0_8px_18px_rgb(59_42_30/0.3)]">
             <img src={asset('shots/phone-explore.jpg')} alt={d.android.shot} width={1480} height={720} loading="lazy" decoding="async" className="aspect-[740/360] w-full rounded-[1.1rem] object-cover" />
           </div>
           <h3 className="font-display text-2xl font-bold text-star">{d.android.title}</h3>
@@ -48,10 +48,10 @@ export function DownloadSection({ t }: { t: SiteCopy }) {
           <p className="text-sm font-bold text-gem">{d.android.requires}</p>
           <ol className="grid gap-2 sm:grid-cols-2">
             {STEPS.map(({ key, Icon }, i) => (
-              <li key={key} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-night-950/40 p-3">
+              <li key={key} className="flex items-start gap-3 rounded-2xl border border-wood/30 bg-white/60 p-3">
                 <span className="relative grid size-10 shrink-0 place-items-center rounded-xl bg-gem/15 text-gem">
                   <Icon size={20} aria-hidden />
-                  <span className="absolute -top-2 -start-2 grid size-5 place-items-center rounded-full bg-gem text-xs font-bold text-ink">{i + 1}</span>
+                  <span className="absolute -top-2 -start-2 grid size-5 place-items-center rounded-full bg-gem text-xs font-bold text-white">{i + 1}</span>
                 </span>
                 <span className="text-sm font-semibold text-star">{d.steps[key]}</span>
               </li>

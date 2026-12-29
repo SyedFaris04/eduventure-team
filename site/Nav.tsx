@@ -22,7 +22,7 @@ export function Brand({ t, size = 'md' }: { t: SiteCopy; size?: 'md' | 'lg' }) {
   )
 }
 
-/** The navigation: see-through over the hero, dark glass once the page scrolls; a menu on small screens. */
+/** The navigation: light over the hero, a parchment bar once the page scrolls; a menu on small screens. */
 export function Nav({ t, lang, setLang }: { t: SiteCopy; lang: Lang; setLang: (l: Lang) => void }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -48,7 +48,7 @@ export function Nav({ t, lang, setLang }: { t: SiteCopy; lang: Lang; setLang: (l
   )
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${scrolled || open ? 'border-b border-white/10 bg-night-950/85 backdrop-blur-md' : 'bg-transparent'}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${scrolled || open ? 'border-b-4 border-wood bg-cream shadow-[0_2px_0_var(--color-wood-dark)]' : 'border-b-4 border-transparent bg-cream/85'}`}>
       <nav aria-label={t.nav.label} className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:h-20">
         <div className="me-auto min-w-0">
           <Brand t={t} />
@@ -78,11 +78,11 @@ export function Nav({ t, lang, setLang }: { t: SiteCopy; lang: Lang; setLang: (l
         </button>
       </nav>
       {open && (
-        <div id="site-menu" className="border-t border-white/10 px-4 pb-5 lg:hidden">
+        <div id="site-menu" className="border-t border-wood/30 px-4 pb-5 lg:hidden">
           <ul className="mx-auto flex max-w-7xl flex-col py-2">
             {SECTIONS.map((s) => (
               <li key={s}>
-                <a href={`#${s}`} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-lg font-bold text-star hover:bg-white/5">
+                <a href={`#${s}`} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-lg font-bold text-star hover:bg-wood/10">
                   {t.nav[s]}
                 </a>
               </li>

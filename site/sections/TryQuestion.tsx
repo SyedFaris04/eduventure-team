@@ -23,10 +23,10 @@ export function TryQuestion({ t, lang }: { t: SiteCopy; lang: Lang }) {
   return (
     <Section id="try" title={t.quiz.title} lead={t.quiz.lead}>
       <div className="glass mx-auto grid max-w-4xl gap-4 rounded-3xl p-4 md:grid-cols-[1fr_1.4fr] md:p-6">
-        <div ref={ref} className="rounded-2xl bg-[radial-gradient(circle_at_50%_60%,rgb(47_211_138/0.25),transparent_65%)]">
+        <div ref={ref} className="rounded-2xl bg-[radial-gradient(circle_at_50%_60%,rgb(139_207_90/0.45),transparent_68%)]">
           <div className="scene-3d h-56">{three && near ? <Fallback still={still}><Suspense fallback={still}><MonsterScene hits={hits} active={visible} /></Suspense></Fallback> : still}</div>
           <p className="text-center text-sm font-bold text-mist">{t.quiz.health}</p>
-          <div role="meter" aria-label={t.quiz.health} aria-valuemin={0} aria-valuemax={START.hp} aria-valuenow={s.hp} className="mx-auto mt-1 mb-3 h-4 max-w-xs overflow-hidden rounded-full border border-white/20 bg-night-950/70">
+          <div role="meter" aria-label={t.quiz.health} aria-valuemin={0} aria-valuemax={START.hp} aria-valuenow={s.hp} className="mx-auto mt-1 mb-3 h-4 max-w-xs overflow-hidden rounded-full border border-wood/30 bg-night-950/70">
             <div className="h-full bg-gradient-to-r from-danger to-[#ff8a65] transition-[width] duration-500" style={{ width: `${(s.hp / START.hp) * 100}%` }} />
           </div>
         </div>
@@ -57,7 +57,7 @@ export function TryQuestion({ t, lang }: { t: SiteCopy; lang: Lang }) {
                       type="button"
                       disabled={s.last === 'right'}
                       onClick={() => setS(answer(s, i))}
-                      className={`min-h-12 rounded-2xl border-2 px-4 text-start font-semibold text-star transition-colors ${chosenRight ? 'border-gem bg-gem/25' : 'border-white/20 bg-white/5 hover:border-glow'}`}
+                      className={`min-h-12 rounded-2xl border-2 px-4 text-start font-semibold text-star transition-colors ${chosenRight ? 'border-gem bg-gem/25' : 'border-wood/40 bg-white/70 hover:border-glow'}`}
                     >
                       <span className="me-2 inline-grid size-7 place-items-center rounded-full bg-glow/20 text-sm font-bold text-glow">{String.fromCharCode(65 + i)}</span>
                       {o}

@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import type { Group } from 'three'
+import { StoryLight } from '../../src/world3d/art/StoryLight'
 import { buildMonster } from '../../src/world3d/monsters/buildMonster'
 
 function Sproutling({ hits }: { hits: number }) {
@@ -24,9 +25,8 @@ function Sproutling({ hits }: { hits: number }) {
 /** The game's Sproutling, bouncing; it shakes each time `hits` goes up. */
 export default function MonsterScene({ hits, active }: { hits: number; active: boolean }) {
   return (
-    <Canvas dpr={[1, 2]} frameloop={active ? 'always' : 'never'} camera={{ position: [0, 1.2, 3.4], fov: 35 }} gl={{ alpha: true, antialias: true }}>
-      <ambientLight intensity={1.3} />
-      <directionalLight position={[3, 5, 4]} intensity={1.6} />
+    <Canvas flat dpr={[1, 2]} frameloop={active ? 'always' : 'never'} camera={{ position: [0, 1.2, 3.4], fov: 35 }} gl={{ alpha: true, antialias: true }}>
+      <StoryLight />
       <group position={[0, -0.6, 0]}>
         <Sproutling hits={hits} />
       </group>

@@ -47,19 +47,24 @@ control room, the festival stall, the website.
 - The website's 3D picture could freeze a computer without a graphics chip: it now shows a still picture.
 - **Not fixed, needs the owner:** Supabase still accepts 6-character passwords, although the form asks for 10.
 
-**8. Remaining blockers:** the team's own Cloudflare account, and approval to run `20261222090000_cyber_questions_only.sql`.
+**8. Remaining blockers:** the team's own Cloudflare account.
 
 **9. Files modified:** `art/`, `src/world3d/`, `src/features/{landing,cyber,authentication,shop,festival,visits,world}/`, `src/app/`,
 `site/`, `public/assets/`, `scripts/`, `tests/e2e/`, `vite.csp.ts`, `docs/`. Nine downloaded models were removed.
 
-**10. Database and security changes:** no database change. The page security policy and the password rules above.
+**10. Database and security changes:**
+- The page security policy and the password rules above.
+- **Unapproved questions are off in the team's live database.** The owner approved it and ran it in the SQL editor (the same
+  change as `20261222090000_cyber_questions_only.sql`, only if every level has published cybersecurity questions). Result: 256
+  cybersecurity questions published and none from other subjects. Checked in the live game as a new guest: 30 battle
+  questions from 6 kinds of monster, all published cybersecurity questions.
 
 **11. Performance observations:** on this laptop's graphics (Intel UHD, 1280 × 720, High): the village 111 frames a second (108
 before), Technology City 129 (95 before), the forest 102; Low quality 199. The 3D models add about 1.7 MB (compressed) to the
 first visit, then they are cached.
 
 **12. Next three tasks**
-1. **Owner:** put the API online with the team's Cloudflare account, and approve the migration.
+1. **Owner:** put the API online with the team's Cloudflare account.
 2. **Team:** read every mission text and correct anything wrong, then rehearse the demo in `docs/project/RUBRIC.md`.
 3. **Team:** try the game on real phones and as an admin.
 
@@ -98,7 +103,7 @@ report, the world's lighting and roads, the website.
 
 **6. Bugs discovered and 7. fixed:**
 - Battles still asked other subjects: a development switch let unapproved questions in. The migration
-  `20261222090000_cyber_questions_only.sql` turns it off. **Not run yet: it needs the owner's approval.**
+  `20261222090000_cyber_questions_only.sql` turns it off. (Done on 29 Dec 2026, see that session.)
 - The battle label showed "cybersecurity" without a name in any language.
 - On small phones, settings shrank to a quarter size, and so did missions during a festival. Festival missions now have
   their own page.

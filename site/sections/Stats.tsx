@@ -5,7 +5,7 @@ import { BrandIcon } from '../ui'
 
 // The game's real numbers, checked on 22 Dec 2026 (decisions #80 and #84). Never player counts.
 const STATS = [
-  { key: 'questions', value: 250, icon: 'book' },
+  { key: 'questions', value: 256, icon: 'book' },
   { key: 'subjects', value: 4, icon: 'cap' },
   { key: 'places', value: 6, icon: 'island' },
   { key: 'monsters', value: 15, icon: 'swords' },

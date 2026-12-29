@@ -4,6 +4,65 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 29 Dec 2026: our own storybook art, and the rubric check
+
+**1. Current phase:** the team project for SSE3308 (group Fastapper), branch `storybook-art`, decision #85. The owner asked for
+characters like the loading picture, made by ourselves, with everything else to match, and for every rubric point to be covered.
+
+**2. Implemented this session:**
+- **Our own 3D models** (`art/`, Python): the hero with 11 hairstyles (one a hijab), clothes, tools and bags; 3 pets and the
+  egg; the cat and the dinosaur; every monster and boss; trees, grass, flowers, rocks, houses, the castle, the gate and My
+  island's furniture. Toon shading, a dark outline and painted faces that blink.
+- **The world:** painted ground and water, a daylight sky with clouds and far islands, new light. Cyber HQ is the same gate in
+  the evening.
+- **The menus and the website** use the same scene and colours: a living 3D scene where there is a graphics chip, pictures
+  rendered from the game's own models elsewhere. All gameplay screenshots were retaken.
+- **Security:** a Content-Security-Policy on every published page; a password strength meter, and common passwords refused.
+- **Error handling:** an error screen with a way back instead of a blank page.
+- **Control room:** a normal form for writing questions (before, only JSON).
+- **The rubric:** a checklist, new evidence and a "Before the day" list in `docs/project/RUBRIC.md`.
+
+**3. Tested and passed:**
+- 700 unit tests (1 skipped) and 63 API tests on a real SQLite database.
+- 36 browser tests of the game and the website on this computer's graphics card (a 37th is skipped because it needs an admin
+  account). Two failed at first because of the tests' own set-up; both were corrected and pass.
+- `npm run test:e2e:cyber`: every mission, the certificate and a forged one, a sealed report, devices, and now the control
+  room as an admin: a mission and a question added, changed and deleted, a report handled, all of it in the audit log.
+- The published build played as a new guest, with the security policy on: nothing was blocked and no errors.
+- `npm run build:pages` and `npm run check:pages`, which now also fails when the security policy blocks something.
+
+**4. Implemented but not fully tested:**
+- The new look and its speed on a real phone, and the Android app with the new security policy.
+- The control room with a real admin account (the browser test signs its own token and runs the real API code).
+- The 30-minute sign-out in a browser with a real account.
+- Nothing runs on Cloudflare yet: the API has only run on this computer.
+
+**5. Existing features modified:** every 3D scene, all page backdrops, the hero creator, Explore, sign-up and new password, the
+control room, the festival stall, the website.
+
+**6. Bugs discovered and 7. fixed:**
+- Pet items in the shop and the festival stall had no picture for players without a pet.
+- The visiting banner covered the tips box.
+- The control room said "Loading…" forever to someone signed out.
+- The website's 3D picture could freeze a computer without a graphics chip: it now shows a still picture.
+- **Not fixed, needs the owner:** Supabase still accepts 6-character passwords, although the form asks for 10.
+
+**8. Remaining blockers:** the team's own Cloudflare account, and approval to run `20261222090000_cyber_questions_only.sql`.
+
+**9. Files modified:** `art/`, `src/world3d/`, `src/features/{landing,cyber,authentication,shop,festival,visits,world}/`, `src/app/`,
+`site/`, `public/assets/`, `scripts/`, `tests/e2e/`, `vite.csp.ts`, `docs/`. Nine downloaded models were removed.
+
+**10. Database and security changes:** no database change. The page security policy and the password rules above.
+
+**11. Performance observations:** on this laptop's graphics (Intel UHD, 1280 × 720, High): the village 111 frames a second (108
+before), Technology City 129 (95 before), the forest 102; Low quality 199. The 3D models add about 1.7 MB (compressed) to the
+first visit, then they are cached.
+
+**12. Next three tasks**
+1. **Owner:** put the API online with the team's Cloudflare account, and approve the migration.
+2. **Team:** read every mission text and correct anything wrong, then rehearse the demo in `docs/project/RUBRIC.md`.
+3. **Team:** try the game on real phones and as an admin.
+
 ## Session 22 Dec 2026: Cyber HQ, and cybersecurity only
 
 **1. Current phase:** the team project for SSE3308 (group Fastapper), branch `cyber-api`, decision #84. The owner approved

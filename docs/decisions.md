@@ -738,3 +738,12 @@ account.
 - **The address is in `release.yml`** as the default. It is public, and the repository variable `VITE_CYBER_API_URL` can replace it.
 - **Hard to reverse:** moving to another account needs the same RSA keys, or old certificates and reports stop opening. The owner
   keeps the private backup.
+
+## 87. The loading picture is painted wider (team copy, 2026-12-30)
+The artwork is 16:9, but browser windows and phones are wider, so blurred bars filled the sides. The owner wants it full screen.
+- **More scenery, no cropping or stretching.** Cropping would cut the logo or the loading bar; stretching would squash the heroes. An
+  AI model run on the owner's computer painted trees, sky and ground around the artwork, which itself is unchanged except for a
+  blend along its edges.
+- **It fills every screen from 4:3 to 2.79:1** (`hotspots.test.ts`). Anything beyond that still gets the blurred copy.
+- **Positions didn't change:** they are still measured on the original 1672 × 941 picture; `WIDE` says where the new file sits around it.
+- **Cost:** 520 KB instead of 330 KB.

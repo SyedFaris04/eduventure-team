@@ -1,10 +1,13 @@
 import type { CSSProperties } from 'react'
 import { withBase } from '../../app/base'
 
-/** Measured in pixels on the 1672 × 941 loading artwork. Check with `/?debug=hotspots`. */
-export const ART = { w: 1672, h: 941, webp: withBase('/assets/loading/eduventure-loading.webp'), png: withBase('/assets/loading/eduventure-loading.png') }
-
 export type Rect = { x: number; y: number; w: number; h: number }
+
+/** The owner's artwork. Everything below is measured in its pixels. Check with `/?debug=hotspots`. */
+export const ART = { w: 1672, h: 941 }
+
+/** The picture file: the artwork with more scenery painted around it, so it fills wider and squarer screens (decision #87). */
+export const WIDE = { x: -480, y: -168, w: 2632, h: 1277, src: withBase('/assets/loading/eduventure-loading-wide.webp') }
 
 export type CharacterId = 'boy' | 'girl' | 'cat' | 'slime' | 'dino'
 
@@ -43,8 +46,8 @@ export function placeAt(r: Rect): CSSProperties {
 /** Background that shows exactly the part of the art under `r`, for animating a "cut-out" copy. */
 export function cutoutBackground(r: Rect): CSSProperties {
   return {
-    backgroundImage: `url(${ART.webp})`,
-    backgroundSize: `${(ART.w / r.w) * 100}% ${(ART.h / r.h) * 100}%`,
-    backgroundPosition: `${(r.x / (ART.w - r.w)) * 100}% ${(r.y / (ART.h - r.h)) * 100}%`,
+    backgroundImage: `url(${WIDE.src})`,
+    backgroundSize: `${(WIDE.w / r.w) * 100}% ${(WIDE.h / r.h) * 100}%`,
+    backgroundPosition: `${((r.x - WIDE.x) / (WIDE.w - r.w)) * 100}% ${((r.y - WIDE.y) / (WIDE.h - r.h)) * 100}%`,
   }
 }

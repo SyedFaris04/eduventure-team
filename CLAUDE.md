@@ -14,7 +14,7 @@ Cybersecurity awareness game (SSE3308 K1, group Fastapper): a multiplayer RPG fo
 - Roadmap and phase order: `docs/ROADMAP.md`. Current phase task list: `docs/phases/phase-N.md`.
 - Architecture decisions: `docs/decisions.md`. Add an entry when a decision is hard to reverse.
 - Improvement roadmap and feature status: `docs/AUDIT-2026-11-28.md`. **Development tracker: `docs/TRACKER.md`** — update it at the end of every session (owner's standing instruction, 2026-11-28): phase, implemented, tested, implemented-but-untested, modified features, bugs found and fixed, blockers, files, database/security changes, performance, and the three most important next tasks. Never list planned work as implemented.
-- Visual reference: `docs/reference/isometric-style.jpg` (mood only, never ship or copy it). Loading art: `public/assets/loading/eduventure-loading.png` (owner's own artwork).
+- Visual reference: `docs/reference/isometric-style.jpg` (mood only, never ship or copy it). Loading art: `public/assets/loading/eduventure-loading.png` (owner's own artwork); the game shows `eduventure-loading-wide.webp`, the same picture with scenery painted around it (decision #87).
 
 ## Workflow
 

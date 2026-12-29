@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, type RefObject } from 'react'
 import { useFrame, type ThreeElements } from '@react-three/fiber'
 import { AnimationMixer, LoopOnce, type AnimationAction } from 'three'
 import type { Appearance } from '../../features/character/appearance'
-import { buildHero } from './buildHero'
+import { buildHero, type HeroBuild } from './buildHero'
 import { CLIP, CROSSFADE_S, pickLoop, type HeroAction, type LoopAction } from './animation'
 import { useRig } from './useRig'
 
@@ -17,15 +17,19 @@ type Props = Omit<ThreeElements['group'], 'ref'> & {
   reducedMotion?: boolean
 }
 
-/** The one 3D hero: the KayKit rig dressed by `buildHero`, blending idle, walk and run, with one-shot reactions. */
+/** The one 3D hero: our own model (`buildHero`) on the animated skeleton, blending idle, walk and run, with one-shot reactions. */
 export function HeroModel({ appearance, speed, oneShot, onOneShotEnd, reducedMotion = false, ...group }: Props) {
   const { rig, clips } = useRig()
   const look = JSON.stringify(appearance)
 
+  const hero = useRef<HeroBuild | null>(null)
   useEffect(() => {
     const h = buildHero(JSON.parse(look) as Appearance, rig)
+    hero.current = h
     return h.dispose
   }, [look, rig])
+  // Everyone blinks on their own clock, every three to six seconds.
+  const nextBlink = useRef(1 + Math.random() * 4)
 
   const mixer = useMemo(() => new AnimationMixer(rig), [rig])
   const actions = useMemo(() => {
@@ -79,6 +83,11 @@ export function HeroModel({ appearance, speed, oneShot, onOneShotEnd, reducedMot
     if (next === 'run') actions.run.timeScale = 0.75 + s * 0.35
     actions.idle.timeScale = reducedMotion ? 0 : 1
     mixer.update(Math.min(dt, 0.1))
+    if (!reducedMotion) {
+      nextBlink.current -= dt
+      hero.current?.blink(nextBlink.current < 0)
+      if (nextBlink.current < -0.13) nextBlink.current = 3 + Math.random() * 3
+    }
   })
 
   return <primitive object={rig} {...group} />

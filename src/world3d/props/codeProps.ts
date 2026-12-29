@@ -1,8 +1,7 @@
-import { Group, Mesh, MeshStandardMaterial } from 'three'
+import { Group, Mesh, type MeshToonMaterial } from 'three'
 import type { PropKind } from '../../game/map'
-import { geometry, material } from '../hero/materials'
+import { geometry, glow, leaf, material } from '../hero/materials'
 import type { Shape } from '../hero/parts'
-import { addWind } from '../wind'
 
 /** Props built from simple shapes in code (no CC0 pack has these in our style). Swap any for a model later. */
 export const CODE_PROP_KINDS = ['palm', 'kampung_house', 'stall', 'fern', 'mangrove', 'mushroom', 'pine_snow', 'pillar', 'sundial', 'abacus_gate', 'server_tower', 'neon_lamp', 'robot_statue', 'holo_tree', 'academy', 'library_tower', 'signpost', 'scroll_tree', 'letter_block', 'language_hall'] as const satisfies readonly PropKind[]
@@ -11,22 +10,8 @@ export const isCodeProp = (k: PropKind): k is CodePropKind => (CODE_PROP_KINDS a
 
 type V3 = [number, number, number]
 /** shape, material, centre, size, rotation (Euler XYZ). */
-type Part = [Shape, MeshStandardMaterial, V3, V3, V3?]
+type Part = [Shape, MeshToonMaterial, V3, V3, V3?]
 
-const leaves = new Map<string, MeshStandardMaterial>()
-/** Leaf material that sways in the wind; shared per colour. */
-const leaf = (colour: string) => {
-  let m = leaves.get(colour)
-  if (!m) leaves.set(colour, (m = addWind(new MeshStandardMaterial({ color: colour, roughness: 0.85 }), 0.12)))
-  return m
-}
-const glows = new Map<string, MeshStandardMaterial>()
-/** Lantern glass: lit from inside, so it reads at dusk without extra lights. */
-const glow = (colour: string) => {
-  let m = glows.get(colour)
-  if (!m) glows.set(colour, (m = new MeshStandardMaterial({ color: colour, emissive: colour, emissiveIntensity: 0.9, roughness: 0.5 })))
-  return m
-}
 const m = material
 
 const ring = (n: number, f: (i: number, a: number) => Part) => Array.from({ length: n }, (_, i) => f(i, (i / n) * Math.PI * 2))

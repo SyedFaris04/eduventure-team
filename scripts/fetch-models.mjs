@@ -1,28 +1,16 @@
-// Downloads the CC0 KayKit models the 3D world uses and writes trimmed GLBs to public/assets/models/.
-// Run with `npm run fetch:models`; the output is committed, so this only runs when the list changes.
+// Downloads the CC0 KayKit knight and keeps only its skeleton and eight movements (public/assets/models/rig.glb).
+// Every visible shape in the game is our own (art/). Run with `npm run fetch:models`; the output is committed.
 import { mkdir, writeFile, readFile } from 'node:fs/promises'
-import { dirname, join, posix } from 'node:path'
+import { dirname, join } from 'node:path'
 import { NodeIO } from '@gltf-transform/core'
-import { dedup, prune, resample, weld } from '@gltf-transform/functions'
+import { dedup, prune, resample } from '@gltf-transform/functions'
 
 const RAW = 'https://raw.githubusercontent.com/KayKit-Game-Assets'
 const CACHE = '.cache/kaykit'
 const OUT = 'public/assets/models'
 const ADV = 'KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures'
-const HEX = 'KayKit-Medieval-Hexagon-Pack-1.0/main/addons/kaykit_medieval_hexagon_pack/Assets/gltf'
 
 const RIG_CLIPS = ['Idle', 'Walking_A', 'Running_A', 'Cheer', 'Hit_A', 'Interact', '1H_Melee_Attack_Chop', 'Jump_Full_Short']
-const PROPS = {
-  tree_a: 'decoration/nature/tree_single_A.gltf',
-  tree_b: 'decoration/nature/tree_single_B.gltf',
-  rock_a: 'decoration/nature/rock_single_A.gltf',
-  rock_b: 'decoration/nature/rock_single_B.gltf',
-  rock_c: 'decoration/nature/rock_single_C.gltf',
-  house_a: 'buildings/green/building_home_A_green.gltf',
-  house_b: 'buildings/green/building_home_B_green.gltf',
-  well: 'buildings/blue/building_well_blue.gltf',
-  fence: 'buildings/neutral/fence_wood_straight.gltf',
-}
 
 async function download(remote) {
   const local = join(CACHE, remote)
@@ -36,14 +24,6 @@ async function download(remote) {
     await writeFile(local, buf)
     return buf
   }
-}
-
-/** A .gltf plus every buffer and image it points at. */
-async function downloadGltf(remote) {
-  const json = JSON.parse((await download(remote)).toString('utf8'))
-  const uris = [...(json.buffers ?? []), ...(json.images ?? [])].map((x) => x.uri).filter((u) => u && !u.startsWith('data:'))
-  for (const u of uris) await download(posix.join(posix.dirname(remote), u))
-  return join(CACHE, remote)
 }
 
 const io = new NodeIO()
@@ -64,9 +44,4 @@ for (const a of rig.getRoot().listAnimations()) {
 await rig.transform(resample(), prune({ keepLeaves: true }), dedup(), prune({ keepLeaves: true }))
 await io.write(join(OUT, 'rig.glb'), rig)
 
-for (const [name, path] of Object.entries(PROPS)) {
-  const doc = await io.read(await downloadGltf(`${HEX}/${path}`))
-  await doc.transform(prune(), dedup(), weld())
-  await io.write(join(OUT, `${name}.glb`), doc)
-}
-console.log('models written to', OUT)
+console.log('wrote', join(OUT, 'rig.glb'))

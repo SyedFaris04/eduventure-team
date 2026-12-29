@@ -5,6 +5,7 @@ A 3D browser game that teaches people to recognise and respond to online threats
 - **Play:** https://syedfaris04.github.io/eduventure-team/play/
 - **Battles** ask only cybersecurity questions, from primary school to university.
 - **Cyber HQ** has four missions (phishing, strong logins, RSA, ransomware) and a certificate signed with RSA.
+- **The art is our own:** every hero, pet, monster, house and tree is sculpted by the scripts in `art/`.
 - **Built with** React, Three.js, a Cloudflare Worker, Cloudflare D1 through Drizzle ORM, and Supabase sign-in.
 
 Read next: the [project report and rubric evidence](docs/project/RUBRIC.md), the [Cyber HQ server guide](server/api/README.md) and
@@ -46,7 +47,7 @@ This copy has no room server yet, so it plays solo. To add one:
 
 ## Website
 
-**https://syedfaris04.github.io/eduventure-team/** is the page to share, in a night-sky fantasy style (decision #80). It has:
+**https://syedfaris04.github.io/eduventure-team/** is the page to share, in the same storybook style as the game (decision #85). It has:
 - a 3D hero with the game's own heroes and pet;
 - the game's real numbers;
 - the features, the six places and a gallery of real gameplay screenshots;
@@ -60,8 +61,9 @@ published with the game by the same workflow.
   PNG files in `site/public/branding/`, and a test checks they match.
 - **Screenshots:** `SITE_SHOTS=site/public/shots npx playwright test site-shots --project devices` retakes the gameplay
   screenshots from the real game.
-- **Generated pictures:** with `npm run dev:site` running, `node scripts/site-images.mjs` retakes the hero still and the
-  sharing image.
+- **Rendered pictures:** with the game's dev server running, `DEV_URL=http://localhost:5173 node scripts/story-stills.mjs`
+  renders the backdrops, island pictures and stills from the game's models. With `npm run dev:site` running,
+  `node scripts/site-images.mjs` retakes the sharing image.
 - **To use your own art:** replace any of those files with your own art of the same name and size.
 
 ## Android app and hosting

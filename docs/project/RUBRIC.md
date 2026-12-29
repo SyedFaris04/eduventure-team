@@ -6,6 +6,34 @@ identify and respond to cybersecurity threats.*
 EDUVENTURE Team Edition is a 3D browser game. Players explore islands, battle monsters by answering cybersecurity
 questions, and train in **Cyber HQ**: four hands-on missions that end in a certificate signed with RSA.
 
+The 3D characters, pets, monsters, houses, trees and islands are our own models, sculpted by the Python scripts in `art/` to
+match our loading picture. Only the invisible skeleton that moves the heroes was downloaded (public domain).
+
+## Checklist
+
+✅ = built and tested. ⏳ = built and tested on our computer, but one setup step is still open (see "Before the day").
+
+| Asked for | Status | How |
+|---|---|---|
+| **Frontend:** HTML, CSS, JavaScript | ✅ | React and TypeScript, Tailwind CSS, Three.js |
+| **Backend:** Node.js, PHP, Python or similar | ⏳ | TypeScript API on Cloudflare Workers (`server/api`) |
+| **Database** | ⏳ | Cloudflare D1 (SQLite), nine related tables; PostgreSQL (Supabase) for the game world |
+| **ORM** (lecturer) | ✅ | Drizzle ORM: every query, relation and migration |
+| **Cloudflare** (lecturer) | ⏳ | Worker, D1 database and rate limits |
+| **RSA** (lecturer) | ✅ | RSA-PSS signatures and RSA-OAEP encryption, 3072-bit keys |
+| **CRUD** | ✅ | Players: reports. Admins: missions and questions |
+| **Interactivity:** dynamic content, interaction, animation | ✅ | 3D world, battles, six kinds of mission play |
+| **Authentication:** registration, login, email and password | ✅ | Supabase Auth, email confirmation, password reset |
+| **Authorization:** admin and user roles | ✅ | Checked by the API on every admin request |
+| **Password security:** hashing | ✅ | bcrypt (Supabase Auth), a strength meter, common passwords refused |
+| **Input validation:** client and server | ✅ | zod in the forms and again in the API |
+| **SQL injection prevention** | ✅ | Bound parameters in every query |
+| **XSS prevention** | ✅ | React escapes output; a Content-Security-Policy on the pages and the API |
+| **Session security:** timeout, logout | ✅ | 30 idle minutes, sign out, sign out other devices |
+| **Secure storage and access control** | ✅ | Reports stored encrypted; each query limited to its owner; row-level security |
+| **Testing and error handling** | ✅ | Unit, API and browser tests on every push; an error screen instead of a blank page |
+| **Documentation** | ✅ | This report, README files, decision log, demo script |
+
 ## Architecture
 
 ```mermaid
@@ -55,12 +83,12 @@ erDiagram
 
 | Criterion (marks) | What we built | Where to look |
 |---|---|---|
-| **Immersive and interactive experience (20)** | A 3D world with battles, bosses and pets. Four missions with six kinds of play: inspect an email, forge a passphrase, put steps in order, choose, turn an RSA key, stop ransomware on a live network map. Every answer gets sound, movement and an explanation | `src/world3d`, `src/features/cyber/play` |
-| **Frontend and UI/UX (15)** | Works on laptops and on phones held sideways with no scrolling; 7 languages; keyboard control; automatic accessibility checks; reduced-motion support | `CyberFrame.tsx`, `tests/e2e/cyber.spec.ts`, `a11y.spec.ts` |
+| **Immersive and interactive experience (20)** | A storybook 3D world of our own models, with battles, bosses and pets. Four missions with six kinds of play: inspect an email, forge a passphrase, put steps in order, choose, turn an RSA key, stop ransomware on a live network map. Every answer gets sound, movement and an explanation | `src/world3d`, `art/`, `src/features/cyber/play` |
+| **Frontend and UI/UX (15)** | One storybook style from the website to the world; works on laptops and on phones held sideways with no scrolling; 7 languages; keyboard control; automatic accessibility checks; reduced-motion support | `CyberFrame.tsx`, `tests/e2e/cyber.spec.ts`, `a11y.spec.ts` |
 | **Backend and server logic (15)** | A REST API that marks every answer on the server, never sends an answer key early, decides passes, and issues certificates | `server/api/src/http`, `src/game/marking.ts` |
-| **Database design and integration (15)** | Nine related tables with foreign keys, indexes and unique rules; migrations; full CRUD through Drizzle ORM | `server/api/src/db/schema.ts`, `migrations/` |
+| **Database design and integration (15)** | Nine related tables with foreign keys, indexes and unique rules; migrations; full CRUD through Drizzle ORM, with an admin form for missions and questions | `server/api/src/db/schema.ts`, `migrations/`, `ControlRoomPage.tsx` |
 | **Web application security (15)** | See the next section | `server/api/src/http/auth.ts`, `sealing.ts` |
-| **System functionality and integration (10)** | One sign-in for the game and the API. A browser test plays the whole path: sign in, four missions, certificate, forgery check, report, devices | `npm run test:e2e:cyber` |
+| **System functionality and integration (10)** | One sign-in for the game and the API. Browser tests play the whole path: sign in, four missions, certificate, forgery check, report, devices, and the admin's control room | `npm run test:e2e:cyber` |
 | **Code quality and testing (5)** | Strict TypeScript, small files, unit, API and browser tests, automatic tests on every push | `server/api/test`, `.github/workflows/release.yml` |
 | **Documentation and demonstration (5)** | This report, `server/api/README.md`, `docs/decisions.md`, the demo script below | `docs/` |
 
@@ -68,12 +96,12 @@ erDiagram
 
 | Threat | Defence | Show it |
 |---|---|---|
-| Stolen or weak passwords | Supabase Auth stores only **bcrypt** hashes. Passwords need 10–72 characters. We never see or store a password | Supabase dashboard; `authentication/schemas.ts` |
+| Stolen or weak passwords | Supabase Auth stores only **bcrypt** hashes. The forms ask for 10–72 characters, show a strength meter and refuse common passwords. We never see or store a password | Sign up with `Password123!`: refused. `authentication/password.ts` |
 | Fake sign-in | The Worker checks the token's ES256 signature, issuer, audience and expiry | `requirePlayer` in `auth.ts` |
 | Doing an admin's work as a player | **Role-based access control**: every `/admin` request asks the database for the role again | Open `/cyber/control` as a player: "Admins only." |
 | Reading someone else's data | Each query also filters by the signed-in player; another player's report answers "not found" | `reports.ts`, API tests |
 | SQL injection | Every query is built by Drizzle with **bound parameters**; no SQL is joined from text | API test "can’t be found by an injected id" |
-| Cross-site scripting | React shows text as text; the API sends a strict Content-Security-Policy | Report `<img src=x onerror=alert(1)>`: it appears as plain words |
+| Cross-site scripting | React shows text as text. A **Content-Security-Policy** on the pages lets only our own scripts run, and the API sends a stricter one | Report `<img src=x onerror=alert(1)>`: it appears as plain words. `vite.csp.ts` |
 | Bad input | **zod** checks everything again on the server, after the browser's own checks; 64 KB limit | `schemas.ts` |
 | Unattended or stolen session | Accounts are signed out after **30 idle minutes**, in the browser *and* on the server; "Sign out all other devices" | Cyber HQ → My devices |
 | Flooding | 60 requests a minute per player, 10 for writing | `wrangler.toml` |
@@ -86,7 +114,8 @@ key encrypts the report, and RSA encrypts that key. The reports are encrypted be
 while stored; an admin in the control room can read them, so this is not end-to-end encryption.
 
 **Limits we know about.** A guest is not signed out when idle, because a guest who is signed out can never get their hero
-back. The RSA mission uses tiny primes so the sums can be followed; real keys are 3072 bits.
+back. The RSA mission uses tiny primes so the sums can be followed; real keys are 3072 bits. GitHub Pages can't send
+security headers, so the pages carry their policy in a `<meta>` tag, which can't stop another site from framing them.
 
 ## Demonstration (about 8 minutes)
 
@@ -100,7 +129,16 @@ back. The RSA mission uses tiny primes so the sums can be followed; real keys ar
    as a player (refused), then as an admin; change a report's status and show the audit log.
 8. **Code (30 s).** The Drizzle schema, then `npm test`.
 
-Before the day: use an account that has already passed three missions, have an admin account ready in a second browser,
+### Before the day
+
+- [ ] Put the API online with the team's own free Cloudflare account (steps in `server/api/README.md`). Until then the
+      published game says Cyber HQ isn't connected, and only our own computer can show it.
+- [ ] Supabase → Authentication → Sign In / Providers → Email: set **Minimum password length** to 10. The server still accepts
+      6, so only the form asks for 10.
+- [ ] Give one team member the `admin` role (`SETUP-YOUR-COPY.md`, step 2.8).
+- [ ] Register the demo accounts early: each needs its confirmation email opened, and the free plan sends only a few an hour.
+
+Use an account that has already passed three missions, have an admin account ready in a second browser,
 and record a backup video in case the network fails.
 
 ## Who should be able to explain what

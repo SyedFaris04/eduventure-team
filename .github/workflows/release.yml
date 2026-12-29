@@ -59,7 +59,8 @@ jobs:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
           VITE_ROOMS_URL: ${{ vars.VITE_ROOMS_URL || secrets.VITE_ROOMS_URL }}
-          VITE_CYBER_API_URL: ${{ vars.VITE_CYBER_API_URL }} # server/api/README.md; unset = Cyber HQ says it isn't connected
+          # Cyber HQ's live server (server/api/README.md). A public address; the repository variable can point elsewhere.
+          VITE_CYBER_API_URL: ${{ vars.VITE_CYBER_API_URL || 'https://eduventure-cyber-api.eduventure-game.workers.dev' }}
           VITE_APP_VERSION: ${{ github.sha }} # shown with player feedback, so a bug report names its build
       - name: Check the site (download page, deep links, assets)
         run: |

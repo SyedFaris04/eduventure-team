@@ -6,8 +6,8 @@ compatibility_date = "2026-11-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "eduventure-cyber"
-# Printed by `npx wrangler d1 create eduventure-cyber`. The zeros work for local development only.
-database_id = "00000000-0000-0000-0000-000000000000"
+# The live database on the owner's Cloudflare account (an id, not a secret).
+database_id = "fcedb431-e4b8-42fb-b1dc-8ecc9de7c95e"
 migrations_dir = "migrations"
 
 # Per person (or per address when signed out): 60 requests a minute, and 10 a minute for writing reports and certificates.

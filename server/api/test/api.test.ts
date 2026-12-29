@@ -216,6 +216,23 @@ describe('admin', () => {
     expect((await api.call('PATCH', `/admin/reports/${id}`, boss, { status: 'reviewing' })).data).toMatchObject({ status: 'reviewing', body: { title: 'Mean chat' } })
     expect((await api.call('PUT', `/reports/${id}`, kid, input)).data).toEqual({ error: 'being_reviewed' })
   })
+
+  it('shows admins the open reports first, 20 at a time', async () => {
+    api.state.admins.add('boss')
+    const [boss, kids] = [await T('boss'), [await T('rep-8'), await T('rep-9')]]
+    const box = (await api.call('GET', '/keys')).data.box
+    let newest = ''
+    for (let i = 0; i < 22; i++) {
+      api.state.now += 1000
+      const sealed = await seal(box, { title: `Report ${i}`, details: 'Details' }, `rep-${8 + (i % 2)}`)
+      newest = (await api.call('POST', '/reports', kids[i % 2], { category: 'scam', sealed })).data.id
+    }
+    await api.call('PATCH', `/admin/reports/${newest}`, boss, { status: 'closed' })
+    const { data } = await api.call('GET', '/admin/reports', boss)
+    expect(data).toHaveLength(20)
+    expect(data[0].body.title).toBe('Report 20')
+    expect(data.map((r: { id: string }) => r.id)).not.toContain(newest)
+  })
 })
 
 describe('the edge', () => {

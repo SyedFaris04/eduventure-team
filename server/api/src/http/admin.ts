@@ -78,7 +78,8 @@ export function adminRoutes(deps: Deps) {
   })
 
   app.get('/reports', async (c) => {
-    const rows = await c.get('db').query.reports.findMany({ orderBy: desc(reports.createdAt), limit: 100 })
+    // A work queue: open reports first. Each one opened costs an RSA decryption, and a free Worker gets about 10 ms.
+    const rows = await c.get('db').query.reports.findMany({ orderBy: [eq(reports.status, 'closed'), desc(reports.createdAt)], limit: 20 })
     // Reading what a player wrote is itself worth a line in the log.
     if (rows.length) await log(c, 'reports.read', `${rows.length} reports`)
     return c.json(await Promise.all(rows.map((r) => openReport(c.env, r))))

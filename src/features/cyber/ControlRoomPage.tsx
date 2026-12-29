@@ -221,6 +221,7 @@ function Reports() {
     <div className="flex flex-col gap-2">
       <Problem error={list.error ?? change.error} />
       {list.data?.length === 0 && <p>No reports yet.</p>}
+      {list.data?.length === 20 && <p>20 are shown, open ones first. Close a report to bring up the next.</p>}
       {list.data?.map((r) => (
         <article key={r.id} className="cy-panel p-4">
           <div className="flex flex-wrap items-center gap-2">

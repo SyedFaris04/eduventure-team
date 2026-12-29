@@ -6,7 +6,8 @@ Cybersecurity awareness game (SSE3308 K1, group Fastapper): a multiplayer RPG fo
 - Marking rubric and where each point is covered: `docs/project/RUBRIC.md`. Keep it true when something changes.
 
 **This repository is a separate copy** (`SyedFaris04/eduventure-team`, decision #82); see `SETUP-YOUR-COPY.md`.
-- It uses its own Supabase project, GitHub Pages address (`/eduventure-team/`), Android app ID (`com.eduventureteam.app`), signing key and Cloudflare account.
+- It uses its own Supabase project, GitHub Pages address (`/eduventure-team/`), Android app ID (`com.eduventureteam.app`) and signing key.
+- Cyber HQ's API is live at `https://eduventure-cyber-api.eduventure-game.workers.dev`, on the owner's own Cloudflare account (decision #86). The same account runs the original's `eduventure-rooms` and the databases `student-db` and `carris-public`: never touch those. Pushing to GitHub doesn't deploy the API; `npx wrangler deploy` in `server/api` does, with the owner's approval.
 - Never connect it to the original project's services (`SyedFaris04/eduventure`, Supabase project `itythivrujbfcucbxbxa`, `eduventure-rooms.eduventure-game.workers.dev`), and never push to the original repository.
 - Older notes below and in `docs/` that name those services are history.
 

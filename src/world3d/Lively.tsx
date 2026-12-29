@@ -63,8 +63,8 @@ function Butterflies({ map }: { map: GameMap }) {
   const right = useRef<InstancedMesh>(null)
   const geo = useMemo(() => {
     // A rounded wing, a little longer than wide, hinged at the body.
-    const wing = new CircleGeometry(0.15, 8).rotateX(-Math.PI / 2).scale(1, 1, 1.3)
-    return { left: wing.clone().translate(-0.15, 0, 0), right: wing.translate(0.15, 0, 0) }
+    const wing = new CircleGeometry(0.085, 8).rotateX(-Math.PI / 2).scale(1, 1, 1.35)
+    return { left: wing.clone().translate(-0.085, 0, 0), right: wing.translate(0.085, 0, 0) }
   }, [])
   // Unlit, so the colours stay bright against the grass from the game's distance.
   const mat = useMemo(() => new MeshBasicMaterial({ side: DoubleSide, toneMapped: false }), [])

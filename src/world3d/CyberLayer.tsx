@@ -1,13 +1,15 @@
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { AdditiveBlending, BackSide, BoxGeometry, Color, CylinderGeometry, InstancedMesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, OctahedronGeometry, ShaderMaterial, type BufferGeometry, type Material } from 'three'
+import { AdditiveBlending, BackSide, BoxGeometry, Color, CylinderGeometry, InstancedMesh, MeshBasicMaterial, Object3D, OctahedronGeometry, PlaneGeometry, ShaderMaterial, type BufferGeometry, type Material } from 'three'
 import type { GameMap } from '../game/map'
 import type { WorldSim } from '../game/sim'
+import { toon } from './art/toon'
 import { cableRuns } from './cables'
 import { THEMES } from './themes'
 import { windTime } from './wind'
 
-// The cybersecurity look of every island: a firewall around the shore, data running along the roads, and malware bits
+// The cybersecurity look of every island, in the blue magic of the loading picture's gate: a shield around the shore,
+// light running along the roads in a stone channel, and malware bits
 // buzzing round each monster. Seven draw calls in all, whatever the size of the island.
 
 const WALL_H = 5
@@ -37,16 +39,44 @@ void main() {
   float d = hexEdge(vec2(along, vPos.y) * 0.9);
   float edge = 1.0 - smoothstep(0.02, 0.07, d);
   float wave = 0.5 + 0.5 * sin(along * 0.5 - uWindTime * 1.6 + vPos.y);
-  float a = (edge * (0.35 + 0.5 * wave) + 0.07 + 0.08 * wave) * pow(1.0 - up, 1.4);
+  float a = (edge * (0.30 + 0.45 * wave) + 0.05 + 0.07 * wave) * pow(1.0 - up, 1.6);
   gl_FragColor = vec4(uColour, a);
 }`,
   })
 }
 
+/** Light flowing along a channel: pulses that travel, brightest in the middle, with a soft glow on the ground around. */
+function flowMaterial(colour: string) {
+  return new ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: { uWindTime: windTime, uColour: { value: new Color(colour) } },
+    vertexShader: `varying vec2 vAt; varying float vSide;
+void main() {
+  vec3 size3 = vec3(length(instanceMatrix[0].xyz), 0.0, length(instanceMatrix[2].xyz));
+  bool x = size3.x > size3.z;
+  vAt = vec2((x ? position.x * size3.x : position.z * size3.z), instanceMatrix[3].x + instanceMatrix[3].z);
+  vSide = (x ? position.z : position.x) * 2.0;
+  gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0);
+}`,
+    fragmentShader: `uniform float uWindTime; uniform vec3 uColour; varying vec2 vAt; varying float vSide;
+void main() {
+  float d = abs(vSide);
+  float pulse = pow(0.5 + 0.5 * sin(vAt.x * 1.1 - uWindTime * 2.4 + vAt.y * 3.0), 3.0);
+  float core = 1.0 - smoothstep(0.08, 0.20, d);
+  float halo = pow(1.0 - d, 2.2);
+  vec3 c = mix(uColour * vec3(0.55, 0.85, 1.05), vec3(1.0), core * pulse * 0.75);
+  gl_FragColor = vec4(c, max(core * 0.95, halo * (0.20 + 0.28 * pulse)));
+  #include <colorspace_fragment>
+}`,
+  })
+}
+
 const box = new BoxGeometry(1, 1, 1)
-const disc = new CylinderGeometry(0.34, 0.4, 0.1, 6)
-const gem = new OctahedronGeometry(0.17)
-const DARK = new MeshStandardMaterial({ color: '#1a2350', roughness: 0.5, metalness: 0.4 })
+const strand = new PlaneGeometry(1, 1).rotateX(-Math.PI / 2)
+const disc = new CylinderGeometry(0.2, 0.25, 0.12, 6)
+const gem = new OctahedronGeometry(0.13)
+const KERB = toon({ color: '#cfc6e2' })
 
 type Place = (o: Object3D, i: number) => void
 /** Many copies of one shape; `still` places them once, `each` places them every frame. */
@@ -76,6 +106,7 @@ export function CyberLayer({ map, sim, moving }: { map: GameMap; sim: WorldSim; 
   const neon = THEMES[map.theme].neon
   const wall = useMemo(() => wallMaterial(neon), [neon])
   const core = useMemo(() => new MeshBasicMaterial({ color: neon, toneMapped: false }), [neon])
+  const flow = useMemo(() => flowMaterial(neon), [neon])
   const runs = useMemo(() => cableRuns(map), [map])
   /** A strip along run `r`, `wide` across. */
   const strip =
@@ -101,10 +132,10 @@ export function CyberLayer({ map, sim, moving }: { map: GameMap; sim: WorldSim; 
       </mesh>
       {runs.length > 0 && (
         <>
-          <Copies geometry={box} material={DARK} count={runs.length} still={strip(0.3, 0.006, 0.02)} />
-          <Copies geometry={box} material={core} count={runs.length} still={strip(0.06, 0.012, 0.024)} />
+          <Copies geometry={box} material={KERB} count={runs.length} still={strip(0.17, 0.001, 0.02)} />
+          <Copies geometry={strand} material={flow} count={runs.length} still={strip(0.72, 0.022, 1)} />
           <Copies
-            geometry={box}
+            geometry={gem}
             material={core}
             count={runs.length}
             each={(o, i) => {
@@ -112,13 +143,14 @@ export function CyberLayer({ map, sim, moving }: { map: GameMap; sim: WorldSim; 
               const r = runs[i]
               const x = r.along === 'x'
               const at = 0.5 + (0.5 - 0.5 * Math.cos(((time() * 1.6) / r.length + i * 0.37) * Math.PI)) * (r.length - 1)
-              o.position.set(x ? r.x + at : r.x + 0.5, 0.07, x ? r.y + 0.5 : r.y + at)
-              o.scale.set(x ? 0.4 : 0.18, 0.1, x ? 0.18 : 0.4)
+              o.position.set(x ? r.x + at : r.x + 0.5, 0.16 + Math.sin(time() * 3 + i) * 0.03, x ? r.y + 0.5 : r.y + at)
+              o.rotation.set(0, time() * 2 + i, 0)
+              o.scale.setScalar(0.55)
             }}
           />
           <Copies
             geometry={disc}
-            material={DARK}
+            material={KERB}
             count={runs.length * 2}
             still={(o, i) => {
               const [x, z] = end(i)

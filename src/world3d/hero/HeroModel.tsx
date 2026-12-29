@@ -42,7 +42,13 @@ export function HeroModel({ appearance, speed, oneShot, onOneShotEnd, reducedMot
   endCb.current = onOneShotEnd
 
   // Only stop (not uncache): React's development double-mount reuses the same actions after this cleanup.
-  useEffect(() => () => void mixer.stopAllAction(), [mixer])
+  useEffect(
+    () => () => {
+      mixer.stopAllAction()
+      loop.current = null
+    },
+    [mixer],
+  )
 
   // One-shots (cheer, hit, wave, attack) play once over the loop, then hand back to it.
   useEffect(() => {

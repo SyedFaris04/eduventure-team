@@ -143,7 +143,7 @@ ROCKS = {
 
 
 # ---- Small plants ----------------------------------------------------------------------------------------------------
-def blades(at, n, tall, spread, seed, root=(0.30, 0.62, 0.30), tip=(0.80, 1.0, 0.42)):
+def blades(at, n, tall, spread, seed, root=(0.60, 0.63, 0.58), tip=(0.92, 0.98, 0.66)):
     """Curved blades of grass. Every blade looks up at the sky, so grass is lit like the ground it grows from."""
     rng = np.random.default_rng(seed)
     V, N, C, T = [], [], [], []
@@ -175,7 +175,7 @@ def flower_clump(at, n, r, colours=('#ff9fbd', '#fff6f8', '#ffd766'), seed=2):
 
 
 def flower(colour):
-    return [petals((0, 0.17, 0), (0.1, 1, 0.35), 0.092, colour), blades((0, 0, 0), 4, 0.15, 0.10, 3, (0.33, 0.62, 0.27), (0.55, 0.85, 0.35)).untint()]
+    return [petals((0, 0.17, 0), (0.1, 1, 0.35), 0.092, colour), blades((0, 0, 0), 4, 0.15, 0.10, 3, (0.40, 0.68, 0.28), (0.60, 0.88, 0.36)).untint()]
 
 
 def _untint(self):
@@ -651,6 +651,28 @@ def crystals(c='#7fd8ff', c2='#c8b6ff'):
     return [P(STONE, 130, shade=(0.72, 1.06)).add(ell((0, 0.05, 0), (0.34, 0.13, 0.30))).lumps(noise(0.03, 9, 3)).cut(half((0, -1, 0), (0, 0, 0)), k=0.02), shard((0, 0.05, 0), (0.03, 0.80, 0), 0.115, c), shard((0.12, 0.05, 0.05), (0.31, 0.52, 0.12), 0.085, c2), shard((-0.12, 0.05, 0.03), (-0.29, 0.58, 0.07), 0.090, c2), shard((0.02, 0.05, 0.14), (0.08, 0.40, 0.29), 0.070, c), shard((-0.05, 0.05, -0.12), (-0.13, 0.46, -0.24), 0.075, c)]
 
 
+def fruit_tree():
+    """The tree you can harvest: rounder, and full of oranges, so players see at once that it is ripe."""
+    out = [trunk([(0, 0, 0), (0.02, 0.3, 0), (0.0, 0.62, 0.01), (0.01, 0.85, 0)], [0.125, 0.10, 0.085, 0.06], roots=0.22), *foliage([((0, 1.16, 0), (0.44, 0.38, 0.42)), ((0.24, 0.98, 0.12), (0.27, 0.23, 0.26)), ((-0.26, 1.00, 0.04), (0.27, 0.23, 0.26))], 290, 0.19, 21)]
+    return out + [q for x, y, z in ((0.28, 1.06, 0.36), (-0.14, 1.28, 0.36), (-0.40, 1.02, 0.18), (0.10, 0.92, 0.42), (0.40, 1.24, 0.10), (-0.10, 1.10, -0.44), (0.30, 1.06, -0.32), (-0.36, 1.26, -0.16)) for q in (P('#ff8f3a', 60).add(ell((x, y, z), 0.070)), P('#4f8f3a', 12).add(ell((x + 0.03, y + 0.070, z), (0.040, 0.012, 0.022), (0, 0, 0.3))))]
+
+
+def stump():
+    return [trunk([(0, 0, 0), (0, 0.26, 0)], [0.150, 0.130], tris=150, roots=0.24), P('#ecc68f', 60).add(cyl((0, 0.375, 0), 0.128, 0.012, 0.004)), P('#c99557', 40, shade=None).add(torus((0, 0.386, 0), 0.075, 0.007)), leaf('#79c552', (0.05, 0.38, 0.04), (0.20, 0.55, 0.10), 0.060), leaf('#8fd45f', (0.04, 0.38, 0.03), (-0.06, 0.58, 0.10), 0.055)]
+
+
+def pebbles():
+    return [P(STONE if i % 2 else STONE2, 60, shade=(0.75, 1.1)).add(ell(p, r, (0, i, 0))) for i, (p, r) in enumerate((((-0.15, 0.05, 0.02), (0.11, 0.07, 0.09)), ((0.13, 0.045, 0.10), (0.09, 0.06, 0.08)), ((0.06, 0.04, -0.14), (0.08, 0.05, 0.07)), ((-0.04, 0.03, 0.19), (0.05, 0.04, 0.05))))]
+
+
+def herbs():
+    return foliage([((0, 0.18, 0), (0.28, 0.21, 0.27)), ((0.17, 0.13, 0.10), (0.17, 0.14, 0.16)), ((-0.17, 0.13, 0.05), (0.17, 0.14, 0.16))], 130, 0.15, 14, ('#2f8a6a', '#58b985', '#b7ecae'), blossoms=('#c79bff', 13))
+
+
+def sprout():
+    return [leaf('#79c552', (0, 0.01, 0), (0.16, 0.17, 0.05), 0.050), leaf('#8fd45f', (0, 0.01, 0), (-0.14, 0.19, 0.04), 0.050), leaf('#66b34e', (0, 0.01, 0), (0.02, 0.21, -0.10), 0.045), P('#a57a55', 60).add(ell((0, 0.0, 0), (0.17, 0.035, 0.16)))]
+
+
 # ---- Set pieces for pictures and the welcome scene -----------------------------------------------------------------------
 def cliff_edge():
     """One tile of the island's rim, seen from the sea: rounded rock under a lip of grass. The top front edge is at the origin."""
@@ -687,6 +709,18 @@ def airship():
             *[P('#5b9fd0', 70).add(path([(-0.92, 0.95, 0), (-1.28, 0.95 + s * 0.26, 0)], [0.05, 0.16], flat=((0, 0, 1), 0.14))) for s in SIDES], P('#5b9fd0', 70).add(path([(-0.95, 0.95, 0), (-1.30, 0.95, 0.30)], [0.05, 0.14], flat=((0, 1, 0), 0.14)))]
 
 
+def open_book():
+    """The girl's big storybook, open towards her, with the compass on its cover (centre of the spine at the origin)."""
+    out = []
+    for s in SIDES:
+        r = (0, 0, s * 0.42)
+        m = euler(r)
+        at = m @ v3(s * 0.21, 0, 0)
+        out += [P('#7a4a2d', 90).add(box(at, (0.215, 0.018, 0.165), 0.014, r)), P('#fff6e0', 90, shade=(0.92, 1.04)).add(box(m @ v3(s * 0.20, 0.036, 0), (0.195, 0.022, 0.150), 0.014, r)), P(GOLD, 60).add(torus(m @ v3(s * 0.21, -0.020, 0), 0.075, 0.010, r)), star(GOLD, tuple(m @ v3(s * 0.21, -0.024, 0)), 0.060, 0.006, 50, (PI / 2, 0, 0), None, 4)]
+        out += [P('#c8b48c', 24, shade=None).add(box(m @ v3(s * 0.20, 0.060, z), (0.140, 0.002, 0.006), 0.001, r)) for z in (-0.09, -0.045, 0.0, 0.045, 0.09)]
+    return out
+
+
 def perahu():
     """Pak Hamid's painted boat, bow to +z."""
     hull = P('#3f86c4', 520, shade=(0.74, 1.08)).add(path([(0, 0.62, -1.62), (0, 0.24, -1.15), (0, 0.16, -0.4), (0, 0.16, 0.4), (0, 0.24, 1.15), (0, 0.70, 1.72)], [0.05, 0.28, 0.42, 0.42, 0.28, 0.05])).cut(box((0, 0.72, 0), (0.60, 0.30, 1.10), 0.10), k=0.06)
@@ -695,11 +729,11 @@ def perahu():
             P(GOLD, 60).add(path(bend((0, 0.72, 1.70), (0, 0.98, 1.86), (0, 1.06, 1.68), 5), [0.045, 0.04, 0.035, 0.028, 0.014]))]
 
 
-PLANTS = {'tree_a': tree_a, 'tree_b': tree_b, 'tree_c': tree_c, 'bush': bush, 'bush_flowers': bush_flowers, 'puff': puff, 'fern': fern, 'palm': palm, 'mangrove': mangrove, 'pine_snow': pine, 'mushroom': mushroom, 'scroll_tree': scroll_tree, 'holo_tree': light_tree,
+PLANTS = {'tree_a': tree_a, 'tree_b': tree_b, 'tree_c': tree_c, 'bush': bush, 'bush_flowers': bush_flowers, 'puff': puff, 'fern': fern, 'palm': palm, 'mangrove': mangrove, 'pine_snow': pine, 'mushroom': mushroom, 'fruit_tree': fruit_tree, 'stump': stump, 'herbs': herbs, 'sprout': sprout, 'scroll_tree': scroll_tree, 'holo_tree': light_tree,
           'grass': lambda: [blades((0, 0, 0), 7, 0.27, 0.34, 1)], 'grass_tall': lambda: [blades((0, 0, 0), 9, 0.40, 0.30, 2)],
           'flower_pink': lambda: flower('#ff9fbd'), 'flower_white': lambda: flower('#fffafa'), 'flower_gold': lambda: flower('#ffd766'), 'flower_blue': lambda: flower('#a9b8ff')}
 BUILT = {'house_a': house_a, 'house_b': house_b, 'kampung_house': kampung_house, 'fence': fence, 'well': well, 'signpost': signpost, 'stall': stall, 'pillar': pillar, 'sundial': sundial, 'abacus_gate': abacus_gate, 'server_tower': crystal_spire, 'neon_lamp': lamp, 'robot_statue': robot_statue,
-         'academy': portal, 'library_tower': library_tower, 'language_hall': castle_hall, 'letter_block': letter_block, 'chest': chest, 'chest_lid': lambda: chest(True), 'ore': ore, 'crystals': crystals, 'cliff': cliff_edge, 'perahu': perahu}
+         'academy': portal, 'library_tower': library_tower, 'language_hall': castle_hall, 'letter_block': letter_block, 'chest': chest, 'chest_lid': lambda: chest(True), 'ore': lambda: ore('#fff1d2'), 'pebbles': pebbles, 'crystals': crystals, 'cliff': cliff_edge, 'open_book': open_book, 'perahu': perahu}
 SCENES = {'isle': isle, 'castle': castle, 'cloud': cloud, 'airship': airship}
 
 

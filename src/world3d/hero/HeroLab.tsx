@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber'
 import { APPEARANCE_OPTIONS, DEFAULT_APPEARANCE, PART_ORDER, shopValues, type Appearance, type AppearancePart } from '../../features/character/appearance'
 import { buildCreature, ZOO } from '../art/creature'
 import { StoryLight } from '../art/StoryLight'
+import StoryScene from '../art/StoryScene'
 import { buildWorld, WORLD } from '../art/world'
 import { buildPet } from '../pet/buildPet'
 import { HeroModel } from './HeroModel'
@@ -54,6 +55,13 @@ export default function HeroLab() {
           const pet = { species: PET_SPECIES[0], name: i.id, stage: 'young', form: null, points: 0, branches: {}, look: i.slot === 'pet_hat' ? { hat: i.id } : { neck: i.id } } as unknown as Pet
           return <Snapshot key={i.id} subject={{ kind: 'pet', pet }} px={140} alt={i.id} className="w-[140px] bg-white/40" />
         })}
+      </main>
+    )
+  // ?story, ?story=evening, &empty: the welcome scene, held still for pictures (scripts/story-stills.mjs).
+  if (q.has('story'))
+    return (
+      <main style={{ position: 'fixed', inset: 0 }}>
+        <StoryScene still={!q.has('live')} mood={q.get('story') === 'evening' ? 'evening' : 'day'} empty={q.has('empty')} />
       </main>
     )
   // ?kit=creature or ?kit=world: every sculpted model on its own spot (&only=tree_a,bush for a few, &turn, &zoom, &cols).

@@ -3,6 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { ContactShadows, OrbitControls } from '@react-three/drei'
 import type { Group } from 'three'
 import type { Appearance } from '../../features/character/appearance'
+import { StoryLight } from '../art/StoryLight'
 import { HeroModel } from './HeroModel'
 
 const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
@@ -26,9 +27,8 @@ function Turntable({ appearance, facing }: { appearance: Appearance; facing: 'fr
 /** Live creator preview: drag to spin the hero (no zoom or pan). Lazy-loaded with three.js. */
 export default function HeroPreview({ appearance, facing = 'front' }: { appearance: Appearance; facing?: 'front' | 'back' }) {
   return (
-    <Canvas dpr={[1, 2]} camera={{ position: [0, 1.5, 6.2], fov: 30 }} gl={{ alpha: true, antialias: true }} shadows>
-      <hemisphereLight args={['#bfe6ff', '#8bc34a', 1.4]} />
-      <directionalLight position={[3, 6, 4]} intensity={2.2} color="#fff1d6" castShadow />
+    <Canvas dpr={[1, 2]} camera={{ position: [0, 1.5, 6.2], fov: 30 }} gl={{ alpha: true, antialias: true }} flat>
+      <StoryLight />
       <Suspense fallback={null}>
         <Turntable appearance={appearance} facing={facing} />
       </Suspense>

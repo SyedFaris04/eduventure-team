@@ -480,7 +480,7 @@ def h_buzz():
 
 def h_hijab():
     """A soft headscarf: smooth over the head, a rounded opening for the face, folds at the neck and a tail over the shoulder."""
-    window = ell((0, 1.655, 0.50), (0.372, 0.375, 0.42))
+    window = ell((0, 1.665, 0.52), (0.340, 0.372, 0.42))
     c = Piece(cloth_paint, tint=True, tris=1900, shade=None, bones='hair')
     c.add(ell((0, 1.80, -0.05), (0.565, 0.515, 0.535)), ell((0, 1.52, -0.02), (0.50, 0.36, 0.47)), cap((0, 1.30, -0.02), (0, 1.12, -0.02), 0.33, 0.345), k=0.12)
     c.add(ell((0, 1.05, -0.06), (0.40, 0.20, 0.32)), k=0.10)
@@ -489,7 +489,7 @@ def h_hijab():
     c.cut(window, k=0.045)
     c.cut(half((0, -1, 0), (0, 0.93, 0)), k=0.05).cut(Prim(lambda p: shirt('#fff', grow=-0.01).dist(p), (-0.4, 0.4, -0.3), (0.4, 1.15, 0.3)), k=0.01)
     band = Piece(lambda v, n: grey(np.full(len(v), 0.80)), tint=True, tris=420, shade=None, bones='head')  # the under-scarf, a shade darker
-    band.add(ell((0, 1.80, -0.03), (0.515, 0.482, 0.487)), ell((0, 1.60, 0.0), (0.468, 0.36, 0.43)), k=0.1).cut(ell((0, 1.635, 0.50), (0.350, 0.345, 0.42)), k=0.02).keep(ell((0, 1.655, 0.50), (0.42, 0.42, 0.48)), k=0.01)
+    band.add(ell((0, 1.80, -0.03), (0.515, 0.482, 0.487)), ell((0, 1.60, 0.0), (0.468, 0.36, 0.43)), k=0.1).cut(ell((0, 1.655, 0.52), (0.330, 0.345, 0.42)), k=0.02).keep(ell((0, 1.655, 0.50), (0.42, 0.42, 0.48)), k=0.01)
     tail = Piece(cloth_paint, tint=True, tris=360, shade=None, bones='chest').add(path(bend((0.20, 1.26, 0.27), (0.46, 1.10, 0.30), (0.33, 0.70, 0.27), 7), [0.06, 0.085, 0.10, 0.11, 0.115, 0.115, 0.09], flat=((0.3, 0.1, 1), 0.30)))
     back = Piece(cloth_paint, tint=True, tris=420, shade=None, bones='hair').add(path(bend((0, 1.45, -0.42), (0, 1.10, -0.55), (0, 0.72, -0.36), 6), [0.34, 0.36, 0.36, 0.35, 0.33, 0.24], flat=((0, 0.2, 1), 0.16)))
     return [c, band, tail, back]

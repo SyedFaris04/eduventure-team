@@ -4,6 +4,7 @@ import { BoxGeometry, Color, DoubleSide, Fog, IcosahedronGeometry, MeshBasicMate
 import type { Theme } from '../game/map'
 import type { WorldSim } from '../game/sim'
 import type { QualityLevel } from './quality'
+import { skyGrey } from './Sky'
 import { THEMES } from './themes'
 import { WEATHER, particleAt, weatherAt, weatherCount, type Weather } from './weather'
 
@@ -38,7 +39,7 @@ export function WeatherFx({ sim, theme, level, reduced }: { sim: WorldSim; theme
   const amount = useRef(reduced ? 1 : 0) // 0 to 1: how much of the shown weather is drawn
   const fog = useRef({ factor: 1, grey: 0 })
   const look = THEMES[theme]
-  const base = useMemo(() => new Color(look.sky), [look.sky])
+  const base = useMemo(() => new Color(look.haze), [look.haze])
 
   useFrame((_, dt) => {
     const target = forced ?? weatherAt(theme, Date.now())
@@ -57,6 +58,7 @@ export function WeatherFx({ sim, theme, level, reduced }: { sim: WorldSim; theme
       scene.fog.far = look.fog[1] * fog.current.factor
       scene.fog.color.copy(base).lerp(GREY, fog.current.grey)
     }
+    skyGrey.value = fog.current.grey
     if (scene.background instanceof Color) scene.background.copy(base).lerp(GREY, fog.current.grey)
   })
 

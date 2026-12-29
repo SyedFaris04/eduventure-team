@@ -172,9 +172,9 @@ def trex():
     m = Model(
         body=[body, *arms, on(body, '#fbe6cf', ell((0, 1.02, 0.72), (0.56, 0.80, 0.45)), tris=520, grow=0.035), stripes[1], *spikes[5:], *[P('#fffdf6', 40).add(ell((s * 0.64 + x, 0.085, 1.10), (0.075, 0.075, 0.075))) for s in SIDES for x in (-0.16, 0, 0.16)], *[P('#fffdf6', 24).add(ell((s * 0.58 + x, 1.13, 0.855), 0.028)) for s in SIDES for x in (-0.045, 0.045)],
               *[pc for pc in bandana((0, 1.92, 0.10), 0.60, 0.95, 3.0, False)], *compass((0, 1.52, 0.80), 0.215, None)],
-        head=[head, jaw, *teeth, stripes[0], *spikes[:5], *[P('#7a4a33', 40, shade=None).add(ell((s * 0.13, 2.68, 1.215), (0.045, 0.030, 0.03), (0.4, 0, s * 0.4))) for s in SIDES]],
+        head=[head, jaw, *teeth, stripes[0], *spikes[:5], *[P('#7a4a33', 40, shade=None).add(ell((s * 0.115, 2.555, 1.262), (0.040, 0.026, 0.03), (0.4, 0, s * 0.4))) for s in SIDES]],
         tail=[tail])
-    return m.face(head, 'eyes', 'happy', 2.72, 1.05, part='head', lift=0.02)
+    return m.face(head, 'eyes', 'happy', 2.83, 1.16, part='head', lift=0.02)
 
 
 def slime():

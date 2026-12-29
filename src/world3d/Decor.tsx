@@ -1,8 +1,9 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Sparkles } from '@react-three/drei'
-import { CanvasTexture, DoubleSide, MeshBasicMaterial, MeshStandardMaterial, RepeatWrapping, type Group } from 'three'
+import { CanvasTexture, DoubleSide, MeshBasicMaterial, RepeatWrapping, type Group } from 'three'
 import type { GameMap } from '../game/map'
+import { toon } from './art/toon'
 import { geometry, material } from './hero/materials'
 import { POND_Y, waterRegions } from './Water'
 import { windTime } from './wind'
@@ -56,7 +57,7 @@ function Waterfall({ map, mist }: { map: GameMap; mist: boolean }) {
   const pond = useMemo(() => waterRegions(map).filter((r) => !r.sea).sort((a, b) => b.tiles - a.tiles)[0], [map])
   const tex = useMemo(stripes, [])
   const sheet = useMemo(() => new MeshBasicMaterial({ color: '#d8f3ff', map: tex, transparent: true, opacity: 0.85, side: DoubleSide }), [tex])
-  const rock = useMemo(() => new MeshStandardMaterial({ color: '#7d6b58', roughness: 1 }), [])
+  const rock = useMemo(() => toon({ color: '#a79bb8' }), [])
   useFrame(() => {
     if (tex) tex.offset.y = windTime.value * 1.2
   })

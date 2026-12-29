@@ -1,6 +1,6 @@
-import { Group, Mesh, MeshStandardMaterial } from 'three'
-import { material } from '../hero/materials'
-import { glow, toParts, type ModelPart, type Part } from './harvestProps'
+import { Group, Mesh } from 'three'
+import { glow, leaf as leafPaint, material } from '../hero/materials'
+import { toParts, type ModelPart, type Part } from './harvestProps'
 import { geometry } from '../hero/materials'
 
 /**
@@ -9,12 +9,7 @@ import { geometry } from '../hero/materials'
  */
 type V3 = [number, number, number]
 const m = material
-const leaves = new Map<string, MeshStandardMaterial>()
-const leaf = (c: string) => {
-  let l = leaves.get(c)
-  if (!l) leaves.set(c, (l = new MeshStandardMaterial({ color: c, roughness: 0.85 })))
-  return l
-}
+const leaf = (c: string) => leafPaint(c, 0)
 const C = {
   wood: '#9b6b43', dark: '#6e4a2e', light: '#c9a27a', thatch: '#cfae6e', roof: '#c8553d', white: '#f4efe6', cream: '#fff3d6',
   stone: '#a8a29e', stoneDark: '#8a847e', leaf: '#5aa83c', leaf2: '#6dbb4a', soil: '#7a5233', water: '#5fb7e5', sand: '#e9d8a6',

@@ -1,22 +1,23 @@
 import {
-  BoxGeometry, ConeGeometry, CylinderGeometry, DodecahedronGeometry, Group, Mesh, MeshStandardMaterial, OctahedronGeometry, SphereGeometry,
+  ConeGeometry, CylinderGeometry, DodecahedronGeometry, Group, Mesh, OctahedronGeometry, SphereGeometry,
   type BufferGeometry, type Material,
 } from 'three'
 import type { BuildingId, Resource } from '../../game/buildings'
+import { worldMaterial, worldShape } from '../art/world'
+import { geometry, glow, material } from '../hero/materials'
 
 /**
  * Production buildings on My island (decision #76), built from simple shapes like the other props. Each stands on a
  * 2 × 2 plot centred on its group's origin and gains parts as it levels up; level 0 is the empty, roped-off plot.
  */
-const box = new BoxGeometry(1, 1, 1)
+const box = geometry('box')
 const cyl = new CylinderGeometry(0.5, 0.5, 1, 10)
 const roofGeo = new ConeGeometry(0.75, 0.5, 4)
 const rockGeo = new DodecahedronGeometry(0.5)
 const nugget = new OctahedronGeometry(0.07)
-const ball = new SphereGeometry(0.5, 10, 8)
+const ball = new SphereGeometry(0.5, 16, 12)
 
-const mat = (color: string, extra: Partial<{ roughness: number; metalness: number; emissive: string }> = {}) =>
-  new MeshStandardMaterial({ color, roughness: extra.roughness ?? 0.85, metalness: extra.metalness ?? 0, emissive: extra.emissive ?? '#000000' })
+const mat = material
 const M = {
   wood: mat('#8a5a32'),
   darkWood: mat('#5c3a1e'),
@@ -26,19 +27,21 @@ const M = {
   leaf: mat('#5fa83a'),
   leafLight: mat('#8bc34a'),
   soil: mat('#6b4a2e'),
-  gold: mat('#f2c14e', { roughness: 0.35, metalness: 0.6 }),
+  gold: mat('#f2c14e'),
   rope: mat('#d8c08a'),
   board: mat('#e8d1a0'),
   dark: mat('#1d1610'),
   flag: mat('#e35d5b'),
   flower: mat('#f48fb1'),
-  lamp: mat('#ffe082', { emissive: '#ffb300' }),
+  lamp: glow('#ffe082'),
   water: mat('#4fb0dd'),
   white: mat('#ffffff'),
 }
 
 function part(g: Group, geo: BufferGeometry, m: Material, at: [number, number, number], scale: [number, number, number], rot: [number, number, number] = [0, 0, 0]) {
-  const mesh = new Mesh(geo, m)
+  // Rounds of leaf are real leaves.
+  const leafy = geo === ball && (m === M.leaf || m === M.leafLight)
+  const mesh = leafy ? new Mesh(worldShape('puff', m === M.leaf ? '#6fbf4a' : '#a4dc62'), worldMaterial('puff')) : new Mesh(geo, m)
   mesh.position.set(...at)
   mesh.scale.set(...scale)
   mesh.rotation.set(...rot)

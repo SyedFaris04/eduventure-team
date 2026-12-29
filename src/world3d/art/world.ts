@@ -17,7 +17,7 @@ export function worldShape(name: string, tint = '#ffffff'): BufferGeometry {
 }
 
 /** How much each plant sways; everything else stands still. */
-const SWAY: Record<string, number> = { tree_a: 0.045, tree_b: 0.035, tree_c: 0.045, bush: 0.05, bush_flowers: 0.05, fern: 0.12, palm: 0.05, mangrove: 0.035, scroll_tree: 0.03, holo_tree: 0.03, grass: 0.5, grass_tall: 0.45, flower_pink: 0.3, flower_white: 0.3, flower_gold: 0.3, flower_blue: 0.3 }
+const SWAY: Record<string, number> = { tree_a: 0.045, tree_b: 0.035, tree_c: 0.045, bush: 0.05, bush_flowers: 0.05, fern: 0.12, palm: 0.05, mangrove: 0.035, scroll_tree: 0.03, fruit_tree: 0.04, herbs: 0.05, sprout: 0.1, holo_tree: 0.03, grass: 0.5, grass_tall: 0.45, flower_pink: 0.3, flower_white: 0.3, flower_gold: 0.3, flower_blue: 0.3 }
 const materials = new Map<number, MeshToonMaterial>()
 /** The painted material for a world model, with its sway in the wind, cut away in front of the hero. */
 export function worldMaterial(name: string): MeshToonMaterial {

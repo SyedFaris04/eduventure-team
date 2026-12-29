@@ -1,8 +1,8 @@
 import type { GameMap, TileKind } from '../../game/map'
 import type { FestivalKind } from '../../features/festival/festivalRules'
-import { material as m } from '../hero/materials'
+import { glow, material as m } from '../hero/materials'
 import { hash } from '../Props'
-import { glow, toParts, type ModelPart, type Part } from './harvestProps'
+import { toParts, type ModelPart, type Part } from './harvestProps'
 
 /**
  * Kampung decorations for each festival, from simple shapes. No religious symbols, no flags or emblems:

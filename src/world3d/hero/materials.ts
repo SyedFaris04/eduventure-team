@@ -1,4 +1,4 @@
-import { BufferGeometry, CanvasTexture, CapsuleGeometry, ConeGeometry, CylinderGeometry, MeshBasicMaterial, type MeshToonMaterial, OctahedronGeometry, PlaneGeometry, SphereGeometry, SRGBColorSpace, TorusGeometry } from 'three'
+import { BufferGeometry, CanvasTexture, CapsuleGeometry, ConeGeometry, CylinderGeometry, MeshBasicMaterial, type Material, type MeshToonMaterial, OctahedronGeometry, PlaneGeometry, SphereGeometry, SRGBColorSpace, TorusGeometry } from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import type { Shape } from './parts'
 import { drawEyes, drawMouth } from './faceTexture'
@@ -44,9 +44,14 @@ const leaves = new Map<string, MeshToonMaterial>()
 export function leaf(colour: string, sway = 0.1): MeshToonMaterial {
   const key = `${colour}|${sway}`
   let m = leaves.get(key)
-  if (!m) leaves.set(key, (m = addWind(toon({ color: colour, rim: 0.18 }), sway)))
+  if (!m) {
+    leaves.set(key, (m = addWind(toon({ color: colour, rim: 0.18 }), sway)))
+    m.userData.leaf = colour
+  }
   return m
 }
+/** The colour of a leaf material, or undefined for anything else. */
+export const leafColour = (m: Material): string | undefined => m.userData.leaf as string | undefined
 
 const glows = new Map<string, MeshToonMaterial>()
 /** Lit from inside, so lanterns and gems read at dusk without extra lights. */

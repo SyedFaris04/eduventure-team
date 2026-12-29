@@ -1,16 +1,10 @@
-.scene-cloud {
-  animation: cloud-drift linear infinite;
+/* The backdrop breathes: one slow, tiny zoom on its own layer. */
+.scene-drift {
+  animation: scene-drift 48s ease-in-out infinite alternate;
+  transform-origin: 60% 100%;
 }
-@keyframes cloud-drift {
-  from { transform: translateX(-320px); }
-  to { transform: translateX(100vw); }
-}
-
-.scene-float {
-  animation: scene-float 6s ease-in-out infinite;
-}
-@keyframes scene-float {
-  50% { transform: translateY(-10px); }
+@keyframes scene-drift {
+  to { transform: scale(1.05); }
 }
 
 .title-outline {

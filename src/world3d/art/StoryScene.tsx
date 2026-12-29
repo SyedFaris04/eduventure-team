@@ -15,7 +15,7 @@ import { WORLD, worldMaterial, worldShape } from './world'
  * Cyber HQ use stills of it (scripts/story-stills.mjs).
  */
 export type StoryMood = 'day' | 'evening'
-type Props = { mood?: StoryMood; /** Without the friends: a calm view for behind menus. */ empty?: boolean; still?: boolean; active?: boolean; className?: string }
+type Props = { mood?: StoryMood; /** Without the friends: a calm view for behind menus. */ empty?: boolean; still?: boolean; active?: boolean; /** Moves the friends to the right by this much, leaving room for words on the left of a wide screen. */ shift?: number }
 
 const SKY: Record<StoryMood, { top: string; low: string; sun: string; stars: number }> = {
   day: { top: '#3f9df0', low: '#d9f3ff', sun: '#fff6d8', stars: 0 },
@@ -238,24 +238,29 @@ function Hill() {
 }
 
 /** Moves the camera a little with the pointer, and keeps the friends in frame on narrow screens. */
-function Eye({ still, empty }: { still: boolean; empty: boolean }) {
+function Eye({ still, empty, shift }: { still: boolean; empty: boolean; shift: number }) {
   const at = useMemo(() => new Vector3(), [])
   const size = useThree((s) => s.size)
+  const first = useRef(true)
   useFrame(({ camera, pointer, clock }, dt) => {
     windTime.value = still ? 6 : clock.elapsedTime
-    const tall = Math.max(0, 1.5 - size.width / Math.max(1, size.height)) // 0 on wide screens, up to 1 on a square one
-    const z = (empty ? 14 : 11.6) + tall * 5
-    const k = still ? 1 : Math.min(1, dt * 2)
-    camera.position.x += ((still ? 0 : pointer.x * 0.7) - camera.position.x) * k
+    const wide = size.width / Math.max(1, size.height)
+    const aside = wide > 1.25 ? shift : 0
+    const tall = Math.max(0, 1.5 - wide) // 0 on wide screens, about 1 on an upright phone
+    const z = (empty ? 14 : 11.6 + aside * 0.75) + tall * 6
+    const k = still || first.current ? 1 : Math.min(1, dt * 2)
+    first.current = false
+    camera.position.x += (-aside + (still ? 0 : pointer.x * 0.7) - camera.position.x) * k
     camera.position.y += ((empty ? 3.6 : 2.5) + (still ? 0 : pointer.y * 0.25) - camera.position.y) * k
     camera.position.z += (z - camera.position.z) * k
-    camera.lookAt(at.set(0.5, empty ? 3.2 : 1.95, 0))
+    // Upright phones show the friends in the upper half, with the meadow behind the words below.
+    camera.lookAt(at.set(0.5 - aside, (empty ? 3.2 : 1.95) - tall * (shift ? 3.4 : 0), 0))
   })
   return null
 }
 
 
-export function StoryWorld({ mood = 'day', empty = false, still = false }: Props) {
+export function StoryWorld({ mood = 'day', empty = false, still = false, shift = 0 }: Props) {
   return (
     <>
       <Backdrop mood={mood} />
@@ -269,7 +274,7 @@ export function StoryWorld({ mood = 'day', empty = false, still = false }: Props
           <pointLight position={[6.2, 2.4, 0.9]} intensity={9} distance={11} color="#7fdcff" />
         </>
       )}
-      <Eye still={still} empty={empty} />
+      <Eye still={still} empty={empty} shift={shift} />
       <Clouds still={still} mood={mood} />
       <Isles still={still} />
       {put('airship', { position: [-10.5, 9.6, -17], rotation: [0, 0.35, 0.04], scale: 1.7 })}

@@ -22,10 +22,10 @@ export function PrivacyPage() {
           <Link to="/" className={buttonClasses('secondary', 'md', 'px-3')}>
             <ArrowLeft size={18} className="rtl:rotate-180" aria-hidden /> {t('common.back')}
           </Link>
-          <h1 className="flex items-center gap-2 font-display text-3xl font-bold text-wood-dark short:text-xl">
+          <h1 className="flex items-center gap-2 rounded-2xl bg-cream/90 px-3 font-display text-3xl font-bold text-wood-dark short:text-xl">
             <ShieldCheck aria-hidden /> {text.title}
           </h1>
-          <p className="ms-auto text-xs font-semibold text-wood-dark/80">{text.updated}</p>
+          <p className="ms-auto rounded-full bg-cream/90 px-3 py-0.5 text-xs font-semibold text-wood-dark">{text.updated}</p>
         </header>
         <Paged items={text.sections} perPage={short ? 1 : Infinity} label={text.title} className="flex min-h-0 flex-col gap-3">
           {(s, i) => (

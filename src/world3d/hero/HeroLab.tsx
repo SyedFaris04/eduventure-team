@@ -61,7 +61,7 @@ export default function HeroLab() {
   if (q.has('story'))
     return (
       <main style={{ position: 'fixed', inset: 0 }}>
-        <StoryScene still={!q.has('live')} mood={q.get('story') === 'evening' ? 'evening' : 'day'} empty={q.has('empty')} />
+        <StoryScene still={!q.has('live')} mood={q.get('story') === 'evening' ? 'evening' : 'day'} empty={q.has('empty')} shift={Number(q.get('shift') ?? 0)} />
       </main>
     )
   // ?kit=creature or ?kit=world: every sculpted model on its own spot (&only=tree_a,bush for a few, &turn, &zoom, &cols).

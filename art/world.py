@@ -709,6 +709,32 @@ def airship():
             *[P('#5b9fd0', 70).add(path([(-0.92, 0.95, 0), (-1.28, 0.95 + s * 0.26, 0)], [0.05, 0.16], flat=((0, 0, 1), 0.14))) for s in SIDES], P('#5b9fd0', 70).add(path([(-0.95, 0.95, 0), (-1.30, 0.95, 0.30)], [0.05, 0.14], flat=((0, 1, 0), 0.14)))]
 
 
+def parasol():
+    """A striped holiday parasol over a picnic mat."""
+    out = [P(WOOD3, 60).add(cyl((0, 0.62, 0), 0.028, 0.66, 0.01)), P(GOLD, 30).add(ell((0, 1.40, 0), 0.045)), P('#8fd0ff', 60, shade=None).add(box((0.0, 0.012, 0.10), (0.42, 0.012, 0.32), 0.01, (0, 0.2, 0))), P('#fff6e8', 40, shade=None).add(box((0.0, 0.018, 0.10), (0.42, 0.010, 0.07), 0.008, (0, 0.2, 0)))]
+    V, N, C, T = [], [], [], []
+    n = 10
+    for i in range(n):  # eight panels, each dipping to a scallop at its rim
+        c = rgb('#f0705a' if i % 2 else '#fff6e8')
+        ring = [[(0.0, 1.38), (0.30, 1.30), (0.56, 1.14)][j] for j in range(3)]
+        for j, (r, y) in enumerate(ring):
+            for k in range(4):
+                a = (i + k / 3) * 2 * PI / n
+                dip = 0.055 * math.sin(k / 3 * PI) if j == 2 else 0
+                V.append((math.sin(a) * r, y - dip, math.cos(a) * r)), N.append((math.sin(a) * 0.5, 0.85, math.cos(a) * 0.5)), C.append(c * (1.0 if j else 1.04))
+        b = i * 12
+        for j in range(2):
+            for k in range(3):
+                q = (b + j * 4 + k, b + j * 4 + k + 1, b + j * 4 + 5 + k, b + j * 4 + 4 + k)
+                T += [(q[0], q[2], q[1]), (q[0], q[3], q[2]), (q[0], q[1], q[2]), (q[0], q[2], q[3])]
+    return out + [Flat(V, N, T, C)]
+
+
+def beach_ball():
+    cs = ('#f0705a', '#fff6e8', '#5b9fd0', '#fff6e8', '#ffd257', '#fff6e8')
+    return [P(lambda v, n: np.array([rgb(cs[int((math.atan2(q[0], q[2]) + PI) / (2 * PI) * 6 - 1e-6) % 6]) for q in v]), 420, shade=(0.86, 1.06)).add(ell((0, 0.21, 0), 0.21), k=0)]
+
+
 def open_book():
     """The girl's big storybook, open towards her, with the compass on its cover (centre of the spine at the origin)."""
     out = []
@@ -733,7 +759,7 @@ PLANTS = {'tree_a': tree_a, 'tree_b': tree_b, 'tree_c': tree_c, 'bush': bush, 'b
           'grass': lambda: [blades((0, 0, 0), 7, 0.27, 0.34, 1)], 'grass_tall': lambda: [blades((0, 0, 0), 9, 0.40, 0.30, 2)],
           'flower_pink': lambda: flower('#ff9fbd'), 'flower_white': lambda: flower('#fffafa'), 'flower_gold': lambda: flower('#ffd766'), 'flower_blue': lambda: flower('#a9b8ff')}
 BUILT = {'house_a': house_a, 'house_b': house_b, 'kampung_house': kampung_house, 'fence': fence, 'well': well, 'signpost': signpost, 'stall': stall, 'pillar': pillar, 'sundial': sundial, 'abacus_gate': abacus_gate, 'server_tower': crystal_spire, 'neon_lamp': lamp, 'robot_statue': robot_statue,
-         'academy': portal, 'library_tower': library_tower, 'language_hall': castle_hall, 'letter_block': letter_block, 'chest': chest, 'chest_lid': lambda: chest(True), 'ore': lambda: ore('#fff1d2'), 'pebbles': pebbles, 'crystals': crystals, 'cliff': cliff_edge, 'open_book': open_book, 'perahu': perahu}
+         'academy': portal, 'library_tower': library_tower, 'language_hall': castle_hall, 'letter_block': letter_block, 'chest': chest, 'chest_lid': lambda: chest(True), 'ore': lambda: ore('#fff1d2'), 'pebbles': pebbles, 'crystals': crystals, 'cliff': cliff_edge, 'open_book': open_book, 'parasol': parasol, 'beach_ball': beach_ball, 'perahu': perahu}
 SCENES = {'isle': isle, 'castle': castle, 'cloud': cloud, 'airship': airship}
 
 

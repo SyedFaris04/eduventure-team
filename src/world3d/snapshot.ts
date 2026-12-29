@@ -52,7 +52,7 @@ async function draw(s: Subject, px: number): Promise<string> {
   // Island items run from a grass tuft to a villa, so they are framed by their own size.
   const fit = s.kind === 'islandItem' ? new Box3().setFromObject(subject).getSize(new Vector3()) : null
   const frame = fit ? { y: fit.y / 2, d: Math.max(fit.x, fit.y, fit.z) * 2.4 + 0.6 }
-    : s.kind === 'hero' ? { y: 1.24, d: 7.1 } : s.kind === 'boss' ? { y: 1.25, d: 7.2 } : { y: 0.52, d: 3.0 }
+    : s.kind === 'hero' ? { y: 1.24, d: 6.5 } : s.kind === 'boss' ? { y: 1.25, d: 7.2 } : { y: 0.52, d: 3.0 }
   const cam = new PerspectiveCamera(30, w / h, 0.1, 50)
   cam.position.set(frame.d * 0.36, frame.y + frame.d * 0.16, frame.d * 0.92)
   cam.lookAt(0, frame.y, 0)

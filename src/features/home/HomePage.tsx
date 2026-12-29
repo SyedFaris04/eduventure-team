@@ -154,7 +154,7 @@ export function HomePage() {
           </div>
         </header>
 
-        <h1 className="text-center font-display text-3xl font-bold text-wood-dark md:text-start short:text-xl">{t('home.welcome', { name: character.data?.name ?? '' })}</h1>
+        <h1 className="self-center rounded-2xl bg-cream/90 px-4 py-1 text-center font-display text-3xl font-bold text-wood-dark md:self-start md:text-start short:text-xl">{t('home.welcome', { name: character.data?.name ?? '' })}</h1>
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] short:grid-cols-2 short:gap-3">
           <Panel title={t('home.yourHero')} className="flex flex-col items-center gap-3 md:self-start">

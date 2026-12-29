@@ -1,6 +1,8 @@
 import type { GameMap, TileKind } from '../../game/map'
 import type { FestivalKind } from '../../features/festival/festivalRules'
-import { glow, material as m } from '../hero/materials'
+import { Matrix4 } from 'three'
+import { worldMaterial, worldShape } from '../art/world'
+import { glow, leaf, material as m } from '../hero/materials'
 import { hash } from '../Props'
 import { toParts, type ModelPart, type Part } from './harvestProps'
 
@@ -8,7 +10,8 @@ import { toParts, type ModelPart, type Part } from './harvestProps'
  * Kampung decorations for each festival, from simple shapes. No religious symbols, no flags or emblems:
  * lanterns and mandarin oranges, pelita and ketupat, bunting in red, white, blue and yellow, kolam and lights.
  */
-type Piece = { name: string; near: TileKind[]; count: number; parts: () => Part[] }
+/** `model`: one of our sculpted world models, instead of simple shapes. */
+type Piece = { name: string; near: TileKind[]; count: number; parts: () => Part[]; model?: string }
 
 const RED = '#d8352a'
 const GOLD = '#f2c14e'
@@ -17,18 +20,8 @@ const bunting = (colors: string[]): Part[] =>
 
 const PIECES: Record<FestivalKind, Piece[]> = {
   school_holiday: [
-    {
-      name: 'umbrella',
-      near: ['path'],
-      count: 14,
-      parts: () => [
-        ['cylinder', m('#f7f1e1'), [0, 0.7, 0], [0.05, 1.4, 0.05]],
-        ['cone', m('#ef6c4a'), [0, 1.5, 0], [0.95, 0.32, 0.95]],
-        ['cone', m('#fff6e3'), [0, 1.62, 0], [0.42, 0.16, 0.42]],
-        ['ring', m('#fff6e3'), [0, 1.36, 0], [0.92, 0.92, 0.12], [Math.PI / 2, 0, 0]],
-      ],
-    },
-    { name: 'beach_ball', near: ['sand', 'path'], count: 10, parts: () => [['sphere', m('#4fa3d9'), [0, 0.2, 0], [0.4, 0.4, 0.4]], ['ring', m('#ffffff'), [0, 0.2, 0], [0.41, 0.41, 0.4]]] },
+    { name: 'parasol', near: ['path'], count: 8, parts: () => [], model: 'parasol' },
+    { name: 'beach_ball', near: ['sand', 'path'], count: 7, parts: () => [], model: 'beach_ball' },
   ],
   cny: [
     {
@@ -49,7 +42,7 @@ const PIECES: Record<FestivalKind, Piece[]> = {
       count: 14,
       parts: () => [
         ['cylinder', m('#b5562e'), [0, 0.2, 0], [0.36, 0.4, 0.36]],
-        ['sphere', m('#3f8a35'), [0, 0.7, 0], [0.55, 0.5, 0.55]],
+        ['sphere', leaf('#5fae45', 0), [0, 0.7, 0], [0.6, 0.55, 0.6]],
         ...[0, 1, 2, 3, 4].map((i): Part => ['sphere', m('#f08a1c'), [Math.cos(i * 1.26) * 0.24, 0.66 + (i % 2) * 0.16, Math.sin(i * 1.26) * 0.24], [0.1, 0.1, 0.1]]),
       ],
     },
@@ -140,7 +133,7 @@ export function festivalLayout(map: GameMap, kind: FestivalKind, fancy: boolean,
       }
     }
     let parts = cache.get(`${kind}:${piece.name}`)
-    if (!parts) cache.set(`${kind}:${piece.name}`, (parts = toParts(piece.parts())))
+    if (!parts) cache.set(`${kind}:${piece.name}`, (parts = piece.model ? [{ geometry: worldShape(piece.model), material: worldMaterial(piece.model), local: new Matrix4() }] : toParts(piece.parts())))
     return { key: `${kind}-${piece.name}`, parts, items: spots.map(({ x, y }) => ({ x: x + 0.5, z: y + 0.5, ry: hash(x, y, 3) * 6.283, s: 1 })) }
   })
 }

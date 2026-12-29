@@ -129,7 +129,7 @@ export function CharacterCreatorPage() {
                 <RotateCcw size={18} aria-hidden /> {t('character.turn')}
               </Button>
             </div>
-            <p className="text-sm font-semibold text-wood-dark short:hidden">{t('character.allFree')}</p>
+            <p className="rounded-full bg-cream/90 px-3 text-sm font-semibold text-wood-dark short:hidden">{t('character.allFree')}</p>
             {short && <div className="w-full">{saveButton}</div>}
           </section>
 

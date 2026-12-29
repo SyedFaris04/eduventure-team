@@ -28,7 +28,7 @@ function Stat({ value, label, icon, run }: { value: number; label: string; icon:
 export function Stats({ t }: { t: SiteCopy }) {
   const { ref, visible } = useInView<HTMLDivElement>()
   return (
-    <section aria-label={t.stats.label} className="px-4">
+    <section aria-label={t.stats.label} className="relative z-10 px-4 lg:-mt-10">
       <div ref={ref} className="glass mx-auto max-w-6xl rounded-3xl px-4 py-8">
         <ul className="grid grid-cols-2 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
           {STATS.map(({ key, value, icon }) => (

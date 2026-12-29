@@ -35,7 +35,7 @@ export function Gameplay({ t }: { t: SiteCopy }) {
       <div className="grid gap-5 lg:grid-cols-[1fr_20rem]">
         <figure className="glass relative overflow-hidden rounded-3xl p-2">
           <img key={item.shot} src={shot(item.shot)} alt={text.title} width={1280} height={720} loading="lazy" decoding="async" className="pop aspect-video w-full rounded-2xl object-cover" />
-          <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-night-950/85 px-3 py-1 text-xs font-bold text-glow">
+          <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full border-2 border-wood bg-cream px-3 py-0.5 text-xs font-bold text-glow">
             <Camera size={14} aria-hidden /> {t.gameplay.real}
           </span>
           <figcaption className="px-3 pt-4 pb-2">
@@ -55,7 +55,7 @@ export function Gameplay({ t }: { t: SiteCopy }) {
               aria-label={t.gameplay.items[it.key].title}
               onClick={() => setI(k)}
               onKeyDown={keys}
-              className={`overflow-hidden rounded-xl border-2 transition ${k === i ? 'border-glow shadow-[0_0_18px_rgb(62_230_255/0.5)]' : 'border-white/15 opacity-75 hover:opacity-100'}`}
+              className={`overflow-hidden rounded-xl border-2 transition ${k === i ? 'border-wood-dark shadow-[0_0_0_3px_var(--color-gold)]' : 'border-wood/30 opacity-75 hover:opacity-100'}`}
             >
               <img src={shot(it.shot)} alt="" width={320} height={180} loading="lazy" decoding="async" className="aspect-video w-full object-cover" />
             </button>

@@ -1,11 +1,13 @@
 import { useLayoutEffect, useMemo, useRef } from 'react'
-import { BoxGeometry, Color, ConeGeometry, InstancedMesh, MeshStandardMaterial, Object3D, SphereGeometry } from 'three'
+import { BoxGeometry, Color, InstancedMesh, Object3D, type BufferGeometry, type Material } from 'three'
 import type { GameMap } from '../game/map'
-import { tileColour } from './themes'
-import { addWind } from './wind'
+import { toon } from './art/toon'
+import { worldMaterial, worldShape } from './art/world'
+import { groundMaterial } from './groundPaint'
+import { geometry } from './hero/materials'
+import { THEMES, tileColour } from './themes'
 
-export const GROUND_DEPTH = 0.6 // tiles are boxes from y −0.6 to 0; the pond sits at −0.15 and the sea at −0.5
-const PETALS = ['#f7a8c4', '#fff6e3', '#f7c843', '#c9b6f2']
+export const GROUND_DEPTH = 0.6 // the island is a slab from y −0.6 to 0; ponds sit at −0.15 and the sea at −0.5
 
 // Small stable hash so the world looks the same on every visit.
 const hash = (x: number, y: number, k = 0) => {
@@ -15,7 +17,7 @@ const hash = (x: number, y: number, k = 0) => {
 
 type Inst = { x: number; y: number; z: number; sx?: number; sy?: number; sz?: number; ry?: number; colour?: string }
 /** One InstancedMesh for many copies of the same shape. */
-function Instances({ geometry, material, items, castShadow = false, receiveShadow = true }: { geometry: BoxGeometry | ConeGeometry | SphereGeometry; material: MeshStandardMaterial; items: Inst[]; castShadow?: boolean; receiveShadow?: boolean }) {
+function Instances({ geometry, material, items, castShadow = false, receiveShadow = true }: { geometry: BufferGeometry; material: Material; items: Inst[]; castShadow?: boolean; receiveShadow?: boolean }) {
   const ref = useRef<InstancedMesh>(null)
   useLayoutEffect(() => {
     const m = ref.current
@@ -35,107 +37,114 @@ function Instances({ geometry, material, items, castShadow = false, receiveShado
     m.computeBoundingSphere()
   }, [items])
   if (!items.length) return null
-  return <instancedMesh ref={ref} args={[geometry, material, items.length]} castShadow={castShadow} receiveShadow={receiveShadow} frustumCulled={false} />
+  return <instancedMesh key={items.length} ref={ref} args={[geometry, material, items.length]} castShadow={castShadow} receiveShadow={receiveShadow} frustumCulled={false} />
 }
 
+const FLOWERS = ['flower_pink', 'flower_white', 'flower_gold', 'flower_blue'] as const
+const PLANKS = ['#c18f5e', '#b47f50', '#cb9b69']
+
 /**
- * A place's ground: chunky tiles in the theme's colours, cliffs around the island, bridges, the jetty, flowers and grass.
- * `lush` (High graphics) adds a meadow of swaying blades in shades of the island's own grass.
+ * A place's ground: one painted sheet (groundPaint.ts) with banks at the water, cliffs around the island, wooden bridges
+ * and the jetty, and on top of it grass and flowers. `lush` (High graphics) grows a thick meadow.
  */
 export function Ground({ map, lush = false }: { map: GameMap; lush?: boolean }) {
-  const geo = useMemo(() => ({ tile: new BoxGeometry(1, GROUND_DEPTH, 1), petal: new SphereGeometry(0.07, 6, 4), tuft: new ConeGeometry(0.05, 0.22, 4), plank: new BoxGeometry(1, 0.08, 0.2), blade: new ConeGeometry(0.035, 0.3, 3).translate(0, 0.15, 0) }), [])
-  const mat = useMemo(
-    () => ({
-      tile: new MeshStandardMaterial({ roughness: 0.95 }),
-      petal: new MeshStandardMaterial({ roughness: 0.7 }),
-      tuft: addWind(new MeshStandardMaterial({ color: '#6fae4a', roughness: 0.9 }), 0.35),
-      blade: addWind(new MeshStandardMaterial({ roughness: 0.9 }), 0.45),
-      wood: new MeshStandardMaterial({ color: '#a0612f', roughness: 0.85 }),
-      rope: new MeshStandardMaterial({ color: '#8a5a3b', roughness: 0.9 }),
-      cliff: new MeshStandardMaterial({ color: '#a98466', roughness: 1 }),
-      cliffDark: new MeshStandardMaterial({ color: '#7d5c43', roughness: 1 }),
-    }),
-    [],
-  )
+  const top = useMemo(() => groundMaterial(map), [map])
+  const bank = useMemo(() => groundMaterial(map, '#9a7358'), [map])
+  const mat = useMemo(() => ({ wood: toon({}), post: toon({ color: '#8a5a38' }), earth: toon({ color: '#8b7894' }), bed: toon({ color: THEMES[map.theme].bed }) }), [map.theme])
+  const unit = useMemo(() => new BoxGeometry(1, 1, 1), [])
 
   const parts = useMemo(() => {
-    const tiles: Inst[] = []
-    const petals: Inst[] = []
-    const tufts: Inst[] = []
     const planks: Inst[] = []
     const posts: Inst[] = []
+    const walls: Inst[] = []
     const cliffs: Inst[] = []
+    const flowers: Record<string, Inst[]> = {}
+    const wet = (x: number, y: number) => ['water', 'jetty', 'bridge'].includes(map.cells[y]?.[x]?.tile ?? '')
     const open = (x: number, y: number) => ['water', 'jetty'].includes(map.cells[y]?.[x]?.tile ?? '')
-    // Cliff faces along the island's edge, left open where water or the jetty meets the sea.
+    // Cliffs along the island's edge, left open where water or the jetty meets the sea.
+    const edge = (x: number, z: number, ry: number, k: number) => cliffs.push({ x, y: 0, z, ry, sy: 0.9 + hash(k, ry) * 0.25, sx: 1.04 })
     for (let x = 0; x < map.width; x++) {
-      if (!open(x, 0)) cliffs.push({ x: x + 0.5, y: -1.01, z: -0.08, sx: 1, sy: 2 / GROUND_DEPTH, sz: 0.15 })
-      if (!open(x, map.height - 1)) cliffs.push({ x: x + 0.5, y: -1.01, z: map.height + 0.08, sx: 1, sy: 2 / GROUND_DEPTH, sz: 0.15 })
+      if (!open(x, 0)) edge(x + 0.5, -0.02, Math.PI, x)
+      if (!open(x, map.height - 1)) edge(x + 0.5, map.height + 0.02, 0, x)
     }
     for (let y = 0; y < map.height; y++) {
-      if (!open(0, y)) cliffs.push({ x: -0.08, y: -1.01, z: y + 0.5, sx: 0.15, sy: 2 / GROUND_DEPTH, sz: 1 })
-      if (!open(map.width - 1, y)) cliffs.push({ x: map.width + 0.08, y: -1.01, z: y + 0.5, sx: 0.15, sy: 2 / GROUND_DEPTH, sz: 1 })
+      if (!open(0, y)) edge(-0.02, y + 0.5, -Math.PI / 2, y)
+      if (!open(map.width - 1, y)) edge(map.width + 0.02, y + 0.5, Math.PI / 2, y)
     }
     map.cells.forEach((row, y) =>
       row.forEach((cell, x) => {
         const cx = x + 0.5
         const cz = y + 0.5
-        if (cell.tile === 'water') return
+        const colour = () => PLANKS[Math.floor(hash(x, y, planks.length % 7) * PLANKS.length)]
         if (cell.tile === 'jetty') {
           // Jetty boards run across the way you walk out to sea, on posts standing in the water.
-          for (let i = 0; i < 4; i++) planks.push({ x: cx, y: -0.04, z: y + 0.125 + i * 0.25, sx: 1.04 })
-          for (const side of [-1, 1]) posts.push({ x: cx + side * 0.47, y: -0.45, z: cz, sx: 0.12, sy: 1 / GROUND_DEPTH, sz: 0.12 })
-          return
+          for (let i = 0; i < 4; i++) planks.push({ x: cx + (hash(x, y, i) - 0.5) * 0.05, y: -0.02, z: y + 0.125 + i * 0.25, sx: 1.06, sy: 0.075, sz: 0.215, colour: colour() })
+          for (const side of [-1, 1]) posts.push({ x: cx + side * 0.49, y: -0.32, z: cz, sx: 0.13, sy: 0.95, sz: 0.13 })
         }
         if (cell.tile === 'bridge') {
           // Planks lie across the way you walk (the bridge runs along the row), with a small gap between them.
-          for (let i = 0; i < 4; i++) planks.push({ x: x + 0.125 + i * 0.25, y: -0.04, z: cz, ry: Math.PI / 2, sz: 1.12 })
-          for (const side of [-1, 1]) posts.push({ x: cx, y: 0.1, z: cz + side * 0.56, sx: 0.09, sy: 0.4, sz: 0.09 }, { x: cx, y: 0.24, z: cz + side * 0.56, sx: 1, sy: 0.04 / GROUND_DEPTH, sz: 0.05 })
-          return
+          for (let i = 0; i < 4; i++) planks.push({ x: x + 0.125 + i * 0.25, y: 0.0, z: cz + (hash(x, y, i) - 0.5) * 0.05, sx: 0.215, sy: 0.075, sz: 1.16, colour: colour() })
+          for (const side of [-1, 1]) posts.push({ x: cx, y: 0.12, z: cz + side * 0.58, sx: 0.11, sy: 0.56, sz: 0.11 }, { x: cx, y: 0.32, z: cz + side * 0.58, sx: 1.02, sy: 0.065, sz: 0.065 }, { x: cx, y: 0.16, z: cz + side * 0.58, sx: 1.02, sy: 0.05, sz: 0.05 })
         }
-        const base = new Color(tileColour(map.theme, cell.tile))
-        const v = (hash(x, y) - 0.5) * 0.035
-        base.offsetHSL(0, 0, v)
-        const top = cell.tile === 'path' || cell.tile === 'mud' || cell.tile === 'stone' ? -0.02 : cell.tile === 'snow' ? 0.03 : 0 // paths sit a touch lower, like worn ground; snow a touch higher
-        tiles.push({ x: cx, y: top - GROUND_DEPTH / 2, z: cz, colour: `#${base.getHexString()}` })
-        if (cell.tile === 'flowers' || (cell.tile === 'grass' && hash(x, y, 5) > 0.93))
-          for (let i = 0; i < (cell.tile === 'flowers' ? 4 : 1); i++)
-            petals.push({ x: x + 0.15 + hash(x, y, i) * 0.7, y: 0.05, z: y + 0.15 + hash(x, y, i + 9) * 0.7, colour: PETALS[Math.floor(hash(x, y, i + 3) * PETALS.length)] })
-        if (cell.tile === 'grass' && !cell.prop && hash(x, y, 2) > 0.6)
-          for (let i = 0; i < 3; i++) tufts.push({ x: x + 0.2 + hash(x, y, i + 20) * 0.6, y: 0.1, z: y + 0.2 + hash(x, y, i + 30) * 0.6, ry: hash(x, y, i) * 3, sy: 0.7 + hash(x, y, i + 40) * 0.6 })
+        if (wet(x, y)) return
+        // Earth walls under the turf, set back a little, wherever land meets water.
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (wet(x + dx, y + dy)) walls.push({ x: cx + dx * 0.36, y: -0.36, z: cz + dy * 0.36, sx: dx ? 0.2 : 1.2, sy: 0.66, sz: dy ? 0.2 : 1.2 })
+        const blooms = cell.tile === 'flowers' ? 4 : cell.tile === 'grass' && !cell.prop && hash(x, y, 5) > 0.86 ? 1 : 0
+        for (let i = 0; i < blooms; i++) {
+          // Flowers of a kind grow together.
+          const kind = FLOWERS[Math.floor(hash(x >> 2, y >> 2, 3) * 3.99 + (hash(x, y, i + 3) > 0.7 ? 1 : 0)) % 4]
+          const s = 0.85 + hash(x, y, i + 12) * 0.5
+          ;(flowers[kind] ??= []).push({ x: x + 0.12 + hash(x, y, i) * 0.76, y: 0, z: y + 0.12 + hash(x, y, i + 9) * 0.76, ry: hash(x, y, i + 6) * 6, sx: s, sy: s, sz: s })
+        }
       }),
     )
-    return { tiles, petals, tufts, planks, posts, cliffs }
+    return { planks, posts, walls, cliffs, flowers }
   }, [map])
 
-  const blades = useMemo(() => {
-    if (!lush) return []
-    const out: Inst[] = []
+  const grass = useMemo(() => {
+    const short: Inst[] = []
+    const tall: Inst[] = []
     const green = new Color(tileColour(map.theme, 'grass'))
     map.cells.forEach((row, y) =>
       row.forEach((cell, x) => {
         if ((cell.tile !== 'grass' && cell.tile !== 'flowers') || cell.prop) return
-        for (let i = 0; i < 7; i++) {
-          const shade = green.clone().offsetHSL(0, 0.04, -0.1 + hash(x, y, i + 60) * 0.16)
-          out.push({ x: x + 0.08 + hash(x, y, i + 50) * 0.84, y: 0, z: y + 0.08 + hash(x, y, i + 70) * 0.84, ry: hash(x, y, i + 80) * 3, sy: 0.6 + hash(x, y, i + 90) * 0.8, colour: `#${shade.getHexString()}` })
+        const near = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => !['grass', 'flowers'].includes(map.cells[y + dy]?.[x + dx]?.tile ?? 'grass'))
+        const n = lush ? 3 : hash(x, y, 2) > 0.45 ? 1 : 0
+        for (let i = 0; i < n; i++) {
+          const c = green.clone().offsetHSL(-0.01 + hash(x, y, i + 61) * 0.02, 0.02, -0.035 + hash(x, y, i + 60) * 0.09)
+          const s = 0.75 + hash(x, y, i + 90) * 0.55
+          const pad = near ? 0.24 : 0.04 // stay off the paths
+          const at = { x: x + pad + hash(x, y, i + 50) * (1 - pad * 2), y: 0, z: y + pad + hash(x, y, i + 70) * (1 - pad * 2), ry: hash(x, y, i + 80) * 6.3, sx: s, sy: s, sz: s, colour: `#${c.getHexString()}` }
+          ;(hash(x, y, i + 33) > 0.82 ? tall : short).push(at)
         }
       }),
     )
-    return out
+    return { short, tall }
   }, [map, lush])
 
+  const sheet = (y: number, m: Material) => (
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[map.width / 2, y, map.height / 2]} material={m} receiveShadow>
+      <planeGeometry args={[map.width, map.height]} />
+    </mesh>
+  )
   return (
     <group>
-      <Instances geometry={geo.tile} material={mat.tile} items={parts.tiles} />
-      <Instances geometry={geo.petal} material={mat.petal} items={parts.petals} />
-      <Instances geometry={geo.tuft} material={mat.tuft} items={parts.tufts} />
-      <Instances key={blades.length} geometry={geo.blade} material={mat.blade} items={blades} />
-      <Instances geometry={geo.plank} material={mat.wood} items={parts.planks} castShadow />
-      <Instances geometry={geo.tile} material={mat.rope} items={parts.posts} castShadow />
-      {/* The island's rock base: a basin under the pond and cliffs on all four sides dropping into the sea. */}
-      <mesh position={[map.width / 2, -GROUND_DEPTH - 0.7, map.height / 2]} material={mat.cliffDark}>
+      {sheet(0, top)}
+      {sheet(-0.05, bank)}
+      {sheet(-0.1, bank)}
+      <Instances geometry={unit} material={mat.earth} items={parts.walls} />
+      <Instances geometry={worldShape('grass')} material={worldMaterial('grass')} items={grass.short} />
+      <Instances geometry={worldShape('grass_tall')} material={worldMaterial('grass_tall')} items={grass.tall} />
+      {Object.entries(parts.flowers).map(([kind, items]) => (
+        <Instances key={kind} geometry={worldShape(kind)} material={worldMaterial(kind)} items={items} />
+      ))}
+      <Instances geometry={geometry('box')} material={mat.wood} items={parts.planks} castShadow />
+      <Instances geometry={geometry('box')} material={mat.post} items={parts.posts} castShadow />
+      {/* The bed under the ponds, and mossy cliffs on all four sides dropping into the sea. */}
+      <mesh position={[map.width / 2, -GROUND_DEPTH - 0.7, map.height / 2]} material={mat.bed}>
         <boxGeometry args={[map.width, 1.4, map.height]} />
       </mesh>
-      <Instances geometry={geo.tile} material={mat.cliff} items={parts.cliffs} />
+      <Instances geometry={worldShape('cliff', tileColour(map.theme, 'grass'))} material={worldMaterial('cliff')} items={parts.cliffs} />
     </group>
   )
 }

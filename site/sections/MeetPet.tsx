@@ -22,12 +22,12 @@ export function MeetPet({ t }: { t: SiteCopy }) {
     <div id="pet" ref={ref} className="glass flex flex-col items-center gap-3 rounded-3xl p-6">
       <h3 className="font-display text-2xl font-bold text-star">{t.pet.title}</h3>
       <p className="text-center text-mist">{t.pet.lead}</p>
-      <div className="scene-3d h-56 w-full rounded-2xl bg-[radial-gradient(circle_at_50%_60%,rgb(255_200_61/0.22),transparent_65%)]">
+      <div className="scene-3d h-56 w-full rounded-2xl bg-[radial-gradient(circle_at_50%_60%,rgb(255_200_61/0.4),transparent_68%)]">
         {three && near ? <Fallback still={still}><Suspense fallback={still}><PetScene stage={stage} active={visible} /></Suspense></Fallback> : still}
       </div>
       <ol className="flex flex-wrap justify-center gap-2" aria-label={t.pet.title}>
         {STAGES.map((s, k) => (
-          <li key={s} aria-current={k === i ? 'step' : undefined} className={`rounded-full border px-3 py-0.5 text-sm font-bold ${k === i ? 'border-gold bg-gold text-ink' : 'border-white/20 text-mist'}`}>
+          <li key={s} aria-current={k === i ? 'step' : undefined} className={`rounded-full border px-3 py-0.5 text-sm font-bold ${k === i ? 'border-gold bg-gold text-ink' : 'border-wood/30 text-mist'}`}>
             {t.pet.stages[s]}
           </li>
         ))}

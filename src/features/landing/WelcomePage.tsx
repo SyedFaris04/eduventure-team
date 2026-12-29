@@ -8,23 +8,19 @@ import { useShortScreen } from '../../app/useShortScreen'
 import { LanguagePicker } from '../../i18n/LanguagePicker'
 import { AuthMessageError, startGuest } from '../authentication/authActions'
 import { useSession } from '../authentication/useSession'
-import { CyberBackdrop } from '../cyber/CyberFrame'
+import { hasFastWebGL } from '../../world3d/webgl'
+import { SceneBackdrop } from './SceneBackdrop'
 import './landing.css'
 import { withBase } from '../../app/base'
 
-const HeroScene = lazy(() => import('./HeroScene'))
+const StoryScene = lazy(() => import('../../world3d/art/StoryScene'))
 
 /** 3D only where it will run smoothly and is wanted; everyone else gets the painted backdrop alone. */
 function canRender3D(): boolean {
   if (typeof WebGLRenderingContext === 'undefined') return false
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false
   if ((navigator.hardwareConcurrency ?? 4) <= 4) return false
-  try {
-    const canvas = document.createElement('canvas')
-    return Boolean(canvas.getContext('webgl2') ?? canvas.getContext('webgl'))
-  } catch {
-    return false
-  }
+  return hasFastWebGL()
 }
 
 export function WelcomePage() {
@@ -61,7 +57,7 @@ export function WelcomePage() {
       <p className="mt-4 -rotate-1 rounded-xl border-[3px] border-wood bg-cream px-4 py-1.5 font-display text-lg font-semibold text-wood-dark shadow-[0_3px_0_var(--color-wood)] sm:text-xl short:mt-2 short:py-0.5 short:text-base">
         {t('common.tagline')}
       </p>
-      <p className="mt-4 max-w-md text-base font-semibold text-[#dbe6ff] sm:text-lg short:mt-2 short:text-sm short:leading-snug tiny:hidden">{t('welcome.subtitle')}</p>
+      <p className="mt-4 max-w-md rounded-2xl bg-cream/90 px-4 py-2 text-base font-semibold text-ink sm:text-lg short:mt-2 short:py-1 short:text-sm short:leading-snug tiny:hidden">{t('welcome.subtitle')}</p>
 
       {offline && (
         <div role="alert" className="mt-5 flex w-full max-w-sm items-center gap-3 rounded-2xl border-[3px] border-danger bg-cream p-3 text-start">
@@ -93,24 +89,26 @@ export function WelcomePage() {
             <Compass size={18} aria-hidden /> {t('welcome.explore')}
           </Link>
         </div>
-        <PrivacyLink className="self-center text-[#dbe6ff]! short:text-xs" />
+        <PrivacyLink className="self-center rounded-full bg-cream/90 px-3 short:text-xs" />
       </nav>
     </div>
   )
 
   return (
-    <main className="relative min-h-dvh overflow-hidden bg-[#060a1e] short:h-dvh">
-      <CyberBackdrop />
+    <main className="relative min-h-dvh overflow-hidden bg-[#a9dcf8] short:h-dvh">
+      {/* The loading picture's friends, waiting in the meadow: live where 3D runs well, a still of the same scene elsewhere. */}
+      <SceneBackdrop friends />
+      {show3D && (
+        <Suspense fallback={null}>
+          <div aria-hidden className="absolute inset-0">
+            <StoryScene shift={3.6} />
+          </div>
+        </Suspense>
+      )}
       <LanguagePicker className="absolute top-4 end-4 z-10" />
 
       <div className="relative mx-auto grid min-h-dvh max-w-6xl items-center gap-4 px-4 pt-16 pb-10 short:h-dvh short:min-h-0 short:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] short:items-stretch short:gap-4 short:pt-3 short:pb-3 md:grid-cols-2 md:gap-8 md:pt-6">
-        <div className="order-1 h-[34dvh] min-h-56 short:order-2 short:h-[80dvh] short:min-h-0 md:order-2 md:h-[70dvh]">
-          {show3D && (
-            <Suspense fallback={null}>
-              <HeroScene />
-            </Suspense>
-          )}
-        </div>
+        <div className="order-1 h-[34dvh] min-h-56 short:order-2 md:order-2" />
 
         {short ? (
           <FitToScreen center className="order-1 h-full">

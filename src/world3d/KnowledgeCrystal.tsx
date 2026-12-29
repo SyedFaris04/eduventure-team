@@ -1,12 +1,13 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { AdditiveBlending, CylinderGeometry, MeshBasicMaterial, MeshStandardMaterial, OctahedronGeometry, SphereGeometry, type Group } from 'three'
+import { AdditiveBlending, CylinderGeometry, MeshBasicMaterial, OctahedronGeometry, SphereGeometry, type Group } from 'three'
 import type { GameMap } from '../game/map'
 import { useStoryStore } from '../features/story/storyApi'
+import { toon } from './art/toon'
 import { crystalLook, crystalRestored } from './crystalLook'
 
 const plinth = new CylinderGeometry(0.42, 0.5, 0.32, 8)
-const plinthMat = new MeshStandardMaterial({ color: '#8b8f99', roughness: 0.9 })
+const plinthMat = toon({ color: '#b9b4c8' })
 const gem = new OctahedronGeometry(0.34)
 const puff = new SphereGeometry(0.5, 12, 8)
 
@@ -18,7 +19,7 @@ export function KnowledgeCrystal({ map, reduced }: { map: GameMap; reduced: bool
   const at = useMemo(() => map.props.find((p) => p.kind === 'knowledge_crystal'), [map])
   const restored = useStoryStore((s) => crystalRestored(s.state?.done ?? []))
   const look = crystalLook(restored)
-  const gemMat = useMemo(() => new MeshStandardMaterial({ color: look.color, emissive: look.color, emissiveIntensity: look.glow, roughness: 0.25, metalness: 0.1 }), [look.color, look.glow])
+  const gemMat = useMemo(() => toon({ color: look.color, emissive: look.color, emissiveIntensity: look.glow }), [look.color, look.glow])
   const haloMat = useMemo(() => new MeshBasicMaterial({ color: look.color, transparent: true, opacity: restored ? 0.22 : 0.08, blending: AdditiveBlending, depthWrite: false }), [look.color, restored])
   const fogMat = useMemo(() => new MeshBasicMaterial({ color: '#4a2370', transparent: true, opacity: 0.28, depthWrite: false }), [])
   const spin = useRef<Group>(null)

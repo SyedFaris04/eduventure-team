@@ -40,7 +40,7 @@ export function ControlRoomPage() {
       {!cyberConnected ? (
         <CyberMessage>The Cyber API isn't connected.</CyberMessage>
       ) : !admin ? (
-        <CyberMessage>{roles.isPending ? 'Loading…' : 'Admins only.'}</CyberMessage>
+        <CyberMessage>{uid && roles.isPending ? 'Loading…' : 'Admins only.'}</CyberMessage>
       ) : (
         <div className="flex flex-col gap-4">
           <dl className="grid grid-cols-2 gap-2 md:grid-cols-5 short:grid-cols-5">
@@ -106,7 +106,7 @@ function MissionEditor({ mission }: { mission: Mission }) {
   return (
     <details className="cy-panel p-4">
       <summary className="cursor-pointer font-display text-lg font-semibold">
-        {mission.title} <span className="text-sm text-[var(--cy-dim)]">· {items.length} items · {mission.active ? 'live' : 'hidden'}</span>
+        {mission.title} <span className="text-sm text-[var(--cy-dim)]">· {items.length} {items.length === 1 ? 'item' : 'items'} · {mission.active ? 'live' : 'hidden'}</span>
       </summary>
       <div className="mt-3 flex flex-col gap-3">
         <div className="grid gap-2 md:grid-cols-[2fr_3fr_6rem_6rem]">
@@ -127,9 +127,60 @@ function MissionEditor({ mission }: { mission: Mission }) {
           )}
         </div>
         <Problem error={change.error} />
-        {items.map((i) => <ItemEditor key={i.id} missionId={id} item={i} />)}
+        {items.map((i) => (i.kind === 'pick' ? <QuestionEditor key={i.id} missionId={id} item={i} next={i.position} /> : <ItemEditor key={i.id} missionId={id} item={i} />))}
+        <QuestionEditor missionId={id} next={items.length + 1} />
         <ItemEditor missionId={id} />
       </div>
+    </details>
+  )
+}
+
+type Option = { id: string; text: string }
+type Question = { prompt: string; options: Option[]; many: boolean }
+const blank = (): Option => ({ id: crypto.randomUUID(), text: '' })
+const emptyQuestion = (position: number) => ({ position, prompt: '', options: [blank(), blank(), blank()], right: [] as string[], many: false, explanation: '' })
+
+/** A multiple-choice question as an ordinary form. The other kinds of play have maps and clues in them, so they stay as JSON below. */
+function QuestionEditor({ missionId, item, next }: { missionId: string; item?: Item; next: number }) {
+  const from = item?.payload as Question | undefined
+  const [q, setQ] = useState(() => (item && from ? { position: item.position, ...from, right: (item.answerKey as { picked: string[] }).picked, explanation: item.explanation } : emptyQuestion(next)))
+  const change = useAdminChange(() => !item && setQ(emptyQuestion(q.position + 1)))
+  const setOption = (id: string, text: string) => setQ({ ...q, options: q.options.map((o) => (o.id === id ? { ...o, text } : o)) })
+  const json = { position: q.position, kind: 'pick', payload: { prompt: q.prompt, options: q.options, many: q.many || q.right.length > 1 }, answerKey: { picked: q.right }, explanation: q.explanation }
+  return (
+    <details className="cy-chip p-3">
+      <summary className="cursor-pointer font-semibold">{item ? `${item.position}. question: ${from?.prompt.slice(0, 60)}` : 'Add a question'}</summary>
+      <form
+        className="mt-2 flex flex-col gap-2 text-sm font-semibold"
+        onSubmit={(e) => {
+          e.preventDefault()
+          change.mutate(item ? { method: 'PUT', path: `/items/${item.id}`, json } : { method: 'POST', path: `/missions/${missionId}/items`, json })
+        }}
+      >
+        <div className="grid gap-2 md:grid-cols-[1fr_6rem]">
+          <label>Question<input className="cy-input" required maxLength={600} value={q.prompt} onChange={(e) => setQ({ ...q, prompt: e.target.value })} /></label>
+          <label>Order<input className="cy-input" type="number" required min={1} max={99} value={q.position} onChange={(e) => setQ({ ...q, position: Number(e.target.value) })} /></label>
+        </div>
+        <fieldset className="flex flex-col gap-2">
+          <legend>Answers. Tick every right one.</legend>
+          {q.options.map((o, i) => (
+            <div key={o.id} className="flex items-center gap-2">
+              <input type="checkbox" className="size-5 shrink-0" aria-label={`Answer ${i + 1} is right`} checked={q.right.includes(o.id)} onChange={(e) => setQ({ ...q, right: e.target.checked ? [...q.right, o.id] : q.right.filter((x) => x !== o.id) })} />
+              <input className="cy-input" required maxLength={400} aria-label={`Answer ${i + 1}`} value={o.text} onChange={(e) => setOption(o.id, e.target.value)} />
+              {q.options.length > 2 && (
+                <button type="button" className="cy-btn ghost px-3!" aria-label={`Remove answer ${i + 1}`} onClick={() => setQ({ ...q, options: q.options.filter((x) => x.id !== o.id), right: q.right.filter((x) => x !== o.id) })}><Trash2 size={18} aria-hidden /></button>
+              )}
+            </div>
+          ))}
+        </fieldset>
+        <label>Why it is right<textarea className="cy-input" required maxLength={800} value={q.explanation} onChange={(e) => setQ({ ...q, explanation: e.target.value })} /></label>
+        <div className="flex flex-wrap gap-2">
+          <button type="submit" className="cy-btn" disabled={change.isPending || !q.right.length}><Save size={18} aria-hidden /> {item ? 'Save question' : 'Add question'}</button>
+          {q.options.length < 16 && <button type="button" className="cy-btn ghost" onClick={() => setQ({ ...q, options: [...q.options, blank()] })}><Plus size={18} aria-hidden /> Another answer</button>}
+          {item && <button type="button" className="cy-btn danger" disabled={change.isPending} onClick={() => change.mutate({ method: 'DELETE', path: `/items/${item.id}` })}><Trash2 size={18} aria-hidden /> Delete question</button>}
+        </div>
+      </form>
+      <Problem error={change.error} />
     </details>
   )
 }
@@ -151,7 +202,7 @@ function ItemEditor({ missionId, item }: { missionId: string; item?: Item }) {
   }
   return (
     <details className="cy-chip p-3">
-      <summary className="cursor-pointer font-semibold">{item ? `${item.position}. ${item.kind}` : 'Add an item'}</summary>
+      <summary className="cursor-pointer font-semibold">{item ? `${item.position}. ${item.kind}` : 'Add another kind of item (JSON)'}</summary>
       <textarea aria-label="Item as JSON" className="cy-input mt-2 min-h-56 font-mono text-xs" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} />
       <div className="mt-2 flex gap-2">
         <button type="button" className="cy-btn" disabled={change.isPending} onClick={save}><Save size={18} aria-hidden /> {item ? 'Save item' : 'Add item'}</button>

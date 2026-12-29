@@ -43,12 +43,14 @@ Branching (owner's standing instruction, 2026-11-16): build each phase on its ow
   - Brand drawings live in `site/brand/art.ts`; run `npm run gen:brand` after changing them.
   - Gameplay pictures come only from `tests/e2e/site-shots.spec.ts` (and the certificate from `cyber.spec.ts` with `CYBER_SHOTS`), so nothing on the site is a mock-up.
   - Run `npx playwright test --project site` for the accessibility scan.
+- Our own 3D art (decision #85, `docs/art-spec.md`): `PYTHONPATH=art python art/hero.py` (or `creatures.py`, `world.py`) rebuilds the models in `src/world3d/art/*.json`; then `DEV_URL=http://localhost:5273 node scripts/story-stills.mjs` retakes the rendered pictures for the game and the website. Style reference: the loading picture. Never add a downloaded model.
+- Published pages carry a Content-Security-Policy (`vite.csp.ts`): a new outside address or inline script must be added there, and `npm run check:pages` fails when something is blocked.
 - Phones are landscape-only (decision #46): compact layouts use the `short:` variant, and `tests/e2e/landscape.spec.ts` must pass (every world panel and main button fits 740 × 360). New panels: no page scrolling at that size.
 - My island catalogue: edit `content/island-items.json`, then `npm run gen:island` (writes a new migration; push it). Every item needs a model in `src/world3d/props/islandProps.ts` and a name in the 7 locales (tests check both).
 - Android: `npx cap sync android` after changing `capacitor.config.json` or a Capacitor plugin. The release key is never in the repository (GitHub secrets; the owner keeps the backup).
   - The launcher icon and splash, the game's favicon and the website's brand files all come from `npm run gen:brand` (decision #81).
   - Don't edit those PNGs by hand.
-- Cyber HQ's API (`server/api`, its README has every step): `npm run dev --prefix server/api` serves http://localhost:8790 (needs `server/api/.dev.vars`, from `npm run gen:keys`); set `VITE_CYBER_API_URL` to use it. `npm test --prefix server/api` runs its tests; `npm run test:e2e:cyber` plays every mission in a browser.
+- Cyber HQ's API (`server/api`, its README has every step): `npm run dev --prefix server/api` serves http://localhost:8790 (needs `server/api/.dev.vars`, from `npm run gen:keys`); set `VITE_CYBER_API_URL` to use it. `npm test --prefix server/api` runs its tests; `npm run test:e2e:cyber` plays every mission in a browser and runs the control room as an admin.
   - All database access goes through Drizzle (`src/db/schema.ts`; `npm run db:generate` writes the migration). Every input has a zod schema in `src/game/schemas.ts`.
   - RSA private keys live only in `.dev.vars` and Worker secrets, never in the repository. An answer key is sent only after an answer.
 - Multiplayer room server (`server/rooms`, Cloudflare): `npm run dev --prefix server/rooms` serves ws://localhost:8787 (needs `server/rooms/.dev.vars` with `SUPABASE_PUBLISHABLE_KEY`); `node server/rooms/smoke.mjs` checks it; `npm run test:e2e:mp` runs the two-player test. The app connects only when `VITE_ROOMS_URL` is set. Deploy: `npm run deploy --prefix server/rooms` with `CLOUDFLARE_API_TOKEN`.

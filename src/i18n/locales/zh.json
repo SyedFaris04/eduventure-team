@@ -11,6 +11,8 @@
     "language": "语言",
     "sound": "声音",
     "notFound": "这条路通向未知",
+    "crashTitle": "出了点问题",
+    "crashBody": "无法打开这个页面。你的进度已保存。返回起点即可获取最新版本。",
     "backToStart": "回到起点",
     "prevPage": "上一页",
     "nextPage": "下一页",
@@ -132,7 +134,8 @@
     "guardianEmail": "家长或监护人的邮箱",
     "password": "密码",
     "newPassword": "新密码",
-    "passwordHint": "至少 10 个字符。",
+    "passwordHint": "至少 10 个字符。三四个随机词语效果很好。",
+    "strength": { "weak": "太容易被猜到", "ok": "不错", "strong": "很强" },
     "birthYear": "出生年份",
     "birthYearHint": "这能帮助保护年龄较小的玩家。只有你能看到。",
     "chooseYear": "选择年份",
@@ -167,6 +170,7 @@
       "email": "请输入有效的邮箱地址。",
       "password": "请使用 10 到 72 个字符。",
       "passwordRequired": "请输入密码。",
+      "passwordEasy": "这是攻击者最先尝试的密码之一，请换一个。",
       "birthYear": "请选择你的出生年份。",
       "consent": "继续之前需要家长或监护人同意。"
     }

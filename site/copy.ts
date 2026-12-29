@@ -29,7 +29,7 @@ const en = {
     download: 'Download Android APK',
     platforms: 'Play on Web · Android',
     free: 'Free. No ads. Nothing to buy.',
-    scene: 'Four heroes from the game and their knowledge pet on a floating island',
+    scene: 'The game’s heroes, a calico cat, a blue slime and a friendly T-rex on a flowery hill, with a castle on floating islands behind them',
   },
   stats: {
     label: 'EDUVENTURE in numbers',
@@ -211,7 +211,7 @@ const ms: Copy = {
     download: 'Muat turun APK Android',
     platforms: 'Main di Web · Android',
     free: 'Percuma. Tiada iklan. Tiada apa-apa untuk dibeli.',
-    scene: 'Empat wira daripada permainan dan haiwan ilmu mereka di atas pulau terapung',
+    scene: 'Wira permainan, kucing belang tiga, slime biru dan T-rex yang mesra di atas bukit berbunga, dengan istana di pulau terapung di belakang mereka',
   },
   stats: {
     label: 'EDUVENTURE dalam angka',

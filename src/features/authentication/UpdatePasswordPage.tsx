@@ -7,6 +7,7 @@ import { Button, Field } from '../../components/ui'
 import { AuthLayout, FormMessage, ShowPasswordToggle } from './AuthLayout'
 import { AuthMessageError, updatePassword } from './authActions'
 import { newPasswordSchema, type NewPasswordValues } from './schemas'
+import { StrengthMeter } from './StrengthMeter'
 import { useSession } from './useSession'
 
 /** Landing page for password-reset links and for guests who just confirmed their new email. */
@@ -17,7 +18,7 @@ export function UpdatePasswordPage() {
   const { session, loading } = useSession()
   const [showPassword, setShowPassword] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
-  const { register, handleSubmit, formState } = useForm<NewPasswordValues>({ resolver: zodResolver(newPasswordSchema) })
+  const { register, handleSubmit, watch, formState } = useForm<NewPasswordValues>({ resolver: zodResolver(newPasswordSchema) })
 
   const onSubmit = handleSubmit(async ({ password }) => {
     setFormError(null)
@@ -50,14 +51,17 @@ export function UpdatePasswordPage() {
     <AuthLayout title={title} back="/login">
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
         {formError && <FormMessage kind="error">{t(formError)}</FormMessage>}
-        <Field
-          label={t('auth.newPassword')}
-          type={showPassword ? 'text' : 'password'}
-          autoComplete="new-password"
-          hint={t('auth.passwordHint')}
-          error={formState.errors.password?.message && t(formState.errors.password.message)}
-          {...register('password')}
-        />
+        <div>
+          <Field
+            label={t('auth.newPassword')}
+            type={showPassword ? 'text' : 'password'}
+            autoComplete="new-password"
+            hint={t('auth.passwordHint')}
+            error={formState.errors.password?.message && t(formState.errors.password.message)}
+            {...register('password')}
+          />
+          <StrengthMeter password={watch('password') ?? ''} />
+        </div>
         <ShowPasswordToggle checked={showPassword} onChange={setShowPassword} />
         <Button type="submit" size="lg" disabled={formState.isSubmitting}>
           {formState.isSubmitting ? t('common.loading') : t('auth.updateButton')}

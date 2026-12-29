@@ -17,6 +17,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { buttonClasses, Paged } from '../../components/ui'
+import { withBase } from '../../app/base'
 import { useShortScreen } from '../../app/useShortScreen'
 import { LanguagePicker } from '../../i18n/LanguagePicker'
 import { SceneBackdrop } from './SceneBackdrop'
@@ -69,8 +70,13 @@ export function ExplorePage() {
                 className={`rise-in overflow-hidden rounded-3xl border-4 bg-cream shadow-[0_6px_0_rgb(92_58_36/0.35)] ${first ? 'border-grass-dark' : 'border-wood'}`}
                 style={{ animationDelay: `${i * 50}ms` }}
               >
-                <div className="relative grid h-28 place-items-center short:h-16 tiny:h-11" style={{ background: `linear-gradient(160deg, ${r.colour}, color-mix(in srgb, ${r.colour} 55%, #3b2a1e))` }}>
-                  <Icon size={56} strokeWidth={1.6} className="text-cream short:size-10 tiny:size-7 drop-shadow-[0_3px_0_rgb(0_0_0/0.25)]" aria-hidden />
+                <div className="relative grid h-36 place-items-center overflow-hidden short:h-16 tiny:h-11" style={{ background: `linear-gradient(160deg, ${r.colour}, color-mix(in srgb, ${r.colour} 55%, #3b2a1e))` }}>
+                  {/* Islands you can sail to today show a real picture of the game; the rest wait behind their sign. */}
+                  {'open' in r ? (
+                    <img src={withBase(`/assets/regions/${r.id}.webp`)} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+                  ) : (
+                    <Icon size={56} strokeWidth={1.6} className="text-cream short:size-10 tiny:size-7 drop-shadow-[0_3px_0_rgb(0_0_0/0.25)]" aria-hidden />
+                  )}
                   {first && (
                     <span className="absolute top-2 start-2 rounded-full border-2 border-wood-dark bg-gold px-3 py-0.5 font-display text-sm font-semibold text-ink">
                       {t('explore.firstStop')}

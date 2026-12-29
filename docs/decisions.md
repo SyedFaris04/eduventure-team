@@ -712,3 +712,18 @@ lecturer asked for Cloudflare, an ORM and RSA. The design is in
 - **Only cybersecurity is shown.** `/academy` and `/hall` go to `/cyber`, and both teachers open Cyber HQ. The lessons' code
   and database rows stay, so this can be undone. Their browser tests no longer run. Island names and the story are unchanged.
 - **The look:** a night "firewall" sky, neon data cables on the roads and floating malware, all off on Low quality.
+
+## 85. Our own storybook art, sculpted by scripts (team copy, 2026-12-29)
+The owner asked for characters like the loading picture, made by ourselves, because the old ones (simple shapes on a
+downloaded skeleton) looked like Roblox; and for the grass, pets, houses and website to match.
+- **Sculpted in Python, not drawn by hand or downloaded.** `art/sculpt.py` blends simple shapes like clay (signed distance
+  fields), and `art/{hero,creatures,world}.py` describe every model. The result is packed in three JSON kits in
+  `src/world3d/art/`, about 1.7 MB compressed together. Nobody needs Blender, and any model can be changed by editing numbers.
+- **One look everywhere:** two-step toon shading, a dark outline, painted eyes, painted ground and water, a sunny sky with far
+  islands. This replaces decision #21's KayKit props and decision #84's night "firewall" sky. Technology City keeps light paths,
+  and Cyber HQ is the same gate in the evening.
+- **Kept:** the CC0 KayKit skeleton and its eight movements (`rig.glb`, no visible shapes), so every animation still works.
+- **Pictures are rendered from the game's own models** (`scripts/story-stills.mjs`), so the website can't drift from the game.
+- **The website leaves decision #80's night sky** for the same daylight storybook style.
+- **Cost:** the first visit downloads more than before (measured in the tracker). Low quality leaves out the far
+  islands and the lush grass.

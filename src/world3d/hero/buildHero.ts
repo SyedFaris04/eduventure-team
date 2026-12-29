@@ -1,33 +1,143 @@
-import { Mesh, PropertyBinding, type Object3D } from 'three'
-import type { Appearance } from '../../features/character/appearance'
-import { heroParts } from './parts'
-import { faceMaterial, geometry, material } from './materials'
+import { BufferAttribute, CanvasTexture, Matrix4, Mesh, MeshBasicMaterial, PropertyBinding, Skeleton, SkinnedMesh, SRGBColorSpace, type Bone, type BufferGeometry, type Object3D } from 'three'
+import { sanitizeAppearance, type Appearance } from '../../features/character/appearance'
+import heroKit from '../art/hero-kit.json'
+import { join, Kit, type KitFile, type KitMesh, type Use } from '../art/kit'
+import { outline, toon } from '../art/toon'
+import { drawHeroFace } from './faceTexture'
+
+/** Our own hero models (art/hero.py), and the joints they bend with. */
+export const HERO_KIT = new Kit(heroKit as unknown as KitFile)
+export const JOINTS = heroKit.bones
+const REST = heroKit.rest.map((m) => new Matrix4().fromArray(m))
+
+const BODY_WIDTH: Record<string, number> = { a: 1, b: 1.12, c: 0.9 }
+const TRUNK = 3 // hips, spine and chest come first in the joint list
+const HATS = new Set(['grad_cap', 'wizard_hat', 'woodcutter_hat', 'holiday_sunhat', 'lion_dance_hat', 'golden_crown'])
+
+/** Which models an appearance is made of. Slots the look leaves empty ("none") have no model. */
+export function heroUses(input: Appearance): (Use & { name: string })[] {
+  const a = sanitizeAppearance(input)
+  const w = BODY_WIDTH[a.body] ?? 1
+  // A broader or slimmer body only widens the trunk, so arms and legs keep their joints.
+  const widen = (p: Float32Array, m: KitMesh) => {
+    for (let v = 0; v < m.count; v++) if (m.joints![v * 2] < TRUNK && m.joints![v * 2 + 1] < TRUNK) p[v * 3] *= w
+  }
+  // Hair lies flat under a hat.
+  const flatten = (p: Float32Array, m: KitMesh) => {
+    for (let v = 0; v < m.count; v++) {
+      const y = p[v * 3 + 1]
+      if (y > 2.1) p[v * 3 + 1] = 2.1 + (y - 2.1) * 0.12
+    }
+  }
+  const use = (name: string, tint?: string, move?: Use['move']) => (HERO_KIT.has(name) ? [{ name, mesh: HERO_KIT.mesh(name), tint, move }] : [])
+  return [
+    ...['head', 'hands', 'arms', 'legs'].flatMap((n) => use(n, a.skin)),
+    ...use(`top:${a.top}`, a.skin, widen),
+    ...use(`bottom:${a.bottom}`, a.skin, widen),
+    ...use(`shoes:${a.shoes}`, a.skin),
+    ...use(`hairStyle:${a.hairStyle}`, a.hairColour, HATS.has(a.accessory) ? flatten : undefined),
+    ...use(`accessory:${a.accessory}`),
+    ...use(`backpack:${a.backpack}`, undefined, widen),
+    ...use(`weapon:${a.weapon}`),
+  ]
+}
+
+// Looks on screen share their mesh; the last few looks are kept, so the creator can flip between options at once.
+const KEEP = 24
+const looks = new Map<string, { geometry: BufferGeometry; users: number }>()
+function lookFor(a: Appearance) {
+  const key = JSON.stringify(sanitizeAppearance({ ...a, eyes: 'round', face: 'smile' }))
+  let l = looks.get(key)
+  if (l) looks.delete(key) // moves it to the newest end
+  else l = { geometry: join(heroUses(a)), users: 0 }
+  looks.set(key, l)
+  for (const [k, old] of looks) {
+    if (looks.size <= KEEP) break
+    if (old.users > 0) continue
+    old.geometry.dispose()
+    looks.delete(k)
+  }
+  return l
+}
+
+let clay: ReturnType<typeof toon> | null = null
+/** The one material every hero, villager and friend is drawn with. */
+export const heroMaterial = () => (clay ??= toon({ vertexColors: true, glow: true }))
+
+const faces = new Map<string, MeshBasicMaterial>()
+/** Faces are painted once per style and shared; without a 2D canvas (tests) they stay blank. */
+function faceMaterial(kind: 'eyes' | 'mouth', style: string): MeshBasicMaterial {
+  const key = `${kind}:${style}`
+  let m = faces.get(key)
+  if (!m) {
+    const canvas = drawHeroFace(kind, style)
+    const map = canvas ? new CanvasTexture(canvas) : null
+    if (map) {
+      map.colorSpace = SRGBColorSpace
+      map.anisotropy = 4
+    }
+    faces.set(key, (m = new MeshBasicMaterial({ map, transparent: true, depthWrite: false, opacity: map ? 1 : 0, polygonOffset: true, polygonOffsetFactor: -1 })))
+  }
+  return m
+}
+let sheet: BufferGeometry | null = null
+function faceSheet(): BufferGeometry {
+  if (sheet) return sheet
+  const m = HERO_KIT.mesh('face')
+  sheet = join([{ mesh: m }])
+  sheet.setAttribute('uv', new BufferAttribute(m.uv!, 2))
+  sheet.applyMatrix4(REST[JOINTS.indexOf('head')]) // from body space into the head's own space
+  return sheet
+}
 
 /**
- * Dresses a rig: one mesh per part, attached to its bone so the rig's animations carry it.
- * Geometry and materials are shared, so `dispose()` only takes the meshes off the bones.
+ * Dresses a skeleton: the whole outfit as one bending mesh, the same mesh again as its ink line, and the painted face
+ * on the head. `dispose()` takes them off; the shapes and materials are shared with other heroes.
  */
-export function buildHero(appearance: Appearance, rig: Object3D): { group: Object3D; dispose(): void } {
-  const meshes: Mesh[] = []
-  for (const spec of heroParts(appearance)) {
+export function buildHero(appearance: Appearance, rig: Object3D) {
+  const a = sanitizeAppearance(appearance)
+  const bones = JOINTS.map((name) => {
     // three.js strips dots from node names when loading (hand.l → handl).
-    const bone = rig.getObjectByName(PropertyBinding.sanitizeNodeName(spec.bone))
-    if (!bone) throw new Error(`rig is missing bone ${spec.bone}`)
-    const face = spec.shape.startsWith('eyes:') || spec.shape.startsWith('mouth:')
-    const mesh = new Mesh(geometry(spec.shape), face ? faceMaterial(spec.shape as `eyes:${string}`) : material(spec.colour))
-    mesh.position.set(...spec.offset)
-    mesh.scale.set(...spec.scale)
-    if (spec.rotation) mesh.rotation.set(...spec.rotation)
-    mesh.castShadow = !face
-    mesh.userData = { slot: spec.slot, shared: true }
-    bone.add(mesh)
-    meshes.push(mesh)
+    const bone = rig.getObjectByName(PropertyBinding.sanitizeNodeName(name))
+    if (!bone) throw new Error(`rig is missing bone ${name}`)
+    return bone as Bone
+  })
+  const look = lookFor(a)
+  look.users++
+  const skeleton = new Skeleton(bones, REST.map((m) => m.clone()))
+  const parts: Mesh[] = []
+  for (const line of [false, true]) {
+    const m = new SkinnedMesh(look.geometry, line ? outline() : heroMaterial())
+    m.bind(skeleton, new Matrix4())
+    m.castShadow = !line
+    m.receiveShadow = false
+    m.frustumCulled = false // its box is measured in the rest pose, which a jump or swing leaves
+    m.name = line ? 'line' : 'body'
+    rig.add(m)
+    parts.push(m)
   }
+  const head = bones[JOINTS.indexOf('head')]
+  const open = faceMaterial('eyes', a.eyes)
+  const [eyes] = (['eyes', 'mouth'] as const).map((kind) => {
+    const m = new Mesh(faceSheet(), kind === 'eyes' ? open : faceMaterial('mouth', a.face))
+    m.name = kind
+    m.renderOrder = 1
+    head.add(m)
+    parts.push(m)
+    return m
+  })
+  const blinks = a.eyes !== 'happy' && a.eyes !== 'sleepy'
   return {
     group: rig,
+    /** Shuts the eyes for a blink. */
+    blink(shut: boolean) {
+      if (blinks) eyes.material = shut ? faceMaterial('eyes', 'blink') : open
+    },
     dispose() {
-      for (const m of meshes) m.removeFromParent()
-      meshes.length = 0
+      for (const m of parts) m.removeFromParent()
+      if (parts.length) look.users--
+      parts.length = 0
+      skeleton.dispose()
     },
   }
 }

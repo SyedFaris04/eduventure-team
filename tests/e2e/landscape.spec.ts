@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page, type Route } from '@playwright/test'
 import { enterWorld, newPlayer } from './helpers'
 
 // Phones play sideways (decision #46). Everything in the world fits a 740 × 360 screen without scrolling.
@@ -148,6 +148,11 @@ for (const size of [{ width: 740, height: 360 }, { width: 667, height: 320 }])
     test.setTimeout(300_000)
     await page.setViewportSize(size)
     await newPlayer(page)
+    // A young pet, so its hint is offered too: opened, it must not push the buttons off the screen. Set before the world
+    // opens, because the game keeps the pet it first read for a while.
+    const youngPet = (route: Route) =>
+      route.fulfill({ json: { species: 'kancil', name: 'comel', stage: 'young', form: null, points: 120, branches: { science: 0, maths: 0, technology: 0, language: 0 }, look: {}, hatched_at: '2026-11-20T00:00:00Z', evolved_at: null } })
+    await page.route('**/rest/v1/player_pets*', youngPet)
     await enterWorld(page)
     for (const type of ['multi_select', 'ordering', 'matching']) {
       const q = longest(type)
@@ -159,10 +164,7 @@ for (const size of [{ width: 740, height: 360 }, { width: 667, height: 320 }])
       await page.route('**/rest/v1/rpc/answer_question', (route) =>
         route.fulfill({ json: { correct: false, correct_answer: [], explanation: q.explanation, wrong_reason: q.explanation, damage: 0, farmed: false, xp_gained: 0, gold_gained: 0, bonus: { xp: 0, gold: 0 }, totals: { xp: 0, level: 1, gold: 0 }, leveled_up: false, second_chance: false, missions_completed: [] } }),
       )
-      // A young pet, so its hint is offered too: opened, it must not push the buttons off the screen.
-      await page.route('**/rest/v1/player_pets*', (route) =>
-        route.fulfill({ json: { species: 'kancil', name: 'comel', stage: 'young', form: null, points: 120, branches: { science: 0, maths: 0, technology: 0, language: 0 }, look: {}, hatched_at: '2026-11-20T00:00:00Z', evolved_at: null } }),
-      )
+      await page.route('**/rest/v1/player_pets*', youngPet)
       const monster = await page.evaluate(() => (window as unknown as { __game: Store }).__game.getState().monsters[0])
       await set(page, { battle: { monsterId: monster.id, monster: monster.kind } })
       const dialog = page.getByRole('dialog')

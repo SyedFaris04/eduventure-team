@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { readGlbJson } from './glb'
 
@@ -8,7 +8,6 @@ const load = (name: string) => readGlbJson(new Uint8Array(readFileSync(new URL(n
 
 const RIG_CLIPS = ['Idle', 'Walking_A', 'Running_A', 'Cheer', 'Hit_A', 'Interact', '1H_Melee_Attack_Chop', 'Jump_Full_Short']
 const JOINTS = ['hips', 'chest', 'head', 'upperarm.l', 'upperarm.r', 'lowerarm.l', 'lowerarm.r', 'hand.l', 'hand.r', 'handslot.l', 'handslot.r', 'upperleg.l', 'upperleg.r', 'lowerleg.l', 'lowerleg.r', 'foot.l', 'foot.r']
-const PROPS = ['tree_a', 'tree_b', 'rock_a', 'rock_b', 'rock_c', 'house_a', 'house_b', 'well', 'fence']
 
 describe('3D models', () => {
   it('rig has the eight clips and no meshes', () => {
@@ -19,17 +18,7 @@ describe('3D models', () => {
     for (const j of JOINTS) expect(names).toContain(j)
   })
 
-  it('every prop model exists and has a mesh', () => {
-    for (const p of PROPS) {
-      expect(existsSync(new URL(`${p}.glb`, dir)), p).toBe(true)
-      expect(load(`${p}.glb`).meshes!.length, p).toBeGreaterThan(0)
-    }
-  })
-
-  it('model budget', () => {
-    const total = readdirSync(dir)
-      .filter((f) => f.endsWith('.glb'))
-      .reduce((s, f) => s + statSync(new URL(f, dir)).size, 0)
-    expect(total).toBeLessThanOrEqual(6 * 1024 * 1024)
+  it('is the only downloaded model: every visible shape is our own (art/)', () => {
+    expect(readdirSync(dir)).toEqual(['rig.glb'])
   })
 })

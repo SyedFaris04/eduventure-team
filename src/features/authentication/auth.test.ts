@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AuthError } from '@supabase/supabase-js'
 import { ageBandFromBirthYear } from './ageBand'
+import { easyToGuess, passwordStrength } from './password'
 import { makeSignupSchema, loginSchema } from './schemas'
 
 const signInAnonymously = vi.fn()
@@ -43,6 +44,16 @@ describe('signup schema', () => {
     expect(without.success).toBe(false)
     expect(without.error?.issues[0].path).toEqual(['guardianConsent'])
     expect(schema.safeParse({ ...child, guardianConsent: true }).success).toBe(true)
+  })
+})
+
+describe('password rules', () => {
+  it('refuses what a guessing program tries first, however long it is', () => {
+    for (const p of ['Password123!', '1234567890', '0987654321', 'aaaaaaaaaaaaaaaa', 'qwertyuiop', '2024eduventure2024', 'abcabcabcabc']) expect([p, easyToGuess(p)]).toEqual([p, true])
+    expect(makeSignupSchema(JUNE_2026).safeParse({ birthYear: 2000, email: 'player@example.com', password: 'Password123!', guardianConsent: false }).error?.issues[0].message).toBe('auth.validation.passwordEasy')
+  })
+  it('counts length most', () => {
+    expect(['Xk9#q', 'kucinghujan', 'kucing-hujan-basikal', 'Kucing7#hujan'].map(passwordStrength)).toEqual([1, 2, 3, 3])
   })
 })
 

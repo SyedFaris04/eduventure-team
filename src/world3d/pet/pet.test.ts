@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Mesh, MeshStandardMaterial, type Group } from 'three'
+import { Mesh, type Group } from 'three'
 import { renderToString } from 'react-dom/server'
 import { createElement } from 'react'
 import { PET_SPECIES, type PetForm, type PetStage } from '../../features/pet/petRules'
@@ -14,16 +14,17 @@ const meshes = (g: Group) => {
   g.traverse((o) => o instanceof Mesh && out.push(o))
   return out
 }
-const colours = (g: Group) => new Set(meshes(g).map((m) => '#' + (m.material as MeshStandardMaterial).color?.getHexString()))
+/** The painted colours of a pet: each shape's first few points. */
+const colours = (g: Group) => new Set(meshes(g).filter((m) => m.name !== 'line').map((m) => [...(m.geometry.getAttribute('color')?.array ?? []).slice(0, 60)].map((v) => v.toFixed(2)).join()))
+const has = (g: Group, name: string) => Boolean(g.getObjectByName(name))
 const STAGES: PetStage[] = ['baby', 'young', 'adult']
 const FORMS: (PetForm | null)[] = [null, 'science', 'maths', 'technology', 'language', 'seimbang']
 
 describe('buildPet', () => {
   it('every pet hat and neck item in the catalogue adds its own model', () => {
-    const plain = meshes(buildPet(PET_SPECIES[0], 'young', null, {})).length
     for (const item of CATALOGUE.filter((i) => i.slot === 'pet_hat' || i.slot === 'pet_neck')) {
-      const look = item.slot === 'pet_hat' ? { hat: item.id } : { neck: item.id }
-      expect(meshes(buildPet(PET_SPECIES[0], 'young', null, look)).length, item.id).toBeGreaterThan(plain)
+      const [group, look] = item.slot === 'pet_hat' ? ['hat', { hat: item.id }] : ['neck', { neck: item.id }]
+      expect(has(buildPet(PET_SPECIES[0], 'young', null, look as object), `${group}/${item.id}`), item.id).toBe(true)
     }
   })
 
@@ -45,11 +46,20 @@ describe('buildPet', () => {
     expect(PET_SCALE.baby).toBeLessThan(PET_SCALE.young)
     expect(PET_SCALE.young).toBeLessThan(PET_SCALE.adult)
   })
-  it('wears a hat and a neck item, and a dye changes the body colour', () => {
-    const plain = buildPet('beruang', 'baby', null, {})
-    expect(meshes(buildPet('beruang', 'baby', null, { hat: 'pet_songkok' })).length).toBeGreaterThan(meshes(plain).length)
-    expect(meshes(buildPet('beruang', 'baby', null, { neck: 'pet_bell' })).length).toBeGreaterThan(meshes(plain).length)
-    expect([...colours(buildPet('beruang', 'baby', null, { dye: 'pet_dye_rose' }))].sort()).not.toEqual([...colours(plain)].sort())
+  it('a neck item takes the place of the red scarf, a hat the place of the crown, and a dye changes the coat', () => {
+    expect(has(buildPet('beruang', 'baby', null, {}), 'scarf')).toBe(true)
+    expect(has(buildPet('beruang', 'baby', null, { neck: 'pet_bell' }), 'scarf')).toBe(false)
+    expect(has(buildPet('naga', 'adult', 'science', {}), 'naga/adult')).toBe(true)
+    expect(has(buildPet('naga', 'adult', 'science', { hat: 'pet_songkok' }), 'naga/adult')).toBe(false)
+    expect(has(buildPet('naga', 'adult', 'science', { hat: 'pet_shades' }), 'naga/adult')).toBe(true)
+    expect([...colours(buildPet('beruang', 'baby', null, { dye: 'pet_dye_rose' }))]).not.toEqual([...colours(buildPet('beruang', 'baby', null, {}))])
+  })
+  it('the head and tail are parts of their own, and hats sit on the head', () => {
+    for (const s of PET_SPECIES) {
+      const pet = buildPet(s, 'young', null, { hat: 'pet_flower' })
+      for (const part of ['body', 'head', 'tail']) expect(has(pet, part), `${s} ${part}`).toBe(true)
+      expect((pet.getObjectByName('head') as Group).getObjectByName('hat/pet_flower')).toBeTruthy()
+    }
   })
 })
 

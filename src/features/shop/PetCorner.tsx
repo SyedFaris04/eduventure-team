@@ -9,6 +9,12 @@ import { CATALOGUE, type ShopItem } from './catalogue'
 export const PET_ITEMS = CATALOGUE.filter((i) => i.slot.startsWith('pet_') && !('craft' in i) && !('festival' in i))
 export const petSlot = (item: ShopItem) => item.slot.replace('pet_', '') as 'hat' | 'neck' | 'dye'
 
+/** The player's pet wearing an item; a baby kancil models it for players without a pet yet. */
+export const petWearing = (pet: Pet | null | undefined, item: ShopItem): Pick<Pet, 'species' | 'stage' | 'form' | 'look'> => {
+  const wearer = pet ?? { species: 'kancil', stage: 'baby', form: null, look: {} }
+  return { ...wearer, look: { ...wearer.look, [petSlot(item)]: item.id } }
+}
+
 type Props = { pet: Pet | null | undefined; owned: Set<string>; level: number; gold: number; busy: boolean; onBuy: (item: ShopItem) => void; onWear: (item: ShopItem) => void }
 
 /** The pet corner of the shop: fixed prices, no surprises, and the same level tiers as hero items. */
@@ -32,7 +38,7 @@ export function PetCorner({ pet, owned, level, gold, busy, onBuy, onWear, perPag
               <span className="flex items-center gap-1 self-end font-display font-bold text-wood-dark">
                 <Coins size={16} className="text-gold" aria-hidden /> {item.price}
               </span>
-              {pet && <Snapshot subject={{ kind: 'pet', pet: { ...pet, look: { ...pet.look, [petSlot(item)]: item.id } } }} px={100} alt={t('shop.previewAlt', { item: name })} className="w-[100px] short:w-16 tiny:w-12" />}
+              <Snapshot subject={{ kind: 'pet', pet: petWearing(pet, item) }} px={100} alt={name} className="w-[100px] short:w-16 tiny:w-12" />
               <p className="font-display text-lg font-semibold">{name}</p>
               {wearing ? (
                 <p className="flex min-h-11 items-center gap-1 font-bold text-grass-dark">

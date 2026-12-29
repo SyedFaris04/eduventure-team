@@ -356,7 +356,7 @@ export function OnboardingPage({ mode = 'create' }: { mode?: 'create' | 'edit' }
 
         <div className="flex flex-col items-center gap-2 pt-6">
           {dots}
-          <p className="text-sm font-bold text-wood-dark">{t('onboarding.stepOf', { n: index + 1, total: steps.length })}</p>
+          <p className="rounded-full bg-cream/90 px-3 text-sm font-bold text-wood-dark">{t('onboarding.stepOf', { n: index + 1, total: steps.length })}</p>
         </div>
 
         <Panel title={t(`onboarding.steps.${current}`)} className="flex flex-col gap-4">

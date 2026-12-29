@@ -22,7 +22,8 @@ import { RIG_URL } from './hero/useRig'
 import { listenKeys } from './input'
 import { cameraOffset, DEFAULT_YAW, lookHeight, worldToGrid } from './projection'
 import { useCamera } from './cameraStore'
-import { clearProps, preloadProps, Props } from './Props'
+import { Props } from './Props'
+import { FarIslands, Sky } from './Sky'
 import { WeatherFx } from './WeatherFx'
 import { ProductionBuildings, type PlotLook } from './ProductionBuildings'
 import { qualityLevel, sampleAutoQuality, useQuality } from './qualityStore'
@@ -55,7 +56,6 @@ const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce
 
 /** Called by the world's Retry button: forget failed downloads so they are fetched again. */
 export function clearWorldCache() {
-  clearProps()
   clearPlaceMaps()
   useGLTF.clear(RIG_URL)
 }
@@ -323,8 +323,9 @@ function Game({ sim, reduced }: { sim: WorldSim; reduced: boolean }) {
 
   return (
     <>
-      <hemisphereLight args={['#b9ccff', '#6f8fd0', 1.2]} />
-      <directionalLight ref={sun} color="#ffe2bd" intensity={2.2} castShadow={level !== 'low'} shadow-radius={level === 'high' ? 4 : 1} shadow-mapSize={[2048, 2048]} shadow-camera-left={-16} shadow-camera-right={16} shadow-camera-top={16} shadow-camera-bottom={-16} shadow-camera-far={50} shadow-bias={-0.0006} />
+      {/* The light of the loading picture: a warm sun, and shade that is soft and lilac rather than dark. */}
+      <hemisphereLight args={['#e6f1ff', '#bfaee0', 1.85]} />
+      <directionalLight ref={sun} color="#fff0d2" intensity={2.35} shadow-intensity={0.62} castShadow={level !== 'low'} shadow-radius={level === 'high' ? 4 : 1} shadow-mapSize={[2048, 2048]} shadow-camera-left={-16} shadow-camera-right={16} shadow-camera-top={16} shadow-camera-bottom={-16} shadow-camera-far={50} shadow-bias={-0.0006} />
       {/* The tap target: an invisible floor over the whole island. */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[sim.map.width / 2, 0.001, sim.map.height / 2]} onPointerDown={tap} onPointerUp={buildUp} onPointerMove={hover} visible={false}>
         <planeGeometry args={[sim.map.width, sim.map.height]} />
@@ -378,7 +379,6 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, op
   const covered = useGame((s) => Boolean((s.battle && !s.finisher) || s.boss || s.upright))
   const level = useQuality(qualityLevel)
   const reduced = useMemo(reducedMotion, [])
-  useEffect(preloadProps, [])
   const view = useCamera.getState()
   const start = cameraOffset(view.distance, view.tilt, DEFAULT_YAW + (view.yaw * Math.PI) / 180)
 
@@ -388,12 +388,15 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, op
       // Battle panels cover the world: stop drawing it to save battery and keep phones responsive.
       frameloop={covered ? 'never' : 'always'}
       shadows
+      flat
       dpr={[1, 2]}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
       camera={{ fov: view.fov, near: 0.5, far: 150, position: [sim.hero.pos.x + start[0], start[1], sim.hero.pos.y + start[2]] }}
     >
-      <color attach="background" args={[look.sky]} />
-      <fog attach="fog" args={[look.sky, ...look.fog]} />
+      <color attach="background" args={[look.haze]} />
+      <fog attach="fog" args={[look.haze, ...look.fog]} />
+      <Sky map={map} />
+      {level !== 'low' && <FarIslands map={map} moving={!reduced} />}
       <Game sim={sim} reduced={reduced} />
       <Ground map={map} lush={level === 'high'} />
       <Water map={map} sparkles={level !== 'low' && !reduced} />

@@ -36,4 +36,7 @@ test('visiting a friend’s island by code: look around, leave a compliment, the
   await panel.getByRole('button', { name: 'Close' }).click()
   await owner.getByRole('button', { name: 'Visitors' }).click()
   await expect(owner.getByRole('dialog', { name: 'Visitors' }).getByText('Lovely garden!')).toBeVisible()
+  // Two open worlds would slow the next test down.
+  await owner.context().close()
+  await visitor.context().close()
 })

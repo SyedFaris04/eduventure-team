@@ -1,4 +1,5 @@
 import type { Material } from 'three'
+import { patchShader } from './art/toon'
 
 /** One clock for every swaying material, advanced by the scene each frame. */
 export const windTime = { value: 0 }
@@ -10,7 +11,7 @@ export const windGust = { value: 0 }
  * instance starts at its own phase so a forest never moves in lockstep. Cheap: a few lines in the vertex shader.
  */
 export function addWind<T extends Material>(m: T, strength: number): T {
-  m.onBeforeCompile = (shader) => {
+  return patchShader(m, `wind-${strength}`, (shader) => {
     shader.uniforms.uWindTime = windTime
     shader.uniforms.uWindGust = windGust
     shader.vertexShader = shader.vertexShader
@@ -30,7 +31,5 @@ export function addWind<T extends Material>(m: T, strength: number): T {
   transformed.x += sin(uWindTime * 1.7 + windPhase) * windBend;
   transformed.z += cos(uWindTime * 1.3 + windPhase) * windBend * 0.6;`,
       )
-  }
-  m.customProgramCacheKey = () => `wind-${strength}`
-  return m
+  })
 }

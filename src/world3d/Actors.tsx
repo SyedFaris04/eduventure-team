@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { CircleGeometry, MeshBasicMaterial, type Group, type Mesh, type Material } from 'three'
+import { CircleGeometry, MeshBasicMaterial, type Group } from 'three'
 import type { Appearance } from '../features/character/appearance'
 import { INTERACT_RANGE } from '../game/movement'
 import { NPCS } from '../game/npcs'
@@ -11,9 +11,9 @@ import { useLatestReaction } from './hero/reaction'
 import { buildMonster, buildReturningMarker } from './monsters/buildMonster'
 import { monsterMotion } from './monsters/motion'
 
-export const HERO_SCALE = 0.56 // the rig is ~2.3 units tall; heroes stand about 1.3 tiles, big enough to read on a phone
+export const HERO_SCALE = 0.62 // the model is ~2.4 units tall; heroes stand about 1.5 tiles, big enough to read on a phone
 const shadowGeo = new CircleGeometry(0.5, 20).rotateX(-Math.PI / 2)
-const shadowMat = new MeshBasicMaterial({ color: '#1d3a12', transparent: true, opacity: 0.22, depthWrite: false })
+const shadowMat = new MeshBasicMaterial({ color: '#3b2f5e', transparent: true, opacity: 0.24, depthWrite: false })
 /** A soft round shadow under every actor; it reads even with real shadows off on low quality. */
 export const Blob = ({ size }: { size: number }) => <mesh geometry={shadowGeo} material={shadowMat} position={[0, 0.012, 0]} scale={size} />
 
@@ -94,20 +94,6 @@ function MonsterActor({ m, seed, reduced }: { m: SimMonster; seed: number; reduc
   const model = useMemo(() => buildMonster(m.kind), [m.kind])
   const marker = useMemo(() => (m.returning ? buildReturningMarker() : null), [m.returning])
   const seen = useRef({ alive: m.alive, poofFrom: -1, popFrom: -1, poofMs: 500 })
-  // Each monster fades on its own, so its materials are copies (the shared ones stay opaque elsewhere).
-  const fadeMats = useMemo(() => {
-    const mats: Material[] = []
-    model.traverse((o) => {
-      const mesh = o as Mesh
-      if (mesh.isMesh) {
-        mesh.material = (mesh.material as Material).clone()
-        mesh.material.transparent = true
-        mats.push(mesh.material)
-      }
-    })
-    return mats
-  }, [model])
-
   useFrame(() => {
     const r = root.current
     const b = body.current
@@ -135,11 +121,11 @@ function MonsterActor({ m, seed, reduced }: { m: SimMonster; seed: number; reduc
       if (s.popFrom > 0 && pop < 1 && !reduced) scale = 1 - (1 - pop) ** 3 // ease out from nothing
     }
     b.position.y = motion.y
-    b.scale.set(motion.sx * scale, motion.sy * scale, motion.sz * scale)
-    for (const mat of fadeMats) mat.opacity = motion.opacity
+    // A beaten monster shrinks away to nothing.
+    const left = scale * motion.opacity
+    b.scale.set(motion.sx * left, motion.sy * left, motion.sz * left)
     if (marker && !reduced) marker.rotation.y = now / 900
   })
-  useEffect(() => () => fadeMats.forEach((mm) => mm.dispose()), [fadeMats])
   return (
     <group ref={root}>
       <Blob size={0.75} />

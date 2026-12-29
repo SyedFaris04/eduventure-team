@@ -31,13 +31,13 @@ export function Progress({ t }: { t: SiteCopy }) {
       <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
         <div className="flex flex-col gap-5">
           <div className="glass relative rounded-3xl p-5">
-            <span className="absolute top-4 right-4 rounded-full border border-white/25 px-2.5 py-0.5 text-xs font-bold text-mist">{p.example}</span>
+            <span className="absolute top-4 right-4 rounded-full border border-wood/30 px-2.5 py-0.5 text-xs font-bold text-mist">{p.example}</span>
             <div className="flex items-center gap-4">
-              <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-b from-gold to-ember font-display text-3xl font-bold text-ink shadow-[0_0_24px_rgb(255_177_43/0.5)]">{LEVEL}</span>
+              <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-b from-gold to-ember font-display text-3xl font-bold text-ink shadow-[0_3px_0_var(--color-wood-dark)]">{LEVEL}</span>
               <div className="min-w-0 flex-1">
                 <p className="font-display text-xl font-bold text-star">{p.level} {LEVEL}</p>
-                <div className="mt-2 h-4 overflow-hidden rounded-full border border-white/20 bg-night-950/70" role="img" aria-label={`${p.example}: ${p.xp} ${HAVE} / ${NEED}`}>
-                  <div className="h-full w-3/5 rounded-full bg-gradient-to-r from-glow to-magic shadow-[0_0_12px_rgb(62_230_255/0.7)]" />
+                <div className="mt-2 h-4 overflow-hidden rounded-full border border-wood/30 bg-night-950/70" role="img" aria-label={`${p.example}: ${p.xp} ${HAVE} / ${NEED}`}>
+                  <div className="h-full w-3/5 rounded-full bg-gradient-to-r from-glow to-magic" />
                 </div>
                 <p className="mt-1 text-sm text-mist">{HAVE} / {NEED} · {p.xp}</p>
               </div>
@@ -48,7 +48,7 @@ export function Progress({ t }: { t: SiteCopy }) {
             <h3 className="font-display text-xl font-bold text-star">{p.journey}</h3>
             <ol className="mt-4 grid gap-3 sm:grid-cols-4">
               {TITLES.map(({ key, icon }, i) => (
-                <li key={key} className="relative flex flex-col items-center gap-1 rounded-2xl border border-white/10 bg-night-950/40 p-3 text-center">
+                <li key={key} className="relative flex flex-col items-center gap-1 rounded-2xl border border-wood/30 bg-white/60 p-3 text-center">
                   <BrandIcon name={icon} size={44} />
                   <span className="font-display font-bold text-star">{p.titles[key]}</span>
                   <span className="text-xs font-bold text-glow">{p.titleAt[key]}</span>
@@ -63,7 +63,7 @@ export function Progress({ t }: { t: SiteCopy }) {
             <p className="mt-1 text-sm text-mist">{p.ranksLead}</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {RANKS.map(({ key, gem }) => (
-                <li key={key} className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-sm font-bold text-star">
+                <li key={key} className="flex items-center gap-1.5 rounded-full border border-wood/30 bg-white/60 px-3 py-1.5 text-sm font-bold text-star">
                   <BrandIcon name={gem} size={20} /> {p.ranks[key]}
                 </li>
               ))}

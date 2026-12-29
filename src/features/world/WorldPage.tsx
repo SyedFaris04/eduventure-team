@@ -130,7 +130,7 @@ export function WorldPage() {
         <InteractButton />
         <DialogueBox playerName={character.data?.name ?? ''} />
         <AreaBanner />
-        <CoachTips />
+        {!visiting && <CoachTips />} {/* they share the top of the screen with the visit banner */}
         <JettyPanel returning={returning.data} />
         <BattlePanel />
         <FinisherOverlay />

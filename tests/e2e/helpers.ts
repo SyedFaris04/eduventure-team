@@ -54,7 +54,8 @@ export async function clickGrid(page: Page, target: { x: number; y: number }) {
   const vp = page.viewportSize()!
   const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
   // Far targets are clamped into the open middle of the screen, clear of the HUD, minimap and controls; each tap still walks toward them.
-  await page.mouse.click(clamp(pt.x, 60, vp.width - 230), clamp(pt.y, 150, vp.height - 230))
+  // The left 180 px hold the quest and festival buttons.
+  await page.mouse.click(clamp(pt.x, 190, vp.width - 230), clamp(pt.y, 150, vp.height - 230))
 }
 
 export async function answerCorrectly(page: Page) {

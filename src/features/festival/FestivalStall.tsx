@@ -10,7 +10,7 @@ import { useSession } from '../authentication/useSession'
 import type { Appearance } from '../character/appearance'
 import { useMyCharacter } from '../character/useCharacter'
 import { usePet } from '../pet/usePet'
-import { petSlot } from '../shop/PetCorner'
+import { petWearing } from '../shop/PetCorner'
 import { ownedItemsKey, useOwnedItems } from '../shop/useShop'
 import { buyFestivalItem, festivalErrorKey, festivalsKey, useFestivals } from './festivalApi'
 import { FESTIVAL_ITEMS, untilLabel, type FestivalItem } from './festivalRules'
@@ -50,8 +50,7 @@ export function FestivalStall() {
   }
 
   const preview = (item: FestivalItem, name: string) => {
-    if (item.slot.startsWith('pet_'))
-      return pet && <Snapshot subject={{ kind: 'pet', pet: { ...pet, look: { ...pet.look, [petSlot(item)]: item.id } } }} px={100} alt={t('shop.previewAlt', { item: name })} className="w-[100px]" />
+    if (item.slot.startsWith('pet_')) return <Snapshot subject={{ kind: 'pet', pet: petWearing(pet, item) }} px={100} alt={name} className="w-[100px]" />
     return look && <Snapshot subject={{ kind: 'hero', appearance: { ...look, [item.slot]: item.id } as Appearance }} px={100} alt={t('shop.previewAlt', { item: name })} className="w-[100px]" />
   }
 

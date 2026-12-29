@@ -11,6 +11,8 @@
     "language": "Langue",
     "sound": "Son",
     "notFound": "Ce chemin ne mène nulle part",
+    "crashTitle": "Quelque chose a cassé",
+    "crashBody": "Cet écran n'a pas pu s'ouvrir. Ta progression est enregistrée. Retourne au début pour obtenir la dernière version.",
     "backToStart": "Retour au début",
     "prevPage": "Page précédente",
     "nextPage": "Page suivante",
@@ -132,7 +134,8 @@
     "guardianEmail": "E-mail d'un parent ou tuteur",
     "password": "Mot de passe",
     "newPassword": "Nouveau mot de passe",
-    "passwordHint": "Au moins 10 caractères.",
+    "passwordHint": "Au moins 10 caractères. Trois ou quatre mots au hasard conviennent bien.",
+    "strength": { "weak": "Trop facile à deviner", "ok": "Bon", "strong": "Solide" },
     "birthYear": "Ton année de naissance",
     "birthYearHint": "Cela protège les plus jeunes joueurs. Toi seul peux la voir.",
     "chooseYear": "Choisis une année",
@@ -167,6 +170,7 @@
       "email": "Saisis une adresse e-mail valide.",
       "password": "Utilise entre 10 et 72 caractères.",
       "passwordRequired": "Saisis ton mot de passe.",
+      "passwordEasy": "C'est l'un des premiers mots de passe qu'un pirate essaie. Choisis-en un autre.",
       "birthYear": "Choisis ton année de naissance.",
       "consent": "Un parent ou tuteur doit accepter avant de continuer."
     }

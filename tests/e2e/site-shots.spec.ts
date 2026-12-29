@@ -18,8 +18,8 @@ const PLACES = [
   ['mathematics_mountains', 'maths'],
   ['technology_city', 'tech'],
   ['language_kingdom', 'language'],
-  // My island with its four production buildings, as a player who has built them sees it.
-  ['my_island&plots=lumber_camp:5,quarry:5,herb_garden:5,gold_mine:5&at=4,4', 'my-island'],
+  // My island with things from its catalogue on it, as a player who has built them sees it.
+  ['my_island&showcase&at=10,9', 'my-island'],
 ] as const
 
 test('website screenshots', async ({ browser }) => {

@@ -8,6 +8,7 @@ import { useShortScreen } from '../../app/useShortScreen'
 import { LanguagePicker } from '../../i18n/LanguagePicker'
 import { AuthMessageError, startGuest } from '../authentication/authActions'
 import { useSession } from '../authentication/useSession'
+import { hasFastWebGL } from '../../world3d/webgl'
 import { SceneBackdrop } from './SceneBackdrop'
 import './landing.css'
 import { withBase } from '../../app/base'
@@ -19,12 +20,7 @@ function canRender3D(): boolean {
   if (typeof WebGLRenderingContext === 'undefined') return false
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false
   if ((navigator.hardwareConcurrency ?? 4) <= 4) return false
-  try {
-    const canvas = document.createElement('canvas')
-    return Boolean(canvas.getContext('webgl2') ?? canvas.getContext('webgl'))
-  } catch {
-    return false
-  }
+  return hasFastWebGL()
 }
 
 export function WelcomePage() {

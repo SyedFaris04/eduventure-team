@@ -22,14 +22,19 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(5180, r))
 const base = 'http://localhost:5180'
 
-const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
-const page = await browser.newPage()
 const missing = []
-page.on('response', (r) => r.status() === 404 && r.url().includes('/assets/') && missing.push(r.url()))
 const errors = []
-page.on('pageerror', (e) => errors.push(e.message))
-// Anything the page's Content-Security-Policy stops is something the site itself needs, or something that shouldn't be there.
-page.on('console', (m) => /Content Security Policy/i.test(m.text()) && errors.push(m.text()))
+/** A browser of its own for each part: software 3D can leave one up to minutes of unfinished drawing. */
+async function open() {
+  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+  const page = await browser.newPage()
+  page.on('response', (r) => r.status() === 404 && r.url().includes('/assets/') && missing.push(r.url()))
+  page.on('pageerror', (e) => errors.push(e.message))
+  // Anything the page's Content-Security-Policy stops is something the site itself needs, or something that shouldn't be there.
+  page.on('console', (m) => /Content Security Policy/i.test(m.text()) && errors.push(m.text()))
+  return { browser, page }
+}
+let { browser, page } = await open()
 const fail = (msg) => {
   console.error('pages check failed:', msg)
   if (process.env.GITHUB_ACTIONS) console.log(`::error title=check-pages::${msg}`) // shows on the run's summary page
@@ -71,10 +76,8 @@ try {
   if (siteMissing.length) fail(`website files missing: ${siteMissing.join(', ')}`)
   const qrOk = await page.getByRole('img', { name: /QR code/ }).evaluate((img) => img.complete && img.naturalWidth > 0)
   if (!qrOk) fail('the QR code did not load')
-  // Software 3D (CI and this check) is slow: one 3D page at a time, or the next tabs starve.
-  await page.goto('about:blank')
+  await browser.close()
   // On a phone, a vertical swipe over a 3D scene scrolls the page (only sideways drags would turn it).
-  // Its own browser: the desktop page above can leave software 3D up to a minute of unfinished drawing.
   const phoneBrowser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
   const phone = await phoneBrowser.newPage({ viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true })
   await phone.goto(`${base}/eduventure-team/`)
@@ -95,6 +98,7 @@ try {
   if (await phone.locator('#site-menu').isVisible()) fail('the phone menu did not close after choosing a section')
   await phoneBrowser.close()
 
+  ;({ browser, page } = await open())
   // No sideways scrolling from the narrowest phones to a wide laptop, in either language (stills, not 3D: layout only).
   for (const width of [320, 360, 768, 1024, 1440]) for (const lang of ['en', 'ms']) {
     const tab = await browser.newPage({ viewport: { width, height: 800 }, reducedMotion: 'reduce' })
@@ -109,6 +113,9 @@ try {
     if (wide.length) fail(`the website scrolls sideways at ${width}px (${lang}): ${wide.join('; ')}`)
     await tab.close()
   }
+  // Headless Chromium can hang on its next page after these tabs, so the game gets a fresh browser too.
+  await browser.close()
+  ;({ browser, page } = await open())
   await page.goto(`${base}/eduventure-team/play/explore`)
   await page.getByRole('heading').first().waitFor({ timeout: 30_000 })
   if (!page.url().endsWith('/eduventure-team/play/explore')) fail(`deep link moved to ${page.url()}`)

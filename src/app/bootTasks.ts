@@ -1,6 +1,6 @@
 import type { BootTask } from './boot'
 import { checkServer, supabase } from '../services/supabase'
-import { ART } from '../features/loading/hotspots'
+import { WIDE } from '../features/loading/hotspots'
 import { academicQuery } from '../features/onboarding/useReferenceData'
 import { characterQuery } from '../features/character/useCharacter'
 import { queryClient } from './providers'
@@ -22,7 +22,7 @@ async function prefetchProgress() {
 /** Real startup work the loading bar reports on. Weights roughly match how long each takes. */
 export const BOOT_TASKS: BootTask[] = [
   { id: 'fonts', weight: 1, run: () => Promise.all([document.fonts.load('600 1em Fredoka'), document.fonts.load('400 1em Nunito')]) },
-  { id: 'art', weight: 2, run: () => loadImage(ART.webp) },
+  { id: 'art', weight: 2, run: () => loadImage(WIDE.src) },
   { id: 'session', weight: 2, run: checkServer },
   { id: 'progress', weight: 1, run: prefetchProgress },
   { id: 'welcome-chunk', weight: 1, run: () => import('../features/landing/WelcomePage') },

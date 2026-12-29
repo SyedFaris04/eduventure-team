@@ -11,7 +11,8 @@ art pack was downloaded for them. The faces and the ground and water patterns ar
 
 The pictures in `public/assets/scene/`, `public/assets/regions/`, `site/public/hero-*.webp` and `site/public/stills/` are
 rendered from those models by `scripts/story-stills.mjs`. The loading picture is the project owner's own artwork; it is the
-style we matched.
+style we matched. The scenery around its edges (`eduventure-loading-wide.webp`) was painted by an AI model, DreamShaper 8
+Inpainting by Lykon (CreativeML OpenRAIL-M licence), run on our own computer. The model is not part of the game.
 
 The sculpting scripts use three open-source Python libraries: NumPy, scikit-image and fast-simplification. They are tools, and
 nothing of theirs is shipped in the game.

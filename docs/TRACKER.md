@@ -4,6 +4,26 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 30 Dec 2026: a full-screen loading picture
+
+**1. Current phase:** the team project, branch `loading-full-screen`, decision #87.
+
+**2. Implemented:** the loading picture fills laptops, phones and tablets; before, blurred bars showed at the sides.
+
+**3. Tested and passed:** no gaps and no scrolling at six screen sizes (laptop window, full screen, phone, phone with the browser bar,
+tablet, upright phone); the characters, bar and buttons still sit exactly on the picture; start works by touch.
+The owner opened the live control room with a real admin account.
+
+**4. Not fully tested:** a real phone.
+
+**5. Existing features modified:** the loading screen only.
+
+**6. Bugs discovered and 7. fixed:** the blurred bars. The rubric report said that all browser tests run on every push; it now says which
+ones do.
+
+**8. Remaining blockers:** none. **9. Files:** `src/features/loading/`, `src/app/bootTasks.ts`, `public/assets/loading/`, `docs/`.
+**10. Database and security changes:** none.
+
 ## Session 29 Dec 2026: our own storybook art, and the rubric check
 
 **1. Current phase:** the team project for SSE3308 (group Fastapper), branch `storybook-art`, decision #85. The owner asked for

@@ -5,7 +5,7 @@
   aspect-ratio: 1672 / 941;
 }
 
-/* Landscape: fit the whole picture, centred; blurred copy fills the letterbox. */
+/* Landscape: fit the whole artwork, centred; the scenery painted around it fills the rest of the screen. */
 @media (orientation: landscape) {
   .art-box {
     left: 50%;

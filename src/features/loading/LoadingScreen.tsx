@@ -4,7 +4,7 @@ import { Play, Star, Volume2, VolumeX } from 'lucide-react'
 import { ProgressBar } from '../../components/ui'
 import { runBootTasks, type BootTask } from '../../app/boot'
 import { Leaves } from './Leaves'
-import { AMBIENT, ART, CHARACTERS, PAINTED, cutoutBackground, placeAt, type CharacterId, type Rect } from './hotspots'
+import { AMBIENT, CHARACTERS, PAINTED, WIDE, cutoutBackground, placeAt, type CharacterId, type Rect } from './hotspots'
 import { getSoundEnabled, playChime, setSoundEnabled } from './sound'
 import './loading.css'
 import { isPhone, lockLandscape, screenNow } from '../../app/orientation'
@@ -104,15 +104,12 @@ export function LoadingScreen({ tasks, onDone }: Props) {
     >
       <h1 className="sr-only">{t('common.appName')}</h1>
 
-      {/* Blurred copy fills any letterbox space around the fitted art. */}
-      <img src={ART.webp} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover blur-2xl brightness-75" />
+      {/* Blurred copy: only seen on screens even wider or squarer than the picture. */}
+      <img src={WIDE.src} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover blur-2xl brightness-75" />
 
       <div className="art-box">
         <div className="parallax" style={{ transform: `translate(${tilt.x * -10}px, ${tilt.y * -6}px)` }}>
-          <picture>
-            <source srcSet={ART.webp} type="image/webp" />
-            <img src={ART.png} alt={t('loading.artAlt')} draggable={false} className="absolute inset-0 size-full" />
-          </picture>
+          <img src={WIDE.src} alt={t('loading.artAlt')} draggable={false} className="max-w-none" style={placeAt(WIDE)} />
 
           <div aria-hidden className="portal-glow pointer-events-none rounded-full" style={placeAt(AMBIENT.portal)} />
           <div aria-hidden className="pointer-events-none" style={placeAt(AMBIENT.airship)}>

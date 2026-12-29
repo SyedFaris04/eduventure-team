@@ -31,7 +31,7 @@ match our loading picture. Only the invisible skeleton that moves the heroes was
 | **XSS prevention** | ✅ | React escapes output; a Content-Security-Policy on the pages and the API |
 | **Session security:** timeout, logout | ✅ | 30 idle minutes, sign out, sign out other devices |
 | **Secure storage and access control** | ✅ | Reports stored encrypted; each query limited to its owner; row-level security |
-| **Testing and error handling** | ✅ | Unit, API and browser tests on every push; an error screen instead of a blank page |
+| **Testing and error handling** | ✅ | Unit and API tests and a website check on every push; browser tests that play the game, run before a release; an error screen instead of a blank page |
 | **Documentation** | ✅ | This report, README files, decision log, demo script |
 
 ## Architecture
@@ -134,8 +134,8 @@ security headers, so the pages carry their policy in a `<meta>` tag, which can't
 
 - [ ] Supabase → Authentication → Sign In / Providers → Email: set **Minimum password length** to 10. The server still accepts
       6, so only the form asks for 10.
-- [ ] Give one team member the `admin` role (`SETUP-YOUR-COPY.md`, step 2.8), then open `/cyber/control` in the published game: the
-      control room has not been tried there with a real admin account yet.
+- [ ] Give one team member the `admin` role (`SETUP-YOUR-COPY.md`, step 2.8), then handle a report in `/cyber/control` in the published
+      game. (Done 30 December: a real admin opens the control room there. Not tried there yet: handling a report.)
 - [ ] Register the demo accounts early: each needs its confirmation email opened, and the free plan sends only a few an hour.
 
 Use an account that has already passed three missions, have an admin account ready in a second browser,

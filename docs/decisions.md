@@ -727,3 +727,14 @@ downloaded skeleton) looked like Roblox; and for the grass, pets, houses and web
 - **The website leaves decision #80's night sky** for the same daylight storybook style.
 - **Cost:** the first visit downloads more than before (measured in the tracker). Low quality leaves out the far
   islands and the lush grass.
+
+## 86. Cyber HQ runs on the owner's own Cloudflare account (team copy, 2026-12-29)
+The owner asked for it. The account already runs the original project's room server; decision #84 had planned a separate team
+account.
+- **Separate where it matters:** its own Worker (`eduventure-cyber-api`), its own D1 database (`eduventure-cyber`), its own keys
+  and secrets. It reads nothing from the original. Shared: the account, the free plan's daily limits and the
+  `eduventure-game.workers.dev` name.
+- **Deployed by hand**, not on every push, so no Cloudflare token sits in this repository.
+- **The address is in `release.yml`** as the default. It is public, and the repository variable `VITE_CYBER_API_URL` can replace it.
+- **Hard to reverse:** moving to another account needs the same RSA keys, or old certificates and reports stop opening. The owner
+  keeps the private backup.

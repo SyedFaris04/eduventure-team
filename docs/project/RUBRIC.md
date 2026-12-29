@@ -11,15 +11,15 @@ match our loading picture. Only the invisible skeleton that moves the heroes was
 
 ## Checklist
 
-✅ = built and tested. ⏳ = built and tested on our computer, but one setup step is still open (see "Before the day").
+✅ = built and tested.
 
 | Asked for | Status | How |
 |---|---|---|
 | **Frontend:** HTML, CSS, JavaScript | ✅ | React and TypeScript, Tailwind CSS, Three.js |
-| **Backend:** Node.js, PHP, Python or similar | ⏳ | TypeScript API on Cloudflare Workers (`server/api`) |
-| **Database** | ⏳ | Cloudflare D1 (SQLite), nine related tables; PostgreSQL (Supabase) for the game world |
+| **Backend:** Node.js, PHP, Python or similar | ✅ | TypeScript API, live on Cloudflare Workers (`server/api`): <https://eduventure-cyber-api.eduventure-game.workers.dev/health> |
+| **Database** | ✅ | Cloudflare D1 (SQLite), nine related tables; PostgreSQL (Supabase) for the game world |
 | **ORM** (lecturer) | ✅ | Drizzle ORM: every query, relation and migration |
-| **Cloudflare** (lecturer) | ⏳ | Worker, D1 database and rate limits |
+| **Cloudflare** (lecturer) | ✅ | Live Worker, D1 database and rate limits |
 | **RSA** (lecturer) | ✅ | RSA-PSS signatures and RSA-OAEP encryption, 3072-bit keys |
 | **CRUD** | ✅ | Players: reports. Admins: missions and questions |
 | **Interactivity:** dynamic content, interaction, animation | ✅ | 3D world, battles, six kinds of mission play |
@@ -117,7 +117,7 @@ while stored; an admin in the control room can read them, so this is not end-to-
 back. The RSA mission uses tiny primes so the sums can be followed; real keys are 3072 bits. GitHub Pages can't send
 security headers, so the pages carry their policy in a `<meta>` tag, which can't stop another site from framing them.
 
-## Demonstration (about 8 minutes)
+## Demonstration (about 9 minutes)
 
 1. **The problem (30 s).** Open the welcome page. One sentence: people lose money to scams they could have spotted.
 2. **The world (60 s).** Enter the world, battle a monster, get one answer wrong on purpose and read the explanation.
@@ -127,15 +127,15 @@ security headers, so the pages carry their policy in a `<meta>` tag, which can't
 6. **Certificate (60 s).** Claim it, then change one letter of the name: the signature fails.
 7. **Security (90 s).** Send a scam report with the browser's network tab open: only ciphertext leaves. Open `/cyber/control`
    as a player (refused), then as an admin; change a report's status and show the audit log.
-8. **Code (30 s).** The Drizzle schema, then `npm test`.
+8. **Code and Cloudflare (60 s).** The Drizzle schema, `npm test`, then the `reports` table in the Cloudflare dashboard (D1):
+   only ciphertext.
 
 ### Before the day
 
-- [ ] Put the API online with the team's own free Cloudflare account (steps in `server/api/README.md`). Until then the
-      published game says Cyber HQ isn't connected, and only our own computer can show it.
 - [ ] Supabase → Authentication → Sign In / Providers → Email: set **Minimum password length** to 10. The server still accepts
       6, so only the form asks for 10.
-- [ ] Give one team member the `admin` role (`SETUP-YOUR-COPY.md`, step 2.8).
+- [ ] Give one team member the `admin` role (`SETUP-YOUR-COPY.md`, step 2.8), then open `/cyber/control` in the published game: the
+      control room has not been tried there with a real admin account yet.
 - [ ] Register the demo accounts early: each needs its confirmation email opened, and the free plan sends only a few an hour.
 
 Use an account that has already passed three missions, have an admin account ready in a second browser,

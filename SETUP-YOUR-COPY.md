@@ -83,10 +83,9 @@ Players see each other through a small Cloudflare room server in `server/rooms`.
 
 ## 6. Cyber HQ (Cloudflare Worker, D1 and RSA)
 
-The four missions, the signed certificate and the encrypted reports need the team's own free Cloudflare account. The
-steps are in [`server/api/README.md`](server/api/README.md): log in, create the D1 database, deploy, add three secrets, then add the
-printed address as the repository variable `VITE_CYBER_API_URL`. Until then, Cyber HQ says that it isn't connected and the
-rest of the game works as usual. You can run all of it on your own computer without an account.
+Done on 29 December 2026: the four missions, the signed certificate and the encrypted reports run on the owner's free Cloudflare
+account, and the published game is connected to it. [`server/api/README.md`](server/api/README.md) says where it is, how to update it
+and how to set it up again on another account. On your own computer it runs without any account.
 
 ## Good to know
 

@@ -21,9 +21,15 @@ characters like the loading picture, made by ourselves, with everything else to 
 - **Error handling:** an error screen with a way back instead of a blank page.
 - **Control room:** a normal form for writing questions (before, only JSON).
 - **The rubric:** a checklist, new evidence and a "Before the day" list in `docs/project/RUBRIC.md`.
+- **Cyber HQ is on Cloudflare** (decision #86): the Worker and its D1 database run on the owner's account at
+  https://eduventure-cyber-api.eduventure-game.workers.dev, and the published game is built with that address.
+- **The control room lists 20 reports at a time**, open ones first, so opening them stays cheap on the free plan.
 
 **3. Tested and passed:**
-- 700 unit tests (1 skipped) and 63 API tests on a real SQLite database.
+- On the live server, from a browser: all four missions, the certificate and a forged one, a report written, changed and deleted,
+  devices, and the admin page refused to a player. 56 requests, none failed; the slowest took 19 ms of computing time.
+  The test players were deleted afterwards.
+- 700 unit tests (1 skipped) and 64 API tests on a real SQLite database.
 - 36 browser tests of the game and the website on this computer's graphics card (a 37th is skipped because it needs an admin
   account). Two failed at first because of the tests' own set-up; both were corrected and pass.
 - `npm run test:e2e:cyber`: every mission, the certificate and a forged one, a sealed report, devices, and now the control
@@ -35,7 +41,6 @@ characters like the loading picture, made by ourselves, with everything else to 
 - The new look and its speed on a real phone, and the Android app with the new security policy.
 - The control room with a real admin account (the browser test signs its own token and runs the real API code).
 - The 30-minute sign-out in a browser with a real account.
-- Nothing runs on Cloudflare yet: the API has only run on this computer.
 
 **5. Existing features modified:** every 3D scene, all page backdrops, the hero creator, Explore, sign-up and new password, the
 control room, the festival stall, the website.
@@ -47,7 +52,7 @@ control room, the festival stall, the website.
 - The website's 3D picture could freeze a computer without a graphics chip: it now shows a still picture.
 - **Not fixed, needs the owner:** Supabase still accepts 6-character passwords, although the form asks for 10.
 
-**8. Remaining blockers:** the team's own Cloudflare account.
+**8. Remaining blockers:** none. The owner's steps are under "Before the day" in `docs/project/RUBRIC.md`.
 
 **9. Files modified:** `art/`, `src/world3d/`, `src/features/{landing,cyber,authentication,shop,festival,visits,world}/`, `src/app/`,
 `site/`, `public/assets/`, `scripts/`, `tests/e2e/`, `vite.csp.ts`, `docs/`. Nine downloaded models were removed.

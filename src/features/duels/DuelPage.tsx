@@ -7,7 +7,6 @@ import { Button, buttonClasses } from '../../components/ui'
 import { playSfx } from '../../audio/engine'
 import { styleOf } from '../../world3d/arena/cuts'
 import type { FighterLook } from '../../world3d/arena/Fighter'
-import { useShortScreen } from '../../app/useShortScreen'
 import { hasFastWebGL } from '../../world3d/webgl'
 import { useSession } from '../authentication/useSession'
 import { formatAnswer, QuestionCard } from '../battle/QuestionCard'
@@ -85,7 +84,6 @@ function Duel({ id }: { id: string | undefined }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [leaving, setLeaving] = useState(false)
-  const short = useShortScreen()
   const [stage] = useState(hasFastWebGL)
   const [reduced] = useState(reducedMotion)
   const [ready, setReady] = useState(false)
@@ -201,9 +199,6 @@ function Duel({ id }: { id: string | undefined }) {
       </div>
     )
   } else if (open) {
-    const result = open.ended && open.reveal
-      ? { correct: open.my_answer?.correct ?? false, correct_answer: open.reveal.answer, explanation: open.reveal.explanation, wrong_reason: null }
-      : null
     body = (
       <div className={`${low} flex max-h-[62%] flex-col gap-1.5 short:max-h-[calc(100dvh-4.7rem)] short:w-[min(38rem,72vw)]! tiny:w-[94vw]! tiny:max-h-[calc(100dvh-4.2rem)]`}>
         {open.ended && (
@@ -216,15 +211,15 @@ function Duel({ id }: { id: string | undefined }) {
         {!open.ended && !open.my_answer && open.their_answered && <p className="self-center rounded-full bg-cream px-4 py-0.5 text-sm font-semibold text-wood-dark">{t('duels.theyAnswered', { name: them })}</p>}
         {/* On the smallest screens the subject line makes way for the question (a duel's are all about cybersecurity). */}
         <div className={`${box} min-h-0 overflow-y-auto tiny:[&>div>div:first-child]:hidden`}>
-          {short && result ? (
-            // A phone has no room for the choices and the reason: the answer and why it is right.
-            <div className="flex flex-col gap-1 text-sm">
-              <p dir="auto" className="line-clamp-2 font-display leading-tight font-semibold">{open.question!.prompt.split('\n\n')[0]}</p>
-              <p className="flex items-start gap-1.5 rounded-xl border-2 border-grass-dark bg-grass/30 px-2 py-1 font-semibold"><Check size={18} className="shrink-0 text-grass-dark" aria-hidden /> <bdi>{formatAnswer(open.question!, result.correct_answer, t)}</bdi></p>
-              <p dir="auto" className="leading-snug">{result.explanation}</p>
+          {open.ended && open.reveal ? (
+            // Only seconds to read before the next round, and little room: the answer and why it is right.
+            <div className="flex flex-col gap-2 short:gap-1 short:text-sm">
+              <p dir="auto" className="line-clamp-2 font-display text-lg leading-tight font-semibold short:text-sm">{open.question!.prompt.split('\n\n')[0]}</p>
+              <p className="flex items-start gap-1.5 rounded-xl border-2 border-grass-dark bg-grass/30 px-2 py-1 font-semibold"><Check size={18} className="shrink-0 text-grass-dark" aria-hidden /> <bdi>{formatAnswer(open.question!, open.reveal.answer, t)}</bdi></p>
+              <p dir="auto" className="leading-snug">{open.reveal.explanation}</p>
             </div>
           ) : (
-          <QuestionCard key={`${open.round}:${open.question!.id}`} question={open.question!} busy={busy} answered={Boolean(open.my_answer) || open.ended} result={result} onSubmit={submit} />
+          <QuestionCard key={`${open.round}:${open.question!.id}`} question={open.question!} busy={busy} answered={Boolean(open.my_answer) || open.ended} result={null} onSubmit={submit} />
           )}
         </div>
       </div>

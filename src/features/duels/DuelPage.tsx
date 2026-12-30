@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { Bot, Check, LogOut, SkipForward, Swords } from 'lucide-react'
 import { Button, buttonClasses } from '../../components/ui'
+import { setDuelMusic } from '../../audio/director'
 import { playSfx } from '../../audio/engine'
 import { styleOf } from '../../world3d/arena/cuts'
 import type { FighterLook } from '../../world3d/arena/Fighter'
@@ -145,6 +146,12 @@ function Duel({ id }: { id: string | undefined }) {
   const r = s?.round
   const open = s?.status === 'active' && r?.question && beat === 'over' ? r : null
   const countdown = s?.status === 'active' && !r && beat === 'over' ? secs(s.starts_in_ms) : null
+  // The fight's music lasts until the last blow lands; then the arena's theme comes back for the winner.
+  const music = open ? 'reading' : s?.status === 'active' || (s?.status === 'done' && beat === 'wind') ? 'fighting' : null
+  useEffect(() => {
+    setDuelMusic(music)
+    return () => setDuelMusic(null)
+  }, [music])
 
   let body: React.ReactNode = null
   if (!s) body = <p className={`${low} ${box} text-center`}>{t('common.loading')}</p>

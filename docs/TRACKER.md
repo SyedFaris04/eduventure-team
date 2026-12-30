@@ -4,6 +4,23 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 30 Dec 2026 (sixth): music and sound for every place
+
+**1. Current phase:** the team project, branch `sound-places`, decision #91.
+
+**2. Implemented (WORKING):**
+- **The arena:** its own theme in the lobby and for the winner, an orchestral battle tune for the fight, a murmuring crowd, and a real
+  cheer and applause after a blow.
+- **New music for** the welcome and sign-in screens, Home, the shop and skins, pets, Cyber HQ, its missions, monster battles, bosses, the
+  school holidays, Chinese New Year, Raya, Merdeka and Deepavali. The six islands and the study pages keep theirs.
+- **The sound of each island:** birds, a river, wind, and rain while it rains.
+- An island's music goes on from where it stopped after a battle, instead of starting again.
+
+**3. Checked:** unit tests; the real page with the real duel SQL in memory: a whole fight at 1280 x 720 and 740 x 360 with its sound
+recorded and measured (this found the crowd louder than the music, now fixed), every page, all five festivals, a battle and a boss.
+
+**4. Not checked:** nobody has listened to the tracks yet; a real phone; a festival in the live game (none but the school holiday is on).
+
 ## Session 30 Dec 2026 (fifth): practice, pets and skins are on in the live game
 
 - **The owner ran both migrations** (`20261230090000`, `20261230150000`) in the team's SQL editor; the result was "ALL DONE", 5 skins.

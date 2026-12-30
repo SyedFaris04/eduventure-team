@@ -1,4 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
+import { FESTIVAL_KINDS } from '../features/festival/festivalRules'
+import { ambienceFor, musicFor, PLACE_THEME } from './director'
 import { barNotes, midiToHz, MOODS, type Mood } from './theory'
 import { SFX, SFX_NAMES } from './sfx'
 import { loadAudioSettings, useAudioSettings } from './settings'
@@ -83,17 +85,39 @@ describe('audio settings', () => {
 })
 
 describe('which music plays where', () => {
-  it('islands have their own mood; lessons and battles play softer', async () => {
-    const { musicFor } = await import('./director')
-    expect(musicFor('/world', 'kampung', false)).toEqual({ mood: 'kampung', level: 1 })
-    expect(musicFor('/world', 'tech', true)).toEqual({ mood: 'tech', level: 0.5 })
-    expect(musicFor('/hall/english-basics/en-u1-l1', 'kingdom', false)).toEqual({ mood: 'study', level: 0.5 })
-    expect(musicFor('/academy', 'kampung', false)).toEqual({ mood: 'study', level: 1 })
-    expect(musicFor('/home', 'alpine', false)).toEqual({ mood: 'study', level: 1 })
+  it('islands have their own mood; battles and bosses take over, softer while a question is read', () => {
+    expect(musicFor('/world', 'kampung')).toEqual({ mood: 'kampung', level: 1 })
+    expect(musicFor('/world', PLACE_THEME.my_island)).toEqual({ mood: 'cozy', level: 1 })
+    expect(musicFor('/world', 'tech', { battle: true })).toEqual({ mood: 'battle', level: 0.5 })
+    expect(musicFor('/world', 'tech', { battle: true, finisher: true })).toEqual({ mood: 'battle', level: 1 })
+    expect(musicFor('/world', 'tech', { boss: true })).toEqual({ mood: 'boss', level: 0.5 })
   })
 
-  it('My island has its own cozy music', async () => {
-    const { musicFor, PLACE_THEME } = await import('./director')
-    expect(musicFor('/world', PLACE_THEME.my_island, false)).toEqual({ mood: 'cozy', level: 1 })
+  it('a festival has its own music on the decorated island, but not over a battle', () => {
+    for (const kind of FESTIVAL_KINDS) expect(musicFor('/world', 'kampung', { festival: kind }).mood).toBe(kind === 'school_holiday' ? 'holiday' : kind)
+    expect(musicFor('/world', 'kampung', { festival: 'raya', battle: true }).mood).toBe('battle')
+  })
+
+  it('every page has music that suits it', () => {
+    const moods = { '/': 'title', '/welcome': 'title', '/login': 'title', '/onboarding': 'title', '/home': 'home', '/character': 'home', '/friends': 'home', '/shop': 'shop', '/pet/skins': 'shop', '/pet': 'pet', '/cyber': 'cyber', '/cyber/control': 'cyber', '/arena': 'arena', '/library': 'study', '/learning': 'study', '/teacher': 'study' }
+    for (const [path, mood] of Object.entries(moods)) expect(musicFor(path, 'kampung'), path).toEqual({ mood, level: 1 })
+    expect(musicFor('/cyber/m1-phish', 'kampung')).toEqual({ mood: 'mission', level: 0.5 })
+  })
+
+  it('a duel: the arena theme while waiting and after, the fight at full, softer while a question is read', () => {
+    expect(musicFor('/duel/abc', 'kampung')).toEqual({ mood: 'arena', level: 1 })
+    expect(musicFor('/duel/abc', 'kampung', { duel: 'fighting' })).toEqual({ mood: 'duel', level: 1 })
+    expect(musicFor('/duel/abc', 'kampung', { duel: 'reading' })).toEqual({ mood: 'duel', level: 0.5 })
+  })
+
+  it('the air of a place: the arena crowd, rain while it rains, and each island its own', () => {
+    expect(ambienceFor('/arena', 'kampung', false)).toBe('crowd')
+    expect(ambienceFor('/duel/abc', 'kampung', true)).toBe('crowd')
+    expect(ambienceFor('/world', 'kampung', false)).toBe('birds')
+    expect(ambienceFor('/world', 'rainforest', false)).toBe('river')
+    expect(ambienceFor('/world', 'alpine', false)).toBe('wind')
+    expect(ambienceFor('/world', 'tech', false)).toBeNull()
+    expect(ambienceFor('/world', 'tech', true)).toBe('rain')
+    expect(ambienceFor('/home', 'kampung', true)).toBeNull()
   })
 })

@@ -4,6 +4,7 @@ import { buildHero } from './hero/buildHero'
 import { RIG_URL } from './hero/useRig'
 import { buildMonster } from './monsters/buildMonster'
 import { buildPet } from './pet/buildPet'
+import type { AppearancePart } from '../features/character/appearance'
 import { aspect, snapshotKey, type Subject } from './snapshotKey'
 import { buildIslandItem } from './props/islandProps'
 
@@ -16,6 +17,13 @@ let rig: Promise<{ scene: Object3D; clips: AnimationClip[] }> | null = null
 const cache = new Map<string, Promise<string>>()
 const MAX = 200
 let queue: Promise<unknown> = Promise.resolve()
+
+/** Where the camera looks for one part of the hero: x and y of the middle, how far away, and how far the hero turns. */
+const CLOSE: Partial<Record<AppearancePart, { x?: number; y: number; d: number; turn?: number }>> = {
+  hairStyle: { y: 1.68, d: 4.4 }, accessory: { y: 1.98, d: 4.1 }, eyes: { y: 1.72, d: 3 }, face: { y: 1.68, d: 3 },
+  top: { y: 0.98, d: 3.7 }, bottom: { y: 0.5, d: 3 }, shoes: { y: 0.3, d: 1.9 },
+  weapon: { x: -0.35, y: 0.9, d: 4, turn: -0.75 }, backpack: { y: 0.95, d: 4.6, turn: Math.PI - 0.2 },
+}
 
 const loadRig = () =>
   (rig ??= new GLTFLoader().loadAsync(RIG_URL).then((g) => ({ scene: g.scene, clips: g.animations })))
@@ -48,14 +56,17 @@ async function draw(s: Subject, px: number): Promise<string> {
   scene.add(sun)
   const subject = await model(s)
   scene.add(subject)
+  const close = s.kind === 'hero' && s.focus ? CLOSE[s.focus] : undefined
+  subject.rotation.y = close?.turn ?? 0
   // Three-quarter front view, framed per kind (hero ~2.3 tall, monsters ~1, the guardian ~2.2).
   // Island items run from a grass tuft to a villa, so they are framed by their own size.
   const fit = s.kind === 'islandItem' ? new Box3().setFromObject(subject).getSize(new Vector3()) : null
-  const frame = fit ? { y: fit.y / 2, d: Math.max(fit.x, fit.y, fit.z) * 2.4 + 0.6 }
-    : s.kind === 'hero' ? { y: 1.24, d: 6.5 } : s.kind === 'boss' ? { y: 1.25, d: 7.2 } : { y: 0.52, d: 3.0 }
+  const frame = close ?? (fit ? { y: fit.y / 2, d: Math.max(fit.x, fit.y, fit.z) * 2.4 + 0.6 }
+    : s.kind === 'hero' ? { y: 1.24, d: 6.5 } : s.kind === 'boss' ? { y: 1.25, d: 7.2 } : { y: 0.52, d: 3.0 })
+  const x = close?.x ?? 0
   const cam = new PerspectiveCamera(30, w / h, 0.1, 50)
-  cam.position.set(frame.d * 0.36, frame.y + frame.d * 0.16, frame.d * 0.92)
-  cam.lookAt(0, frame.y, 0)
+  cam.position.set(x + frame.d * 0.36, frame.y + frame.d * 0.16, frame.d * 0.92)
+  cam.lookAt(x, frame.y, 0)
   renderer.render(scene, cam)
   return renderer.domElement.toDataURL('image/png')
 }

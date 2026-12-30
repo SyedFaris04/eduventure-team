@@ -51,7 +51,7 @@ function KitSheet({ kind, only, turn, zoom, cols, step }: { kind: string; only?:
 }
 const q = (k: string) => new URLSearchParams(location.search).has(k)
 
-/** Development-only contact sheet (/dev/hero?part=top&turn=0.6): every value of one part side by side, for checking the 3D parts by eye. */
+/** Development-only contact sheet (/dev/hero?part=top&turn=0.6&only=jeans,…&wear=backpack:none,…&y=-1.2): every value of one part side by side, for checking the 3D parts by eye. */
 export default function HeroLab() {
   const q = new URLSearchParams(location.search)
   if (q.get('snap'))
@@ -89,8 +89,9 @@ export default function HeroLab() {
   const turn = Number(q.get('turn') ?? 0.5)
   const zoom = Number(q.get('zoom') ?? 60)
   const all = [...APPEARANCE_OPTIONS[part], ...shopValues(part)] as string[]
-  const values = q.get('only') ? all.filter((v) => v === q.get('only')) : all
+  const values = q.get('only') ? all.filter((v) => q.get('only')!.split(',').includes(v)) : all
   const cols = Math.min(6, values.length)
+  const wear = Object.fromEntries((q.get('wear') ?? '').split(',').filter(Boolean).map((x) => x.split(':')))
   return (
     <main style={{ position: 'fixed', inset: 0, background: '#cfe9f7' }}>
       <p style={{ position: 'absolute', top: 8, left: 8, zIndex: 1, font: '14px sans-serif' }}>{part}: {values.join(', ')}</p>
@@ -100,8 +101,8 @@ export default function HeroLab() {
           {values.map((v, i) => (
             <HeroModel
               key={v}
-              appearance={{ ...DEFAULT_APPEARANCE, [part]: v } as Appearance}
-              position={values.length === 1 ? [0, -1.15, 0] : [((i % cols) - (cols - 1) / 2) * 2.2, (Math.ceil(values.length / cols) - 1) * 1.4 - Math.floor(i / cols) * 2.8 + 0.2, 0]}
+              appearance={{ ...DEFAULT_APPEARANCE, ...wear, [part]: v } as Appearance}
+              position={values.length === 1 ? [0, -1.15, 0] : [((i % cols) - (cols - 1) / 2) * 2.2, (Math.ceil(values.length / cols) - 1) * 1.4 - Math.floor(i / cols) * 2.8 + Number(q.get('y') ?? 0.2), 0]}
               rotation={[0, turn, 0]}
               reducedMotion
             />

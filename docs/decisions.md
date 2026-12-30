@@ -776,3 +776,14 @@ The owner asked for more kinds of pets, skins to buy as in Mobile Legends, and n
 - **Cost:** the creature models grew from about 576 to 743 KB (compressed), kept by the browser after the first visit. The test's
   limit went from 700 to 800 KB.
 - **Hard to reverse:** players will own pets and skins, so ids and species can't be renamed or removed.
+
+## 90. More hero looks, all free (team copy, 2026-12-30)
+The owner asked for more ways to dress a hero.
+- **Free, not sold.** The shop already sells hero items. Free looks let every player make a hero of their own on the first day, and let
+  everyone find a head covering, a songkok or a baju kurung without earning gold first.
+- **No migration.** The database accepts any well-formed look and checks ownership only for shop items, so a new free piece needs a model,
+  a line in `appearance.ts` and names in the 7 languages. An older copy of the app shows the default piece instead of an unknown one.
+- **Weapons are a style, not a strength:** `WEAPON_STYLE` in `src/world3d/arena/cuts.ts` picks the attack's animation.
+- **Cost:** the hero models grew from about 665 to 980 KB (compressed), kept by the browser after the first visit. The test's limit went
+  from 800 to 1000 KB. The next batch of looks should split the file, so that only the pieces in use are downloaded.
+- **Hard to reverse:** players will save these ids, so they can't be renamed or removed.

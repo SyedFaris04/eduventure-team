@@ -22,12 +22,17 @@ export const cutLength = (c: Cut) => (c.kind === 'hit' ? HIT.length : c.kind ===
 export const WEAPON_STYLE: Record<string, { style: Style; colour: string }> = {
   wooden_sword: { style: 'blade', colour: '#ffc94d' },
   steel_sword: { style: 'blade', colour: '#7fd8ff' },
+  neon_blade: { style: 'blade', colour: '#3df0ff' },
+  star_hammer: { style: 'blade', colour: '#ffe27a' },
   short_bow: { style: 'bow', colour: '#8fe86a' },
+  vine_bow: { style: 'bow', colour: '#c4f06a' },
   apprentice_staff: { style: 'magic', colour: '#b58cff' },
   crystal_wand: { style: 'magic', colour: '#ff8fd0' },
   crystal_staff: { style: 'magic', colour: '#6fe6ff' },
   sparkler_wand: { style: 'magic', colour: '#ff9a4d' },
+  moon_staff: { style: 'magic', colour: '#fff3a8' },
   quill: { style: 'ink', colour: '#6f8cff' },
+  spell_book: { style: 'ink', colour: '#c99bff' },
   golden_quill: { style: 'ink', colour: '#ffd24d' },
 }
 export const styleOf = (weapon: string | undefined) => WEAPON_STYLE[weapon ?? ''] ?? WEAPON_STYLE.wooden_sword

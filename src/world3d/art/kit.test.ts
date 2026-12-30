@@ -43,6 +43,6 @@ describe('our sculpted models', () => {
   })
 
   it('stays small enough to download on a phone', () => {
-    for (const [file, kb] of [['hero', 800], ['creature', 800], ['world', 600], ['arena', 600]] as const) expect(gzipSync(readFileSync(new URL(`./${file}-kit.json`, import.meta.url))).length / 1024, file).toBeLessThan(kb)
+    for (const [file, kb] of [['hero', 1000], ['creature', 800], ['world', 600], ['arena', 600]] as const) expect(gzipSync(readFileSync(new URL(`./${file}-kit.json`, import.meta.url))).length / 1024, file).toBeLessThan(kb)
   })
 })

@@ -26,6 +26,8 @@ const TABS: { id: string; parts: AppearancePart[] }[] = [
   { id: 'gear', parts: ['weapon', 'backpack', 'accessory'] },
 ]
 const COLOUR_PARTS: AppearancePart[] = ['skin', 'hairColour']
+/** Options that fit a phone held sideways: two rows on the smallest one. */
+const PHONE_OPTIONS = 12
 
 export function CharacterCreatorPage() {
   const { t } = useTranslation()
@@ -89,6 +91,12 @@ export function CharacterCreatorPage() {
 
   const current = TABS.find((x) => x.id === tab)
   const short = useShortScreen()
+  // Phones held sideways: one part per page, and a part with many options takes several.
+  const pages = (current?.parts ?? []).flatMap((part) => {
+    const values = [...(APPEARANCE_OPTIONS[part] as readonly string[]), ...shopValues(part).filter((v) => owned.data?.has(v))]
+    if (!short || COLOUR_PARTS.includes(part)) return [{ part, values, from: 0 }]
+    return Array.from({ length: Math.ceil(values.length / PHONE_OPTIONS) }, (_, i) => ({ part, values: values.slice(i * PHONE_OPTIONS, (i + 1) * PHONE_OPTIONS), from: i * PHONE_OPTIONS }))
+  })
   const saveButton = (
     <Button size="lg" onClick={save} disabled={busy || !profile.data}>
       <Save size={20} aria-hidden /> {busy ? t('common.loading') : t('character.save')}
@@ -151,14 +159,13 @@ export function CharacterCreatorPage() {
             </div>
 
             <div role="tabpanel" className="flex flex-col gap-5 short:min-h-0 short:gap-2">
-              {/* Phones held sideways: one part per page (‹ 1 2 3 ›) instead of a long scroll. */}
               {current && (
-              <Paged items={current.parts} perPage={short ? 1 : Infinity} resetKey={tab} label={t(`character.tabs.${tab}`)} className="flex flex-col gap-5 short:gap-2">
-              {(part) => (
-                <fieldset key={part} className="flex flex-col gap-2 short:gap-1">
+              <Paged items={pages} perPage={short ? 1 : Infinity} resetKey={tab} label={t(`character.tabs.${tab}`)} className="flex flex-col gap-5 short:gap-2">
+              {({ part, values, from }) => (
+                <fieldset key={`${part}${from}`} className="flex flex-col gap-2 short:gap-1">
                   <legend className="mb-2 font-display text-lg font-semibold short:mb-1 short:text-sm">{t(`character.parts.${part}`)}</legend>
                   <div className="flex flex-wrap gap-2 short:gap-1.5">
-                    {[...(APPEARANCE_OPTIONS[part] as readonly string[]), ...shopValues(part).filter((v) => owned.data?.has(v))].map((value, i) => {
+                    {values.map((value, i) => {
                       const on = appearance[part] === value
                       const fromShop = !(APPEARANCE_OPTIONS[part] as readonly string[]).includes(value)
                       const choose = () => setAppearance((a) => ({ ...a, [part]: value }))
@@ -183,8 +190,8 @@ export function CharacterCreatorPage() {
                           className={`relative flex w-[76px] flex-col items-center rounded-2xl border-[3px] bg-white/80 p-1 short:w-12 short:rounded-xl short:p-0.5 ${on ? 'border-grass-dark bg-grass/15 ring-2 ring-grass' : 'border-wood/30 hover:border-wood'}`}
                         >
                           {fromShop && <ShoppingBag size={14} className="absolute top-1 end-1 text-wood-dark" aria-label={t('character.fromShop')} />}
-                          <Snapshot subject={{ kind: 'hero', appearance: { ...appearance, [part]: value } as Appearance }} px={64} alt="" className="w-16 short:w-10" />
-                          <span className="line-clamp-1 text-[11px] font-bold text-wood-dark short:hidden">{t(`character.opt.${value}`)}</span>
+                          <Snapshot subject={{ kind: 'hero', appearance: { ...appearance, [part]: value } as Appearance, focus: part }} px={64} alt="" className="w-16 short:w-10" />
+                          <span className="line-clamp-2 text-center text-[11px] leading-tight font-bold text-wood-dark short:hidden">{t(`character.opt.${value}`)}</span>
                         </button>
                       )
                     })}

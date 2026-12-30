@@ -193,7 +193,7 @@ def strap(c=LEATHER, a=(-0.17, 1.10), b=(0.20, 0.66), tris=150):
 def panel(c, x0, x1, y0, y1, grow=0.016, front=True, tris=150):
     """A flat panel of cloth lying on the shirt, front (or back) only."""
     p = Piece(c, tris=tris).add(shirt(c, grow=grow, low=min(0.52, y0)).as_prim())
-    return p.keep(box(((x0 + x1) / 2, (y0 + y1) / 2, 0.25 if front else -0.25), ((x1 - x0) / 2, (y1 - y0) / 2, 0.24), 0.02), k=0.006)
+    return p.keep(box(((x0 + x1) / 2, (y0 + y1) / 2, 0.25 if front else -0.25), ((x1 - x0) / 2, (y1 - y0) / 2, 0.265), 0.02), k=0.006)
 
 
 def hem(c, y0, r0, y1, r1, tris=380, thick=0.022, waves=0, bones='skirt', z=0.86):
@@ -276,7 +276,7 @@ TOPS = {
                              hem('#35557f', 0.30, 0.315, 0.62, 0.235, 420, waves=4), *[Piece('#26405f', tris=90).add(box((s * 0.075, 1.03, 0.205), (0.034, 0.085, 0.012), 0.01, (-0.25, 0, s * 0.35))) for s in SIDES], Piece(RED, tris=70).add(path([(0, 1.12, 0.17), (0, 1.0, 0.212), (0, 0.9, 0.212)], [0.022, 0.032, 0.012], flat=((0, 0, 1), 0.5))),
                              *buttons(GOLD, 0.09, (0.86, 0.76, 0.66), 0.019)],
     'knight_tabard': lambda: [shirt('#aab4c2', grow=0.01), *sleeve('#aab4c2', 0.68, 0.10, 0.092, 220), *cuff('#8792a3', 0.60, 0.104, 0.05, 130), *[Piece('#c9d2de', tris=170).add(ell((s * 0.235, 1.135, 0), (0.125, 0.095, 0.125))).cut(half((0, -1, 0), (0, 1.09, 0)), k=0.02) for s in SIDES],
-                              panel('#d14a42', -0.15, 0.15, 0.46, 1.10, 0.028, tris=170), panel('#d14a42', -0.15, 0.15, 0.46, 1.10, 0.026, front=False, tris=150), hem('#d14a42', 0.33, 0.30, 0.60, 0.24, 260), Piece(GOLD, tris=60).add(box((0, 0.93, 0.228), (0.016, 0.085, 0.010), 0.006)), Piece(GOLD, tris=60).add(box((0, 0.955, 0.228), (0.058, 0.016, 0.010), 0.006)), *belt(LEATHER)],
+                              panel('#d14a42', -0.15, 0.15, 0.46, 1.10, 0.028, tris=170), panel('#d14a42', -0.15, 0.15, 0.46, 1.10, 0.026, front=False, tris=150), hem('#d14a42', 0.33, 0.30, 0.60, 0.24, 260), star(GOLD, (0, 0.94, 0.228), 0.075, 0.012), *belt(LEATHER)],
     'songket_top': lambda: [shirt('#8a2144'), *sleeve('#8a2144', 0.67, 0.10, 0.118, 240), *cuff(GOLD, 0.655, 0.121, 0.026), hem('#8a2144', 0.38, 0.30, 0.66, 0.222, 320), Piece(GOLD, tris=240, bones='skirt').add(torus((0, 0.40, 0), 0.288, 0.030, squash=(1, 1.2, 0.86))), collar(GOLD, 1.15),
                             panel(GOLD, -0.035, 0.035, 0.80, 1.12, 0.014, tris=90), *buttons('#fff1c4', 0, (1.03, 0.95, 0.87)), *dots('#f7d774', [(x, y, chest_z(x, y, 0.004)) for x, y in ((-0.13, 0.98), (0.13, 0.98), (-0.13, 0.84), (0.13, 0.84), (-0.07, 0.73), (0.07, 0.73))], 0.018),
                             Piece('#f0c050', tris=170).add(torus((0, 0.655, 0), 0.222, 0.036, squash=(1, 1.4, 0.83)))],
@@ -482,7 +482,7 @@ def h_hijab():
     """A soft headscarf: smooth over the head, a rounded opening for the face, folds at the neck and a tail over the shoulder."""
     window = ell((0, 1.665, 0.52), (0.340, 0.372, 0.42))
     c = Piece(cloth_paint, tint=True, tris=1900, shade=None, bones='hair')
-    c.add(ell((0, 1.80, -0.05), (0.565, 0.515, 0.535)), ell((0, 1.52, -0.02), (0.50, 0.36, 0.47)), cap((0, 1.30, -0.02), (0, 1.12, -0.02), 0.33, 0.345), k=0.12)
+    c.add(ell((0, 1.80, -0.05), (0.565, 0.515, 0.535)), ell((0, 1.54, 0.0), (0.535, 0.37, 0.505)), cap((0, 1.30, -0.02), (0, 1.12, -0.02), 0.33, 0.345), k=0.12)
     c.add(ell((0, 1.05, -0.06), (0.40, 0.20, 0.32)), k=0.10)
     # Folds under the chin and down the chest.
     c.add(*[path(bend((-0.36, 1.46 - i * 0.075, 0.16), (0.02, 1.16 - i * 0.075, 0.52 - i * 0.02), (0.37, 1.42 - i * 0.075, 0.14), 9), [0.02, 0.035, 0.045, 0.05, 0.05, 0.05, 0.045, 0.035, 0.02]) for i in range(3)], k=0.030)
@@ -617,6 +617,7 @@ def scarf_mini(at):
 
 # ---- Into the kit ----------------------------------------------------------------------------------------------------
 def main():
+    import wardrobe as more  # the second half of the wardrobe; it uses the helpers above
     kit = Kit()
     rig = rest_pose()
     slot = rig['handslot.r']
@@ -627,10 +628,10 @@ def main():
     put('hands', hands())
     put('arms', arms())
     put('legs', legs_skin())
-    for part, table in (('top', TOPS), ('bottom', BOTTOMS), ('shoes', SHOES), ('hairStyle', HAIR), ('accessory', ACCESSORIES), ('backpack', BACKPACKS)):
-        for name, make in table.items():
+    for part, table, extra in (('top', TOPS, more.TOPS), ('bottom', BOTTOMS, more.BOTTOMS), ('shoes', SHOES, more.SHOES), ('hairStyle', HAIR, more.HAIR), ('accessory', ACCESSORIES, more.ACCESSORIES), ('backpack', BACKPACKS, more.BACKPACKS)):
+        for name, make in {**table, **extra}.items():
             put(f'{part}:{name}', make())
-    for name, (frame, make) in WEAPONS.items():
+    for name, (frame, make) in {**WEAPONS, **more.WEAPONS}.items():
         m = build(make(), lambda v, p: (np.full(len(v), B['handslot.r']), np.full(len(v), B['handslot.r']), np.ones(len(v))))
         r = slot[:3, :3] @ euler(frame)
         m['v'] = (m['v'] @ r.T + slot[:3, 3]).astype(F)

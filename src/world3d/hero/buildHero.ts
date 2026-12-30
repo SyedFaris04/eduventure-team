@@ -12,10 +12,15 @@ export const REST = heroKit.rest.map((m) => new Matrix4().fromArray(m))
 
 const BODY_WIDTH: Record<string, number> = { a: 1, b: 1.12, c: 0.9 }
 const TRUNK = 3 // hips, spine and chest come first in the joint list
-const HATS = new Set(['grad_cap', 'wizard_hat', 'woodcutter_hat', 'holiday_sunhat', 'lion_dance_hat', 'golden_crown'])
+const HATS = new Set(['grad_cap', 'wizard_hat', 'woodcutter_hat', 'holiday_sunhat', 'lion_dance_hat', 'golden_crown', 'songkok', 'cap_blue'])
 
-/** Tops with a long hem, and the height from which their legs are hidden. */
-const LONG_ROBES: Record<string, number> = { robe_purple: 0.2, dress_pink: 0.34 }
+/** Tops and skirts with a long hem, and the height from which the legs under them are hidden. */
+const LONG_ROBES: Record<string, number> = { robe_purple: 0.2, dress_pink: 0.34, baju_kurung: 0.34 }
+const LONG_SKIRTS: Record<string, number> = { kain_batik: 0.2 }
+
+/** Tops whose sleeves cover the whole arm. */
+const LONG_SLEEVES = new Set(['hoodie_orange', 'robe_purple', 'scholar_coat', 'knight_tabard', 'songket_top', 'star_cloak', 'baju_melayu', 'baju_kurung', 'cyber_jacket', 'varsity_jacket'])
+const ARM_Y = 1.107
 
 /** Which models an appearance is made of. Slots the look leaves empty ("none") have no model. */
 export function heroUses(input: Appearance): (Use & { name: string })[] {
@@ -25,15 +30,21 @@ export function heroUses(input: Appearance): (Use & { name: string })[] {
   const widen = (p: Float32Array, m: KitMesh) => {
     for (let v = 0; v < m.count; v++) if (m.joints![v * 2] < TRUNK && m.joints![v * 2 + 1] < TRUNK) p[v * 3] *= w
   }
-  // Hair lies flat under a hat.
+  // Hair lies flat under a hat, and stays inside its brim.
   const flatten = (p: Float32Array, m: KitMesh) => {
     for (let v = 0; v < m.count; v++) {
       const y = p[v * 3 + 1]
       if (y > 2.1) p[v * 3 + 1] = 2.1 + (y - 2.1) * 0.12
+      const out = Math.hypot(p[v * 3], p[v * 3 + 2] + 0.05)
+      if (y > 2 && out > 0.5) {
+        p[v * 3] *= 0.5 / out
+        p[v * 3 + 2] = (p[v * 3 + 2] + 0.05) * (0.5 / out) - 0.05
+      }
     }
   }
   // Under a long robe the legs are only sticks, so bent knees never poke through the cloth.
-  const from = LONG_ROBES[a.top]
+  const robe = LONG_ROBES[a.top]
+  const from = robe ?? LONG_SKIRTS[a.bottom]
   const slim = (p: Float32Array, m: KitMesh) => {
     for (let v = 0; v < m.count; v++) {
       const k = 1 - 0.6 * Math.min(1, Math.max(0, (p[v * 3 + 1] - from) / 0.08))
@@ -42,12 +53,21 @@ export function heroUses(input: Appearance): (Use & { name: string })[] {
       p[v * 3 + 2] *= k
     }
   }
+  // Under long sleeves the arms are thinner, so a bent elbow never pokes through the cloth.
+  const thin = (p: Float32Array, m: KitMesh) => {
+    for (let v = 0; v < m.count; v++) {
+      const k = 0.55 + 0.45 * Math.min(1, Math.max(0, (Math.abs(p[v * 3]) - 0.6) / 0.08))
+      p[v * 3 + 1] = ARM_Y + (p[v * 3 + 1] - ARM_Y) * k
+      p[v * 3 + 2] *= k
+    }
+  }
   const use = (name: string, tint?: string, move?: Use['move']) => (HERO_KIT.has(name) ? [{ name, mesh: HERO_KIT.mesh(name), tint, move }] : [])
   return [
-    ...['head', 'hands', 'arms'].flatMap((n) => use(n, a.skin)),
+    ...['head', 'hands'].flatMap((n) => use(n, a.skin)),
+    ...use('arms', a.skin, LONG_SLEEVES.has(a.top) ? thin : undefined),
     ...use('legs', a.skin, from ? slim : undefined),
     ...use(`top:${a.top}`, a.skin, widen),
-    ...use(`bottom:${a.bottom}`, a.skin, from ? slim : widen),
+    ...use(`bottom:${a.bottom}`, a.skin, robe && !LONG_SKIRTS[a.bottom] ? slim : widen),
     ...use(`shoes:${a.shoes}`, a.skin),
     ...use(`hairStyle:${a.hairStyle}`, a.hairColour, HATS.has(a.accessory) ? flatten : undefined),
     ...use(`accessory:${a.accessory}`),

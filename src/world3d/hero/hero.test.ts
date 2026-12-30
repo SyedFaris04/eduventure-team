@@ -51,6 +51,21 @@ describe('heroUses', () => {
     expect(top('flower')).toBeGreaterThan(2.35)
   })
 
+  it('hair stays inside a brim, and long sleeves hide thinner arms', () => {
+    const moved = (look: Partial<Appearance>, name: string) => {
+      const u = heroUses({ ...DEFAULT_APPEARANCE, ...look }).find((x) => x.name === name)!
+      const p = u.mesh.position.slice()
+      u.move?.(p, u.mesh)
+      return Array.from({ length: u.mesh.count }, (_, v) => [p[v * 3], p[v * 3 + 1], p[v * 3 + 2]])
+    }
+    const widest = (accessory: Appearance['accessory']) =>
+      Math.max(...moved({ hairStyle: 'afro', accessory }, 'hairStyle:afro').filter((v) => v[1] > 2).map(([x, , z]) => Math.hypot(x, z + 0.05)))
+    expect(widest('cap_blue')).toBeLessThanOrEqual(0.501)
+    expect(widest('none')).toBeGreaterThan(0.501)
+    const arm = (top: Appearance['top']) => Math.max(...moved({ top }, 'arms').filter((v) => Math.abs(v[0]) < 0.6).map((v) => Math.abs(v[2])))
+    expect(arm('baju_melayu')).toBeLessThan(arm('tunic_green') * 0.6)
+  })
+
   it('hostile appearance is sanitised', () => {
     expect(names({ ...DEFAULT_APPEARANCE, top: '<script>' } as never)).toEqual(names(DEFAULT_APPEARANCE))
   })

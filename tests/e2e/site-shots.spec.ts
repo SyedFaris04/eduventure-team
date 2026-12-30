@@ -61,6 +61,7 @@ test('website screenshots', async ({ browser }) => {
   await page.evaluate(() => localStorage.removeItem('eduventure-team.camera'))
   for (const [path, name] of [['/character', 'play-creator'], ['/cyber', 'play-cyber']] as const) {
     await page.goto(path)
+    if (path === '/character') await page.getByRole('tab', { name: 'Outfit' }).click()
     await page.waitForTimeout(6000)
     await shot(page, name)
   }

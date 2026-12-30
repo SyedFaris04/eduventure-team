@@ -188,7 +188,12 @@ test.describe('phone fit', () => {
       await expect(page.getByRole('button', { name: 'Save hero' })).toBeVisible()
       for (const tab of ['Body', 'Hair', 'Face', 'Outfit', 'Gear', 'Name']) {
         await page.getByRole('tab', { name: tab }).click()
-        await expectFits(page, `${tag} creator ${tab}`)
+        for (let part = 1; ; part++) {
+          await expectFits(page, `${tag} creator ${tab} page ${part}`)
+          const more = page.getByRole('button', { name: 'Next page' })
+          if (!(await more.isVisible()) || (await more.isDisabled())) break
+          await more.click()
+        }
       }
       await expectInView(page, `${tag} creator save`, page.getByRole('button', { name: 'Save hero' }))
       await page.getByLabel('Hero name').fill('Fit Tester')

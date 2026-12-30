@@ -7,6 +7,7 @@ describe('snapshotKey', () => {
     const reordered = Object.fromEntries(Object.entries(DEFAULT_APPEARANCE).reverse()) as typeof DEFAULT_APPEARANCE
     expect(snapshotKey({ kind: 'hero', appearance: reordered })).toBe(snapshotKey({ kind: 'hero', appearance: DEFAULT_APPEARANCE }))
     expect(snapshotKey({ kind: 'hero', appearance: { ...DEFAULT_APPEARANCE, top: 'vest_blue' } })).not.toBe(snapshotKey({ kind: 'hero', appearance: DEFAULT_APPEARANCE }))
+    expect(snapshotKey({ kind: 'hero', appearance: DEFAULT_APPEARANCE, focus: 'shoes' })).not.toBe(snapshotKey({ kind: 'hero', appearance: DEFAULT_APPEARANCE }))
   })
 
   it('tells monsters, the guardian and heroes apart', () => {

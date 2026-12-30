@@ -7,7 +7,7 @@ import { playSfx } from '../../audio/engine'
 import { Snapshot } from '../../world3d/SnapshotImage'
 import { FormMessage } from '../authentication/AuthLayout'
 import { useSession } from '../authentication/useSession'
-import type { Appearance } from '../character/appearance'
+import type { Appearance, AppearancePart } from '../character/appearance'
 import { useMyCharacter } from '../character/useCharacter'
 import { usePet } from '../pet/usePet'
 import { petWearing } from '../shop/PetCorner'
@@ -51,7 +51,7 @@ export function FestivalStall() {
 
   const preview = (item: FestivalItem, name: string) => {
     if (item.slot.startsWith('pet_')) return <Snapshot subject={{ kind: 'pet', pet: petWearing(pet, item) }} px={100} alt={name} className="w-[100px]" />
-    return look && <Snapshot subject={{ kind: 'hero', appearance: { ...look, [item.slot]: item.id } as Appearance }} px={100} alt={t('shop.previewAlt', { item: name })} className="w-[100px]" />
+    return look && <Snapshot subject={{ kind: 'hero', appearance: { ...look, [item.slot]: item.id } as Appearance, focus: item.slot as AppearancePart }} px={100} alt={t('shop.previewAlt', { item: name })} className="w-[100px] rounded-xl bg-water/40" />
   }
 
   return (

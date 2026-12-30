@@ -4,6 +4,34 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 30 Dec 2026 (fourth): thirty new hero looks
+
+**1. Current phase:** the team project, branch `hero-looks`, decision #90. The last of the three parts the owner asked for (arena, pets,
+heroes).
+
+**2. Implemented:**
+- **Thirty new free pieces:** 4 hairstyles (one a pinned hijab), 5 tops (baju Melayu and baju kurung among them), 4 bottoms, 3 pairs of
+  shoes, 6 accessories (songkok, cap, headphones, cat ears, goggles, sunglasses), 5 weapons and 3 things for the back (cape, jet pack,
+  wings). Three new hair or hijab colours.
+- **Weapons change how a hero attacks in the arena,** never how strong they are.
+- **Pictures zoom in on the part being chosen,** in the hero page, the shop and the festival stall. Things worn on the back are seen from behind.
+
+**3. Tested and passed:** 736 unit tests; 12 browser tests (accessibility, and every page of the hero creator on three phone sizes); the 5
+website tests; the production build and its page check. The shop, the hero page and arena attacks with the new weapons were checked by eye.
+
+**4. Implemented but not fully tested:** a real phone.
+
+**5. Existing features modified:** on phones the hero page shows at most 12 choices at a time, with arrows for the rest. The Knight Tabard's
+badge is now a star (it was two crossed bars, which looked like a religious symbol).
+
+**6. Bugs discovered and 7. fixed:** skin showed through long sleeves when an elbow bent; cheeks poked through the hijab; big hair stuck out
+through hat brims.
+
+**8. Remaining blockers:** none for this part: it needs no SQL. The two migrations of the arena and the pets still wait for the owner.
+
+**9. Files:** `art/wardrobe.py`, `art/hero.py`, `src/world3d/hero/buildHero.ts`, `src/world3d/snapshot.ts`,
+`src/features/character/`. **10. Database and security changes:** none.
+
 ## Session 30 Dec 2026 (third): six pets, five skins, own names
 
 **1. Current phase:** the team project, branch `pets-skins`, decision #89.

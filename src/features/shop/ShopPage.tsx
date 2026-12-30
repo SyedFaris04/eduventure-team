@@ -11,7 +11,7 @@ import { SceneBackdrop } from '../landing/SceneBackdrop'
 import { FormMessage } from '../authentication/AuthLayout'
 import { useSession } from '../authentication/useSession'
 import { Snapshot } from '../../world3d/SnapshotImage'
-import type { Appearance } from '../character/appearance'
+import type { Appearance, AppearancePart } from '../character/appearance'
 import { saveCharacter, useMyCharacter, useProgression } from '../character/useCharacter'
 import { isUnlocked, unlockLevel } from '../../game/unlocks'
 import { HERO_ITEMS, type Rarity, type ShopItem } from './catalogue'
@@ -144,7 +144,7 @@ export function ShopPage() {
                       <Coins size={16} className="text-gold" aria-hidden /> {item.price}
                     </span>
                   </div>
-                  {look && <Snapshot subject={{ kind: 'hero', appearance: { ...look, [item.slot]: item.id } as Appearance }} px={120} alt={t('shop.previewAlt', { item: name })} className="w-[120px] short:w-16 tiny:w-12" />}
+                  {look && <Snapshot subject={{ kind: 'hero', appearance: { ...look, [item.slot]: item.id } as Appearance, focus: item.slot as AppearancePart }} px={120} alt={t('shop.previewAlt', { item: name })} className="w-[120px] rounded-xl bg-water/40 short:w-16 tiny:w-12" />}
                   <p className="text-center font-display text-lg leading-tight font-semibold short:text-sm">{name}</p>
                   {wearing ? (
                     <p className="flex min-h-11 items-center gap-1 font-bold text-grass-dark">

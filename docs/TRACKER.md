@@ -4,6 +4,18 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 30 Dec 2026 (fifth): practice, pets and skins are on in the live game
+
+- **The owner ran both migrations** (`20261230090000`, `20261230150000`) in the team's SQL editor; the result was "ALL DONE", 5 skins.
+- **Checked in the live game as a new guest:** a practice fight against the robot (questions, cutscene, lives), the skins page with all
+  five skins and prices, and the pet page. Not checked live: buying an egg or a skin, and typing a pet name (they were tested on a
+  database in memory; a new guest has no gold).
+- **Fixed:** after a round, 210 of the 221 explanations were cut off on a 1366 x 650 laptop window. Every screen now shows the right
+  answer and the reason, as phones did; all 221 fit at 1366 x 650, 1280 x 720 and 740 x 360. It also drops a line that promised the
+  topic would come back as a monster, which duels don't do.
+- **Fixed:** the Intermediate and Advanced badges could not be read on the red name tag.
+- **Website:** says there are six pets, five skins and a training robot (English and Malay).
+
 ## Session 30 Dec 2026 (fourth): thirty new hero looks
 
 **1. Current phase:** the team project, branch `hero-looks`, decision #90. The last of the three parts the owner asked for (arena, pets,
@@ -27,7 +39,7 @@ badge is now a star (it was two crossed bars, which looked like a religious symb
 **6. Bugs discovered and 7. fixed:** skin showed through long sleeves when an elbow bent; cheeks poked through the hijab; big hair stuck out
 through hat brims.
 
-**8. Remaining blockers:** none for this part: it needs no SQL. The two migrations of the arena and the pets still wait for the owner.
+**8. Remaining blockers:** none. This part needs no SQL, and the owner ran the arena's and the pets' migrations the same day.
 
 **9. Files:** `art/wardrobe.py`, `art/hero.py`, `src/world3d/hero/buildHero.ts`, `src/world3d/snapshot.ts`,
 `src/features/character/`. **10. Database and security changes:** none.

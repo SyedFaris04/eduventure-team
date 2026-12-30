@@ -14,6 +14,7 @@ NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
   answer and the reason, as phones did; all 221 fit at 1366 x 650, 1280 x 720 and 740 x 360. It also drops a line that promised the
   topic would come back as a monster, which duels don't do.
 - **Fixed:** the Intermediate and Advanced badges could not be read on the red name tag.
+- **Changed:** the last blow's giant sword is now a keris of light. Standing on its point, the straight sword looked like a religious cross.
 - **Website:** says there are six pets, five skins and a training robot (English and Malay).
 
 ## Session 30 Dec 2026 (fourth): thirty new hero looks

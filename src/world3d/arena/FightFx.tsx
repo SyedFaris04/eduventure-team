@@ -19,11 +19,18 @@ const rnd = (i: number, k = 0) => {
 }
 const glow = (opacity = 0, color = '#ffffff') => new MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, blending: AdditiveBlending, side: DoubleSide, forceSinglePass: true, toneMapped: false })
 
+/** One edge of a keris's wavy blade. (A straight sword standing on its point looked like a religious cross.) */
+const kerisEdge = (side: 1 | -1) =>
+  Array.from({ length: 18 }, (_, i): [number, number] => {
+    const y = (i + 1) * 0.2
+    return [Math.sin(y * 4.2) * 0.2 + side * (0.08 + y * 0.125), y]
+  })
+
 /** The outline of the great weapon of light that lands the last blow, pointing down (+y is the grip). */
 function greatShape(style: Style): Shape {
   const s = new Shape()
   const pts: Record<Style, [number, number][]> = {
-    blade: [[0, 0], [0.42, 0.7], [0.40, 3.5], [1.1, 3.6], [1.1, 3.95], [0.20, 3.95], [0.20, 4.9], [-0.20, 4.9], [-0.20, 3.95], [-1.1, 3.95], [-1.1, 3.6], [-0.40, 3.5], [-0.42, 0.7]],
+    blade: [[0, 0], ...kerisEdge(1), [1.25, 3.62], [1.1, 3.86], [0.3, 3.98], [0.3, 4.4], [0.52, 4.72], [0.98, 4.86], [1.04, 5.16], [0.6, 5.36], [0.1, 5.2], [-0.2, 4.8], [-0.26, 3.98], [-0.8, 3.86], [-0.82, 3.66], ...kerisEdge(-1).reverse()],
     bow: [[0, 0], [0.62, 1.1], [0.16, 0.95], [0.16, 3.9], [0.60, 4.4], [0.60, 5.0], [0, 4.6], [-0.60, 5.0], [-0.60, 4.4], [-0.16, 3.9], [-0.16, 0.95], [-0.62, 1.1]],
     magic: [[0, 0], [0.75, 1.5], [0.62, 2.7], [0, 3.6], [-0.62, 2.7], [-0.75, 1.5]],
     ink: [[0, 0], [0.14, 0.75], [0.62, 1.6], [0.50, 2.2], [0.72, 2.5], [0.62, 3.4], [0.30, 4.6], [-0.10, 5.1], [-0.34, 4.0], [-0.30, 2.6], [-0.46, 2.3], [-0.24, 1.5], [-0.08, 0.75]],

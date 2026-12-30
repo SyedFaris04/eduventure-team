@@ -8,11 +8,14 @@ import { drawHeroFace } from './faceTexture'
 /** Our own hero models (art/hero.py), and the joints they bend with. */
 export const HERO_KIT = new Kit(heroKit as unknown as KitFile)
 export const JOINTS = heroKit.bones
-const REST = heroKit.rest.map((m) => new Matrix4().fromArray(m))
+export const REST = heroKit.rest.map((m) => new Matrix4().fromArray(m))
 
 const BODY_WIDTH: Record<string, number> = { a: 1, b: 1.12, c: 0.9 }
 const TRUNK = 3 // hips, spine and chest come first in the joint list
 const HATS = new Set(['grad_cap', 'wizard_hat', 'woodcutter_hat', 'holiday_sunhat', 'lion_dance_hat', 'golden_crown'])
+
+/** Tops with a long hem, and the height from which their legs are hidden. */
+const LONG_ROBES: Record<string, number> = { robe_purple: 0.2, dress_pink: 0.34 }
 
 /** Which models an appearance is made of. Slots the look leaves empty ("none") have no model. */
 export function heroUses(input: Appearance): (Use & { name: string })[] {
@@ -29,11 +32,22 @@ export function heroUses(input: Appearance): (Use & { name: string })[] {
       if (y > 2.1) p[v * 3 + 1] = 2.1 + (y - 2.1) * 0.12
     }
   }
+  // Under a long robe the legs are only sticks, so bent knees never poke through the cloth.
+  const from = LONG_ROBES[a.top]
+  const slim = (p: Float32Array, m: KitMesh) => {
+    for (let v = 0; v < m.count; v++) {
+      const k = 1 - 0.6 * Math.min(1, Math.max(0, (p[v * 3 + 1] - from) / 0.08))
+      const leg = p[v * 3] < 0 ? -0.13 : 0.13
+      p[v * 3] = leg + (p[v * 3] - leg) * k
+      p[v * 3 + 2] *= k
+    }
+  }
   const use = (name: string, tint?: string, move?: Use['move']) => (HERO_KIT.has(name) ? [{ name, mesh: HERO_KIT.mesh(name), tint, move }] : [])
   return [
-    ...['head', 'hands', 'arms', 'legs'].flatMap((n) => use(n, a.skin)),
+    ...['head', 'hands', 'arms'].flatMap((n) => use(n, a.skin)),
+    ...use('legs', a.skin, from ? slim : undefined),
     ...use(`top:${a.top}`, a.skin, widen),
-    ...use(`bottom:${a.bottom}`, a.skin, widen),
+    ...use(`bottom:${a.bottom}`, a.skin, from ? slim : widen),
     ...use(`shoes:${a.shoes}`, a.skin),
     ...use(`hairStyle:${a.hairStyle}`, a.hairColour, HATS.has(a.accessory) ? flatten : undefined),
     ...use(`accessory:${a.accessory}`),

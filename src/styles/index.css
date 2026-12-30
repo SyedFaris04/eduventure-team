@@ -133,6 +133,35 @@
   position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; opacity: 0;
   animation: finisher-confetti 1200ms cubic-bezier(0.3, 0.6, 0.6, 1) both;
 }
+/* The arena's fights (src/features/duels/): every start (`--at`) and length (`--for`) comes from world3d/arena/cuts.ts. */
+.fight-layer { animation: finisher-out var(--for) linear forwards; }
+.fight-lines {
+  background: repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg 5deg, rgb(255 255 255 / 0.5) 5deg 5.5deg);
+  mask-image: radial-gradient(circle at center, transparent 32%, black 78%);
+  opacity: 0; animation: finisher-lines 700ms ease-in var(--at) both;
+}
+.fight-flash { background: white; opacity: 0; animation: finisher-flash 320ms ease-out var(--at) forwards; }
+.fight-slam { opacity: 0; animation: fight-slam var(--for) ease-out var(--at) both; }
+.fight-word { -webkit-text-stroke: 0.16em #3a1f10; paint-order: stroke fill; text-shadow: 0 0.09em 0 #3a1f10, 0 0.2em 0.3em rgb(0 0 0 / 0.45); }
+/* The name of the great blow: a slanted band in the colour of the weapon's light, sweeping in from the attacker's side. */
+.fight-band { opacity: 0; animation: fight-band var(--for) cubic-bezier(0.2, 0.9, 0.3, 1) var(--at) both; }
+.fight-side { animation: fight-side 420ms cubic-bezier(0.2, 1.2, 0.4, 1) both; }
+.fight-count { animation: fight-count 900ms ease-out both; }
+.fight-health { clip-path: polygon(0.7rem 0, 100% 0, calc(100% - 0.7rem) 100%, 0 100%); }
+.fight-health.them { clip-path: polygon(0 0, calc(100% - 0.7rem) 0, 100% 100%, 0.7rem 100%); }
+.fight-cell i { display: block; height: 100%; transition: transform 500ms ease-in 160ms, background-color 80ms; transform-origin: left; }
+.fight-health.them .fight-cell i { transform-origin: right; }
+.fight-cell.lost i { transform: scaleX(0); background: #fff !important; }
+@keyframes fight-slam { 0% { opacity: 0; transform: scale(3.2) rotate(-9deg); } 14% { opacity: 1; transform: scale(0.9) rotate(-2deg); } 22%, 80% { opacity: 1; transform: scale(1) rotate(-3deg); } 100% { opacity: 0; transform: scale(1.12) rotate(-3deg); } }
+@keyframes fight-band { 0% { opacity: 0; transform: translateX(calc(var(--side) * -60%)) skewX(-12deg); } 22% { opacity: 1; transform: translateX(0) skewX(-12deg); } 82% { opacity: 1; transform: translateX(calc(var(--side) * 2%)) skewX(-12deg); } 100% { opacity: 0; transform: translateX(calc(var(--side) * 45%)) skewX(-12deg); } }
+@keyframes fight-side { from { opacity: 0; transform: translateX(calc(var(--side) * -70%)); } to { opacity: 1; transform: none; } }
+@keyframes fight-count { 0% { opacity: 0; transform: scale(2.4); } 25%, 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.8); } }
+@media (prefers-reduced-motion: reduce) {
+  .fight-lines, .fight-flash { display: none; }
+  .fight-slam, .fight-band { animation-name: fight-fade; }
+  .fight-side, .fight-count { animation: none; }
+  @keyframes fight-fade { 0%, 100% { opacity: 0; } 15%, 85% { opacity: 1; } }
+}
 @keyframes finisher-bar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes finisher-lines { 0% { opacity: 0; transform: scale(1.25) rotate(0deg); } 40% { opacity: 0.8; } 90% { opacity: 0.8; transform: scale(1) rotate(4deg); } 100% { opacity: 0; transform: scale(1) rotate(4deg); } }
 @keyframes finisher-freeze { 0% { opacity: 1; } 100% { opacity: 0; } }

@@ -125,13 +125,14 @@ const en = {
   community: {
     title: 'Adventure is better together',
     lead: 'Meet other players in the world, safely.',
+    arenaPicture: 'The last blow of a duel in the arena: a sword of light and a dragon spirit over the colosseum.',
     live: 'In the game now',
     soon: 'Coming soon',
     items: {
       players: { title: 'See other players', text: 'Up to 12 players on an island at once, with emotes to say hello.' },
       friends: { title: 'Friends', text: 'Add friends with a code you share in person, and chat in a way that suits your age.' },
       duels: { title: 'Duels', text: 'Challenge a friend: the same question for both, and the first right answer takes a life.' },
-      arena: { title: 'The arena', text: 'Meet real players in your age group with a similar rating, and climb this week’s leaderboard.' },
+      arena: { title: 'The arena', text: 'A 3D colosseum against real players in your age group with a similar rating. The first right answer lands the blow. Climb this week’s leaderboard!' },
       clans: { title: 'Clans and team missions', text: 'Learn together as a team. We are still building this.' },
     },
   },
@@ -307,13 +308,14 @@ const ms: Copy = {
   community: {
     title: 'Pengembaraan lebih seronok bersama',
     lead: 'Bertemu pemain lain dalam dunia, dengan selamat.',
+    arenaPicture: 'Serangan terakhir duel di arena: pedang cahaya dan semangat naga di atas kolosium.',
     live: 'Dalam permainan sekarang',
     soon: 'Akan datang',
     items: {
       players: { title: 'Lihat pemain lain', text: 'Sehingga 12 pemain di sebuah pulau pada satu masa, dengan emosi untuk menyapa.' },
       friends: { title: 'Rakan', text: 'Tambah rakan dengan kod yang dikongsi secara bersemuka, dan berbual mengikut kesesuaian umur.' },
       duels: { title: 'Duel', text: 'Cabar rakan: soalan yang sama untuk kedua-duanya, dan jawapan betul pertama mengambil satu nyawa.' },
-      arena: { title: 'Arena', text: 'Bertemu pemain sebenar dalam kumpulan umur anda dengan penarafan yang hampir sama, dan naik ke atas papan pendahulu minggu ini.' },
+      arena: { title: 'Arena', text: 'Kolosium 3D melawan pemain sebenar dalam kumpulan umur anda dengan penarafan yang hampir sama. Jawapan betul pertama melancarkan serangan. Naiki papan pendahulu minggu ini!' },
       clans: { title: 'Klan dan misi pasukan', text: 'Belajar bersama sebagai satu pasukan. Kami masih membinanya.' },
     },
   },

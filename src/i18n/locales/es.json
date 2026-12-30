@@ -135,7 +135,11 @@
     "password": "Contraseña",
     "newPassword": "Nueva contraseña",
     "passwordHint": "Al menos 10 caracteres. Tres o cuatro palabras al azar funcionan bien.",
-    "strength": { "weak": "Muy fácil de adivinar", "ok": "Buena", "strong": "Fuerte" },
+    "strength": {
+      "weak": "Muy fácil de adivinar",
+      "ok": "Buena",
+      "strong": "Fuerte"
+    },
     "birthYear": "Año en que naciste",
     "birthYearHint": "Esto protege a los jugadores más jóvenes. Solo tú puedes verlo.",
     "chooseYear": "Elige un año",
@@ -2344,6 +2348,24 @@
     "accept": "Aceptar",
     "decline": "Ahora no",
     "backToDuel": "Volver a tu duelo",
+    "practice": "Practicar con el robot",
+    "practiceHelp": "Un robot de entrenamiento, no un jugador. Sin puntos de clasificación.",
+    "practiceAgain": "Practicar otra vez",
+    "practiceEnd": "Solo práctica: sin puntos de clasificación.",
+    "leavePractice": "¿Dejar de practicar?",
+    "robot": "Robot de entrenamiento",
+    "robotTag": "Robot",
+    "hitThem": "¡Golpe directo!",
+    "hitMe": "¡Te han dado!",
+    "ko": "¡K.O.!",
+    "fight": "¡A luchar!",
+    "skip": "Saltar",
+    "ultimate": {
+      "blade": "Tajo Cortafuegos",
+      "bow": "Tormenta de Parches",
+      "magic": "Nova de Cifrado",
+      "ink": "Ola de Verificación"
+    },
     "reason": {
       "guest": "Crea una cuenta para batirte en la arena.",
       "no_age": "Termina de configurar tu cuenta para batirte.",

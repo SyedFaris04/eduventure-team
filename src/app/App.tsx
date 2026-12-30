@@ -120,6 +120,7 @@ const pages: RouteObject[] = [
     ? [
         { path: '/dev/hero', ...page(async () => (await import('../world3d/hero/HeroLab')).default) },
         { path: '/dev/world', ...page(async () => (await import('../world3d/WorldLab')).default) },
+        { path: '/dev/arena', ...page(async () => (await import('../world3d/arena/ArenaLab')).default) },
         { path: '/dev/board', ...page(async () => (await import('../features/board/BoardLab')).default) },
       ]
     : []),

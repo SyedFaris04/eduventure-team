@@ -747,3 +747,18 @@ The artwork is 16:9, but browser windows and phones are wider, so blurred bars f
 - **It fills every screen from 4:3 to 2.79:1** (`hotspots.test.ts`). Anything beyond that still gets the blurred copy.
 - **Positions didn't change:** they are still measured on the original 1672 × 941 picture; `WIDE` says where the new file sits around it.
 - **Cost:** 520 KB instead of 330 KB.
+
+## 88. Duels are fought in a 3D colosseum (team copy, 2026-12-30)
+The owner asked for combat in a colosseum: whoever answers first and right attacks, with animations, and a cutscene for the last blow.
+- **The rules of decision #78 don't change.** The server still decides who was first and right, and the 3D arena only shows it. A
+  device without a graphics chip plays the same duel over a picture.
+- **A weapon changes how a blow looks, never how strong it is.** Four styles: blade, bow, magic and ink. So nothing bought or
+  earned gives an advantage.
+- **Timelines, not recorded scenes** (`src/world3d/arena/cuts.ts`): for any millisecond, a function says where each fighter, pet and
+  the camera is. That makes slow motion simple, and tests can check that nobody jumps, sinks or leaves the picture.
+- **Practice against a training robot.** Decision #78 rules out made-up opponents, so the robot is always labelled "Robot", has no
+  player name or title, and gives no rating, points or rewards. The server plans its answer (8 to 16 seconds, right half of the
+  time) and never tells the browser. Guests can practise too.
+- **Opponents now see each other's hero and pet,** the same look other players already see on the islands.
+- **No blood:** the loser falls, dizzy stars circle, the crowd cheers.
+- **Cost:** about 0.5 MB of movements and 0.1 MB of arena shapes, downloaded only when the arena opens.

@@ -135,7 +135,11 @@
     "password": "Mot de passe",
     "newPassword": "Nouveau mot de passe",
     "passwordHint": "Au moins 10 caractères. Trois ou quatre mots au hasard conviennent bien.",
-    "strength": { "weak": "Trop facile à deviner", "ok": "Bon", "strong": "Solide" },
+    "strength": {
+      "weak": "Trop facile à deviner",
+      "ok": "Bon",
+      "strong": "Solide"
+    },
     "birthYear": "Ton année de naissance",
     "birthYearHint": "Cela protège les plus jeunes joueurs. Toi seul peux la voir.",
     "chooseYear": "Choisis une année",
@@ -2344,6 +2348,24 @@
     "accept": "Accepter",
     "decline": "Pas maintenant",
     "backToDuel": "Retour à ton duel",
+    "practice": "S'entraîner avec le robot",
+    "practiceHelp": "Un robot d'entraînement, pas un joueur. Aucun point de classement.",
+    "practiceAgain": "S'entraîner encore",
+    "practiceEnd": "Entraînement seulement : aucun point de classement.",
+    "leavePractice": "Arrêter l'entraînement ?",
+    "robot": "Robot d'entraînement",
+    "robotTag": "Robot",
+    "hitThem": "En plein dans le mille !",
+    "hitMe": "Vous êtes touché !",
+    "ko": "K.-O. !",
+    "fight": "Combattez !",
+    "skip": "Passer",
+    "ultimate": {
+      "blade": "Lame Pare-feu",
+      "bow": "Tempête de Correctifs",
+      "magic": "Nova de Chiffrement",
+      "ink": "Vague de Vérification"
+    },
     "reason": {
       "guest": "Crée un compte pour te battre dans l'arène.",
       "no_age": "Termine la création de ton compte pour faire des duels.",

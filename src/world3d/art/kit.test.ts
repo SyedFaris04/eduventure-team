@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
+import { ARENA } from '../arena/kit'
 import { BOSS_IDS, MONSTER_KINDS } from '../monsters/buildMonster'
 import { CODE_PROP_KINDS } from '../props/codeProps'
 import { HERO_KIT } from '../hero/buildHero'
@@ -11,7 +12,7 @@ import { WORLD } from './world'
 
 describe('our sculpted models', () => {
   it('every mesh unpacks to clean numbers', () => {
-    for (const [name, kit] of Object.entries({ hero: HERO_KIT, creature: ZOO, world: WORLD }))
+    for (const [name, kit] of Object.entries({ hero: HERO_KIT, creature: ZOO, world: WORLD, arena: ARENA }))
       for (const id of kit.names()) {
         const m = kit.mesh(id)
         expect(m.index.length % 3, `${name} ${id}`).toBe(0)
@@ -42,6 +43,6 @@ describe('our sculpted models', () => {
   })
 
   it('stays small enough to download on a phone', () => {
-    for (const [file, kb] of [['hero', 800], ['creature', 700], ['world', 600]] as const) expect(gzipSync(readFileSync(new URL(`./${file}-kit.json`, import.meta.url))).length / 1024, file).toBeLessThan(kb)
+    for (const [file, kb] of [['hero', 800], ['creature', 700], ['world', 600], ['arena', 600]] as const) expect(gzipSync(readFileSync(new URL(`./${file}-kit.json`, import.meta.url))).length / 1024, file).toBeLessThan(kb)
   })
 })

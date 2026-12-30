@@ -135,7 +135,11 @@
     "password": "Password",
     "newPassword": "New password",
     "passwordHint": "At least 10 characters. Three or four random words work well.",
-    "strength": { "weak": "Too easy to guess", "ok": "Good", "strong": "Strong" },
+    "strength": {
+      "weak": "Too easy to guess",
+      "ok": "Good",
+      "strong": "Strong"
+    },
     "birthYear": "Year you were born",
     "birthYearHint": "This keeps younger players safe. Only you can see it.",
     "chooseYear": "Choose a year",
@@ -2344,6 +2348,24 @@
     "accept": "Accept",
     "decline": "Not now",
     "backToDuel": "Back to your duel",
+    "practice": "Practise with the robot",
+    "practiceHelp": "A training robot, not a player. No ranking points.",
+    "practiceAgain": "Practise again",
+    "practiceEnd": "Practice only: no ranking points.",
+    "leavePractice": "Stop practising?",
+    "robot": "Training Robot",
+    "robotTag": "Robot",
+    "hitThem": "Direct hit!",
+    "hitMe": "You got hit!",
+    "ko": "K.O.!",
+    "fight": "Fight!",
+    "skip": "Skip",
+    "ultimate": {
+      "blade": "Firewall Slash",
+      "bow": "Patch Storm",
+      "magic": "Encryption Nova",
+      "ink": "Fact-Check Wave"
+    },
     "reason": {
       "guest": "Create an account to duel in the arena.",
       "no_age": "Finish setting up your account to duel.",

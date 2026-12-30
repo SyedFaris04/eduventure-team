@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { supabase } from '../../services/supabase'
 import type { AnswerPayload, AnswerResult } from '../battle/battleApi'
 import type { PublicQuestion } from '../battle/questionSchema'
+import type { Pet } from '../pet/petRules'
 import type { RankId } from './ranks'
 
 /** Duels, the arena and the weekly leaderboard (decision #78). The server runs every duel; this is what a player sees. */
@@ -17,10 +18,11 @@ export type DuelRound = {
 }
 export type DuelState = {
   id: string
-  kind: 'friend' | 'arena'
+  kind: 'friend' | 'arena' | 'practice'
   status: 'invited' | 'waiting' | 'active' | 'done' | 'declined' | 'expired' | 'cancelled'
   me: { lives: number; title: RankId }
-  opponent: { public_id: string; name: string | null; level?: number | null; lives: number; title: RankId } | null
+  /** `bot`: the training robot of a practice fight. `look`: the player's hero and pet (not sent by an older server). */
+  opponent: { public_id: string | null; name: string | null; level?: number | null; lives: number; title: RankId; bot?: boolean; look?: { appearance: Record<string, unknown> | null; pet: Pick<Pet, 'species' | 'stage' | 'form' | 'look'> | null } } | null
   round: DuelRound | null
   next_in_ms: number | null
   starts_in_ms: number | null
@@ -28,7 +30,7 @@ export type DuelState = {
   rating: { before: number; after: number; title: RankId } | null
 }
 export type DuelInvite = { duel_id: string; public_id: string; name: string | null }
-export type MyDuels = { invites: DuelInvite[]; current: { duel_id: string; kind: string; status: string } | null }
+export type MyDuels = { invites: DuelInvite[]; current: { duel_id: string; kind: string; status: string } | null; /** This server has the training robot. */ practice?: boolean }
 export type BoardRow = { rank: number; name: string | null; title: RankId; points: number; wins: number; played: number; me: boolean }
 export type Leaderboard = {
   week: string
@@ -80,5 +82,6 @@ export const useLeaderboard = (uid: string | undefined) =>
 export const challengeFriend = (publicId: string) => call<{ duel_id: string }>('challenge_friend', { p_public_id: publicId })
 export const answerInvite = (duel: string, accept: boolean) => call<void>('answer_duel_invite', { p_duel: duel, p_accept: accept })
 export const joinArena = () => call<{ duel_id: string; status: 'waiting' | 'active' }>('join_arena')
+export const startPractice = () => call<{ duel_id: string }>('start_practice')
 export const answerDuel = (duel: string, round: number, answer: AnswerPayload) => call<{ correct: boolean }>('answer_duel', { p_duel: duel, p_round: round, p_answer: answer })
 export const cancelDuel = (duel: string) => call<void>('cancel_duel', { p_duel: duel })

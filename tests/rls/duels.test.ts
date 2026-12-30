@@ -150,6 +150,18 @@ describe.skipIf(!url || !key || !adminEmail || !adminPassword)('duels and the ar
     for (const t of ['duels', 'duel_rounds', 'arena_ratings', 'arena_weeks']) expect((await a.from(t).select('*')).data ?? []).toEqual([])
   })
 
+  it('practice: a marked robot, no hint of when it will answer, no rating; leaving it just stops', async () => {
+    const id = ((await a.rpc('start_practice')).data as { duel_id: string }).duel_id
+    expect(((await a.rpc('start_practice')).data as { duel_id: string }).duel_id).toBe(id)
+    const s = await state(a, id)
+    expect(s).toMatchObject({ kind: 'practice', status: 'active', opponent: { bot: true, name: null, lives: 3 }, rating: null })
+    expect(JSON.stringify(s)).not.toMatch(/bot_at|bot_correct/)
+    expect(await err(b.rpc('duel_state', { p_duel: id }))).toMatch(/Not your duel/)
+    await a.rpc('cancel_duel', { p_duel: id })
+    expect((await state(a, id)).status).toBe('cancelled')
+    for (const [fn, args] of [['fighter_look', { p_user: ids[1] }], ['duel_mark', { p_duel: id, p_round: 1, p_side: 'a', p_correct: true }]] as const) expect(await err(a.rpc(fn, args)), fn).toMatch(/permission denied/)
+  }, 60_000)
+
   it('rank titles follow the rating', async () => {
     const title = async (r: number) => (await a.rpc('rank_title', { p_rating: r })).data
     expect([await title(1000), await title(1100), await title(1200), await title(1350), await title(1500), await title(1700)]).toEqual(['common', 'intermediate', 'advanced', 'expert', 'master', 'legend'])

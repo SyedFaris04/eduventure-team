@@ -13,7 +13,7 @@ import { BOOT_TASKS } from './bootTasks'
 import { RequireProgress } from './guards'
 import { nextRequiredRoute } from './progress'
 import { queryClient } from './providers'
-import { routerBasename } from './base'
+import { pagePath, routerBasename } from './base'
 import { Crash } from './Crash'
 import { RotatePrompt } from './RotatePrompt'
 
@@ -135,7 +135,7 @@ startMusicDirector(router)
 // Inside the Android app: the back button, status bar and splash screen.
 if (Capacitor.isNativePlatform()) void import('./native').then((m) => m.startNative(router))
 
-const currentPath = () => router.state.location.pathname
+const currentPath = () => pagePath(router.state.location.pathname)
 
 export function App() {
   const path = useSyncExternalStore(router.subscribe, currentPath)

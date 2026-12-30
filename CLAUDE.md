@@ -38,7 +38,7 @@ Branching (owner's standing instruction, 2026-11-16): build each phase on its ow
 
 - `npm run dev` — dev server, also reachable from a phone on the same Wi-Fi
 - `npm run build` — type-check (TypeScript 7) and production build
-- `npm run build:pages` / `npm run check:pages` — the GitHub Pages site (game at `/eduventure/play/`) and its browser check; `.github/workflows/release.yml` runs both and builds the signed APK on every push to `main`. Never hard-code a root path (`'/assets/…'`, `location.origin + '/…'`): use `withBase` / `appUrl` from `src/app/base.ts`.
+- `npm run build:pages` / `npm run check:pages` — the GitHub Pages site (game at `/eduventure/play/`) and its browser check; `.github/workflows/release.yml` runs both and builds the signed APK on every push to `main`. Never hard-code a root path (`'/assets/…'`, `location.origin + '/…'`): use `withBase` / `appUrl` from `src/app/base.ts`, and `pagePath` to read which page an address is.
 - Website (`site/`, served at `/eduventure/`): `npm run dev:site`, `npm run build:site`; every word is in `site/copy.ts` (English and Malay, kept in step by a test). It reuses the game's 3D code, so a change to `HeroModel`, `buildMonster` or `buildPet` shows on the website too.
   - Its numbers and features must stay true to the game (decision #80).
   - Brand drawings live in `site/brand/art.ts`; run `npm run gen:brand` after changing them.

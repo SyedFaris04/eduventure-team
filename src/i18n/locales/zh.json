@@ -135,7 +135,11 @@
     "password": "密码",
     "newPassword": "新密码",
     "passwordHint": "至少 10 个字符。三四个随机词语效果很好。",
-    "strength": { "weak": "太容易被猜到", "ok": "不错", "strong": "很强" },
+    "strength": {
+      "weak": "太容易被猜到",
+      "ok": "不错",
+      "strong": "很强"
+    },
     "birthYear": "出生年份",
     "birthYearHint": "这能帮助保护年龄较小的玩家。只有你能看到。",
     "chooseYear": "选择年份",
@@ -2344,6 +2348,24 @@
     "accept": "接受",
     "decline": "现在不了",
     "backToDuel": "回到你的对战",
+    "practice": "和机器人练习",
+    "practiceHelp": "这是训练机器人，不是玩家。没有排名积分。",
+    "practiceAgain": "再练一次",
+    "practiceEnd": "仅为练习：没有排名积分。",
+    "leavePractice": "停止练习吗？",
+    "robot": "训练机器人",
+    "robotTag": "机器人",
+    "hitThem": "命中！",
+    "hitMe": "你被击中了！",
+    "ko": "K.O.!",
+    "fight": "开战！",
+    "skip": "跳过",
+    "ultimate": {
+      "blade": "防火墙斩",
+      "bow": "补丁风暴",
+      "magic": "加密新星",
+      "ink": "事实核查巨浪"
+    },
     "reason": {
       "guest": "创建账号后才能进入竞技场。",
       "no_age": "完成账号设置后才能对战。",

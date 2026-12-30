@@ -135,7 +135,11 @@
     "password": "パスワード",
     "newPassword": "新しいパスワード",
     "passwordHint": "10文字以上。ランダムな単語を3〜4個つなげるのがおすすめです。",
-    "strength": { "weak": "推測されやすい", "ok": "良い", "strong": "強い" },
+    "strength": {
+      "weak": "推測されやすい",
+      "ok": "良い",
+      "strong": "強い"
+    },
     "birthYear": "生まれた年",
     "birthYearHint": "年少のプレイヤーを守るために使います。あなたにしか見えません。",
     "chooseYear": "年を選ぶ",
@@ -2344,6 +2348,24 @@
     "accept": "受ける",
     "decline": "今はやめる",
     "backToDuel": "対戦にもどる",
+    "practice": "ロボットと練習する",
+    "practiceHelp": "練習用ロボットです。プレイヤーではありません。ランキングポイントはつきません。",
+    "practiceAgain": "もう一度練習する",
+    "practiceEnd": "練習なので、ランキングポイントはつきません。",
+    "leavePractice": "練習をやめますか？",
+    "robot": "練習ロボット",
+    "robotTag": "ロボット",
+    "hitThem": "命中！",
+    "hitMe": "ダメージを受けた！",
+    "ko": "K.O.!",
+    "fight": "ファイト！",
+    "skip": "スキップ",
+    "ultimate": {
+      "blade": "ファイアウォール斬り",
+      "bow": "パッチストーム",
+      "magic": "暗号化ノヴァ",
+      "ink": "ファクトチェックウェーブ"
+    },
     "reason": {
       "guest": "アリーナで対戦するにはアカウントを作ってね。",
       "no_age": "対戦するにはアカウントの設定を終わらせてね。",

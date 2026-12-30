@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useMemo, type RefObject } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import type { PerspectiveCamera } from 'three'
-import { qualityLevel, useQuality } from '../qualityStore'
+import { InstancedMesh, type Object3D, type PerspectiveCamera } from 'three'
+import { qualityLevel, sampleAutoQuality, useQuality } from '../qualityStore'
 import { Colosseum } from './Colosseum'
 import { cutView, KO_SPOT, styleOf, type Cut } from './cuts'
 import type { Fight } from './fight'
@@ -12,6 +12,8 @@ export type Stage = { me: FighterLook; them: FighterLook | null; cut: (Cut & { s
 type Props = Stage & {
   /** Without the cutscenes' camera moves, shaking and flashes. */
   reduced?: boolean
+  /** Called once everything has loaded and the first picture is about to be drawn. */
+  onReady?: () => void
   /** Development only: holds the scene at this moment. */
   freezeAt?: RefObject<number | null>
 }
@@ -19,7 +21,8 @@ type Props = Stage & {
 /** Sets the fight's clock and the camera before anything else is drawn. */
 function Director({ fight, cut, reduced, freezeAt }: { fight: Fight } & Pick<Props, 'cut' | 'reduced' | 'freezeAt'>) {
   const size = useThree((s) => s.size)
-  useFrame(({ camera }) => {
+  useFrame(({ camera }, delta) => {
+    sampleAutoQuality(delta * 1000)
     fight.now = performance.now()
     fight.cut = cut
     fight.t = freezeAt?.current ?? (cut ? fight.now - cut.startedAt : fight.now)
@@ -39,8 +42,26 @@ function Director({ fight, cut, reduced, freezeAt }: { fight: Fight } & Pick<Pro
   return null
 }
 
+/** Draws every effect once, before anyone sees the arena, so none makes the graphics chip pause in the middle of a blow. */
+function WarmUp({ onReady }: { onReady?: () => void }) {
+  const { gl, scene, camera } = useThree()
+  useEffect(() => {
+    const was: [Object3D, boolean, boolean][] = []
+    scene.traverse((o) => void was.push([o, o.visible, o.frustumCulled]))
+    for (const [o] of was) Object.assign(o, { visible: true, frustumCulled: false })
+    gl.render(scene, camera)
+    for (const [o, visible, culled] of was) {
+      Object.assign(o, { visible, frustumCulled: culled })
+      // Their positions get a fresh buffer at first use: rewriting the one drawn here would itself make the chip wait.
+      if (!visible && o instanceof InstancedMesh) o.dispose()
+    }
+    onReady?.()
+  }, [gl, scene, camera, onReady])
+  return null
+}
+
 /** The duel in 3D: the colosseum, both fighters with their pets, and the cutscenes. Lazy-loaded with three.js. */
-export default function ArenaScene({ me, them, cut, reduced = false, freezeAt }: Props) {
+export default function ArenaScene({ me, them, cut, reduced = false, onReady, freezeAt }: Props) {
   const low = useQuality(qualityLevel) === 'low'
   const fight = useMemo<Fight>(() => ({ cut: null, t: 0, now: 0, style: { me: styleOf(undefined), them: styleOf(undefined) } }), [])
   useEffect(() => {
@@ -58,6 +79,7 @@ export default function ArenaScene({ me, them, cut, reduced = false, freezeAt }:
         {them && <Fighter fight={fight} side="them" look={them} />}
         {them?.pet && <FighterPet fight={fight} side="them" pet={them.pet} />}
         <FightFx fight={fight} pets={pets} low={low} />
+        <WarmUp onReady={onReady} />
       </Suspense>
     </Canvas>
   )

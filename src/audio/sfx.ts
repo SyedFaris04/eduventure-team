@@ -38,6 +38,12 @@ export const SFX = {
   // The defeat cutscene: power gathering (a rising whoosh), then the blow (a deep thump).
   charge: [{ type: 'sine', freq: 220, to: 880, at: 0, dur: 0.5, gain: 0.07 }, { type: 'noise', freq: 1200, at: 0.05, dur: 0.45, gain: 0.05 }],
   boom: [{ type: 'sine', freq: 140, to: 45, at: 0, dur: 0.45, gain: 0.22 }, { type: 'noise', freq: 400, at: 0, dur: 0.25, gain: 0.12 }],
+  // The arena: a blade or a leap through the air, and the stands cheering.
+  whoosh: [{ type: 'noise', freq: 600, to: 2400, at: 0, dur: 0.28, gain: 0.09 }],
+  crowd: [
+    { type: 'noise', freq: 900, to: 1300, at: 0, dur: 1.5, gain: 0.06 },
+    { type: 'noise', freq: 1700, to: 1200, at: 0.12, dur: 1.2, gain: 0.04 },
+  ],
   sparkle: chime([1319, 1568, 1976, 2349, 2637, 3136], 0.06, 0.5, 0.07),
   buy: [...chime([1047, 1568], 0.07, 0.3, 0.09, 'triangle'), { type: 'noise', freq: 4000, at: 0, dur: 0.08, gain: 0.04 }],
   lesson: chime([587, 740, 880, 1175], 0.1, 0.6, 0.11),

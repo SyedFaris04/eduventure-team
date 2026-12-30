@@ -1,13 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Swords, Trophy } from 'lucide-react'
+import { ArrowLeft, Bot, Swords, Trophy } from 'lucide-react'
 import { Button, buttonClasses } from '../../components/ui'
 import { useShortScreen } from '../../app/useShortScreen'
+import { hasFastWebGL } from '../../world3d/webgl'
 import { useSession } from '../authentication/useSession'
 import { usePresence } from '../friends/friendsApi'
 import { SceneBackdrop } from '../landing/SceneBackdrop'
-import { DuelError, joinArena, useLeaderboard } from './duelsApi'
+import { DuelError, joinArena, startPractice, useLeaderboard, useMyDuels } from './duelsApi'
 import { RankBadge } from './RankBadge'
 import { DuelInvites } from './DuelInvites'
 
@@ -24,11 +25,17 @@ export function ArenaPage() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const find = async () => {
+  const canPractise = useMyDuels(uid).data?.practice ?? false
+  // The colosseum loads while the player reads, so the fight's walk in isn't missed.
+  useEffect(() => {
+    if (hasFastWebGL()) void import('../../world3d/arena/ArenaScene').catch(() => undefined)
+  }, [])
+
+  const enter = async (start: () => Promise<{ duel_id: string }>) => {
     setBusy(true)
     setError(null)
     try {
-      navigate(`/duel/${(await joinArena()).duel_id}`)
+      navigate(`/duel/${(await start()).duel_id}`)
     } catch (e) {
       setError(t(e instanceof DuelError ? e.message : 'duels.errors.generic'))
       setBusy(false)
@@ -38,7 +45,7 @@ export function ArenaPage() {
 
   return (
     <main className="relative min-h-dvh short:h-dvh short:overflow-hidden">
-      <SceneBackdrop />
+      <SceneBackdrop mood="arena" />
       <div className="relative mx-auto flex max-w-4xl flex-col gap-3 px-4 py-6 short:h-dvh short:gap-2 short:py-2">
         <header className="flex items-center gap-3 short:gap-2">
           <Link to="/home" aria-label={t('common.back')} className={buttonClasses('secondary', 'md', 'px-3!')}>
@@ -59,11 +66,19 @@ export function ArenaPage() {
               </p>
               <p className="text-sm font-semibold">{t('duels.yourWeek', { points: board.me.points, wins: board.me.wins })}</p>
               {board.can_play ? (
-                <Button disabled={busy} onClick={() => void find()} className="short:min-h-9">
+                <Button disabled={busy} onClick={() => void enter(joinArena)} className="short:min-h-9">
                   <Swords size={18} aria-hidden /> {t('duels.find')}
                 </Button>
               ) : (
                 <p className="font-semibold">{t(`duels.reason.${board.reason ?? 'other'}`, { defaultValue: t('duels.reason.other') })}</p>
+              )}
+              {canPractise && (
+                <>
+                  <Button variant="secondary" disabled={busy} onClick={() => void enter(startPractice)} className="short:min-h-9">
+                    <Bot size={18} aria-hidden /> {t('duels.practice')}
+                  </Button>
+                  <p className="text-xs font-semibold text-wood-dark/80">{t('duels.practiceHelp')}</p>
+                </>
               )}
               {error && <p role="alert" className="rounded-xl border-2 border-danger bg-danger/10 p-2 text-sm font-semibold">{error}</p>}
             </section>

@@ -135,7 +135,11 @@
     "password": "Kata laluan",
     "newPassword": "Kata laluan baharu",
     "passwordHint": "Sekurang-kurangnya 10 aksara. Tiga atau empat perkataan rawak sangat sesuai.",
-    "strength": { "weak": "Terlalu mudah diteka", "ok": "Baik", "strong": "Kuat" },
+    "strength": {
+      "weak": "Terlalu mudah diteka",
+      "ok": "Baik",
+      "strong": "Kuat"
+    },
     "birthYear": "Tahun anda dilahirkan",
     "birthYearHint": "Ini membantu melindungi pemain yang lebih muda. Hanya anda yang boleh melihatnya.",
     "chooseYear": "Pilih tahun",
@@ -2344,6 +2348,24 @@
     "accept": "Terima",
     "decline": "Bukan sekarang",
     "backToDuel": "Kembali ke pertarungan anda",
+    "practice": "Berlatih dengan robot",
+    "practiceHelp": "Robot latihan, bukan pemain. Tiada mata kedudukan.",
+    "practiceAgain": "Berlatih lagi",
+    "practiceEnd": "Latihan sahaja: tiada mata kedudukan.",
+    "leavePractice": "Berhenti berlatih?",
+    "robot": "Robot Latihan",
+    "robotTag": "Robot",
+    "hitThem": "Tepat kena!",
+    "hitMe": "Anda terkena!",
+    "ko": "K.O.!",
+    "fight": "Lawan!",
+    "skip": "Langkau",
+    "ultimate": {
+      "blade": "Libasan Tembok Api",
+      "bow": "Ribut Tampalan",
+      "magic": "Nova Penyulitan",
+      "ink": "Gelombang Semak Fakta"
+    },
     "reason": {
       "guest": "Buat akaun untuk berlawan di arena.",
       "no_age": "Lengkapkan akaun anda untuk berlawan.",

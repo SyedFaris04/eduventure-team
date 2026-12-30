@@ -13,6 +13,8 @@ const api = vi.hoisted(() => ({
   joinArena: vi.fn(),
   answerDuel: vi.fn(),
   cancelDuel: vi.fn(),
+  startPractice: vi.fn(),
+  practice: true,
 }))
 vi.mock('./duelsApi', async (orig) => ({
   ...(await orig<object>()),
@@ -21,6 +23,8 @@ vi.mock('./duelsApi', async (orig) => ({
   joinArena: api.joinArena,
   answerDuel: api.answerDuel,
   cancelDuel: api.cancelDuel,
+  startPractice: api.startPractice,
+  useMyDuels: () => ({ data: { invites: [], current: null, ...(api.practice ? { practice: true } : {}) } }),
 }))
 
 const { DuelPage } = await import('./DuelPage')
@@ -109,6 +113,42 @@ describe('a duel', () => {
   })
 })
 
+describe('practice with the robot', () => {
+  beforeAll(async () => {
+    await initI18n()
+  })
+  const practice = (over: Partial<DuelState> = {}) => duel({ kind: 'practice', opponent: { public_id: null, name: null, bot: true, lives: 3, title: 'common' }, ...over })
+
+  it('the robot is always marked as a robot, never shown as a player', () => {
+    api.duel = practice()
+    at('/duel/d1')
+    const robot = screen.getByRole('group', { name: 'Training Robot' })
+    expect(within(robot).getByText('Robot')).toBeTruthy()
+    expect(robot.textContent).not.toMatch(/Common/)
+  })
+
+  it('its end shows no rating and offers another practice', () => {
+    api.duel = practice({ status: 'done', winner: 'them', me: { lives: 0, title: 'common' }, rating: null })
+    api.startPractice.mockResolvedValue({ duel_id: 'd3' })
+    at('/duel/d1')
+    expect(screen.getByText('Training Robot wins!')).toBeTruthy()
+    expect(screen.getByText('Practice only: no ranking points.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Practise again' }))
+    expect(api.startPractice).toHaveBeenCalled()
+  })
+
+  it('is offered where nobody is waiting, but only by a server that has the robot', () => {
+    api.duel = duel({ status: 'expired', opponent: null, round: null })
+    const { unmount } = at('/duel/d1')
+    expect(screen.getByRole('button', { name: 'Practise with the robot' })).toBeTruthy()
+    unmount()
+    api.practice = false
+    at('/duel/d1')
+    expect(screen.queryByRole('button', { name: 'Practise with the robot' })).toBeNull()
+    api.practice = true
+  })
+})
+
 describe('the arena', () => {
   beforeAll(async () => {
     await initI18n()
@@ -145,5 +185,9 @@ describe('the arena', () => {
     at('/arena')
     expect(screen.queryByRole('button', { name: 'Find an opponent' })).toBeNull()
     expect(screen.getByText('Create an account to duel in the arena.')).toBeTruthy()
+    // A guest can still practise.
+    api.startPractice.mockResolvedValue({ duel_id: 'd3' })
+    fireEvent.click(screen.getByRole('button', { name: 'Practise with the robot' }))
+    expect(api.startPractice).toHaveBeenCalled()
   })
 })

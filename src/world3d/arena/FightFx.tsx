@@ -1,7 +1,7 @@
-import { useMemo, useRef, type RefObject } from 'react'
+import { useLayoutEffect, useMemo, useRef, type RefObject } from 'react'
 import { useFrame } from '@react-three/fiber'
 import {
-  AdditiveBlending, CanvasTexture, CircleGeometry, Color, CylinderGeometry, DoubleSide, ExtrudeGeometry, Mesh, MeshBasicMaterial, Object3D, OctahedronGeometry, PlaneGeometry, ShaderMaterial, Shape, SRGBColorSpace,
+  AdditiveBlending, CanvasTexture, CircleGeometry, Color, CylinderGeometry, DoubleSide, DynamicDrawUsage, ExtrudeGeometry, Mesh, MeshBasicMaterial, Object3D, OctahedronGeometry, PlaneGeometry, ShaderMaterial, Shape, SRGBColorSpace,
   type BufferGeometry, type Group, type InstancedMesh, type Material, type PointLight,
 } from 'three'
 import { buildPet } from '../pet/buildPet'
@@ -15,7 +15,7 @@ const rnd = (i: number, k = 0) => {
   const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453
   return s - Math.floor(s)
 }
-const glow = (opacity = 0, color = '#ffffff') => new MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, blending: AdditiveBlending, side: DoubleSide, toneMapped: false })
+const glow = (opacity = 0, color = '#ffffff') => new MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, blending: AdditiveBlending, side: DoubleSide, forceSinglePass: true, toneMapped: false })
 
 /** The outline of the great weapon of light that lands the last blow, pointing down (+y is the grip). */
 function greatShape(style: Style): Shape {
@@ -154,7 +154,7 @@ export function FightFx({ fight, pets, low }: Props) {
     const halo = haloTexture()
     const light = (map: CanvasTexture | null) => { const x = glow(); x.map = map; return x }
     // Painted effects keep their colour in front of a bright arena, where added light would only turn white.
-    const paint = (map: CanvasTexture | null) => new MeshBasicMaterial({ map, transparent: true, opacity: 0, depthWrite: false, side: DoubleSide, toneMapped: false })
+    const paint = (map: CanvasTexture | null) => new MeshBasicMaterial({ map, transparent: true, opacity: 0, depthWrite: false, side: DoubleSide, forceSinglePass: true, toneMapped: false })
     const ghost = new ShaderMaterial({
       transparent: true, // it hides its own far side, so the spirit has a clear shape
       uniforms: { uColour: { value: new Color() }, uPower: { value: 0 }, uTime: { value: 0 } },
@@ -170,8 +170,8 @@ export function FightFx({ fight, pets, low }: Props) {
       rings: Array.from({ length: RINGS }, () => light(ring)),
       crack: new MeshBasicMaterial({ map: crackTexture(), transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }),
       shade: [0, 1].map(() => new MeshBasicMaterial({ map: halo, color: '#2a1626', transparent: true, opacity: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 })),
-      star: new MeshBasicMaterial({ map: twinkleTexture(), color: '#ffdf5e', toneMapped: false, transparent: true, opacity: 0, side: DoubleSide }),
-      paper: new MeshBasicMaterial({ color: '#ffffff', side: DoubleSide, toneMapped: false }),
+      star: new MeshBasicMaterial({ map: twinkleTexture(), color: '#ffdf5e', toneMapped: false, transparent: true, opacity: 0, side: DoubleSide, forceSinglePass: true }),
+      paper: new MeshBasicMaterial({ color: '#ffffff', side: DoubleSide, forceSinglePass: true, toneMapped: false }),
     }
   }, [])
   const geo = useMemo(() => {
@@ -485,6 +485,13 @@ export function FightFx({ fight, pets, low }: Props) {
     }
   })
 
+  // Moved every frame: without this the graphics chip stops for a third of a second when they first move.
+  useLayoutEffect(() => {
+    for (const { current: x } of [r.sparks, r.motes, r.chunks, r.papers]) {
+      x?.instanceMatrix.setUsage(DynamicDrawUsage)
+      x?.instanceColor?.setUsage(DynamicDrawUsage)
+    }
+  })
   // A colour per copy has to exist before the first draw.
   const colourSparks = (mesh: InstancedMesh | null) => {
     r.sparks.current = mesh

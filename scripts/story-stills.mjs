@@ -1,6 +1,7 @@
 // Takes the stills of the storybook scene (src/world3d/art/StoryScene.tsx) that the menus, Cyber HQ and the website use,
 // and the island pictures of the Explore page.
 // Run `npm run dev` first, then: node scripts/story-stills.mjs   (needs a computer with a graphics card for good quality)
+// `node scripts/story-stills.mjs arena` takes only the arena's two.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 
@@ -12,7 +13,9 @@ const SHOTS = [
   ['site/public/hero-friends.webp', 'story', 1600, 1100, 0.84],
   ['site/public/hero-wide.webp', 'story&shift=3.6', 1600, 900, 0.84],
   ['site/public/hero-evening.webp', 'story=evening&empty', 1600, 700, 0.78],
-]
+  ['public/assets/scene/arena.webp', 'arena?cut=intro&at=0', 1600, 900, 0.8],
+  ['site/public/arena.webp', 'arena?cut=ko&at=2380&pet=naga&pet2=beruang', 1200, 675, 0.84],
+].filter(([file]) => !process.argv[2] || file.includes(process.argv[2]))
 // Single characters on a clear background: [file, models, zoom, width, height, columns apart, turn].
 const PORTRAITS = [
   ['sproutling', 'sproutling', 300, 420, 420, 1, 0.3], ['pet-egg', 'pet-egg', 330, 420, 420, 1, 0.2], ['pet-baby', 'pet-baby', 290, 420, 420, 1, 0.45], ['pet-young', 'pet-young', 290, 420, 420, 1, 0.45], ['pet-adult', 'pet-adult', 290, 420, 420, 1, 0.45],
@@ -23,17 +26,18 @@ const ISLANDS = { greenhaven: '24,31', science_island: '24,50', mathematics_moun
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] })
 for (const [file, query, width, height, quality] of SHOTS) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 })
-  await page.goto(`${DEV}/dev/hero?${query}`)
+  await page.goto(`${DEV}/dev/${query.startsWith('arena') ? query : `hero?${query}`}`)
   await page.locator('canvas').waitFor({ timeout: 90_000 })
   await page.waitForTimeout(6000)
+  const png = (await page.screenshot({ type: 'png' })).toString('base64')
   const data = await page.evaluate(
-    async ([w, h, q]) => {
-      const bmp = await createImageBitmap(document.querySelector('canvas'))
-      const c = Object.assign(document.createElement('canvas'), { width: w, height: h })
-      c.getContext('2d').drawImage(bmp, 0, 0, w, h)
+    async ([b, q]) => {
+      const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b}`)).blob())
+      const c = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height })
+      c.getContext('2d').drawImage(img, 0, 0)
       return c.toDataURL('image/webp', q)
     },
-    [width, height, quality],
+    [png, quality],
   )
   mkdirSync(file.split('/').slice(0, -1).join('/'), { recursive: true })
   const bytes = Buffer.from(data.split(',')[1], 'base64')
@@ -41,6 +45,7 @@ for (const [file, query, width, height, quality] of SHOTS) {
   console.log(file, Math.round(bytes.length / 1024), 'KB')
   await page.close()
 }
+if (process.argv[2]) process.exit()
 mkdirSync('site/public/stills', { recursive: true })
 for (const [file, models, zoom, width, height, step, turn] of PORTRAITS) {
   const p = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 })

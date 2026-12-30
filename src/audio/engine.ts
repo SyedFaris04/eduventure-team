@@ -1,5 +1,5 @@
 import { barNotes, midiToHz, MOODS, type Mood, type Note } from './theory'
-import { SFX, SFX_NAMES, type SfxName } from './sfx'
+import { SFX, SFX_NAMES, type SfxName, type SfxPart } from './sfx'
 import { useAudioSettings } from './settings'
 import { withBase } from '../app/base'
 
@@ -120,7 +120,7 @@ export function playSfx(name: SfxName) {
     src.start(start)
     return
   }
-  for (const p of SFX[name]) {
+  for (const p of SFX[name] as SfxPart[]) {
     const t = start + p.at
     const env = c.createGain()
     env.gain.setValueAtTime(0.0001, t)
@@ -130,9 +130,11 @@ export function playSfx(name: SfxName) {
     if (p.type === 'noise') {
       const src = c.createBufferSource()
       src.buffer = noise
+      src.loop = true
       const band = c.createBiquadFilter()
       band.type = 'bandpass'
-      band.frequency.value = p.freq
+      band.frequency.setValueAtTime(p.freq, t)
+      if (p.to) band.frequency.exponentialRampToValueAtTime(p.to, t + p.dur * 0.8)
       band.Q.value = 0.8
       src.connect(band).connect(env)
       src.start(t, Math.random() * 0.5, p.dur + 0.05)

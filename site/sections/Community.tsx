@@ -1,6 +1,6 @@
 import { Clock, Radio, Smile, Swords, Trophy, Users, type LucideIcon } from 'lucide-react'
 import type { SiteCopy } from '../App'
-import { Section, still } from '../ui'
+import { asset, Section, still } from '../ui'
 
 type Key = keyof SiteCopy['community']['items']
 // What is live in the game today (room server deployed 30 Nov 2026), and what is not built yet.
@@ -42,6 +42,7 @@ export function Community({ t }: { t: SiteCopy }) {
           </li>
         </ul>
       </div>
+      <img src={asset('arena.webp')} alt={c.arenaPicture} width={1200} height={675} loading="lazy" className="mt-8 w-full rounded-3xl border-4 border-wood/40 shadow-xl" />
     </Section>
   )
 }

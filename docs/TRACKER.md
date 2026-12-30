@@ -4,6 +4,35 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 30 Dec 2026 (second): the arena becomes a colosseum
+
+**1. Current phase:** the team project, branch `arena-fight`, decision #88. The owner asked for arena fights with cutscenes, more pets
+with skins, pet names of the player's own, and more hero looks. This session: the arena.
+
+**2. Implemented:**
+- **Duels are fought in a 3D colosseum** with both heroes and their pets. The first right answer attacks: a short cutscene that
+  depends on the weapon (blade, bow, magic, ink), with the pet joining in. The last life ends in slow motion with a giant strike
+  and a victory pose. No blood; the loser sits down dizzy. A Skip button ends any cutscene.
+- **Practice** against a training robot, clearly labelled, for guests too. It never changes the ranking.
+- The arena page shows the colosseum; the website has a picture and words about it.
+
+**3. Tested and passed:** the database rules on a real PostgreSQL in memory (robot timing, lives, wins, no ranking in practice, leaving,
+expiry, limits, rights); 727 unit tests; whole fights played in a browser at laptop and phone sizes, about 55-60 frames a
+second; every one of the 221 published questions fits a 740 × 360 phone.
+
+**4. Implemented but not fully tested:** sound by ear, reduced motion by eye, a real phone.
+
+**5. Existing features modified:** the duel page and the arena page. The rules of a duel are the same, but a round now starts later, to
+leave time for the cutscene.
+
+**6. Bugs discovered and 7. fixed:** long questions and explanations were cut off on phones; the first hit of each fight stuttered.
+
+**8. Remaining blockers:** the migration `20261230090000_arena_fight.sql` must be run on the team's Supabase by the owner. Until then
+duels work in 3D, but practice is hidden and the opponent has the standard look.
+
+**9. Files:** `src/world3d/arena/`, `src/features/duels/`, `art/arena.py`, `src/audio/`, `site/`. **10. Database and security changes:** that
+migration.
+
 ## Session 30 Dec 2026: a full-screen loading picture
 
 **1. Current phase:** the team project, branch `loading-full-screen`, decision #87.

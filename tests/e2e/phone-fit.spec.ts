@@ -10,6 +10,12 @@ const SIZES = [
   { width: 844, height: 390 },
 ]
 
+// The longest question a duel can ask (cy-uni-062).
+const LONG_QUESTION = {
+  id: 'q1', type: 'mcq', prompt: 'What is the difference between a vulnerability scan and a penetration test?', unit: null, difficulty: 3, subject: 'cybersecurity', status: 'published',
+  options: [{ id: 'a', text: 'They are the same thing' }, { id: 'b', text: 'A scan finds known weaknesses automatically; a pentest actively exploits them to show impact' }, { id: 'c', text: 'A pentest is always automated' }, { id: 'd', text: 'A scan requires breaking into systems' }],
+}
+
 async function phone(browser: Browser, size: { width: number; height: number }, storageState?: string) {
   const ctx = await browser.newContext({ viewport: size, hasTouch: true, isMobile: true, storageState })
   return ctx.newPage()
@@ -266,11 +272,11 @@ test.describe('phone fit', () => {
       await page.route('**/rest/v1/rpc/duel_state*', (r) => r.fulfill({ json: {
         id: 'd1', kind: 'arena', status: 'active', me: { lives: 2, title: 'expert' },
         opponent: { public_id: 'p2', name: 'Aina', lives: 3, title: 'master' },
-        round: { round: 4, ends_in_ms: 12000, question: { id: 'q1', type: 'mcq', prompt: 'Which planet is known as the Red Planet?', options: [{ id: 'a', text: 'Venus' }, { id: 'b', text: 'Mars' }, { id: 'c', text: 'Jupiter' }, { id: 'd', text: 'Mercury' }], unit: null, difficulty: 2, subject: 'science', status: 'published' },
+        round: { round: 4, ends_in_ms: 12000, question: LONG_QUESTION,
           my_answer: null, their_answered: true, won_by: null, ended: false, reveal: null },
         next_in_ms: null, starts_in_ms: null, winner: null, rating: null } }))
       await page.goto('/duel/d1')
-      await expect(page.getByText('Which planet is known as the Red Planet?')).toBeVisible()
+      await expect(page.getByText(LONG_QUESTION.prompt)).toBeVisible()
       await expectFits(page, `${tag} duel`)
       await page.unroute('**/rest/v1/rpc/arena_leaderboard*')
       await page.unroute('**/rest/v1/rpc/duel_state*')

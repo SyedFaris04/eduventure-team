@@ -401,7 +401,12 @@
       "sparkler_wand": "Sparkler wand",
       "pet_bunting": "Bunting collar",
       "kolam_shawl": "Kolam shawl",
-      "pet_marigold": "Marigold garland"
+      "pet_marigold": "Marigold garland",
+      "pet_skin_frost": "Frost Crystal",
+      "pet_skin_inferno": "Inferno",
+      "pet_skin_cyber": "Cyber Neon",
+      "pet_skin_galaxy": "Galaxy",
+      "pet_skin_royal": "Royal Gold"
     },
     "fromShop": "From the shop"
   },
@@ -919,7 +924,10 @@
     "species": {
       "kancil": "Kancil (mouse-deer)",
       "beruang": "Beruang (sun bear)",
-      "naga": "Naga (dragon)"
+      "naga": "Naga (dragon)",
+      "kucing": "Cat",
+      "harimau": "Malayan tiger",
+      "dino": "Baby T-rex"
     },
     "nameLabel": "Name",
     "names": {
@@ -930,7 +938,23 @@
       "bintang": "Bintang",
       "kiki": "Kiki",
       "mochi": "Mochi",
-      "ombak": "Ombak"
+      "ombak": "Ombak",
+      "oyen": "Oyen",
+      "gebu": "Gebu",
+      "manja": "Manja",
+      "awan": "Awan",
+      "petir": "Petir",
+      "cendol": "Cendol",
+      "pelangi": "Pelangi",
+      "sakura": "Sakura",
+      "luna": "Luna",
+      "nova": "Nova",
+      "pixel": "Pixel",
+      "turbo": "Turbo",
+      "coco": "Coco",
+      "biskut": "Biskut",
+      "rimba": "Rimba",
+      "kilat": "Kilat"
     },
     "hatch": "Hatch!",
     "hatched": "{{name}} hatched! Learn together to help it grow.",
@@ -977,7 +1001,8 @@
       "points": "Your pet needs more pet points first.",
       "level": "Reach the level shown to evolve.",
       "gold": "Not enough gold yet.",
-      "failed": "That did not work. Please try again."
+      "failed": "That did not work. Please try again.",
+      "name": "Please choose a different name."
     },
     "guess": "{{name}} thinks it’s “{{answer}}”. Is {{name}} right?",
     "taught": "You taught {{name}}! +2 pet points",
@@ -1050,7 +1075,35 @@
     },
     "souvenirsFound": "Souvenirs found: {{n}}",
     "hatchedOn": "Hatched on {{date}}",
-    "grownUpNow": "{{name}} is fully grown!"
+    "grownUpNow": "{{name}} is fully grown!",
+    "nameHint": "3 to 16 letters or numbers. Please don’t use a real person’s full name.",
+    "rename": "Change name",
+    "saveName": "Save name",
+    "myPets": "My pets",
+    "withYou": "With you",
+    "call": "Call",
+    "callPet": "Call {{name}}",
+    "newEgg": "A new egg",
+    "buyEgg": "Buy and hatch · {{n}} gold",
+    "buyEggOf": "{{species}}: a new egg for {{n}} gold",
+    "skins": "Skins",
+    "skinsTitle": "Pet skins",
+    "skinOn": "Your pet in the {{skin}} skin",
+    "skinBought": "You bought {{skin}}, and your pet is wearing it!",
+    "skinCoat": "Living coat",
+    "skinArmour": "Own armour",
+    "skinStrike": "Own arena strike",
+    "skinOwned": "Yours",
+    "skinsSoon": "Skins open soon",
+    "takeOff": "Take off",
+    "tryArena": "Show it in the arena",
+    "skinInfo": {
+      "frost": "A coat of ice that never melts. Crystal spikes break through the arena floor.",
+      "inferno": "Lava runs under dark stone, and the wings are pure flame. Fire bursts from the ground.",
+      "cyber": "Neon circuits and wings of light, built to guard the network. Lightning strikes from above.",
+      "galaxy": "A whole night sky in one coat, with stars that twinkle. Falling stars finish the job.",
+      "royal": "Polished gold, a jewelled crown and great wings. Golden swords rain down."
+    }
   },
   "review": {
     "badge": "Returning",

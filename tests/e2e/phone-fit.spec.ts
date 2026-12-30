@@ -283,10 +283,24 @@ test.describe('phone fit', () => {
 
       // The egg picker appears at level 2: stand in a level-2 answer for the player's XP row and look at it.
       await page.route('**/rest/v1/player_xp*', (route) => route.fulfill({ json: { xp: 150, level: 2 } }))
+      await page.route('**/rest/v1/rpc/my_pets*', (route) => route.fulfill({ json: { may_type: true, resting: [{ species: 'harimau', name: 'Raja Rimba Kecil', stage: 'baby', form: null, look: {}, points: 0 }] } }))
       await page.goto('/pet')
       await expect(page.getByRole('button', { name: /Hatch!/ })).toBeVisible()
       await expectFits(page, `${tag} pet egg picker`)
       await expectInView(page, `${tag} hatch`, page.getByRole('button', { name: /Hatch!/ }))
+      // A grown pet with the collection beside it, and the skins on their stage.
+      await page.route('**/rest/v1/player_pets*', (route) =>
+        route.fulfill({ json: { species: 'naga', name: 'Si Naga Berani 1', stage: 'adult', form: 'technology', points: 316, branches: { science: 6, maths: 4, technology: 303, language: 3 }, look: { skin: 'pet_skin_cyber' } } }),
+      )
+      await page.goto('/pet')
+      await expect(page.getByRole('button', { name: 'Call Raja Rimba Kecil' })).toBeVisible()
+      await expectFits(page, `${tag} my pets`)
+      await expectInView(page, `${tag} last egg`, page.getByRole('button', { name: /Baby T-rex: a new egg/ }))
+      await page.getByRole('link', { name: 'Skins' }).click()
+      await expect(page.getByRole('heading', { name: 'Cyber Neon' })).toBeVisible()
+      await expectFits(page, `${tag} pet skins`)
+      for (const skin of ['Frost Crystal', 'Royal Gold']) await expectInView(page, `${tag} ${skin}`, page.getByRole('button', { name: skin, exact: true }))
+      await page.unroute('**/rest/v1/player_pets*')
       await page.unroute('**/rest/v1/player_xp*')
 
       await page.goto('/home')

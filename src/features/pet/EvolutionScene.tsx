@@ -4,6 +4,7 @@ import { Sparkles } from 'lucide-react'
 import { Button } from '../../components/ui'
 import { Snapshot } from '../../world3d/SnapshotImage'
 import type { Pet } from './petRules'
+import { petName } from './petName'
 
 /** How long the build-up glow and the flash last (the reveal stays until the player continues). */
 export const EVOLVE_MS = { prepare: 1400, flash: 450 }
@@ -22,7 +23,7 @@ export function EvolutionScene({ before, after, onDone }: { before: Pet; after: 
     return () => clearTimeout(timer)
   }, [phase])
 
-  const name = t(`pet.names.${after.name}`)
+  const name = petName(t, after.name)
   const shown = phase === 'prepare' ? before : after
   return (
     <div role="dialog" aria-modal="true" aria-label={t('pet.evolving')} className="fixed inset-0 z-40 grid place-items-center bg-ink/75 p-4">

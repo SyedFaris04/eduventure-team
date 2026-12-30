@@ -2,9 +2,11 @@ import { useLayoutEffect, useMemo, useRef, type RefObject } from 'react'
 import { useFrame } from '@react-three/fiber'
 import {
   AdditiveBlending, CanvasTexture, CircleGeometry, Color, CylinderGeometry, DoubleSide, DynamicDrawUsage, ExtrudeGeometry, Mesh, MeshBasicMaterial, Object3D, OctahedronGeometry, PlaneGeometry, ShaderMaterial, Shape, SRGBColorSpace,
-  type BufferGeometry, type Group, type InstancedMesh, type Material, type PointLight,
+  Group, type BufferGeometry, type InstancedMesh, type Material, type PointLight,
 } from 'three'
+import { addModel } from '../art/creature'
 import { buildPet } from '../pet/buildPet'
+import { skinOf } from '../pet/petSkins'
 import { arenaMaterial, arenaShape } from './kit'
 import { fighterPose, HIT, HOME, isMelee, KO, other, span, storyTime, type Side, type Style } from './cuts'
 import type { Fight } from './fight'
@@ -144,6 +146,7 @@ const MOTES = 26
 const CHUNKS = 14
 const RINGS = 4
 const PAPERS = 130
+const STRIKES = 7
 const PAPER_COLOURS = ['#ffd15c', '#ff7d8f', '#6fd4ff', '#8fe86a', '#ffffff', '#b58cff']
 
 type Props = { fight: Fight; pets: Record<Side, PetLooks | null>; low: boolean }
@@ -183,7 +186,7 @@ export function FightFx({ fight, pets, low }: Props) {
 
   const r = {
     sparks: useRef<InstancedMesh>(null), motes: useRef<InstancedMesh>(null), chunks: useRef<InstancedMesh>(null), papers: useRef<InstancedMesh>(null),
-    arc: useRef<Group>(null), trail: useRef<Mesh>(null), halo: useRef<Mesh>(null), burst: useRef<Group>(null), light: useRef<PointLight>(null), beam: useRef<Group>(null), aura: useRef<Mesh>(null), seal: useRef<Mesh>(null), great: useRef<Group>(null), shot: useRef<Group>(null), ghost: useRef<Group>(null), crack: useRef<Mesh>(null), stars: useRef<Group>(null), rings: useRef<Group>(null), shades: useRef<Group>(null),
+    arc: useRef<Group>(null), trail: useRef<Mesh>(null), halo: useRef<Mesh>(null), burst: useRef<Group>(null), light: useRef<PointLight>(null), beam: useRef<Group>(null), aura: useRef<Mesh>(null), seal: useRef<Mesh>(null), great: useRef<Group>(null), shot: useRef<Group>(null), ghost: useRef<Group>(null), crack: useRef<Mesh>(null), stars: useRef<Group>(null), rings: useRef<Group>(null), shades: useRef<Group>(null), strikes: useRef<Group>(null),
   }
   const ghosts = useMemo(() => {
     const make = (p: PetLooks | null) => {
@@ -198,6 +201,20 @@ export function FightFx({ fight, pets, low }: Props) {
     }
     return { me: make(pets.me), them: make(pets.them) }
   }, [pets.me, pets.them, m])
+  // What a pet with a skin strikes with, a handful of each.
+  const strikes = useMemo(() => {
+    const make = (p: PetLooks | null) => {
+      const g = new Group()
+      const skin = p && skinOf(p.look)
+      for (let i = 0; skin && i < STRIKES; i++) {
+        const one = new Group()
+        addModel(one, `skin/${skin.kit}/shot`)
+        g.add(one)
+      }
+      return g
+    }
+    return [make(pets.me), make(pets.them)]
+  }, [pets.me, pets.them])
   const o = useMemo(() => new Object3D(), [])
   const tint = useMemo(() => new Color(), [])
 
@@ -209,6 +226,9 @@ export function FightFx({ fight, pets, low }: Props) {
     const { style, colour } = fight.style[by]
     const hit = cut?.kind === 'hit'
     const ko = cut?.kind === 'ko'
+    const pet = pets[by]
+    const skin = pet ? skinOf(pet.look) : undefined
+    const petColour = skin?.colour ?? colour // a skin has a light of its own
     const paint = (...x: MeshBasicMaterial[]) => x.forEach((q) => q.color.set(colour))
     paint(m.mote, m.arc, m.trail, m.halo, m.burst, m.beam, m.aura, m.seal, m.great, m.greatHalo, m.shot, m.shotHalo, ...m.rings)
     const foe = fighterPose(cut, other(by), t, 'blade')
@@ -275,7 +295,7 @@ export function FightFx({ fight, pets, low }: Props) {
       g.rotation.y = side * 0.45
       m.ghost.uniforms.uPower.value = spirit * 0.85
       m.ghost.uniforms.uTime.value = now / 1000
-      m.ghost.uniforms.uColour.value.set(colour)
+      m.ghost.uniforms.uColour.value.set(petColour)
     }
     const great = r.great.current
     if (great) {
@@ -369,9 +389,10 @@ export function FightFx({ fight, pets, low }: Props) {
     if (burst) {
       const long = 0.26 + big * 0.3
       const main = age >= 0 && age < long
-      const pet = petAge >= 0 && petAge < 0.24 && Boolean(pets[by])
-      const k = main ? age / long : pet ? petAge / 0.24 : 1
-      burst.visible = main || pet
+      const second = petAge >= 0 && petAge < 0.24 && Boolean(pet)
+      const k = main ? age / long : second ? petAge / 0.24 : 1
+      if (!main) m.burst.color.set(petColour)
+      burst.visible = main || second
       burst.position.set((main ? (hit ? HOME : HOME + 0.3) : HOME + 0.1) * side, main ? 1.15 + big * 0.3 : 1.5, 0.75)
       face(burst)
       burst.rotateZ(Math.floor(k * 3) * 0.5)
@@ -390,7 +411,7 @@ export function FightFx({ fight, pets, low }: Props) {
     }
     r.rings.current?.children.forEach((c, i) => {
       const from = i < 3 ? i * 0.11 : 0
-      const k = i === 3 && hit ? (petAge >= 0 && pets[by] ? Math.min(1, petAge / 0.45) : 0) : age >= 0 ? Math.max(0, Math.min(1, (age - from) / (0.55 + big * 0.7))) : 0
+      const k = i === 3 && hit ? (petAge >= 0 && pet ? Math.min(1, petAge / 0.45) : 0) : age >= 0 ? Math.max(0, Math.min(1, (age - from) / (0.55 + big * 0.7))) : 0
       c.visible = k > 0 && k < 1
       const flat = i !== 1
       c.position.set(ko ? (HOME + 0.3) * side : foe.x, flat ? 0.06 + i * 0.01 : 1.1, 0.1)
@@ -399,10 +420,29 @@ export function FightFx({ fight, pets, low }: Props) {
       c.scale.setScalar(2 * (0.3 + out(k) * ((i === 3 ? 1.5 : 2.2 + i * 0.5) + big * (3.2 + i))))
       m.rings[i].opacity = 0.85 * (1 - k)
     })
+    m.rings[3].color.set(petColour)
+    // A skin's own strike: ice and fire burst out of the floor; lightning, stars and swords come down from the sky.
+    const strikeAge = ko ? age : petAge
+    const strikeEnd = ko ? 2.0 : 0.85
+    r.strikes.current?.children.forEach((g, i) => {
+      g.visible = Boolean(skin) && (i === 0) === (by === 'me') && (hit || ko) && strikeAge > -0.16 && strikeAge < strikeEnd
+      if (!g.visible) return
+      g.position.set((HOME + 0.35) * side, 0, 0.1)
+      g.children.forEach((c, n) => {
+        const a = n * 2.4
+        const far = n ? (0.55 + 0.35 * rnd(n)) * (ko ? 1.7 : 1) : 0
+        const come = out((strikeAge + 0.16 - n * 0.03) / 0.17)
+        const size = (ko ? 1.9 : 1.15) * (n ? 0.55 + 0.45 * rnd(n, 1) : 1.15) * (1 - span(strikeAge, strikeEnd - 0.3, strikeEnd))
+        c.position.set(Math.cos(a) * far, skin?.strike === 'rise' ? -1.15 * size * (1 - come) : 6 * (1 - come), Math.sin(a) * far * 0.75)
+        c.rotation.set(Math.sin(a) * 0.35, 0, -Math.cos(a) * 0.35 * (n ? 1 : 0))
+        c.scale.setScalar(Math.max(0.001, size * (skin?.strike === 'rise' ? 0.4 + 0.6 * come : 1)))
+      })
+    })
     const sparks = r.sparks.current
     if (sparks) {
       const life = 0.75 + big * 0.7
-      const a = petAge >= 0 && petAge < 0.6 && pets[by] ? petAge : slowAge
+      const second = petAge >= 0 && petAge < 0.6 && Boolean(pet)
+      const a = second ? petAge : slowAge
       sparks.visible = a >= 0 && a < life
       if (sparks.visible)
         for (let i = 0; i < SPARKS; i++) {
@@ -415,7 +455,7 @@ export function FightFx({ fight, pets, low }: Props) {
           o.scale.setScalar((0.34 + big * 0.22) * (0.6 + rnd(i, 3)) * Math.max(0, 1 - a / life))
           o.updateMatrix()
           sparks.setMatrixAt(i, o.matrix)
-          sparks.setColorAt(i, tint.set(i % 3 === 0 ? '#ffffff' : i % 3 === 1 ? colour : '#ffd34d'))
+          sparks.setColorAt(i, tint.set(i % 3 === 0 ? '#ffffff' : i % 3 === 1 ? (second ? petColour : colour) : '#ffd34d'))
         }
       sparks.instanceMatrix.needsUpdate = true
       if (sparks.instanceColor) sparks.instanceColor.needsUpdate = true
@@ -517,6 +557,9 @@ export function FightFx({ fight, pets, low }: Props) {
       <group ref={r.ghost} visible={false}>
         <group>{ghosts.me && <primitive object={ghosts.me} />}</group>
         <group>{ghosts.them && <primitive object={ghosts.them} />}</group>
+      </group>
+      <group ref={r.strikes}>
+        {strikes.map((g, i) => <primitive key={i} object={g} visible={false} />)}
       </group>
       <group ref={r.great} visible={false}>
         <mesh material={m.great} renderOrder={1} />

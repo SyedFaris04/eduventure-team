@@ -401,7 +401,12 @@
       "sparkler_wand": "Tongkat bunga api",
       "pet_bunting": "Kolar panji-panji",
       "kolam_shawl": "Selendang kolam",
-      "pet_marigold": "Kalungan bunga marigold"
+      "pet_marigold": "Kalungan bunga marigold",
+      "pet_skin_frost": "Kristal Beku",
+      "pet_skin_inferno": "Inferno",
+      "pet_skin_cyber": "Neon Siber",
+      "pet_skin_galaxy": "Galaksi",
+      "pet_skin_royal": "Emas Diraja"
     },
     "fromShop": "Dari kedai"
   },
@@ -919,7 +924,10 @@
     "species": {
       "kancil": "Kancil",
       "beruang": "Beruang madu",
-      "naga": "Naga"
+      "naga": "Naga",
+      "kucing": "Kucing",
+      "harimau": "Harimau Malaya",
+      "dino": "Anak T-rex"
     },
     "nameLabel": "Nama",
     "names": {
@@ -930,7 +938,23 @@
       "bintang": "Bintang",
       "kiki": "Kiki",
       "mochi": "Mochi",
-      "ombak": "Ombak"
+      "ombak": "Ombak",
+      "oyen": "Oyen",
+      "gebu": "Gebu",
+      "manja": "Manja",
+      "awan": "Awan",
+      "petir": "Petir",
+      "cendol": "Cendol",
+      "pelangi": "Pelangi",
+      "sakura": "Sakura",
+      "luna": "Luna",
+      "nova": "Nova",
+      "pixel": "Pixel",
+      "turbo": "Turbo",
+      "coco": "Coco",
+      "biskut": "Biskut",
+      "rimba": "Rimba",
+      "kilat": "Kilat"
     },
     "hatch": "Tetaskan!",
     "hatched": "{{name}} sudah menetas! Belajar bersama untuk membantunya membesar.",
@@ -977,7 +1001,8 @@
       "points": "Haiwan peliharaan anda perlukan lebih banyak mata dahulu.",
       "level": "Capai tahap yang ditunjukkan untuk berevolusi.",
       "gold": "Emas belum mencukupi.",
-      "failed": "Tidak berjaya. Sila cuba lagi."
+      "failed": "Tidak berjaya. Sila cuba lagi.",
+      "name": "Sila pilih nama lain."
     },
     "guess": "{{name}} rasa jawapannya “{{answer}}”. Betulkah {{name}}?",
     "taught": "Anda mengajar {{name}}! +2 mata peliharaan",
@@ -1050,7 +1075,35 @@
     },
     "souvenirsFound": "Cenderamata dijumpai: {{n}}",
     "hatchedOn": "Menetas pada {{date}}",
-    "grownUpNow": "{{name}} sudah dewasa!"
+    "grownUpNow": "{{name}} sudah dewasa!",
+    "nameHint": "3 hingga 16 huruf atau nombor. Jangan guna nama penuh orang sebenar.",
+    "rename": "Tukar nama",
+    "saveName": "Simpan nama",
+    "myPets": "Haiwan saya",
+    "withYou": "Bersama anda",
+    "call": "Panggil",
+    "callPet": "Panggil {{name}}",
+    "newEgg": "Telur baharu",
+    "buyEgg": "Beli dan tetaskan · {{n}} emas",
+    "buyEggOf": "{{species}}: telur baharu, {{n}} emas",
+    "skins": "Skin",
+    "skinsTitle": "Skin haiwan",
+    "skinOn": "Haiwan anda dengan skin {{skin}}",
+    "skinBought": "Anda membeli {{skin}}, dan haiwan anda sedang memakainya!",
+    "skinCoat": "Bulu yang hidup",
+    "skinArmour": "Perisai sendiri",
+    "skinStrike": "Serangan arena sendiri",
+    "skinOwned": "Milik anda",
+    "skinsSoon": "Skin akan dibuka tidak lama lagi",
+    "takeOff": "Tanggalkan",
+    "tryArena": "Tunjuk di arena",
+    "skinInfo": {
+      "frost": "Bulu ais yang tidak pernah cair. Duri kristal menembusi lantai arena.",
+      "inferno": "Lava mengalir di bawah batu gelap, dan sayapnya api semata-mata. Api meletus dari tanah.",
+      "cyber": "Litar neon dan sayap cahaya, dibina untuk menjaga rangkaian. Kilat menyambar dari atas.",
+      "galaxy": "Seluruh langit malam pada satu bulu, dengan bintang yang berkelip. Bintang jatuh menamatkan serangan.",
+      "royal": "Emas berkilat, mahkota permata dan sayap besar. Pedang emas turun seperti hujan."
+    }
   },
   "review": {
     "badge": "Kembali",

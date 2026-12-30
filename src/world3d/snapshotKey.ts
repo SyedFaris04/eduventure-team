@@ -10,7 +10,7 @@ export type Subject = { kind: 'hero'; appearance: Appearance } | { kind: 'monste
 export function snapshotKey(s: Subject): string {
   if (s.kind === 'hero') return `hero:${PART_ORDER.map((p) => s.appearance[p]).join('|')}`
   if (s.kind === 'islandItem') return `island:${s.id}`
-  if (s.kind === 'pet') return `pet:${[s.pet.species, s.pet.stage, s.pet.form, s.pet.look.hat, s.pet.look.neck, s.pet.look.dye].join('|')}`
+  if (s.kind === 'pet') return `pet:${[s.pet.species, s.pet.stage, s.pet.form, s.pet.look.hat, s.pet.look.neck, s.pet.look.dye, s.pet.look.skin].join('|')}`
   return s.kind === 'monster' ? `monster:${s.monster}` : `boss:${s.boss}`
 }
 

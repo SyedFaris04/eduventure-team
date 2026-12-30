@@ -401,7 +401,12 @@
       "sparkler_wand": "Baguette cierge magique",
       "pet_bunting": "Collier de fanions",
       "kolam_shawl": "Châle kolam",
-      "pet_marigold": "Guirlande de soucis"
+      "pet_marigold": "Guirlande de soucis",
+      "pet_skin_frost": "Cristal de givre",
+      "pet_skin_inferno": "Inferno",
+      "pet_skin_cyber": "Cyber néon",
+      "pet_skin_galaxy": "Galaxie",
+      "pet_skin_royal": "Or royal"
     },
     "fromShop": "De la boutique"
   },
@@ -919,7 +924,10 @@
     "species": {
       "kancil": "Kancil (chevrotain)",
       "beruang": "Beruang (ours malais)",
-      "naga": "Naga (dragon)"
+      "naga": "Naga (dragon)",
+      "kucing": "Chat",
+      "harimau": "Tigre de Malaisie",
+      "dino": "Bébé T-rex"
     },
     "nameLabel": "Nom",
     "names": {
@@ -930,7 +938,23 @@
       "bintang": "Bintang",
       "kiki": "Kiki",
       "mochi": "Mochi",
-      "ombak": "Ombak"
+      "ombak": "Ombak",
+      "oyen": "Oyen",
+      "gebu": "Gebu",
+      "manja": "Manja",
+      "awan": "Awan",
+      "petir": "Petir",
+      "cendol": "Cendol",
+      "pelangi": "Pelangi",
+      "sakura": "Sakura",
+      "luna": "Luna",
+      "nova": "Nova",
+      "pixel": "Pixel",
+      "turbo": "Turbo",
+      "coco": "Coco",
+      "biskut": "Biskut",
+      "rimba": "Rimba",
+      "kilat": "Kilat"
     },
     "hatch": "Faire éclore !",
     "hatched": "{{name}} est né ! Apprenez ensemble pour l’aider à grandir.",
@@ -977,7 +1001,8 @@
       "points": "Ton compagnon a d’abord besoin de plus de points.",
       "level": "Atteins le niveau indiqué pour évoluer.",
       "gold": "Pas encore assez d’or.",
-      "failed": "Cela n’a pas marché. Réessaie."
+      "failed": "Cela n’a pas marché. Réessaie.",
+      "name": "Choisis un autre nom, s’il te plaît."
     },
     "guess": "{{name}} pense que c’est « {{answer}} ». {{name}} a-t-il raison ?",
     "taught": "Tu as appris quelque chose à {{name}} ! +2 points",
@@ -1050,7 +1075,35 @@
     },
     "souvenirsFound": "Souvenirs trouvés : {{n}}",
     "hatchedOn": "Éclos le {{date}}",
-    "grownUpNow": "{{name}} est adulte !"
+    "grownUpNow": "{{name}} est adulte !",
+    "nameHint": "3 à 16 lettres ou chiffres. N’utilise pas le nom complet d’une vraie personne.",
+    "rename": "Changer le nom",
+    "saveName": "Enregistrer le nom",
+    "myPets": "Mes familiers",
+    "withYou": "Avec toi",
+    "call": "Appeler",
+    "callPet": "Appeler {{name}}",
+    "newEgg": "Un nouvel œuf",
+    "buyEgg": "Acheter et faire éclore · {{n}} or",
+    "buyEggOf": "{{species}} : un nouvel œuf pour {{n}} or",
+    "skins": "Skins",
+    "skinsTitle": "Skins de familier",
+    "skinOn": "Ton familier avec le skin {{skin}}",
+    "skinBought": "Tu as acheté {{skin}}, et ton familier le porte !",
+    "skinCoat": "Pelage vivant",
+    "skinArmour": "Sa propre armure",
+    "skinStrike": "Sa propre attaque d’arène",
+    "skinOwned": "À toi",
+    "skinsSoon": "Les skins ouvrent bientôt",
+    "takeOff": "Retirer",
+    "tryArena": "Le montrer dans l’arène",
+    "skinInfo": {
+      "frost": "Un pelage de glace qui ne fond jamais. Des pointes de cristal percent le sol de l’arène.",
+      "inferno": "La lave coule sous la pierre sombre et les ailes sont de pures flammes. Le feu jaillit du sol.",
+      "cyber": "Des circuits néon et des ailes de lumière, faits pour garder le réseau. La foudre tombe du ciel.",
+      "galaxy": "Tout un ciel de nuit sur un pelage, avec des étoiles qui scintillent. Des étoiles filantes terminent le travail.",
+      "royal": "Or poli, couronne de joyaux et grandes ailes. Il pleut des épées d’or."
+    }
   },
   "review": {
     "badge": "De retour",

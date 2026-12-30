@@ -82,7 +82,7 @@ describe.skipIf(!url || !key)('knowledge pet (live project)', () => {
 
   it('hatch, points, the daily cap, evolve gates and dressing', { timeout: 600_000 }, async () => {
     await battle(a, 'dinobud', (r) => r.totals.level >= 2)
-    expect((await a.rpc('hatch_pet', { p_species: 'kancil', p_name: 'no such name' })).error?.message).toMatch(/unknown name/i)
+    expect((await a.rpc('hatch_pet', { p_species: 'kancil', p_name: 'no' })).error?.message).toMatch(/from the list|3 to 16/i)
     expect((await a.rpc('hatch_pet', { p_species: 'tiger', p_name: 'comel' })).error?.message).toMatch(/unknown species/i)
     const hatched = await a.rpc('hatch_pet', { p_species: 'kancil', p_name: 'comel' })
     expect(hatched.error).toBeNull()

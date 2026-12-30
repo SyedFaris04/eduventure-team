@@ -762,3 +762,17 @@ The owner asked for combat in a colosseum: whoever answers first and right attac
 - **Opponents now see each other's hero and pet,** the same look other players already see on the islands.
 - **No blood:** the loser falls, dizzy stars circle, the crowd cheers.
 - **Cost:** about 0.5 MB of movements and 0.1 MB of arena shapes, downloaded only when the arena opens.
+
+## 89. A collection of pets, with skins and names of the player's own (team copy, 2026-12-30)
+The owner asked for more kinds of pets, skins to buy as in Mobile Legends, and names that players make up.
+- **Six pets, one of each kind.** The first egg is free as before; each other egg costs 250 gold. One pet walks with the player and
+  grows. The others wait in a table of their own (`resting_pets`), so everything that reads "the player's pet" stays as it was.
+- **Five skins that fit every pet:** Frost Crystal, Inferno, Cyber Neon, Galaxy and Royal Gold. Each has a moving coat (a shader),
+  its own armour (`art/skins.py`) and its own strike in the arena.
+- **Fixed prices in gold earned by learning.** No real money, no lucky draws, no limited-time pressure, because children play. Trying
+  a skin on is free. A skin never makes a pet stronger.
+- **Names:** players of 13 and over with an account may type one, checked by the word filter that hero names use. Guests and
+  younger players choose from a list of 24. The database decides, not the page.
+- **Cost:** the creature models grew from about 576 to 743 KB (compressed), kept by the browser after the first visit. The test's
+  limit went from 700 to 800 KB.
+- **Hard to reverse:** players will own pets and skins, so ids and species can't be renamed or removed.

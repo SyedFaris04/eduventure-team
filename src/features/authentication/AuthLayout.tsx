@@ -41,7 +41,7 @@ export function FormMessage({ kind, children }: { kind: 'error' | 'success'; chi
   return (
     <div
       role={error ? 'alert' : 'status'}
-      className={`flex items-start gap-2 rounded-xl border-2 p-3 text-sm font-semibold ${error ? 'border-danger bg-danger/10 text-ink' : 'border-grass-dark bg-grass/15 text-ink'}`}
+      className={`flex items-start gap-2 rounded-xl border-2 p-3 text-sm font-semibold ${error ? 'border-danger bg-[color-mix(in_srgb,var(--color-danger)_10%,var(--color-cream))] text-ink' : 'border-grass-dark bg-[color-mix(in_srgb,var(--color-grass)_15%,var(--color-cream))] text-ink'}`}
     >
       {error ? <CircleAlert size={18} className="mt-0.5 shrink-0 text-danger" aria-hidden /> : <CircleCheck size={18} className="mt-0.5 shrink-0 text-grass-dark" aria-hidden />}
       <div>{children}</div>

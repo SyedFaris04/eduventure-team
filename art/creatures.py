@@ -4,6 +4,7 @@ Feet on y = 0, facing +z; one unit is about one tile. Run: python art/creatures.
 """
 from hero import GOLD, INK, LEATHER, RED, SIDES, WHITE, compass, gem, grey, star
 from sculpt import *
+from skins import SKINS
 
 CREAM = '#fff1da'
 
@@ -117,9 +118,68 @@ def naga():
     return m.face(head, 'eyes', 'round', 0.800, 0.43, part='head').face(head, 'mouth', 'smile', 0.655, 0.17, part='head')
 
 
+def kucing():
+    """The house cat: big ears, ginger and brown patches, and a tail that curls round."""
+    return cat(lambda tris: coat(tris, 1.0), 'round',
+               young=[P('#fffdf8', 90).add(*[lock((0.045 * i, 0.47, 0.150), (0.055 * i, 0.40, 0.205), (0.030 * i, 0.30, 0.185), 0.050, 0.008) for i in (-1, 0, 1)], k=0.015)],
+               younghead=[P('#ffffff', 40, shade=None).add(*[cap((s * 0.215, 0.715 + 0.030 * i, 0.215), (s * 0.355, 0.715 + 0.055 * i, 0.215), 0.007, 0.004) for s in SIDES for i in (-1, 0, 1)], k=0.0),
+                          P('#f29b3f', 110).add(*[lock((0.03 * i, 0.985, 0.08), (0.05 * i, 1.075, 0.10), (0.085 * i, 1.085, 0.165), 0.040, 0.008) for i in (-1, 0, 1)], k=0.01)])
+
+
+def harimau():
+    """The Malayan tiger cub: orange with dark stripes, white cheeks and a proud chest."""
+    dark = '#3a2630'
+    body = coat(600, 1.0).add(ell((0, 0.29, -0.03), (0.225, 0.245, 0.220)), ell((0, 0.41, 0.03), (0.165, 0.170, 0.155)), k=0.07)
+    for s in SIDES:
+        body.add(cap((s * 0.105, 0.34, 0.11), (s * 0.105, 0.065, 0.165), 0.074, 0.070), ell((s * 0.175, 0.105, -0.01), (0.110, 0.105, 0.155)), k=0.035)
+    head = coat(760, 1.0).add(ell((0, 0.755, 0.04), (0.305, 0.245, 0.250)), *[ell((s * 0.17, 0.68, 0.10), (0.135, 0.115, 0.125)) for s in SIDES], k=0.07)
+    ears = [coat(120, 1.0).add(ell((s * 0.215, 0.960, 0.01), (0.088, 0.088, 0.046))) for s in SIDES]
+    muzzle = P('#fff7ea', 190).add(*[ell((s * 0.050, 0.665, 0.255), (0.078, 0.062, 0.070)) for s in SIDES], ell((0, 0.625, 0.225), (0.080, 0.050, 0.070)), k=0.03)
+    tail = coat(240, 1.0).add(path(bend((0, 0.13, -0.22), (-0.42, 0.00, -0.46), (-0.38, 0.52, -0.30), 9), [0.058, 0.060, 0.062, 0.064, 0.066, 0.066, 0.064, 0.060, 0.044]))
+    brow = [path([(s * 0.045, 0.955, 0.17), (s * 0.115, 0.985, 0.10), (s * 0.15, 0.985, 0.0)], [0.010, 0.024, 0.012]) for s in SIDES]
+    cheeks = [path([(s * 0.36, y, 0.06), (s * 0.275, y - 0.015, 0.21)], [0.030, 0.008]) for s in SIDES for y in (0.790, 0.700)]
+    m = Model(
+        body=[body, on(body, '#fff7ea', ell((0, 0.36, 0.19), (0.115, 0.17, 0.12)), tris=170), on(body, dark, *[path([(s * 0.03, y + 0.02, z), (s * 0.17, y, z + 0.06), (s * 0.250, y - 0.05, z + 0.24)], [0.040, 0.038, 0.010]) for s in SIDES for y, z in ((0.47, -0.13), (0.37, -0.22), (0.26, -0.25))], tris=460),
+              *[P('#fff7ea', 70).add(ell((s * 0.105, 0.045, 0.195), (0.076, 0.048, 0.080))) for s in SIDES]],
+        scarf=bandana((0, 0.535, 0.03), 0.155),
+        head=[head, *ears, *[P('#fff7ea', 50).add(ell((s * 0.215, 0.955, 0.042), (0.050, 0.052, 0.022))) for s in SIDES], muzzle, on(head, '#fff7ea', *[ell((s * 0.135, 0.895, 0.225), (0.070, 0.036, 0.09)) for s in SIDES], tris=90),
+              on(head, dark, *brow, path([(0, 0.945, 0.20), (0, 1.0, 0.10), (0, 1.0, -0.05)], [0.010, 0.026, 0.012]), *cheeks,
+              *[path([(s * 0.03, y, z), (s * 0.15, y - 0.01, z + 0.035), (s * 0.25, y - 0.04, z + 0.13)], [0.030, 0.030, 0.008]) for s in SIDES for y, z in ((0.90, -0.165), (0.80, -0.215))], tris=520), P('#d9707a', 50, shade=None).add(ell((0, 0.717, 0.318), (0.036, 0.024, 0.020)))],
+        tail=[tail, *[on(tail, dark, ell(p, r), grow=0.007, tris=90) for p, r in (((-0.380, 0.53, -0.300), 0.105), ((-0.375, 0.32, -0.345), 0.078), ((-0.325, 0.185, -0.36), 0.076), ((-0.225, 0.11, -0.335), 0.072))]],
+        young=[P('#fff7ea', 110).add(*[lock((0.055 * i, 0.47, 0.155), (0.065 * i, 0.40, 0.225), (0.035 * i, 0.28, 0.200), 0.056, 0.008) for i in (-1, 0, 1)], k=0.015)],
+        younghead=[P('#fff7ea', 120).add(*[lock((s * 0.27, 0.70 - 0.05 * i, 0.06), (s * (0.36 - 0.02 * i), 0.67 - 0.06 * i, 0.07), (s * (0.40 - 0.05 * i), 0.60 - 0.055 * i, 0.09), 0.048, 0.008) for i in range(3)], k=0.012) for s in SIDES],
+    )
+    return m.face(head, 'eyes', 'round', 0.800, 0.43, part='head').face(muzzle, 'mouth', 'smile', 0.640, 0.15, part='head')
+
+
+def dino():
+    """The baby T-rex: a big smile, tiny arms, stripes and a row of orange spikes."""
+    dark, spike = '#3f7fa8', '#f59a4a'
+    body = coat(600).add(ell((0, 0.31, -0.02), (0.225, 0.245, 0.215)), k=0.05)
+    for s in SIDES:
+        body.add(ell((s * 0.165, 0.150, 0.045), (0.105, 0.130, 0.130)), ell((s * 0.150, 0.045, 0.125), (0.075, 0.045, 0.110)), k=0.045)
+        body.add(cap((s * 0.155, 0.415, 0.10), (s * 0.155, 0.345, 0.215), 0.038, 0.030), k=0.025)
+    head = coat(760).add(ell((0, 0.765, 0.02), (0.265, 0.225, 0.240)), ell((0, 0.705, 0.215), (0.215, 0.140, 0.175)), ell((0, 0.765, 0.290), (0.130, 0.070, 0.075)), k=0.08)
+    jaw = P('#fbeebc', 200).add(ell((0, 0.612, 0.185), (0.180, 0.070, 0.165)))
+    tail = coat(280).add(path(bend((0, 0.21, -0.14), (0.0, 0.04, -0.60), (-0.10, 0.17, -0.74), 8), [0.135, 0.122, 0.105, 0.088, 0.070, 0.053, 0.036, 0.018]))
+    spikes = lambda rows: [P(spike, 44).add(path([(0, y, z), (0, y + dy, z - dz)], [r, 0.010], flat=((1, 0, 0), 0.55))) for y, z, dy, dz, r in rows]
+    m = Model(
+        body=[body, on(body, '#fbeebc', ell((0, 0.29, 0.16), (0.140, 0.22, 0.14)), tris=230), on(body, dark, *[path([(s * 0.08, y + 0.02, -0.24), (s * 0.19, y, -0.13), (s * 0.24, y - 0.05, 0.0)], [0.022, 0.030, 0.008]) for s in SIDES for y in (0.43, 0.30)], tris=300),
+              *[P('#fffdf6', 24).add(ell((s * 0.150 + x, 0.034, 0.222), (0.022, 0.022, 0.022))) for s in SIDES for x in (-0.046, 0, 0.046)]],
+        scarf=bandana((0, 0.525, 0.02), 0.145),
+        head=[head, jaw, on(head, dark, *[path([(s * 0.03, 0.985 - 0.02 * i, 0.06 - 0.12 * i), (s * 0.15, 0.945 - 0.02 * i, 0.04 - 0.12 * i), (s * 0.235, 0.865 - 0.02 * i, 0.03 - 0.11 * i)], [0.016, 0.028, 0.008]) for i in range(2) for s in SIDES], tris=300),
+              *[P('#fffdf6', 24, shade=None).add(path([(s * x, 0.640, z), (s * x, 0.598, z)], [0.020, 0.005])) for s in SIDES for x, z in ((0.060, 0.375), (0.130, 0.330))], *[P('#2d5f80', 24, shade=None).add(ell((s * 0.042, 0.800, 0.350), (0.014, 0.010, 0.012))) for s in SIDES],
+              *spikes([(0.965, 0.03, 0.095, 0.03, 0.050), (0.940, -0.095, 0.080, 0.055, 0.052), (0.855, -0.185, 0.045, 0.080, 0.048)])],
+        tail=[tail, *spikes([(0.205, -0.36, 0.075, 0.035, 0.042), (0.165, -0.49, 0.065, 0.035, 0.036), (0.150, -0.60, 0.050, 0.035, 0.028)])],
+        young=spikes([(0.500, -0.170, 0.045, 0.070, 0.050), (0.380, -0.225, 0.030, 0.075, 0.050), (0.260, -0.235, 0.030, 0.070, 0.048)]),
+        younghead=[P('#fbe7b2', 70).add(path(bend((s * 0.135, 0.925, 0.06), (s * 0.205, 0.990, 0.07), (s * 0.200, 1.060, 0.03), 5), [0.040, 0.036, 0.028, 0.020, 0.008])) for s in SIDES],
+    )
+    return m.face(head, 'eyes', 'round', 0.835, 0.42, part='head').face(head, 'mouth', 'smile', 0.690, 0.20, part='head')
+
+
 def adult_extra(kind):
     """What every grown pet earns: a crown gem and a glowing charm, in its form's colour (the game tints them)."""
-    y, z = {'kancil': (1.035, 0.10), 'beruang': (1.06, 0.02), 'naga': (1.06, 0.05)}[kind]
+    y, z = PETS[kind]
 
     def bright(v, n):
         return grey(1.0 + 0.10 * n[:, 1])
@@ -139,20 +199,21 @@ def egg():
 
 
 # ---- Mascots of the loading picture ------------------------------------------------------------------------------------
-def cat():
-    """The calico cat, sitting and smiling."""
-    body = P('#fffaf2', 520).add(ell((0, 0.27, -0.06), (0.215, 0.240, 0.215)), ell((0, 0.40, 0.03), (0.150, 0.175, 0.145)), k=0.08)
+def cat(fur=lambda tris: P('#fffaf2', tris), eyes='happy', **extra):
+    """The calico cat, sitting and smiling. The pet kucing is the same cat with its eyes open and fur that takes a dye."""
+    body = fur(520).add(ell((0, 0.27, -0.06), (0.215, 0.240, 0.215)), ell((0, 0.40, 0.03), (0.150, 0.175, 0.145)), k=0.08)
     for s in SIDES:
         body.add(cap((s * 0.085, 0.33, 0.11), (s * 0.085, 0.055, 0.165), 0.062, 0.056), ell((s * 0.165, 0.10, -0.01), (0.105, 0.105, 0.150)), ell((s * 0.085, 0.045, 0.190), (0.062, 0.045, 0.075)), k=0.035)
-    head = P('#fffaf2', 720).add(ell((0, 0.765, 0.05), (0.300, 0.245, 0.245)), *[ell((s * 0.12, 0.69, 0.16), (0.125, 0.095, 0.110)) for s in SIDES], k=0.07)
+    head = fur(720).add(ell((0, 0.765, 0.05), (0.300, 0.245, 0.245)), *[ell((s * 0.12, 0.69, 0.16), (0.125, 0.095, 0.110)) for s in SIDES], k=0.07)
     ears = Piece('#f29b3f', tris=240).add(*[path([(s * 0.185, 0.90, 0.03), (s * 0.235, 1.085, 0.02)], [0.105, 0.018], flat=((0.15 * s, 0, 1), 0.55)) for s in SIDES], k=0.0)
-    tail = P('#fffaf2', 260).add(path(bend((0.05, 0.13, -0.22), (0.42, 0.02, -0.42), (0.40, 0.50, -0.28), 9), [0.062, 0.066, 0.070, 0.074, 0.076, 0.076, 0.072, 0.064, 0.040]))
+    tail = fur(260).add(path(bend((0.05, 0.13, -0.22), (0.42, 0.02, -0.42), (0.40, 0.50, -0.28), 9), [0.062, 0.066, 0.070, 0.074, 0.076, 0.076, 0.072, 0.064, 0.040]))
     rings = [on(tail, c, ell(p, 0.10), grow=0.006, tris=120) for p, c in (((0.415, 0.47, -0.285), '#f29b3f'), ((0.36, 0.26, -0.355), '#f29b3f'), ((0.24, 0.13, -0.335), '#a8603a'))]
     m = Model(
-        body=[body, on(body, '#f29b3f', ell((0.17, 0.30, -0.14), (0.15, 0.16, 0.15)), tris=200), on(body, '#a8603a', ell((-0.17, 0.24, -0.15), (0.13, 0.12, 0.13)), tris=160), *bandana((0, 0.545, 0.045), 0.145)],
+        body=[body, on(body, '#f29b3f', ell((0.17, 0.30, -0.14), (0.15, 0.16, 0.15)), tris=200), on(body, '#a8603a', ell((-0.17, 0.24, -0.15), (0.13, 0.12, 0.13)), tris=160)],
+        scarf=bandana((0, 0.545, 0.045), 0.145),
         head=[head, ears, *[P('#ffc9c4', 60).add(path([(s * 0.190, 0.915, 0.078), (s * 0.228, 1.035, 0.052)], [0.062, 0.012], flat=((0.15 * s, 0, 1), 0.40))) for s in SIDES], on(head, '#f29b3f', ell((0.17, 0.93, 0.05), (0.165, 0.150, 0.26)), ell((-0.19, 0.97, 0.0), (0.12, 0.13, 0.24)), tris=360), on(head, '#a8603a', ell((-0.27, 0.82, 0.02), (0.075, 0.085, 0.16)), tris=100), P('#f28a8a', 40, shade=None).add(ell((0, 0.735, 0.295), (0.024, 0.017, 0.016)))],
-        tail=[tail, *rings])
-    return m.face(head, 'eyes', 'happy', 0.795, 0.42, part='head').face(head, 'mouth', 'smile', 0.695, 0.17, part='head')
+        tail=[tail, *rings], **extra)
+    return m.face(head, 'eyes', eyes, 0.795, 0.42, part='head').face(head, 'mouth', 'smile', 0.695, 0.17, part='head')
 
 
 def trex():
@@ -471,7 +532,9 @@ NECKS = {
     'pet_bell': lambda: [band(RED), P(GOLD, 130).add(ell((0, -0.075, 0.180), 0.048)), P('#8a5a1f', 40, shade=None).add(box((0, -0.090, 0.223), (0.028, 0.005, 0.008), 0.003), ell((0, -0.100, 0.220), 0.009), k=0.0)],
 }
 
-ZOO = {f.__name__: f for f in (kancil, beruang, naga, egg, cat, trex, slime, sproutling, pebblewing, dinobud, hornbill, tapir, pangolin, cubelet, hexowl, pisnake, bugsy, bytebot, loopy, wordworm, alphabat, commaleon, guardian, raja_rafflesia, abacus_titan, glitch_golem, lexicon_dragon)}
+# Where each pet's crown sits when it is grown.
+PETS = {'kancil': (1.035, 0.10), 'beruang': (1.06, 0.02), 'naga': (1.06, 0.05), 'kucing': (1.055, 0.05), 'harimau': (1.055, 0.04), 'dino': (1.085, 0.06)}
+ZOO = {f.__name__: f for f in (kancil, beruang, naga, kucing, harimau, dino, egg, cat, trex, slime, sproutling, pebblewing, dinobud, hornbill, tapir, pangolin, cubelet, hexowl, pisnake, bugsy, bytebot, loopy, wordworm, alphabat, commaleon, guardian, raja_rafflesia, abacus_titan, glitch_golem, lexicon_dragon)}
 
 
 def main(only=None):
@@ -479,14 +542,14 @@ def main(only=None):
     faces = {}
     for name, make in ZOO.items():
         m = make()
-        if name in ('kancil', 'beruang', 'naga'):
+        if name in PETS:
             m.parts['adult'] = adult_extra(name)
         for part, pieces in m.parts.items():
             kit.add(f'{name}/{part}', build(pieces))
         for part, kind, style, sheet in m.faces:
             kit.add_face(f'{name}/{part}.{kind}', *sheet)
             faces.setdefault(name, {})[f'{part}.{kind}'] = style
-    for group, table in (('hat', HATS), ('neck', NECKS)):
+    for group, table in (('hat', HATS), ('neck', NECKS), ('skin', SKINS)):
         for name, make in table.items():
             kit.add(f'{group}/{name}', build(make()))
     kit.save('src/world3d/art/creature-kit.json', faces=faces)

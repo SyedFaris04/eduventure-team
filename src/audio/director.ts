@@ -1,5 +1,6 @@
 import { setAmbience, setMusicLevel, setMusicMood, unlockAudio, type Ambience } from './engine'
 import { useAudioSettings } from './settings'
+import { pagePath } from '../app/base'
 import type { FestivalKind } from '../features/festival/festivalRules'
 import { useGame } from '../game/store'
 import { usePlace } from '../game/placeStore'
@@ -114,9 +115,9 @@ function apply() {
 let last: { mood: Mood | null; level: number } = { mood: null, level: -1 }
 
 export function startMusicDirector(router: { state: { location: { pathname: string } }; subscribe: (fn: (s: { location: { pathname: string } }) => void) => unknown }) {
-  path = router.state.location.pathname
+  path = pagePath(router.state.location.pathname)
   router.subscribe((s) => {
-    path = s.location.pathname
+    path = pagePath(s.location.pathname)
     update()
   })
   useGame.subscribe(update)

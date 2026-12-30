@@ -132,12 +132,26 @@ try {
   await page.goto(`${base}/eduventure-team/play/no-such-page`)
   await page.getByText(/leads nowhere/i).first().waitFor({ timeout: 30_000 }).catch(() => fail('unknown path did not show the game’s Not Found page'))
 
+  // The live address has a folder in front of every page. The music and the "turn your phone" screen must see past it.
+  const upright = await browser.newPage({ viewport: { width: 360, height: 740 }, screen: { width: 360, height: 740 }, hasTouch: true, isMobile: true })
+  for (const [path, turn] of [['explore', true], ['parent', false], ['login', false]]) {
+    await upright.goto(`${base}/eduventure-team/play/${path}`)
+    await upright.getByRole('heading').first().waitFor({ timeout: 30_000 })
+    await upright.waitForTimeout(1000)
+    if ((await upright.getByText(/Turn your phone/i).first().isVisible()) !== turn) fail(`an upright phone ${turn ? 'was not' : 'was'} asked to turn on /${path}`)
+  }
+  await upright.close()
+  const tunes = new Set()
+  page.on('request', (r) => r.url().includes('/music-') && tunes.add(r.url().split('/music-')[1]))
+  await page.evaluate(() => localStorage.setItem('eduventure-team.audio', JSON.stringify({ muted: false })))
+
   await page.goto(`${base}/eduventure-team/play/`)
   // The loading screen (art from /assets/) reaches 100%; "Tap to start" hands over to the welcome page.
   await page.getByRole('button', { name: /Tap to start/ }).click({ timeout: 60_000 }).catch(() => fail('the loading screen never finished'))
   await page.getByRole('button', { name: /Start Your Adventure/ }).waitFor({ timeout: 60_000 }).catch(() => fail(`the game did not start (at ${page.url()})`))
   if (!page.url().includes('/eduventure-team/play/welcome')) fail(`the game started at ${page.url()}`)
   await page.waitForTimeout(3000)
+  if ([...tunes].join() !== 'title.mp3') fail(`the welcome page played ${[...tunes].join(', ') || 'no music'}, not its own tune`)
   if (missing.length) fail(`assets missing: ${missing.join(', ')}`)
   if (errors.length) fail(`page errors: ${errors.join(' | ')}`)
 } finally {

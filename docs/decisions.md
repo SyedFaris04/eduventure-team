@@ -802,4 +802,5 @@ Cyber HQ and Home all shared one quiet study tune, and battles only turned the i
   They are not existing songs; the Merdeka march is not the national anthem. Nothing in them is a prayer or a religious song.
 - **Chosen without listening,** by description, tempo, loudness and balance in a recording of the real game. Someone should listen: any
   file can be swapped by keeping its name.
-- **Cost:** the sound files grew from 8 to 25 MB. On the web only the tunes that play are downloaded; the Android app carries them all.
+- **Cost:** the sound files grew from 8 to 25 MB. Only the tunes that play are downloaded, about 1 MB each; the Android app opens
+  the live game, so its size stays the same.

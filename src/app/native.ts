@@ -5,13 +5,14 @@ import { StatusBar, Style } from '@capacitor/status-bar'
 import { useGame } from '../game/store'
 import { setAway } from '../audio/engine'
 import { backAction } from './backButton'
+import { pagePath } from './base'
 
 type Router = { state: { location: { pathname: string } } }
 
 /** Inside the Android app only: the back button, full screen, the status bar colours, and hiding the splash once the game shows. */
 export function startNative(router: Router) {
   void App.addListener('backButton', () => {
-    const action = backAction(useGame.getState(), router.state.location.pathname)
+    const action = backAction(useGame.getState(), pagePath(router.state.location.pathname))
     if (action === 'exit') void App.exitApp()
     else if (action === 'back') window.history.back()
     else if (action !== 'ignore') useGame.setState(action.patch)

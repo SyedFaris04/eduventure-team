@@ -19,6 +19,13 @@ NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 **3. Checked:** unit tests; the real page with the real duel SQL in memory: a whole fight at 1280 x 720 and 740 x 360 with its sound
 recorded and measured (this found the crowd louder than the music, now fixed), every page, all five festivals, a battle and a boss.
 
+**Fixed, found by playing the live game:** the published game has a folder in its address (`/eduventure-team/play/world`), and three things
+compared the whole address with `/world`, so they never worked online, only on the developer's computer:
+- the music: every page and island of the live game played the study tune;
+- the "turn your phone" screen covered the parent, teacher and sign-in pages, which are meant to work upright;
+- Android's back button on Home went back a page instead of leaving the app.
+`pagePath` in `src/app/base.ts` now reads the page, and `npm run check:pages` checks the first two on the published files.
+
 **4. Not checked:** nobody has listened to the tracks yet; a real phone; a festival in the live game (none but the school holiday is on).
 
 ## Session 30 Dec 2026 (fifth): practice, pets and skins are on in the live game

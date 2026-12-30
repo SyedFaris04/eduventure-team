@@ -125,7 +125,7 @@ const en = {
   community: {
     title: 'Adventure is better together',
     lead: 'Meet other players in the world, safely.',
-    arenaPicture: 'The last blow of a duel in the arena: a sword of light and a dragon spirit over the colosseum.',
+    arenaPicture: 'The last blow of a duel in the arena: a keris of light and a dragon spirit over the colosseum.',
     live: 'In the game now',
     soon: 'Coming soon',
     items: {
@@ -308,7 +308,7 @@ const ms: Copy = {
   community: {
     title: 'Pengembaraan lebih seronok bersama',
     lead: 'Bertemu pemain lain dalam dunia, dengan selamat.',
-    arenaPicture: 'Serangan terakhir duel di arena: pedang cahaya dan semangat naga di atas kolosium.',
+    arenaPicture: 'Serangan terakhir duel di arena: keris cahaya dan semangat naga di atas kolosium.',
     live: 'Dalam permainan sekarang',
     soon: 'Akan datang',
     items: {

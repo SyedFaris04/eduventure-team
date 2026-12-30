@@ -4,6 +4,36 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 30 Dec 2026 (third): six pets, five skins, own names
+
+**1. Current phase:** the team project, branch `pets-skins`, decision #89.
+
+**2. Implemented:**
+- **Three new pets:** a cat, a Malayan tiger and a baby T-rex, six in all, each growing through three ages. Players buy more eggs
+  (250 gold) and call any of their pets.
+- **Five skins** on a page of their own (`/pet/skins`), worn by the player's own pet on a stage: a moving coat, armour, and a strike of
+  its own in the arena.
+- **Own names:** typed by players of 13 and over with an account, from a list for everyone else. Names can be changed at any time.
+
+**3. Tested and passed:** the database rules on a real PostgreSQL in memory (prices, double buying, switching, name rules by age, bad
+words, rights); the unit tests; buying, renaming, switching and wearing played in a browser against that database at a laptop
+and three phone sizes, as a player with an account and as a guest, plus the pages in Malay and Arabic; arena fights with skins ran without a dropped frame on
+the test computer.
+
+**4. Implemented but not fully tested:** a real phone; reduced motion by eye; `tests/rls/pet.test.ts` was updated but not run (it needs the
+team's live database).
+
+**5. Existing features modified:** the pet page, the shop's Pet corner (it links to the skins), and form messages, which now have a solid
+background.
+
+**6. Bugs discovered and 7. fixed:** green messages were hard to read over the scenery.
+
+**8. Remaining blockers:** the migration `20261230150000_pet_collection.sql` must be run on the team's Supabase by the owner, after
+`20261230090000_arena_fight.sql`. Until then the pet page works as before, and the skins page says "Skins open soon".
+
+**9. Files:** `art/skins.py`, `art/creatures.py`, `src/world3d/pet/`, `src/features/pet/`, `src/features/shop/`. **10. Database and security
+changes:** that migration.
+
 ## Session 30 Dec 2026 (second): the arena becomes a colosseum
 
 **1. Current phase:** the team project, branch `arena-fight`, decision #88. The owner asked for arena fights with cutscenes, more pets

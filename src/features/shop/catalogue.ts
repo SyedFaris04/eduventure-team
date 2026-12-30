@@ -24,6 +24,12 @@ export const CATALOGUE = [
   { id: 'pet_dye_ocean', slot: 'pet_dye', rarity: 'common', price: 100 },
   { id: 'pet_dye_rose', slot: 'pet_dye', rarity: 'common', price: 100 },
   { id: 'pet_dye_gold', slot: 'pet_dye', rarity: 'epic', price: 900 },
+  // Pet skins: a coat, armour and an arena strike of its own; sold on /pet/skins (src/features/pet/PetSkinsPage.tsx).
+  { id: 'pet_skin_frost', slot: 'pet_skin', rarity: 'common', price: 400 },
+  { id: 'pet_skin_inferno', slot: 'pet_skin', rarity: 'rare', price: 700 },
+  { id: 'pet_skin_cyber', slot: 'pet_skin', rarity: 'rare', price: 900 },
+  { id: 'pet_skin_galaxy', slot: 'pet_skin', rarity: 'epic', price: 1800 },
+  { id: 'pet_skin_royal', slot: 'pet_skin', rarity: 'epic', price: 2500 },
   // Crafted at a camp workbench from harvested materials; never sold (the price is a placeholder the shop refuses).
   { id: 'woodcutter_hat', slot: 'accessory', rarity: 'common', price: 1, craft: true },
   { id: 'herb_crown', slot: 'accessory', rarity: 'common', price: 1, craft: true },

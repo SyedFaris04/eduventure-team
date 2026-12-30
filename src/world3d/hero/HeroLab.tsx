@@ -7,6 +7,7 @@ import { StoryLight } from '../art/StoryLight'
 import StoryScene from '../art/StoryScene'
 import { buildWorld, WORLD } from '../art/world'
 import { buildPet } from '../pet/buildPet'
+import { PET_SKINS } from '../pet/petSkins'
 import { HeroModel } from './HeroModel'
 import { faceMaterial } from './materials'
 import { Snapshot } from '../SnapshotImage'
@@ -17,7 +18,8 @@ import { PET_SPECIES, type Pet } from '../../features/pet/petRules'
 function KitSheet({ kind, only, turn, zoom, cols, step }: { kind: string; only?: string[]; turn: number; zoom: number; cols: number; step: number }) {
   const models = useMemo(() => {
     if (kind === 'pets') return PET_SPECIES.flatMap((s) => [buildPet(s, 'baby', null, {}), buildPet(s, 'young', null, { neck: 'pet_bell', hat: 'pet_shades' }), buildPet(s, 'adult', 'science', {}), buildPet(s, 'adult', 'maths', { hat: 'pet_songkok', dye: 'pet_dye_rose' })])
-    const names = only ?? (kind === 'world' ? WORLD.names() : [...new Set(ZOO.names().filter((n) => !/^(hat|neck)/.test(n)).map((n) => n.split('/')[0]))])
+    if (kind === 'skins') return ((only ?? PET_SPECIES) as Pet['species'][]).flatMap((s) => Object.keys(PET_SKINS).map((skin) => buildPet(s, 'adult', 'seimbang', { skin })))
+    const names = only ?? (kind === 'world' ? WORLD.names() : [...new Set(ZOO.names().filter((n) => !/^(hat|neck|skin)/.test(n)).map((n) => n.split('/')[0]))])
     return names.map((n) => {
       if (kind === 'world') return buildWorld(n, { line: q('line') })
       // pet-young (a stage of the mouse-deer) or slime-happy (a mascot with another expression)
@@ -81,7 +83,7 @@ export default function HeroLab() {
         <StoryScene still={!q.has('live')} mood={q.get('story') === 'evening' ? 'evening' : 'day'} empty={q.has('empty')} shift={Number(q.get('shift') ?? 0)} />
       </main>
     )
-  // ?kit=creature or ?kit=world: every sculpted model on its own spot (&only=tree_a,bush for a few, &turn, &zoom, &cols).
+  // ?kit=skins&only=kancil: a pet in every skin. ?kit=creature or ?kit=world: every sculpted model on its own spot (&only=tree_a,bush for a few, &turn, &zoom, &cols).
   if (q.has('kit')) return <KitSheet kind={q.get('kit')!} only={q.get('only')?.split(',')} turn={Number(q.get('turn') ?? 0.5)} zoom={Number(q.get('zoom') ?? 90)} cols={Number(q.get('cols') ?? 8)} step={Number(q.get('step') ?? 1.5)} />
   const part = (PART_ORDER.includes(q.get('part') as AppearancePart) ? q.get('part') : 'top') as AppearancePart
   const turn = Number(q.get('turn') ?? 0.5)

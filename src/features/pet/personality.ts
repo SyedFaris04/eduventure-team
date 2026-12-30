@@ -4,7 +4,7 @@ import type { PetSpecies, PetStage } from './petRules'
 export const PERSONALITIES = ['curious', 'playful', 'brave', 'clever', 'calm'] as const
 export type Personality = (typeof PERSONALITIES)[number]
 
-/** A pet's personality, fixed for life: worked out from its species and name, so it needs nothing stored. */
+/** A pet's personality, worked out from its species and name, so it needs nothing stored (a new name can change it). */
 export function personalityOf(pet: { species: PetSpecies; name: string }): Personality {
   let h = 7
   for (const ch of `${pet.species}:${pet.name}`) h = (h * 31 + ch.charCodeAt(0)) >>> 0

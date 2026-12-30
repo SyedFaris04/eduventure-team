@@ -8,6 +8,8 @@ import { buildPet, PET_SCALE } from './buildPet'
 import { followStep } from './follow'
 import { PetFollower } from './PetFollower'
 import { CATALOGUE } from '../../features/shop/catalogue'
+import { PET_SKINS } from './petSkins'
+import { ZOO } from '../art/creature'
 
 const meshes = (g: Group) => {
   const out: Mesh[] = []
@@ -25,6 +27,21 @@ describe('buildPet', () => {
     for (const item of CATALOGUE.filter((i) => i.slot === 'pet_hat' || i.slot === 'pet_neck')) {
       const [group, look] = item.slot === 'pet_hat' ? ['hat', { hat: item.id }] : ['neck', { neck: item.id }]
       expect(has(buildPet(PET_SPECIES[0], 'young', null, look as object), `${group}/${item.id}`), item.id).toBe(true)
+    }
+  })
+
+  it('every skin in the shop has its coat, its armour and its strike, and fits every pet at every age', () => {
+    const skins = CATALOGUE.filter((i) => i.slot === 'pet_skin').map((i) => i.id)
+    expect(Object.keys(PET_SKINS).sort()).toEqual([...skins].sort())
+    for (const skin of skins) {
+      const { kit } = PET_SKINS[skin]
+      expect(ZOO.has(`skin/${kit}/shot`), skin).toBe(true)
+      for (const sp of PET_SPECIES)
+        for (const st of STAGES) {
+          const pet = buildPet(sp, st, null, { skin })
+          for (const piece of ['head', 'neck', 'back', 'aura']) expect(has(pet, `skin/${kit}/${piece}`), `${skin} ${sp} ${st} ${piece}`).toBe(true)
+          expect(meshes(pet).length, `${skin} ${sp} ${st}`).toBeLessThan(60)
+        }
     }
   })
 
@@ -70,6 +87,7 @@ describe('pet pictures', () => {
     expect(k({})).not.toBe(k({ look: { hat: 'pet_flower' } }))
     expect(k({ look: { neck: 'pet_bell' } })).not.toBe(k({ look: { dye: 'pet_bell' } }))
     expect(k({})).not.toBe(k({ stage: 'young' }))
+    expect(k({ look: { skin: 'pet_skin_frost' } })).not.toBe(k({ look: { skin: 'pet_skin_royal' } }))
   })
 })
 

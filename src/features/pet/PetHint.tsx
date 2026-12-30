@@ -5,6 +5,7 @@ import { useSession } from '../authentication/useSession'
 import { canHint, hintFor } from './personality'
 import type { Pet } from './petRules'
 import { usePet } from './usePet'
+import { petName } from './petName'
 
 type Q = { id: string; type: string; subject: string }
 
@@ -16,7 +17,7 @@ export function PetHint({ pet, question }: { pet: Pet | null | undefined; questi
   const { t } = useTranslation()
   const [askedFor, setAskedFor] = useState<string | null>(null)
   if (!pet || !question || !canHint(pet.stage)) return null
-  const name = t(`pet.names.${pet.name}`)
+  const name = petName(t, pet.name)
   if (askedFor !== question.id)
     return (
       <button type="button" onClick={() => setAskedFor(question.id)} className="flex items-center gap-1 rounded-full border-2 border-grass-dark bg-grass/20 px-2 py-0.5 font-bold">

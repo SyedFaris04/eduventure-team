@@ -23,8 +23,9 @@ describe('pet next step', () => {
 })
 
 describe('pet shop items', () => {
-  it('has eight pet items for sale and three crafted, kept apart from the hero slots', () => {
-    expect(CATALOGUE.filter((i) => isPetItem(i) && !('craft' in i) && !('festival' in i))).toHaveLength(8)
+  it('has eight pet items and five skins for sale, and three crafted, kept apart from the hero slots', () => {
+    expect(CATALOGUE.filter((i) => isPetItem(i) && !('craft' in i) && !('festival' in i) && i.slot !== 'pet_skin')).toHaveLength(8)
+    expect(CATALOGUE.filter((i) => i.slot === 'pet_skin')).toHaveLength(5)
     expect(CATALOGUE.filter((i) => isPetItem(i) && 'craft' in i)).toHaveLength(3)
     expect(CATALOGUE.filter((i) => isPetItem(i) && 'festival' in i)).toHaveLength(5)
     expect(CATALOGUE.filter((i) => !isPetItem(i)).every((i) => !i.slot.startsWith('pet_'))).toBe(true)

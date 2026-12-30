@@ -401,7 +401,12 @@
       "sparkler_wand": "仙女棒",
       "pet_bunting": "彩旗项圈",
       "kolam_shawl": "彩粉画披肩",
-      "pet_marigold": "万寿菊花环"
+      "pet_marigold": "万寿菊花环",
+      "pet_skin_frost": "冰霜水晶",
+      "pet_skin_inferno": "烈焰",
+      "pet_skin_cyber": "赛博霓虹",
+      "pet_skin_galaxy": "银河",
+      "pet_skin_royal": "皇家黄金"
     },
     "fromShop": "来自商店"
   },
@@ -919,7 +924,10 @@
     "species": {
       "kancil": "鼷鹿 (Kancil)",
       "beruang": "马来熊 (Beruang)",
-      "naga": "龙 (Naga)"
+      "naga": "龙 (Naga)",
+      "kucing": "小猫",
+      "harimau": "马来亚虎",
+      "dino": "霸王龙宝宝"
     },
     "nameLabel": "名字",
     "names": {
@@ -930,7 +938,23 @@
       "bintang": "Bintang",
       "kiki": "Kiki",
       "mochi": "Mochi",
-      "ombak": "Ombak"
+      "ombak": "Ombak",
+      "oyen": "橘子",
+      "gebu": "毛毛",
+      "manja": "娇娇",
+      "awan": "云朵",
+      "petir": "雷雷",
+      "cendol": "珍多",
+      "pelangi": "彩虹",
+      "sakura": "樱花",
+      "luna": "露娜",
+      "nova": "诺瓦",
+      "pixel": "像素",
+      "turbo": "涡轮",
+      "coco": "可可",
+      "biskut": "饼干",
+      "rimba": "森林",
+      "kilat": "闪电"
     },
     "hatch": "孵化！",
     "hatched": "{{name}} 孵出来了！一起学习，帮助它成长。",
@@ -977,7 +1001,8 @@
       "points": "你的宠物需要更多点数。",
       "level": "达到所示等级才能进化。",
       "gold": "金币还不够。",
-      "failed": "没有成功，请再试一次。"
+      "failed": "没有成功，请再试一次。",
+      "name": "请换一个名字。"
     },
     "guess": "{{name}} 觉得答案是“{{answer}}”。{{name}} 说得对吗？",
     "taught": "你教会了 {{name}}！+2 宠物点数",
@@ -1050,7 +1075,35 @@
     },
     "souvenirsFound": "找到的纪念品：{{n}}",
     "hatchedOn": "孵化于 {{date}}",
-    "grownUpNow": "{{name}}长大成年了！"
+    "grownUpNow": "{{name}}长大成年了！",
+    "nameHint": "3 到 16 个字母、文字或数字。请不要用真人的全名。",
+    "rename": "改名字",
+    "saveName": "保存名字",
+    "myPets": "我的宠物",
+    "withYou": "跟着你",
+    "call": "召唤",
+    "callPet": "召唤{{name}}",
+    "newEgg": "一颗新蛋",
+    "buyEgg": "购买并孵化 · {{n}} 金币",
+    "buyEggOf": "{{species}}:新蛋,{{n}} 金币",
+    "skins": "皮肤",
+    "skinsTitle": "宠物皮肤",
+    "skinOn": "你的宠物穿着{{skin}}皮肤",
+    "skinBought": "你买了{{skin}},宠物已经穿上了!",
+    "skinCoat": "会动的皮毛",
+    "skinArmour": "专属盔甲",
+    "skinStrike": "专属竞技场攻击",
+    "skinOwned": "已拥有",
+    "skinsSoon": "皮肤即将开放",
+    "takeOff": "脱下",
+    "tryArena": "去竞技场亮相",
+    "skinInfo": {
+      "frost": "永不融化的冰之皮毛。水晶尖刺破土而出。",
+      "inferno": "熔岩在黑石下流动,翅膀是纯粹的火焰。烈火从地面喷出。",
+      "cyber": "霓虹电路和光之翼,为守护网络而生。闪电从天而降。",
+      "galaxy": "一身夜空,繁星闪烁。流星给出最后一击。",
+      "royal": "闪亮的黄金、宝石王冠和巨大的翅膀。金剑如雨落下。"
+    }
   },
   "review": {
     "badge": "回归",

@@ -105,6 +105,7 @@ const pages: RouteObject[] = [
   // Parents approve here without making a game character, so it is not behind the onboarding guard.
   { path: '/parent', ...page(async () => (await import('../features/parents/ParentPage')).ParentPage) },
   { path: '/teacher', ...page(async () => (await import('../features/teacher/TeacherPage')).TeacherPage) },
+  { path: '/pet/skins', ...page(async () => (await import('../features/pet/PetSkinsPage')).PetSkinsPage, true) },
   { path: '/pet', ...page(async () => (await import('../features/pet/PetPage')).PetPage, true) },
   // This game teaches cybersecurity only (decision #84). The Code Academy and Language Hall pages are kept in
   // src/features/academy but have no route; old links to them arrive at Cyber HQ.

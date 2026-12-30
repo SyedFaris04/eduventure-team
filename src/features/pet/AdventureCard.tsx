@@ -8,6 +8,7 @@ import { supabase } from '../../services/supabase'
 import { playSfx } from '../../audio/engine'
 import type { Pet } from './petRules'
 import { petKey, usePet } from './usePet'
+import { petName } from './petName'
 
 export type Adventure = { status: 'none' } | { status: 'away' | 'back'; island: string; returns_at: string }
 export type Souvenir = { id: string; en: string; ms: string; island: string; points?: number }
@@ -21,7 +22,7 @@ type Props = { pet: Pet | null | undefined; adventure: Adventure | undefined; so
 export function AdventureCard({ pet, adventure, souvenir, busy, onClaim }: Props) {
   const { t, i18n } = useTranslation()
   if (!pet) return null
-  const name = t(`pet.names.${pet.name}`)
+  const name = petName(t, pet.name)
   const picture = <Snapshot subject={{ kind: 'pet', pet }} px={64} alt="" className="size-10 shrink-0" />
   if (souvenir)
     return (

@@ -6,8 +6,9 @@ eyes, round chunky shapes, bright grass, pink-roofed castle, soft two-step shado
 ## From script to game
 
 1. **Sculpt.** `art/sculpt.py` is the toolkit: simple shapes are blended like clay, turned into a mesh and thinned out.
-   `art/hero.py`, `art/creatures.py` and `art/world.py` describe the models with it.
-2. **Pack.** Each script writes one "kit" in `src/world3d/art/` (`hero-kit.json`, `creature-kit.json`, `world-kit.json`).
+   `art/hero.py`, `art/creatures.py` (with the pet skins' armour from `art/skins.py`), `art/world.py` and `art/arena.py` describe the
+   models with it.
+2. **Pack.** Each script writes one "kit" in `src/world3d/art/` (`hero-kit.json`, `creature-kit.json`, `world-kit.json`, `arena-kit.json`).
 3. **Draw.** `kit.ts` unpacks a model, `toon.ts` gives it the shaded look and the outline.
 
 To rebuild a kit, from the repository root (needs `pip install numpy scikit-image fast-simplification`):
@@ -16,6 +17,7 @@ To rebuild a kit, from the repository root (needs `pip install numpy scikit-imag
 PYTHONPATH=art python art/hero.py
 PYTHONPATH=art python art/creatures.py
 PYTHONPATH=art python art/world.py
+PYTHONPATH=art python art/arena.py
 ```
 
 Then run `npx vitest run src/world3d` (it checks that every model the game asks for exists and stays inside its triangle

@@ -5,6 +5,7 @@ import { Snapshot } from '../../world3d/SnapshotImage'
 import { useSession } from '../authentication/useSession'
 import { usePet } from './usePet'
 import type { Pet } from './petRules'
+import { petName } from './petName'
 
 /** After a wrong answer the pet cheers the player on — it shares the miss, it never scolds. */
 export function PetCheer({ pet }: { pet: Pet | null | undefined }) {
@@ -16,7 +17,7 @@ export function PetCheer({ pet }: { pet: Pet | null | undefined }) {
   return (
     <p className="flex items-center gap-2 text-sm font-bold text-grass-dark">
       <Snapshot subject={{ kind: 'pet', pet }} px={48} alt="" className="size-8 shrink-0" />
-      {t('pet.cheer', { name: t(`pet.names.${pet.name}`) })}
+      {t('pet.cheer', { name: petName(t, pet.name) })}
     </p>
   )
 }

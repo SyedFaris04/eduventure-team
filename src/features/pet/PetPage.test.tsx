@@ -1,9 +1,10 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { initI18n } from '../../i18n'
 import { PetView } from './PetPage'
 import type { Pet } from './petRules'
+import type { MyPets } from './usePet'
 import { personalityOf } from './personality'
 
 const pet = (p: Partial<Pet>): Pet => ({ species: 'kancil', name: 'comel', stage: 'baby', form: null, points: 0, branches: { science: 0, maths: 0, technology: 0, language: 0 }, look: {}, ...p })
@@ -16,6 +17,8 @@ const view = (props: Partial<React.ComponentProps<typeof PetView>>) => {
   )
   return all
 }
+
+const collection = { may_type: true, resting: [{ species: 'harimau', name: 'Raja Kecil', stage: 'young', form: null, look: {}, points: 120 }] } as MyPets
 
 describe('PetView', () => {
   beforeAll(async () => {
@@ -35,6 +38,45 @@ describe('PetView', () => {
     fireEvent.change(screen.getByRole('combobox', { name: /name/i }), { target: { value: 'mochi' } })
     fireEvent.click(screen.getByRole('button', { name: /hatch/i }))
     expect(v.onHatch).toHaveBeenCalledWith('beruang', 'mochi')
+  })
+
+  it('with the collection open there are six eggs, and a player of 13 or older may type the name', () => {
+    const v = view({ level: 2, pets: { ...collection, resting: [] } })
+    fireEvent.click(screen.getByRole('button', { name: /tiger/i }))
+    const name = screen.getByRole('combobox', { name: /name/i })
+    fireEvent.change(name, { target: { value: 'ab' } })
+    fireEvent.click(screen.getByRole('button', { name: /hatch/i }))
+    expect(v.onHatch).not.toHaveBeenCalled()
+    fireEvent.change(name, { target: { value: 'Rimau Kecil' } })
+    fireEvent.click(screen.getByRole('button', { name: /hatch/i }))
+    expect(v.onHatch).toHaveBeenCalledWith('harimau', 'Rimau Kecil')
+  })
+
+  it('calls a pet that waits at home, and buys an egg only with enough gold', () => {
+    const v = view({ level: 3, gold: 250, pet: pet({}), pets: collection, onSwitch: vi.fn(), onBuyEgg: vi.fn() })
+    fireEvent.click(screen.getByRole('button', { name: 'Call Raja Kecil' }))
+    expect(v.onSwitch).toHaveBeenCalledWith('harimau')
+    fireEvent.click(screen.getByRole('button', { name: /cat: a new egg/i }))
+    fireEvent.click(screen.getByRole('button', { name: /buy and hatch/i }))
+    expect(v.onBuyEgg).toHaveBeenCalledWith('kucing', 'comel')
+  })
+
+  it('the egg waits when gold is short', () => {
+    view({ level: 3, gold: 249, pet: pet({}), pets: collection })
+    fireEvent.click(screen.getByRole('button', { name: /cat: a new egg/i }))
+    expect((screen.getByRole('button', { name: /buy and hatch/i }) as HTMLButtonElement).disabled).toBe(true)
+  })
+
+  it('renames the pet; without the collection there is no button that cannot work', () => {
+    const v = view({ level: 3, pet: pet({}), pets: { ...collection, may_type: false }, onRename: vi.fn() })
+    fireEvent.click(screen.getByRole('button', { name: 'Change name' }))
+    fireEvent.change(screen.getByRole('combobox', { name: 'Name' }), { target: { value: 'rimba' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save name' }))
+    expect(v.onRename).toHaveBeenCalledWith('rimba')
+    cleanup()
+    view({ level: 3, pet: pet({}) })
+    for (const name of ['Change name', 'Skins']) expect(screen.queryByRole('button', { name }) ?? screen.queryByRole('link', { name })).toBeNull()
+    expect(screen.queryByText('My pets')).toBeNull()
   })
 
   it("shows the pet's personality, and playing makes it say something in its own voice", () => {

@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
 import { initI18n } from '../../i18n'
 import { PetCheer } from '../pet/PetCheer'
 import type { Pet } from '../pet/petRules'
@@ -8,7 +9,7 @@ import { PetCorner } from './PetCorner'
 const pet: Pet = { species: 'naga', name: 'comel', stage: 'baby', form: null, points: 3, branches: { science: 0, maths: 0, technology: 0, language: 0 }, look: { neck: 'pet_bell' } }
 const corner = (props: Partial<React.ComponentProps<typeof PetCorner>>) => {
   const all = { pet, owned: new Set<string>(), level: 1, gold: 70, busy: false, onBuy: vi.fn(), onWear: vi.fn(), ...props }
-  render(<PetCorner {...all} />)
+  render(<MemoryRouter><PetCorner {...all} /></MemoryRouter>)
   return all
 }
 
@@ -17,8 +18,9 @@ describe('PetCorner', () => {
     await initI18n()
   })
 
-  it('lists the eight pet items under its own heading', () => {
+  it('lists the eight pet items under its own heading; skins have a page of their own', () => {
     corner({})
+    expect(screen.getByRole('link', { name: 'Pet skins' }).getAttribute('href')).toBe('/pet/skins')
     expect(screen.getByRole('heading', { name: 'Pet corner' })).toBeTruthy()
     expect(screen.getAllByTestId(/^item-pet_/)).toHaveLength(8)
   })

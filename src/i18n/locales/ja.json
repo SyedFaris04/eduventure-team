@@ -401,7 +401,12 @@
       "sparkler_wand": "スパークラーの杖",
       "pet_bunting": "旗飾りの首輪",
       "kolam_shawl": "コーラムのショール",
-      "pet_marigold": "マリーゴールドの花輪"
+      "pet_marigold": "マリーゴールドの花輪",
+      "pet_skin_frost": "フロストクリスタル",
+      "pet_skin_inferno": "インフェルノ",
+      "pet_skin_cyber": "サイバーネオン",
+      "pet_skin_galaxy": "ギャラクシー",
+      "pet_skin_royal": "ロイヤルゴールド"
     },
     "fromShop": "ショップのアイテム"
   },
@@ -919,7 +924,10 @@
     "species": {
       "kancil": "カンチル（マメジカ）",
       "beruang": "ブルアン（マレーグマ）",
-      "naga": "ナーガ（ドラゴン）"
+      "naga": "ナーガ（ドラゴン）",
+      "kucing": "ネコ",
+      "harimau": "マレートラ",
+      "dino": "赤ちゃんティラノ"
     },
     "nameLabel": "なまえ",
     "names": {
@@ -930,7 +938,23 @@
       "bintang": "Bintang",
       "kiki": "Kiki",
       "mochi": "Mochi",
-      "ombak": "Ombak"
+      "ombak": "Ombak",
+      "oyen": "オイェン",
+      "gebu": "グブ",
+      "manja": "マンジャ",
+      "awan": "アワン",
+      "petir": "プティル",
+      "cendol": "チェンドル",
+      "pelangi": "プランギ",
+      "sakura": "サクラ",
+      "luna": "ルナ",
+      "nova": "ノヴァ",
+      "pixel": "ピクセル",
+      "turbo": "ターボ",
+      "coco": "ココ",
+      "biskut": "ビスケット",
+      "rimba": "リンバ",
+      "kilat": "キラット"
     },
     "hatch": "かえす！",
     "hatched": "{{name}} がうまれた！いっしょに学んで育てよう。",
@@ -977,7 +1001,8 @@
       "points": "まずペットポイントがもっと必要です。",
       "level": "表示のレベルになると進化できます。",
       "gold": "ゴールドがまだ足りません。",
-      "failed": "うまくいきませんでした。もう一度ためしてね。"
+      "failed": "うまくいきませんでした。もう一度ためしてね。",
+      "name": "ほかの名前を選んでください。"
     },
     "guess": "{{name}} は「{{answer}}」だと思っているよ。{{name}} は正しい？",
     "taught": "{{name}} に教えてあげた！ +2 ペットポイント",
@@ -1050,7 +1075,35 @@
     },
     "souvenirsFound": "見つけたおみやげ：{{n}}",
     "hatchedOn": "{{date}}に生まれた",
-    "grownUpNow": "{{name}}がおとなになった！"
+    "grownUpNow": "{{name}}がおとなになった！",
+    "nameHint": "3~16文字の文字か数字。実在の人のフルネームは使わないでね。",
+    "rename": "名前を変える",
+    "saveName": "名前を保存",
+    "myPets": "わたしのペット",
+    "withYou": "いっしょ",
+    "call": "呼ぶ",
+    "callPet": "{{name}}を呼ぶ",
+    "newEgg": "新しいたまご",
+    "buyEgg": "買ってかえす · {{n}}ゴールド",
+    "buyEggOf": "{{species}}:新しいたまご {{n}}ゴールド",
+    "skins": "スキン",
+    "skinsTitle": "ペットのスキン",
+    "skinOn": "{{skin}}スキンのペット",
+    "skinBought": "{{skin}}を買って、ペットが着ています!",
+    "skinCoat": "動く毛なみ",
+    "skinArmour": "専用のよろい",
+    "skinStrike": "専用のアリーナ攻撃",
+    "skinOwned": "持っている",
+    "skinsSoon": "スキンはもうすぐ公開",
+    "takeOff": "ぬぐ",
+    "tryArena": "アリーナで見せる",
+    "skinInfo": {
+      "frost": "けっしてとけない氷の毛なみ。クリスタルのとげが床をつき破る。",
+      "inferno": "黒い岩の下を溶岩が流れ、つばさは炎そのもの。地面から火がふき出す。",
+      "cyber": "ネオン回路と光のつばさ。ネットワークを守るために生まれた。空からいなずまが落ちる。",
+      "galaxy": "夜空をまるごとまとい、星がきらめく。流れ星がとどめをさす。",
+      "royal": "みがかれた金、宝石のかんむり、大きなつばさ。黄金の剣がふりそそぐ。"
+    }
   },
   "review": {
     "badge": "リターン",

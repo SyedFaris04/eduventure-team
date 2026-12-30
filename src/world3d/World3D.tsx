@@ -1,5 +1,6 @@
 import { HarvestNodes } from './HarvestNodes'
 import { twoFinger } from './gestures'
+import { setFestivalMusic } from '../audio/director'
 import { playSfx } from '../audio/engine'
 import { seeThrough, seeThroughRadius } from './seeThrough'
 import type { Pet } from '../features/pet/petRules'
@@ -374,6 +375,11 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, op
   }, [sim, returning])
   const look = THEMES[map.theme]
   const festive = useMemo(() => decoratedKinds(map.id, festivals), [map.id, festivals])
+  useEffect(() => {
+    // Festivals that overlap (CNY and Raya in Feb 2027) take turns by day.
+    setFestivalMusic(festive[new Date().getDate() % festive.length] ?? null)
+    return () => setFestivalMusic(null)
+  }, [festive])
   const room = useRoomConnection(isPrivatePlace(map.id) ? null : map.id)
   // A battle panel covers the world (except while the defeat cutscene plays on it), and so does the turn-your-phone screen.
   const covered = useGame((s) => Boolean((s.battle && !s.finisher) || s.boss || s.upright))

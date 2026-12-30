@@ -15,7 +15,7 @@ let fxBus: GainNode
 let recordedFx: GainNode
 let echo: DelayNode
 /** Recorded files are levelled loud (music -16 LUFS, effects -6 dB peak); these trims sit them beside the code sounds. */
-export const RECORDED_TRIM = { music: 0.25, sfx: 0.25 }
+export const RECORDED_TRIM = { music: 0.25, sfx: 0.25, ambience: 0.14 }
 let noise: AudioBuffer
 let musicLevel = 1 // 1 normal, lower while battles, lessons or speech need attention
 
@@ -62,15 +62,21 @@ export function recordedSfx(list: Iterable<string>): SfxName[] {
   return [...list].map((f) => /^sfx-([a-z]+)\.mp3$/.exec(f)?.[1]).filter((n): n is SfxName => SFX_NAMES.includes(n as SfxName))
 }
 
+/** A recorded clip ready to play, or null when it is missing or can't be decoded. */
+async function loadClip(c: AudioContext, file: string): Promise<AudioBuffer | null> {
+  try {
+    const r = await fetch(withBase(`/assets/audio/${file}.mp3`))
+    return r.ok ? await c.decodeAudioData(await r.arrayBuffer()) : null
+  } catch {
+    return null
+  }
+}
+
 async function loadRecorded(c: AudioContext) {
   await Promise.all(
     recordedSfx(await audioFiles()).map(async (name) => {
-      try {
-        const r = await fetch(withBase(`/assets/audio/sfx-${name}.mp3`))
-        if (r.ok) recorded.set(name, await c.decodeAudioData(await r.arrayBuffer()))
-      } catch {
-        // Keep the code sound.
-      }
+      const clip = await loadClip(c, `sfx-${name}`)
+      if (clip) recorded.set(name, clip) // otherwise the code sound stays
     }),
   )
 }
@@ -157,10 +163,46 @@ export function setMusicLevel(level: number) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
+// Ambience: one quiet recorded loop under the music, on the effects volume. Without its file a place is just quiet.
+// ---------------------------------------------------------------------------------------------------------------
+export const AMBIENCES = ['crowd', 'rain', 'birds', 'river', 'wind'] as const
+export type Ambience = (typeof AMBIENCES)[number]
+// Every file is a 24 s loop with 0.1 s more at each end: looping inside it skips the silence MP3s are padded with.
+const LOOP = { from: 0.1, seconds: 24 }
+let ambience: { name: Ambience | null; out?: GainNode; src?: AudioBufferSourceNode } = { name: null }
+
+/** Plays the sound of a place (fading from the last one); null for none. */
+export async function setAmbience(name: Ambience | null) {
+  if (ambience.name === name) return
+  const c = audio()
+  if (!c) return
+  const { out: oldOut, src: oldSrc } = ambience
+  const mine = (ambience = { name } as typeof ambience)
+  oldOut?.gain.setTargetAtTime(0, c.currentTime, 0.5)
+  oldSrc?.stop(c.currentTime + 3)
+  if (!name || !(await audioFiles()).has(`amb-${name}.mp3`)) return
+  const clip = await loadClip(c, `amb-${name}`)
+  if (!clip || ambience !== mine) return
+  const src = (mine.src = c.createBufferSource())
+  const out = (mine.out = c.createGain())
+  src.buffer = clip
+  src.loop = true
+  src.loopStart = LOOP.from
+  src.loopEnd = LOOP.from + LOOP.seconds
+  out.gain.setValueAtTime(0, c.currentTime)
+  out.gain.setTargetAtTime(RECORDED_TRIM.ambience, c.currentTime, 1)
+  src.connect(out).connect(fxBus)
+  src.start(0, LOOP.from)
+}
+
+// ---------------------------------------------------------------------------------------------------------------
 // Music: a lookahead scheduler that writes one bar at a time; moods crossfade.
 // ---------------------------------------------------------------------------------------------------------------
 type Player = { mood: Mood; out: GainNode; bar: number; nextAt: number; timer: ReturnType<typeof setInterval> | null; file?: HTMLAudioElement }
 let current: Player | null = null
+// Where each recorded tune stopped, so a place goes on with its music after a battle or a visit elsewhere.
+const stoppedAt = new Map<Mood, number>()
+const FROM_THE_TOP: Mood[] = ['battle', 'boss', 'duel']
 let files: Promise<Set<string>> | null = null
 
 // Recorded tracks and effects in public/assets/audio/, listed in manifest.json (see docs/art-spec.md and CREDITS.md).
@@ -217,6 +259,7 @@ function startPlayer(c: AudioContext, mood: Mood, file: boolean): Player {
   if (file) {
     const el = new Audio(withBase(`/assets/audio/music-${mood}.mp3`))
     el.loop = true
+    if (!FROM_THE_TOP.includes(mood)) el.currentTime = stoppedAt.get(mood) ?? 0
     const trim = c.createGain()
     trim.gain.value = RECORDED_TRIM.music
     c.createMediaElementSource(el).connect(trim).connect(out)
@@ -247,6 +290,7 @@ function stopPlayer(c: AudioContext, p: Player) {
   p.out.gain.setValueAtTime(p.out.gain.value, c.currentTime)
   p.out.gain.linearRampToValueAtTime(0.0001, c.currentTime + 2)
   if (p.timer) clearInterval(p.timer)
+  if (p.file) stoppedAt.set(p.mood, p.file.currentTime)
   setTimeout(() => {
     p.file?.pause()
     p.out.disconnect()
@@ -258,9 +302,10 @@ export async function setMusicMood(mood: Mood) {
   const c = audio()
   if (!c || current?.mood === mood) return
   const old = current
-  current = { mood, out: c.createGain(), bar: 0, nextAt: 0, timer: null } // reserve, so a second call doesn't race
+  const mine: Player = { mood, out: c.createGain(), bar: 0, nextAt: 0, timer: null } // reserve, so a second call doesn't race
+  current = mine
+  if (old) stopPlayer(c, old) // before the wait, or a quick change of mind would leave it playing for ever
   const file = (await audioFiles()).has(`music-${mood}.mp3`)
-  if (current.mood !== mood) return
-  if (old) stopPlayer(c, old)
+  if (current !== mine) return
   current = startPlayer(c, mood, file)
 }

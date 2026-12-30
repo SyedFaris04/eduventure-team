@@ -787,3 +787,19 @@ The owner asked for more ways to dress a hero.
 - **Cost:** the hero models grew from about 665 to 980 KB (compressed), kept by the browser after the first visit. The test's limit went
   from 800 to 1000 KB. The next batch of looks should split the file, so that only the pieces in use are downloaded.
 - **Hard to reverse:** players will save these ids, so they can't be renamed or removed.
+
+## 91. Every place, fight and festival has its own music (team copy, 2026-12-30)
+The owner asked for arena music that suits a fight, and for sound that suits each place and event. Before this, the arena, shop, pets,
+Cyber HQ and Home all shared one quiet study tune, and battles only turned the island's music down.
+- **Which music plays where** is one table, `musicFor` in `src/audio/director.ts`: 5 for pages, 2 for Cyber HQ and its missions, 6 islands,
+  4 for fights (monster, boss, arena, duel) and 5 for festivals. A new page gets the study tune until it has a line there.
+- **While a question is read the music plays at half volume;** the blows and cutscenes between questions get all of it (decision #37's
+  reason still holds: distractions hurt short learning moments).
+- **A quiet sound of the place under the music:** birds, a river, wind, the arena's crowd, and rain only where rain is seen falling.
+- **Recorded tracks are CC0,** as in decision #49, checked on each track's own page. FreePD's old library was left out: its site has closed,
+  so its licences can't be checked. The crowd is blurred into a murmur because the recording has shouted words.
+- **The festival tunes are our own** (`art/music.py`, played by simulated instruments), because no CC0 track suited a Malaysian festival.
+  They are not existing songs; the Merdeka march is not the national anthem. Nothing in them is a prayer or a religious song.
+- **Chosen without listening,** by description, tempo, loudness and balance in a recording of the real game. Someone should listen: any
+  file can be swapped by keeping its name.
+- **Cost:** the sound files grew from 8 to 25 MB. On the web only the tunes that play are downloaded; the Android app carries them all.

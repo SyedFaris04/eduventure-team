@@ -60,6 +60,46 @@ describe('recorded music', () => {
   })
 })
 
+describe('coming back to a place', () => {
+  it('goes on with its tune from where it stopped, but a battle always starts from the top', async () => {
+    const els: { src: string; currentTime: number }[] = []
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(['music-kampung.mp3', 'music-battle.mp3']))))
+    vi.stubGlobal('Audio', class { loop = false; currentTime = 0; constructor(public src: string) { els.push(this) } play = () => Promise.resolve(); pause() {}; addEventListener() {} })
+    const { setMusicMood } = await import('./engine')
+    await setMusicMood('kampung')
+    els[0].currentTime = 30
+    await setMusicMood('battle')
+    els[1].currentTime = 12
+    await setMusicMood('kampung')
+    await setMusicMood('battle')
+    expect(els.map((e) => [e.src.match(/music-([a-z]+)/)![1], e.currentTime])).toEqual([['kampung', 30], ['battle', 12], ['kampung', 30], ['battle', 0]])
+  })
+})
+
+describe('ambience', () => {
+  it('loops one recording at a time, and a slow download never starts after the player has left', async () => {
+    const loops: { loop: boolean; started: boolean; stopped: boolean }[] = []
+    vi.stubGlobal('AudioContext', class extends FakeContext {
+      createBufferSource = () => {
+        const s = { ...node(), loop: false, started: false, stopped: false, start: () => void (s.started = true), stop: () => void (s.stopped = true) }
+        loops.push(s)
+        return s
+      }
+    })
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(['amb-rain.mp3', 'amb-birds.mp3']))))
+    const { setAmbience } = await import('./engine')
+    await setAmbience('birds')
+    expect(loops).toMatchObject([{ loop: true, started: true, stopped: false }])
+    await setAmbience('rain')
+    expect(loops).toMatchObject([{ stopped: true }, { started: true, stopped: false }])
+    const late = setAmbience('birds')
+    await setAmbience(null)
+    await late
+    expect(loops).toHaveLength(2)
+    expect(loops[1].stopped).toBe(true)
+  })
+})
+
 describe('recorded sound levels', () => {
   it('recorded effects (levelled to a -6 dB peak) play no louder than the loudest code effect', async () => {
     const { RECORDED_TRIM } = await import('./engine')

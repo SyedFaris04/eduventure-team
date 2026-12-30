@@ -1,6 +1,7 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { BoxGeometry, Color, DoubleSide, Fog, IcosahedronGeometry, MeshBasicMaterial, Object3D, OctahedronGeometry, PlaneGeometry, type BufferGeometry, type InstancedMesh } from 'three'
+import { setRaining } from '../audio/director'
 import type { Theme } from '../game/map'
 import type { WorldSim } from '../game/sim'
 import type { QualityLevel } from './quality'
@@ -63,6 +64,12 @@ export function WeatherFx({ sim, theme, level, reduced }: { sim: WorldSim; theme
   })
 
   const count = weatherCount(shown, level, reduced)
+  // Rain is heard only where it is seen.
+  const rain = shown === 'rain' && count > 0
+  useEffect(() => {
+    setRaining(rain)
+    return () => setRaining(false)
+  }, [rain])
   return count > 0 ? <Particles key={shown} kind={shown} count={count} sim={sim} amount={amount} /> : null
 }
 

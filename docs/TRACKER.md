@@ -9,16 +9,16 @@ NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 **1. Current phase:** the team project, branch `slides`. The presentation is on 4 January 2027.
 
 **2. Implemented (WORKING):**
-- **PowerPoint slides,** the file that is handed in: a cover, one slide for each of the eight criteria, and an ending. Native text and
-  shapes, the game's fonts stored inside, animations, speaker notes, the real K.O. cutscene and a demo film of the real game. It is not in
-  the repository, because the team's names go on its cover; the owner has it.
+- **PowerPoint slides,** the file that is handed in: a cover, one slide for each of the eight criteria, and an ending. The owner
+  asked for a normal deck, so it has no quiz, buttons or animations: one click is the next slide. Native text and shapes, the game's fonts
+  stored inside, speaker notes. It is not in the repository, because the team's names go on its cover; the owner has it, with a separate
+  demo film and the first, interactive version.
 - **The same slides as a web page** at `/slides/`, playable, with buttons that ask the live server (`site/slides`).
 - **The project documentation,** kept as a document outside the repository for the same reason.
 - **Fixed:** the buy button on the pet skins page now has the same name for screen readers as on the screen.
 
-**3. Checked:** 752 unit tests, 64 API tests, 39 browser tests (1 skipped: it needs an admin account). In a real PowerPoint slideshow: the
-Start button, right and wrong answers, the cutscene, the languages, both parcels, the forged certificate, every step of slides 4, 6, 7
-and 9, and the demo film. The file passes the format check. The Word file was opened in Word.
+**3. Checked:** 752 unit tests, 64 API tests, 39 browser tests (1 skipped: it needs an admin account). The PowerPoint
+file passes the format check, and all ten slides were shown in a real slideshow, one step for each slide. The Word file was opened in Word.
 
 **4. Not checked:** the slides in Canva (its upload tool refuses PowerPoint files, so the owner has to import them by hand), and on the
 projector or computer of the classroom.

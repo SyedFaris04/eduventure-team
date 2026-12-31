@@ -154,7 +154,7 @@ export const FACTS: Record<string, Fact[]> = {
 }
 
 /** The results of the real runs on 31 December 2026. */
-export const TESTS = { unit: 752, api: 64, browser: 40 }
+export const TESTS = { unit: 752, api: 64, browser: 39 }
 
 export type Column = [name: string, key?: 'PK' | 'FK']
 /** The nine tables of server/api/src/db/schema.ts, and their place in the drawing (column, row). */

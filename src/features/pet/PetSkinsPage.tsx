@@ -108,7 +108,7 @@ export function PetSkinsPage() {
               ) : lockedAt ? (
                 <p className="flex items-center gap-2 rounded-xl bg-ink/50 px-4 py-2 font-bold short:py-1"><Lock size={18} aria-hidden /> {t('shop.lockedLevel', { level: lockedAt })} · <Coins size={18} className="text-gold" aria-hidden /> {item.price}</p>
               ) : (
-                <Button size="lg" disabled={busy || missing > 0} onClick={() => act(true)} aria-label={`${t('shop.buyItem', { item: name })} · ${item.price}`} className="short:min-h-10! short:text-base!">
+                <Button size="lg" disabled={busy || missing > 0} onClick={() => act(true)} aria-label={`${t('shop.buy')} · ${item.price}: ${name}`} className="short:min-h-10! short:text-base!">
                   <ShoppingBag size={20} aria-hidden /> {t('shop.buy')} · <Coins size={18} aria-hidden /> {item.price}
                 </Button>
               )}

@@ -1,0 +1,10 @@
+{
+ "jwk": {
+  "kty": "RSA",
+  "n": "tcsXlHYoq9f4pfnI-FZhYuavj64oLwdZGCTx4kGuVCYvUlGZu8FKZHs4N40N6DmryYw7R6_7rb9jng5mpfJTYyykj5MqblZcvY_XcC6GxvXh3fXjaMf8eyHBEtilS2GhMhDq9ndZwwe4xtUOsR9_Bz2pPvpYYVSOtkImIwgJaQVQY5BvhnBS3fjja5PqlAIppK8rS88Rf1n11w1ZJlyM_HtFUiYvsRCCrFnAVuNH99tO7RnHpOvyQTTbS13h-FFCiHbrn6hhSpeWdAUjqAJyk0BB6eeK-3SJ5N--a3Jpv-WNoE68TbdHfrfCDMdtO9OyAedtflNPx9RxpvzTixjkNHcIrhnVYat9OqLTP9mEK_c4v4QmqBUJHEDLxr6MXrLZYPi_KtPn1sbdzwvp-El7uOrLLPVCL1mhIBrspjCuRlj6Mwin9axm3avA9zBg-01AO-db6mAjJlvT88_1sHFqu3FC9dsWPF6aVvhiHwZNKh-ue_D_NMd1QJVoiQTG4wTb",
+  "e": "AQAB",
+  "ext": true
+ },
+ "payload": "{\"v\":1,\"code\":\"EDU-DEMO-SLID-ES26\",\"name\":\"Aina Siber\",\"award\":\"EDUVENTURE Cyber Defender\",\"issuedAt\":\"2026-12-31T00:00:00.000Z\",\"missions\":[{\"title\":\"Phishing Inbox\",\"percent\":100},{\"title\":\"Fortress Login\",\"percent\":100},{\"title\":\"The RSA Vault\",\"percent\":100},{\"title\":\"Ransomware Outbreak\",\"percent\":100}]}",
+ "signature": "glOYmAwQya41jPsCwbLG79iqJHpsITNyYdzkcQkzlaQGVWNra4a-r5mmJgcwRQmXrqj_mastt7517FKt2Pf8z4l9h2haVjiDAHyhFuGKIUugc3yrfUhtpm9-dTvQIZ2EOrgrDGgZJVev2IhS7GuIAxGhI0z6EMYnH6YeMcVdR5JMh4LBxgjiJAyhVysZMK0UP6MKgluKLPTgLnqdKVtVpzlEyMqU7qchlGXwND6CLa04kjRGhOWW43rwvj3Mk8mXQXj1mCJexlpDWhESFrupwlE8Hi6WqM4ep9MKaw6kGyc8taLX38nCyQ-G412dEjXx3z1LPgiOt2s9FVostciJUmYchyKHZmyo2quIhZfyA3nIVpNWNe-Hwq8TjzOpqz5y8Hq6J4Hj1Xol9HSPrbg_6hV0yhsOu_hDG9uJLC763dZ9o04LJ5OGlaeSlgbTAV0dBS08j-eAwhjQ9nY8QDJtIJjcJGgVfJOqY3Fpcdb_jTDLxafMBmFVMStVPLwRUVY6"
+}

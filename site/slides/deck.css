@@ -1,0 +1,67 @@
+/* The presentation's look: the website's storybook theme on a 16:9 stage. One rem is a hundredth of the stage's width,
+   so every slide keeps its shape on a laptop, a projector or a television. */
+@import '../site.css';
+@source '../../src/features/duels';
+
+html { font-size: min(1vw, 1.7778vh); scroll-padding: 0; }
+body { overflow: hidden; background: linear-gradient(#3f9df0, #d9f3ff); color: var(--color-ink); }
+
+.stage { position: absolute; inset: 0; margin: auto; width: 100rem; height: 56.25rem; }
+.backdrop { position: absolute; inset: 0; }
+.backdrop > div, .backdrop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(214 239 255 / 0.62), rgb(236 247 255 / 0.4) 45%, rgb(223 240 194 / 0.5)); transition: opacity 0.8s; }
+
+.slide { position: absolute; inset: 0; padding: 2.4rem 3.4rem 6.4rem; display: flex; flex-direction: column; gap: 1.7rem; font-size: 1.35rem; line-height: 1.35; }
+.slide h1 { font-size: 3.5rem; line-height: 1.1; font-weight: 700; }
+.slide h2 { font-size: 1.8rem; line-height: 1.15; font-weight: 700; }
+.head { display: flex; align-items: center; gap: 1.3rem; }
+.medal { position: relative; display: grid; place-items: center; width: 5.4rem; height: 5.4rem; flex: none; border-radius: 50%; font: 700 2.7rem var(--font-display); color: #4a2408; background: radial-gradient(circle at 32% 26%, #fff6c9, #f7c843 48%, #e08a22); border: 0.28rem solid var(--color-wood-dark); box-shadow: 0 0.3rem 0 var(--color-wood-dark), inset 0 0 0 0.25rem rgb(255 255 255 / 0.45); }
+.marks { margin-left: auto; padding: 0.35rem 1.4rem; border-radius: 99rem; font: 700 1.6rem var(--font-display); color: #fff8e8; background: #2f7fc4; border: 0.2rem solid #163e63; box-shadow: 0 0.25rem 0 #163e63; white-space: nowrap; }
+
+.board { border-radius: 1.6rem; padding: 1.4rem 1.6rem; background: linear-gradient(180deg, #fffaf0, #fff1d8); border: 0.25rem solid var(--color-wood); box-shadow: 0 0 0 0.16rem var(--color-wood-dark), 0 0.8rem 1.6rem rgb(59 42 30 / 0.28), inset 0 0 0 0.14rem rgb(255 255 255 / 0.65); }
+.night { border-radius: 1.4rem; padding: 1.2rem 1.4rem; color: #e8f0ff; background: linear-gradient(160deg, #2c3180, #171a4a 55%); border: 0.2rem solid #d9b765; box-shadow: 0 0 0 0.22rem #14163f, 0 0.8rem 1.6rem rgb(8 8 40 / 0.4); }
+.code { font: 700 1.25rem/1.5 Consolas, 'Cascadia Mono', ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.fact { display: flex; align-items: center; gap: 1rem; border-radius: 1.2rem; padding: 0.8rem 1.1rem; }
+.fact svg { width: 2.7rem; height: 2.7rem; padding: 0.55rem; flex: none; border-radius: 0.8rem; color: #fff8e8; background: linear-gradient(180deg, #3f8fd0, #1b6591); }
+.fact b { display: block; font: 700 1.5rem/1.15 var(--font-display); }
+.fact span { display: block; color: #5c4633; font-size: 1.2rem; }
+
+.press { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.4rem; padding: 0.4rem 1.4rem; border-radius: 1.1rem; font: 700 1.35rem/1.15 var(--font-display); color: #2a1405; background: linear-gradient(180deg, #ffe58a, #ffb12b 55%, #f08a1c); border: 0.2rem solid var(--color-wood-dark); box-shadow: 0 0.28rem 0 var(--color-wood-dark), inset 0 0.12rem 0 rgb(255 255 255 / 0.5); transition: transform 0.15s, filter 0.15s; cursor: pointer; }
+.press svg { width: 1.6rem; height: 1.6rem; flex: none; }
+.press.plain { background: var(--color-cream); border-color: var(--color-wood); box-shadow: 0 0.28rem 0 var(--color-wood); }
+.press[aria-pressed='true'] { color: #fff8e8; background: linear-gradient(180deg, #3f8fd0, #1b6591); border-color: #163e63; box-shadow: 0 0.28rem 0 #163e63; }
+.press:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-0.12rem); }
+.press:active:not(:disabled) { transform: translateY(0.15rem); }
+.press:disabled { cursor: default; opacity: 0.55; }
+
+/* Things arrive one after another when a slide opens. */
+.in { animation: arrive 0.6s cubic-bezier(0.2, 1.1, 0.35, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes arrive { from { opacity: 0; transform: translateY(2.4rem) scale(0.96); } }
+.slam { animation: slam 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+@keyframes slam { from { opacity: 0; transform: scale(1.8) rotate(-8deg); } }
+.shake { animation: shake 0.42s; }
+@keyframes shake { 20% { transform: translateX(-0.6rem); } 45% { transform: translateX(0.5rem); } 70% { transform: translateX(-0.3rem); } }
+.swap { animation: swap 0.45s ease both; }
+@keyframes swap { from { opacity: 0; } }
+
+/* The road along the bottom: one stop for each slide, and the cat who walks it. */
+.road { position: absolute; left: 3.4rem; right: 3.4rem; bottom: 1.1rem; height: 4.1rem; display: flex; align-items: center; gap: 1.2rem; }
+.trail { position: relative; flex: 1; height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 1.6rem; border-radius: 99rem; background: linear-gradient(180deg, #8a5a3b, #5c3a24); border: 0.2rem solid #3b2414; box-shadow: 0 0.4rem 1rem rgb(59 42 30 / 0.35), inset 0 0.14rem 0 rgb(255 255 255 / 0.25); }
+.trail::before { content: ''; position: absolute; left: 3rem; right: 3rem; top: 50%; border-top: 0.22rem dashed rgb(255 236 200 / 0.6); }
+.stop { position: relative; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; font: 700 1.3rem var(--font-display); color: #fff1d8; background: #4a2d1b; border: 0.18rem solid #e9c98f; cursor: pointer; transition: background 0.3s, color 0.3s; }
+.stop svg { width: 1.3rem; height: 1.3rem; }
+.stop.done { color: #4a2408; background: radial-gradient(circle at 32% 26%, #fff6c9, #f7c843 55%, #e08a22); }
+.stop[aria-current] { outline: 0.24rem solid #8fe6ff; outline-offset: 0.12rem; }
+.walker { position: absolute; bottom: 2.7rem; width: 4rem; height: 4rem; margin-left: -2rem; object-fit: contain; pointer-events: none; transition: left 0.9s cubic-bezier(0.45, 0, 0.3, 1); filter: drop-shadow(0 0.2rem 0.2rem rgb(59 42 30 / 0.4)); }
+.walker.hop { animation: hop 0.9s; }
+@keyframes hop { 20%, 60% { transform: translateY(-1.1rem) rotate(-4deg); } 40%, 80% { transform: none; } }
+.tool { width: 3.6rem; height: 3.6rem; border-radius: 50%; display: grid; place-items: center; color: var(--color-ink); background: var(--color-cream); border: 0.2rem solid var(--color-wood); box-shadow: 0 0.22rem 0 var(--color-wood); cursor: pointer; }
+.tool svg { width: 1.7rem; height: 1.7rem; }
+
+.notes { position: absolute; left: 3.4rem; right: 3.4rem; bottom: 6rem; z-index: 5; font-size: 1.4rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .in, .slam, .shake, .swap, .walker.hop { animation: none; }
+  .walker { transition: none; }
+}

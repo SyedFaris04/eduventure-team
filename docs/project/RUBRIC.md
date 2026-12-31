@@ -1,5 +1,7 @@
 # Cyber Defender: project report and evidence
 
+**Slides:** <https://syedfaris04.github.io/eduventure-team/slides/> (one slide for each criterion; keys below).
+
 SSE3308 K1, group **Fastapper**. Topic: *Cybersecurity Awareness Game: develop an interactive game that teaches users to
 identify and respond to cybersecurity threats.*
 
@@ -32,7 +34,7 @@ match our loading picture. Only the invisible skeleton that moves the heroes was
 | **Session security:** timeout, logout | ✅ | 30 idle minutes, sign out, sign out other devices |
 | **Secure storage and access control** | ✅ | Reports stored encrypted; each query limited to its owner; row-level security |
 | **Testing and error handling** | ✅ | Unit and API tests and a website check on every push; browser tests that play the game, run before a release; an error screen instead of a blank page |
-| **Documentation** | ✅ | This report, README files, decision log, demo script |
+| **Documentation** | ✅ | The project documentation, this evidence list, README files, decision log, demo script |
 
 ## Architecture
 
@@ -90,7 +92,7 @@ erDiagram
 | **Web application security (15)** | See the next section | `server/api/src/http/auth.ts`, `sealing.ts` |
 | **System functionality and integration (10)** | One sign-in for the game and the API. Browser tests play the whole path: sign in, four missions, certificate, forgery check, report, devices, and the admin's control room | `npm run test:e2e:cyber` |
 | **Code quality and testing (5)** | Strict TypeScript, small files, unit, API and browser tests, automatic tests on every push | `server/api/test`, `.github/workflows/release.yml` |
-| **Documentation and demonstration (5)** | This report, `server/api/README.md`, `docs/decisions.md`, the demo script below | `docs/` |
+| **Documentation and demonstration (5)** | This report, `server/api/README.md`, `docs/decisions.md`, the demo script below | `docs/`, `site/slides` |
 
 ## Security
 
@@ -116,6 +118,24 @@ while stored; an admin in the control room can read them, so this is not end-to-
 **Limits we know about.** A guest is not signed out when idle, because a guest who is signed out can never get their hero
 back. The RSA mission uses tiny primes so the sums can be followed; real keys are 3072 bits. GitHub Pages can't send
 security headers, so the pages carry their policy in a `<meta>` tag, which can't stop another site from framing them.
+
+## The slides
+
+The deck runs in the browser, beside the game: a cover, one slide for each criterion, and a closing slide. The arena fight, the
+server's replies and the RSA check on the slides are real; anything recorded says so.
+
+| Key | Does |
+|---|---|
+| → or a clicker | next slide |
+| ← | previous slide |
+| 1 to 8 | that criterion |
+| P | presenter window: what to say, what to press, likely questions, a clock |
+| N | the notes on the slide itself |
+| M, F | sound, full screen |
+
+Members' names are typed on the cover of the computer that presents; they are kept only in that browser. Without a network the
+live buttons show the reply recorded on 31 December and say so. The words are in `site/slides/content.ts`, and
+`content.test.ts` checks its numbers against the code.
 
 ## Demonstration (about 9 minutes)
 

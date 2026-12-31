@@ -1,6 +1,6 @@
 // Serves pages/ under /eduventure-team/ the way GitHub Pages does (a missing file gets the site's root 404.html, never one in a
 // subfolder) and checks
-// the download page, the game, a cold deep link and an unknown game path in Chromium. Run after npm run build:pages.
+// the download page, the presentation, the game, a cold deep link and an unknown game path in Chromium. Run after npm run build:pages.
 import { createServer } from 'node:http'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'
@@ -113,6 +113,27 @@ try {
     if (wide.length) fail(`the website scrolls sideways at ${width}px (${lang}): ${wide.join('; ')}`)
     await tab.close()
   }
+  // The presentation: all ten slides open from the keyboard, with every picture, and the certificate check runs.
+  const slides = await browser.newPage({ reducedMotion: 'reduce' }) // stills, not 3D
+  slides.on('pageerror', (e) => errors.push(`slides: ${e.message}`))
+  slides.on('console', (m) => /Content Security Policy/i.test(m.text()) && errors.push(`slides: ${m.text()}`))
+  slides.on('response', (r) => r.status() >= 400 && r.url().startsWith(base) && errors.push(`slides: ${r.status()} ${r.url()}`))
+  await slides.goto(`${base}/eduventure-team/slides/`)
+  await slides.getByRole('button', { name: 'Start the quest' }).waitFor({ timeout: 30_000 })
+  const titles = []
+  for (let i = 0; i < 9; i++) {
+    await slides.keyboard.press('ArrowRight')
+    titles.push(await slides.locator('main h1').textContent())
+    await slides.waitForFunction(() => [...document.images].filter((x) => x.offsetParent).every((x) => x.complete && x.naturalWidth), null, { timeout: 10_000 }).catch(() => fail(`slide ${i + 1} has a picture that did not load`))
+    if (i === 4) {
+      await slides.getByText('Genuine: the signature fits').waitFor({ timeout: 10_000 }).catch(() => fail('the certificate on the security slide was not genuine'))
+      await slides.getByLabel('Name on the certificate').fill('Someone Else')
+      await slides.getByText('Fake! The signature does not fit').waitFor({ timeout: 10_000 }).catch(() => fail('the forged certificate was not caught'))
+      await slides.getByRole('button', { name: 'XSS' }).click() // leave the name box, so the arrow key turns the page
+    }
+  }
+  if (new Set(titles).size !== 9 || titles[8] !== 'Quest complete!') fail(`the slides opened as: ${titles.join(' | ')}`)
+  await slides.close()
   // Headless Chromium can hang on its next page after these tabs, so the game gets a fresh browser too.
   await browser.close()
   ;({ browser, page } = await open())

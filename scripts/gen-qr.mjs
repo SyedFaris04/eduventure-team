@@ -1,8 +1,13 @@
-// Writes site/public/apk-qr.svg: a QR code for the newest Android app (the URL never changes, so run it once).
+// Writes the QR codes: site/public/apk-qr.svg (the newest Android app) and site/public/slides/play-qr.svg (the game, for
+// the last slide of the presentation). The addresses never change, so run it once.
 import { writeFileSync } from 'node:fs'
 import QRCode from 'qrcode'
 
-const APK_URL = 'https://github.com/SyedFaris04/eduventure-team/releases/latest/download/eduventure.apk'
-const svg = await QRCode.toString(APK_URL, { type: 'svg', margin: 1, color: { dark: '#3b2a1e', light: '#ffffff' } })
-writeFileSync('site/public/apk-qr.svg', svg)
-console.log('site/public/apk-qr.svg written')
+const CODES = {
+  'site/public/apk-qr.svg': 'https://github.com/SyedFaris04/eduventure-team/releases/latest/download/eduventure.apk',
+  'site/public/slides/play-qr.svg': 'https://syedfaris04.github.io/eduventure-team/play/',
+}
+for (const [file, url] of Object.entries(CODES)) {
+  writeFileSync(file, await QRCode.toString(url, { type: 'svg', margin: 1, color: { dark: '#3b2a1e', light: '#ffffff' } }))
+  console.log(`${file} written`)
+}

@@ -22,12 +22,12 @@ export function policy(connect: (string | undefined)[]): string {
 }
 
 /** Writes the policy into the built page: GitHub Pages can't send it as a header. Not in development, where Vite needs inline scripts. */
-export const csp = (keys: string[] = []): Plugin => {
+export const csp = (keys: string[] = [], hosts: string[] = []): Plugin => {
   let env: Record<string, string> = {}
   return {
     name: 'content-security-policy',
     apply: 'build',
     configResolved: (config) => void (env = config.env),
-    transformIndexHtml: () => [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: policy(keys.map((k) => env[k])) }, injectTo: 'head-prepend' }],
+    transformIndexHtml: () => [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: policy([...keys.map((k) => env[k]), ...hosts]) }, injectTo: 'head-prepend' }],
   }
 }

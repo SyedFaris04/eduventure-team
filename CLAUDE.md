@@ -41,6 +41,7 @@ Branching (owner's standing instruction, 2026-11-16): build each phase on its ow
 - `npm run build:pages` / `npm run check:pages` — the GitHub Pages site (game at `/eduventure/play/`) and its browser check; `.github/workflows/release.yml` runs both and builds the signed APK on every push to `main`. Never hard-code a root path (`'/assets/…'`, `location.origin + '/…'`): use `withBase` / `appUrl` from `src/app/base.ts`, and `pagePath` to read which page an address is.
 - Website (`site/`, served at `/eduventure/`): `npm run dev:site`, `npm run build:site`; every word is in `site/copy.ts` (English and Malay, kept in step by a test). It reuses the game's 3D code, so a change to `HeroModel`, `buildMonster` or `buildPet` shows on the website too.
   - Its numbers and features must stay true to the game (decision #80).
+  - Presentation (`site/slides/`, served at `/eduventure-team/slides/`): one slide for each rubric criterion. Words, notes and numbers are in `site/slides/content.ts`; `content.test.ts` checks the numbers against the code and `npm run check:pages` opens every slide. After a new test run, update `TESTS`.
   - Brand drawings live in `site/brand/art.ts`; run `npm run gen:brand` after changing them.
   - Gameplay pictures come only from `tests/e2e/site-shots.spec.ts` (and the certificate from `cyber.spec.ts` with `CYBER_SHOTS`), so nothing on the site is a mock-up.
   - Run `npx playwright test --project site` for the accessibility scan.

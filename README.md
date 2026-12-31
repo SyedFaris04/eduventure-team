@@ -57,6 +57,8 @@ This copy has no room server yet, so it plays solo. To add one:
 It's in English and Malay. It lives in `site/` (all its words are in `site/copy.ts`), reuses the game's 3D models, and is
 published with the game by the same workflow.
 - **Run and build:** `npm run dev:site` runs it locally; `npm run build:site` builds it.
+- **Presentation:** <https://syedfaris04.github.io/eduventure-team/slides/>, one slide for each criterion, made from the game itself
+  (`site/slides/`). Keys and how to present: `docs/project/RUBRIC.md`.
 - **Brand files:** the logo, icons and mascot are drawn once in `site/brand/art.ts`. `npm run gen:brand` writes the SVG and
   PNG files in `site/public/branding/`, and a test checks they match.
 - **Screenshots:** `SITE_SHOTS=site/public/shots npx playwright test site-shots --project devices` retakes the gameplay

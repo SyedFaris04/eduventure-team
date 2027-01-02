@@ -4,9 +4,9 @@ import { CRUD, LINKS, TABLES } from './content'
 import { Frame, nth } from './parts'
 
 const W = 12.6
-const H = 10.2
+const H = 10
 const GAP_X = 2.3
-const GAP_Y = 3
+const GAP_Y = 2
 const spot = (name: string) => {
   const [c, r] = TABLES.find((t) => t.name === name)!.at
   return { x: c * (W + GAP_X), y: r * (H + GAP_Y) }
@@ -38,6 +38,10 @@ export function DatabaseSlide() {
     <Frame id="database">
       <div className="grid flex-1 grid-cols-[minmax(0,1fr)_30rem] gap-[2rem]">
         <div className="board in relative px-[1.4rem]!" style={nth(1)}>
+          <p className="mb-[0.7rem] flex items-baseline gap-[1rem] text-[1.35rem] font-bold">
+            <span className="font-display text-[2.1rem] leading-none">{TABLES.length} related tables</span>
+            foreign keys, indexes and unique rules, on Cloudflare D1 (SQLite)
+          </p>
           <div className="relative mx-auto" style={{ width: `${4 * W + 3 * GAP_X}rem`, height: `${3 * H + 2 * GAP_Y}rem` }}>
             <svg className="absolute inset-0 size-full overflow-visible" viewBox={`0 0 ${4 * W + 3 * GAP_X} ${3 * H + 2 * GAP_Y}`} aria-hidden>
               {LINKS.map(([a, b]) => <Line key={a + b} from={a} to={b} lit={table !== null && (a === table || b === table)} />)}
@@ -65,10 +69,6 @@ export function DatabaseSlide() {
                 </button>
               )
             })}
-            <p className="in absolute font-bold text-[1.35rem]" style={nth(6, { left: `${2 * (W + GAP_X)}rem`, top: '0.3rem', width: `${2 * W + GAP_X}rem` })}>
-              <span className="block font-display text-[2.2rem] leading-tight">{TABLES.length} related tables</span>
-              foreign keys, indexes and unique rules, on Cloudflare D1 (SQLite)
-            </p>
           </div>
         </div>
         <div className="flex flex-col gap-[1.1rem]">

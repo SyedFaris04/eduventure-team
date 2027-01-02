@@ -815,3 +815,16 @@ decision #84 ("a new API, not a move"). The order and the rules are in `docs/sup
 - **The inbox shows the newest 20 at a time** (it was 200), because opening a sealed note costs computing time on the free plan.
 - **Older notes stay in Supabase** and appear in the same inbox until they are marked done.
 - **Sign-in stays with Supabase Auth.**
+
+## 93. Friend chat lives in Cloudflare D1, with a key for each pair of friends (team copy, 2027-01-02)
+Part 2 of the move (decision #92). It changes where the messages of decision #77 are kept, not its rules.
+- **Chat went before reports and the camp board,** because those two can't be reached in the live team game yet (the move's plan says why).
+- **Supabase still decides who may talk.** At every request the Worker asks the game's own functions, as the player: `my_friends` (friends,
+  blocks, parents' switches, who may type), `text_ok` (the word filter) and `report_player` (the daily limit). No new SQL was needed.
+- **Each pair of friends has its own AES-256 key, locked with the server's RSA-3072 key.** Opening a chat takes one RSA step, not one for each
+  message, which the free plan's computing limit would not allow. Each message is also tied to its chat and its sender, so it can't be moved.
+- **This is not end-to-end encryption.** The Worker sees the words when it checks them for phone numbers, links and bad words. A game for
+  children needs that check. What it protects is the stored data: a copy of the database shows no typed words.
+- **A reported message** becomes a normal player report in Supabase; its words stay encrypted in D1 and are opened only for an admin or moderator.
+- **Older messages stay in Supabase** and show above the new ones, until 1 February 2027. Two friends who are online while the update goes out may
+  need to reload the page to see each other's new messages.

@@ -14,11 +14,12 @@ export function FriendChat({ friend, onClose }: { friend: Friend; onClose: () =>
   const { t } = useTranslation()
   const uid = useSession().session?.user.id
   const queryClient = useQueryClient()
-  const messages = useFriendChat(uid, friend.public_id).data ?? []
+  const chat = useFriendChat(uid, friend.public_id)
+  const messages = chat.data ?? []
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null)
-  const [reporting, setReporting] = useState<number | null>(null)
+  const [reporting, setReporting] = useState<ChatMessage | null>(null)
   const end = useRef<HTMLLIElement>(null)
   const name = friend.name ?? t('friends.someone')
 
@@ -52,14 +53,16 @@ export function FriendChat({ friend, onClose }: { friend: Friend; onClose: () =>
     <Modal open onClose={onClose} title={t('friends.chatWith', { name })}>
       <div className="flex min-h-0 flex-col gap-2 p-3">
         <ul aria-live="polite" aria-label={t('friends.chatWith', { name })} className="flex max-h-[40dvh] min-h-24 flex-col gap-1.5 overflow-y-auto rounded-2xl border-2 border-wood/30 bg-white/60 p-2 short:max-h-[30dvh]">
-          {messages.length === 0 && <li className="m-auto text-sm text-wood-dark">{t('friends.chatEmpty')}</li>}
+          {messages.length === 0 && (
+            <li role={chat.isError ? 'alert' : undefined} className="m-auto text-sm text-wood-dark">{t(chat.isError ? 'friends.errors.generic' : 'friends.chatEmpty')}</li>
+          )}
           {messages.map((m) => (
-            <li key={m.id} className={`flex max-w-[85%] items-end gap-1 ${m.mine ? 'self-end' : 'self-start'}`}>
+            <li key={`${m.old}${m.id}`} className={`flex max-w-[85%] items-end gap-1 ${m.mine ? 'self-end' : 'self-start'}`}>
               <span className={`rounded-2xl px-3 py-1 text-sm font-semibold ${m.mine ? 'bg-grass/30' : 'bg-cream'} border-2 border-wood/30`}>
                 {m.phrase ? t(phraseKey(m.phrase)) : m.body}
               </span>
               {!m.mine && (
-                <button type="button" aria-label={t('friends.report')} title={t('friends.report')} onClick={() => setReporting(m.id)} className="rounded p-1 text-wood-dark hover:bg-wood/10">
+                <button type="button" aria-label={t('friends.report')} title={t('friends.report')} onClick={() => setReporting(m)} className="rounded p-1 text-wood-dark hover:bg-wood/10">
                   <Flag size={14} aria-hidden />
                 </button>
               )}
@@ -72,7 +75,7 @@ export function FriendChat({ friend, onClose }: { friend: Friend; onClose: () =>
           <div className="flex flex-wrap items-center gap-2 rounded-xl border-2 border-danger/50 bg-danger/5 p-2 text-sm">
             <span className="flex-1 font-semibold">{t('friends.reportConfirm')}</span>
             <Button variant="secondary" onClick={() => setReporting(null)}>{t('friends.cancel')}</Button>
-            <Button onClick={() => { const id = reporting; setReporting(null); void run(() => reportMessage(id), t('friends.reported')) }}>{t('friends.reportYes')}</Button>
+            <Button onClick={() => { const m = reporting; setReporting(null); void run(() => reportMessage(m), t('friends.reported')) }}>{t('friends.reportYes')}</Button>
           </div>
         )}
         {note && (

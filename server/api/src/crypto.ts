@@ -29,10 +29,35 @@ export function loadKeys(env: { RSA_SIGN_PRIVATE_JWK: string; RSA_BOX_PRIVATE_JW
 
 export const signText = async (keys: Keys, text: string) => b64u(await crypto.subtle.sign(PSS, keys.signKey, utf8(text)))
 
+/** Opens an AES-256 key that was locked with the public RSA key. */
+export const unwrap = (keys: Keys, wrappedKey: string, use: ('encrypt' | 'decrypt')[] = ['decrypt']) =>
+  crypto.subtle.unwrapKey('raw', unb64u(wrappedKey), keys.boxKey, BOX, { name: 'AES-GCM', length: 256 }, false, use)
+
 /** Opens a report sealed in the browser. Throws when it was changed, or sealed for another key or player. */
 export async function open(keys: Keys, s: Sealed, playerId: string): Promise<unknown> {
   if (s.keyId !== keys.box.keyId) throw new Error('sealed for another key')
-  const aes = await crypto.subtle.unwrapKey('raw', unb64u(s.wrappedKey), keys.boxKey, BOX, { name: 'AES-GCM', length: 256 }, false, ['decrypt'])
+  const aes = await unwrap(keys, s.wrappedKey)
   const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64u(s.iv), additionalData: owner(playerId) }, aes, unb64u(s.ciphertext))
   return JSON.parse(new TextDecoder().decode(plain))
+}
+
+/** A new AES-256 key for one chat, already locked: one slow RSA step opens a whole chat, not one for every message. */
+export async function newChatKey(keys: Keys): Promise<string> {
+  const rsa = await crypto.subtle.importKey('jwk', keys.box.jwk, BOX, false, ['encrypt'])
+  return b64u(await crypto.subtle.encrypt(BOX, rsa, crypto.getRandomValues(new Uint8Array(32))))
+}
+
+/** Ties a message to its chat and its sender: moved anywhere else, it does not open. */
+const line = (iv: Uint8Array<ArrayBuffer>, m: { chatId: number; senderId: string }) => ({ name: 'AES-GCM', iv, additionalData: utf8(`chat:${m.chatId}:${m.senderId}`) })
+
+export async function sealLine(aes: CryptoKey, m: { chatId: number; senderId: string }, text: string): Promise<string> {
+  const iv = crypto.getRandomValues(new Uint8Array(12))
+  return `${b64u(iv)}.${b64u(await crypto.subtle.encrypt(line(iv, m), aes, utf8(text)))}`
+}
+
+/** The words, or null for a phrase and for anything that was changed or moved. */
+export async function openLine(aes: CryptoKey, m: { chatId: number; senderId: string; sealed: string | null }): Promise<string | null> {
+  if (!m.sealed) return null
+  const [iv, words] = m.sealed.split('.').map(unb64u)
+  return crypto.subtle.decrypt(line(iv, m), aes, words).then((b) => new TextDecoder().decode(b), () => null)
 }

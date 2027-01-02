@@ -255,8 +255,8 @@ test.describe('phone fit', () => {
         incoming: [{ public_id: '00000000-0000-0000-0000-000000000009', name: 'Farid', level: 2 }],
         outgoing: [{ public_id: '00000000-0000-0000-0000-000000000008', name: 'Gita', level: 6 }] } }))
       await page.route('**/rest/v1/rpc/friend_chat*', (r) => r.fulfill({ json: [
-        { id: 1, mine: false, phrase: null, body: 'Want to study fractions after school?', created_at: '2026-11-30T10:00:00Z' },
-        { id: 2, mine: true, phrase: 'f01', body: null, created_at: '2026-11-30T10:01:00Z' }] }))
+        { id: 1, mine: false, phrase: null, body: 'Want to study fractions after school?' }] }))
+      await page.route('**/chat/*', (r) => r.fulfill({ json: r.request().url().endsWith('/unread') ? {} : [{ id: 2, mine: true, phrase: 'f01', body: null }] }))
       await page.goto('/friends')
       await expect(page.getByText('K7QW2M')).toBeVisible()
       await expectFits(page, `${tag} friends`)
@@ -265,6 +265,7 @@ test.describe('phone fit', () => {
       await expectFits(page, `${tag} friend chat`, { root: 'dialog' })
       await page.unroute('**/rest/v1/rpc/my_friends*')
       await page.unroute('**/rest/v1/rpc/friend_chat*')
+      await page.unroute('**/chat/*')
 
       // The arena with a full leaderboard, and a duel round, fit (test stand-ins).
       await page.route('**/rest/v1/rpc/arena_leaderboard*', (r) => r.fulfill({ json: {

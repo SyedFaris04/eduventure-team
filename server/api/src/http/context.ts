@@ -20,8 +20,8 @@ export type AppEnv = { Bindings: Env; Variables: { db: Db; player: Player } }
 export type Deps = {
   /** Supabase's public signing keys. */
   tokenKeys: (env: Env) => JWTVerifyGetKey
-  /** A database function of the game, called as the player (so its own rules apply). */
-  gameRpc: (env: Env, token: string, name: string) => Promise<unknown>
+  /** A database function of the game, called as the player (so its own rules apply). Throws with the database's message. */
+  gameRpc: (env: Env, token: string, name: string, args?: Record<string, unknown>) => Promise<unknown>
   /** From the player's own profile in the game, never from what the browser says. Null when it isn't set. */
   birthYear: (env: Env, player: Player) => Promise<number | null>
   now: () => number

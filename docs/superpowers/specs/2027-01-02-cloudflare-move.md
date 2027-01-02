@@ -24,7 +24,7 @@ parts that stand alone move first, and gold and XP, which everything touches, mo
 |---|---|---|---|
 | 0. Cyber HQ: missions, reports, certificates, devices, log | none (made for D1) | nothing | Live |
 | 1. Player feedback and the admin's inbox | `feedback` | the age band | Live since 2 January 2027 |
-| 2. Friend chat, and reported messages | `friend_messages` | friends, parents' settings, player reports (all three stay in Supabase for now) | Built and tested, not online yet |
+| 2. Friend chat, and reported messages | `friend_messages` | friends, parents' settings, player reports (all three stay in Supabase for now) | Live since 2 January 2027 |
 | 3. Teacher classes | 3 tables | learning records, parents | Planned |
 | 4. Friends, requests and blocks | 5 tables | duels, island visits, parents' settings, the room server | Planned |
 | 5. Reports about players; the camp message board | `player_reports`, `board_notes`, `note_reports`, `blocked_words` | bans, the shared world, camp projects | Planned, once players can reach them (below) |

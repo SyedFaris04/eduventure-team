@@ -8,7 +8,7 @@ NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
 **1. Current phase:** the team project, branch `cf-chat`, decision #93. The plan: `docs/superpowers/specs/2027-01-02-cloudflare-move.md`.
 
-**2. Implemented (WORKING on this computer, not online yet):** part 2, friend chat. The messages are stored in Cloudflare D1 through Drizzle
+**2. Implemented (WORKING, live):** part 2, friend chat. The messages are stored in Cloudflare D1 through Drizzle
 ORM (tables `chats` and `chat_messages`), with the rules of before: friends only, under 13 ready-made phrases, the word filter, 10 a minute and
 300 a day, kept 30 days, reports to the moderators. Typed words are stored encrypted with a key for each pair of friends, locked with RSA.
 Messages from before stay readable. The privacy page and the web slides (12 tables, 36 endpoints) say so too.
@@ -17,12 +17,16 @@ Messages from before stay readable. The privacy page and the web slides (12 tabl
 reads the reported message, the Cyber HQ and control room browser tests, and the friends page and chat on a phone screen (740 x 360). The real
 server program was also run against the team's Supabase with a new guest: its answers were as expected.
 
-**Not checked:** two real accounts that are friends chatting online. Guests can't have friends, so the team has to try it once it is online.
+**Put online the same evening,** with the owner's approval: the D1 tables, the Worker, then the game. Checked on the live game with a new guest: the
+Friends page, the privacy page and Cyber HQ open without errors, and the live server refuses chats with strangers and the staff's list. To go
+back: deploy Worker version `2463f7be` again and revert merge `6fe814b` (messages sent since then would not show).
+
+**Not checked (NEEDS VERIFICATION):** two real accounts that are friends chatting online. Guests can't have friends, so the team has to try it.
 
 **4. Found:** reports about players and the camp message board can't be reached in the live team game, so they moved back in the plan
 (no room server; no camp whiteboard has been built).
 
-**5. Next:** the owner's approval, then the D1 tables, the Worker and the game, in that order.
+**5. Next:** part 3, teacher classes, after the presentation on 4 January.
 
 ## Session 2 Jan 2027 (second): the game starts moving to Cloudflare
 

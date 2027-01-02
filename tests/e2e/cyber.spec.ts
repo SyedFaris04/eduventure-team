@@ -134,6 +134,21 @@ test('a player passes all four missions, earns a signed certificate and reports 
   await fitsPhone(page, 'devices')
   await audit(page, 'devices')
 
+  // Feedback goes to the same server, sealed the same way.
+  await page.goto('/home')
+  await page.getByRole('button', { name: 'Send feedback' }).click()
+  const form = page.getByRole('dialog', { name: 'Send feedback' })
+  await form.getByRole('button', { name: /I have an idea/ }).click()
+  await form.getByRole('button', { name: 'Rating 4 of 5' }).click()
+  await form.getByRole('textbox').fill('call me on 012-345 6789')
+  await form.getByRole('button', { name: 'Send', exact: true }).click()
+  await expect(form.getByRole('alert')).toContainText('remove phone numbers')
+  await form.getByRole('textbox').fill('More lantern quests please')
+  const told = page.waitForRequest((r) => r.url().endsWith('/feedback') && r.method() === 'POST')
+  await form.getByRole('button', { name: 'Send', exact: true }).click()
+  expect((await told).postData(), 'the words leave the browser encrypted').not.toMatch(/lantern|quests/)
+  await expect(form.getByText(/Thank you/)).toBeVisible()
+
   await page.goto('/cyber/control')
   await expect(page.getByText('Admins only.')).toBeVisible()
   await page.goto('/academy/python-basics')

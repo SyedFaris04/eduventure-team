@@ -1,8 +1,8 @@
 # Cyber Defender API
 
 The backend of Cyber HQ: a **Cloudflare Worker** (Hono) with a **Cloudflare D1** database, reached only through
-**Drizzle ORM**. It marks the four missions, signs certificates with RSA, keeps encrypted scam reports and enforces
-sessions and roles. Players sign in with the game's own Supabase account.
+**Drizzle ORM**. It marks the four missions, signs certificates with RSA, keeps encrypted scam reports and player feedback,
+and enforces sessions and roles. More of the game is [moving here part by part](../../docs/superpowers/specs/2027-01-02-cloudflare-move.md). Players sign in with the game's own Supabase account.
 
 ## Run it on your computer (no Cloudflare account needed)
 
@@ -31,6 +31,8 @@ Only someone signed in to that account can change it (`npx wrangler login`, then
 
 - **New code:** `npm test`, then `npx wrangler deploy`. Pushing to GitHub does not update the Worker.
 - **New tables or missions:** `npm run db:remote`, before the deploy.
+- **Erasing a player** (after deleting their account in Supabase): delete their row in the `players` table. Their reports,
+  feedback, attempts, certificate and devices go with it.
 - **What is it doing?** `npx wrangler tail` shows each request as it happens.
 - **The RSA keys** exist only as Worker secrets and in the owner's private backup. **If they are lost or replaced, old
   certificates stop verifying and old reports can't be opened.** Never commit them or paste them in a chat.
@@ -66,7 +68,7 @@ get a gear button in Cyber HQ that opens the control room (`/cyber/control`).
 |---|---|
 | `src/app.ts` | Security headers, CORS, size limit, error handler, routes |
 | `src/http/auth.ts` | Token check, idle timeout, role check, rate limits |
-| `src/http/*.ts` | One file per resource: missions, reports, certificates, sessions, admin |
+| `src/http/*.ts` | One file per resource: missions, reports, certificates, feedback, sessions, admin |
 | `src/game/schemas.ts` | Every accepted input, as zod schemas |
 | `src/game/marking.ts`, `rules.ts` | Scoring, RSA arithmetic, the ransomware simulation |
 | `src/game/sealing.ts` | Browser side of the encryption: verify a signature, seal a report |
@@ -81,5 +83,7 @@ get a gear button in Cyber HQ that opens the control room (`/cyber/control`).
 | `GET /missions`, `POST /missions/:id/attempts`, `POST /attempts/:id/answers` | player | Play. The answer key is sent only after an answer |
 | `GET POST /reports`, `PUT DELETE /reports/:id` | player, own rows only | Scam reports |
 | `GET /certificates/mine`, `POST /certificates` | player | The signed certificate |
+| `POST /feedback` | player | Stars, a ready-made sentence and, from 13 up, sealed words. Five an hour |
+| `GET /feedback`, `POST /feedback/:id/done` | admin, moderator | The newest 20 new notes, without who sent them |
 | `GET /sessions`, `POST /sessions/touch`, `DELETE /sessions/others`, `DELETE /sessions/:id` | player | Devices |
 | `/admin/*` | admin | Missions and items, report status, revoke, statistics, audit log |

@@ -17,7 +17,7 @@ describe('Privacy page', () => {
     show()
     expect(screen.getByRole('heading', { level: 1, name: 'Privacy' })).toBeTruthy()
     expect(screen.getByText(/No adverts, no tracking/)).toBeTruthy()
-    expect(screen.getByText(/Supabase in Tokyo, Japan/)).toBeTruthy()
+    expect(screen.getByText(/Supabase in Tokyo, Japan.*Cloudflare/)).toBeTruthy()
     expect(screen.getByText(/being set up before the public launch/)).toBeTruthy() // no contact chosen yet: said plainly
     expect(screen.getByRole('link', { name: /Back/ })).toBeTruthy()
   })

@@ -59,10 +59,10 @@ export const endSessions = (db: AppEnv['Variables']['db'], where: Parameters<typ
   db.update(sessions).set({ endedAt: new Date(now), endedReason: reason }).where(and(isNull(sessions.endedAt), ...where))
 
 /** Role check. The game's own `admin_roles` table decides, asked afresh each time, so a removed admin is out at once. */
-export const requireAdmin = (deps: Deps) =>
+export const requireRole = (deps: Deps, allowed: string[]) =>
   createMiddleware<AppEnv>(async (c, next) => {
     const roles = await deps.gameRpc(c.env, c.get('player').token, 'my_roles')
-    if (!Array.isArray(roles) || !roles.includes('admin')) throw new ApiError(403, 'admins_only')
+    if (!Array.isArray(roles) || !roles.some((r) => allowed.includes(r))) throw new ApiError(403, 'admins_only')
     await next()
   })
 

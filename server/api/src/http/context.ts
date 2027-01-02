@@ -22,6 +22,8 @@ export type Deps = {
   tokenKeys: (env: Env) => JWTVerifyGetKey
   /** A database function of the game, called as the player (so its own rules apply). */
   gameRpc: (env: Env, token: string, name: string) => Promise<unknown>
+  /** From the player's own profile in the game, never from what the browser says. Null when it isn't set. */
+  birthYear: (env: Env, player: Player) => Promise<number | null>
   now: () => number
 }
 

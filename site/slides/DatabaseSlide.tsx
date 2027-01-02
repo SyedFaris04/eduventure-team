@@ -18,11 +18,12 @@ function Line({ from, to, lit }: { from: string; to: string; lit: boolean }) {
   const b = spot(to)
   const across = a.x !== b.x
   const side = Math.sign(b.x - a.x)
+  const down = Math.sign(b.y - a.y)
   const one = across ? [a.x + (side > 0 ? W : 0), a.y + H / 2] : [a.x + W / 2, a.y + (b.y > a.y ? H : 0)]
   const many = across ? [b.x + (side > 0 ? 0 : W), b.y + H / 2] : [b.x + W / 2, b.y + (b.y > a.y ? 0 : H)]
   const mid = across ? (one[0] + many[0]) / 2 : (one[1] + many[1]) / 2
   const path = across ? `M${one} H${mid} V${many[1]} H${many[0]}` : `M${one} V${many[1]}`
-  const foot = across ? `M${many[0] - side} ${many[1]} l${side} -0.55 M${many[0] - side} ${many[1]} l${side} 0.55` : `M${many[0]} ${many[1] - 1} l-0.55 1 M${many[0]} ${many[1] - 1} l0.55 1`
+  const foot = across ? `M${many[0] - side} ${many[1]} l${side} -0.55 M${many[0] - side} ${many[1]} l${side} 0.55` : `M${many[0]} ${many[1] - down} l-0.55 ${down} M${many[0]} ${many[1] - down} l0.55 ${down}`
   // A player has at most one certificate, so that line has no foot.
   return <path d={to === 'certificates' ? path : `${path} ${foot}`} fill="none" stroke={lit ? '#d9660c' : '#5c3a24'} strokeWidth={lit ? 0.34 : 0.22} strokeLinecap="round" />
 }
@@ -65,7 +66,7 @@ export function DatabaseSlide() {
               )
             })}
             <p className="in absolute font-bold text-[1.35rem]" style={nth(6, { left: `${2 * (W + GAP_X)}rem`, top: '0.3rem', width: `${2 * W + GAP_X}rem` })}>
-              <span className="block font-display text-[2.2rem] leading-tight">9 related tables</span>
+              <span className="block font-display text-[2.2rem] leading-tight">{TABLES.length} related tables</span>
               foreign keys, indexes and unique rules, on Cloudflare D1 (SQLite)
             </p>
           </div>

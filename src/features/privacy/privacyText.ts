@@ -3,7 +3,7 @@
 
 /** Where privacy requests go. Empty until the owner chooses an address: the page then says so. */
 export const PRIVACY_CONTACT = ''
-export const UPDATED = '2026-11-29'
+export const UPDATED = '2027-01-02'
 
 export type Section = { title: string; items: string[] }
 export type PrivacyText = { title: string; intro: string; updated: string; contactPlanned: string; contact: string; sections: Section[] }
@@ -12,7 +12,7 @@ const en: PrivacyText = {
   title: 'Privacy',
   intro:
     'EDUVENTURE is a learning game made in Malaysia. This page says, in plain words, what the game keeps about you and why. It is for the beta and will be checked again before the public launch.',
-  updated: 'Last updated: 29 November 2026',
+  updated: 'Last updated: 2 January 2027',
   contactPlanned: 'An address for privacy requests is being set up before the public launch.',
   contact: 'Privacy requests: {{contact}}',
   sections: [
@@ -54,7 +54,8 @@ const en: PrivacyText = {
     {
       title: 'Where it is stored',
       items: [
-        'In a database run by Supabase in Tokyo, Japan. Everything travels encrypted (HTTPS).',
+        'Your account and your game: in a database run by Supabase in Tokyo, Japan. Cyber HQ (missions, certificates and scam reports) and feedback: in a database run by Cloudflare in the Asia-Pacific region. Everything travels encrypted (HTTPS).',
+        'What you type in a scam report or in feedback is also encrypted on your device and stored that way. Only our server can open it.',
         'The game is served by GitHub Pages, and Code Academy loads its Python runner from jsDelivr. Like any website host, they see your IP address when files load; we send them nothing about you.',
         'Settings such as sound, camera, graphics and language are saved only on your device.',
       ],
@@ -73,7 +74,7 @@ const ms: PrivacyText = {
   title: 'Privasi',
   intro:
     'EDUVENTURE ialah permainan pembelajaran buatan Malaysia. Halaman ini menerangkan dengan bahasa mudah apa yang disimpan oleh permainan tentang anda dan sebabnya. Ia untuk versi beta dan akan disemak semula sebelum pelancaran awam.',
-  updated: 'Kemas kini terakhir: 29 November 2026',
+  updated: 'Kemas kini terakhir: 2 Januari 2027',
   contactPlanned: 'Alamat untuk permintaan privasi sedang disediakan sebelum pelancaran awam.',
   contact: 'Permintaan privasi: {{contact}}',
   sections: [
@@ -115,7 +116,8 @@ const ms: PrivacyText = {
     {
       title: 'Di mana ia disimpan',
       items: [
-        'Dalam pangkalan data yang dikendalikan oleh Supabase di Tokyo, Jepun. Semua data dihantar secara tersulit (HTTPS).',
+        'Akaun dan permainan anda: dalam pangkalan data yang dikendalikan oleh Supabase di Tokyo, Jepun. Cyber HQ (misi, sijil dan laporan penipuan) dan maklum balas: dalam pangkalan data yang dikendalikan oleh Cloudflare di rantau Asia Pasifik. Semua data dihantar secara tersulit (HTTPS).',
+        'Apa yang anda taip dalam laporan penipuan atau maklum balas juga disulitkan pada peranti anda dan disimpan dalam bentuk itu. Hanya pelayan kami boleh membukanya.',
         'Permainan ini disediakan oleh GitHub Pages, dan Akademi Kod memuatkan pelaksana Python daripada jsDelivr. Seperti mana-mana hos laman web, mereka melihat alamat IP anda semasa fail dimuatkan; kami tidak menghantar apa-apa tentang anda kepada mereka.',
         'Tetapan seperti bunyi, kamera, grafik dan bahasa disimpan hanya pada peranti anda.',
       ],

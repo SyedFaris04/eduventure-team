@@ -1,5 +1,6 @@
 import { relations, sql } from 'drizzle-orm'
 import { index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core'
+import type { Sealed } from '../game/sealing'
 import type { Answer, ItemKey, ItemKind, ItemPayload } from '../game/types'
 
 const now = sql`(unixepoch() * 1000)`
@@ -101,6 +102,29 @@ export const reports = sqliteTable(
   (t) => [index('reports_player').on(t.playerId), index('reports_status').on(t.status)],
 )
 
+export const FEEDBACK_CATEGORIES = ['bug', 'idea', 'like', 'other'] as const
+
+/** What players tell us about the game. Typed words are only ever stored encrypted, like a scam report's. */
+export const feedback = sqliteTable(
+  'feedback',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    /** For the hourly limit, and so that deleting a player deletes this. Never shown. */
+    playerId: text('player_id').notNull().references(() => players.id, { onDelete: 'cascade' }),
+    category: text('category', { enum: FEEDBACK_CATEGORIES }).notNull(),
+    rating: integer('rating'),
+    preset: text('preset'),
+    sealed: text('sealed', { mode: 'json' }).$type<Sealed>(),
+    screen: text('screen').notNull(),
+    device: text('device').notNull(),
+    appVersion: text('app_version').notNull(),
+    ageBand: text('age_band', { enum: ['under13', 'teen', 'adult', 'unknown'] }).notNull(),
+    status: text('status', { enum: ['new', 'done'] }).notNull().default('new'),
+    createdAt: created(),
+  },
+  (t) => [index('feedback_player').on(t.playerId, t.createdAt), index('feedback_status').on(t.status)],
+)
+
 /** `payload` is the exact text that was signed with RSA-PSS; the signature only fits that text. */
 export const certificates = sqliteTable('certificates', {
   code: text('code').primaryKey(),
@@ -134,4 +158,5 @@ export const attemptsRelations = relations(attempts, ({ one, many }) => ({
 }))
 export const attemptAnswersRelations = relations(attemptAnswers, ({ one }) => ({ attempt: one(attempts, { fields: [attemptAnswers.attemptId], references: [attempts.id] }) }))
 export const reportsRelations = relations(reports, ({ one }) => ({ player: one(players, { fields: [reports.playerId], references: [players.id] }) }))
+export const feedbackRelations = relations(feedback, ({ one }) => ({ player: one(players, { fields: [feedback.playerId], references: [players.id] }) }))
 export const certificatesRelations = relations(certificates, ({ one }) => ({ player: one(players, { fields: [certificates.playerId], references: [players.id] }) }))

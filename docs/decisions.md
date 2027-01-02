@@ -804,3 +804,14 @@ Cyber HQ and Home all shared one quiet study tune, and battles only turned the i
   file can be swapped by keeping its name.
 - **Cost:** the sound files grew from 8 to 25 MB. Only the tunes that play are downloaded, about 1 MB each; the Android app opens
   the live game, so its size stays the same.
+
+## 92. The game moves to Cloudflare D1 part by part, feedback first (team copy, 2027-01-02)
+The lecturer wants Cloudflare and an ORM, so the owner asked to move more of the game there, a small part at a time. This changes
+decision #84 ("a new API, not a move"). The order and the rules are in `docs/superpowers/specs/2027-01-02-cloudflare-move.md`.
+- **Parts that stand alone go first; gold and XP go last,** because 247 database functions depend on each other and D1 can't run them.
+- **Feedback (decision #58) is the first part:** the `feedback` table in D1, the same limits and age rule, now checked by the Worker,
+  which reads the birth year from Supabase as the player. Typed words are sealed in the browser with RSA-OAEP and AES-256-GCM,
+  like a scam report, and opened only to check them and to show them to an admin or moderator.
+- **The inbox shows the newest 20 at a time** (it was 200), because opening a sealed note costs computing time on the free plan.
+- **Older notes stay in Supabase** and appear in the same inbox until they are marked done.
+- **Sign-in stays with Supabase Auth.**

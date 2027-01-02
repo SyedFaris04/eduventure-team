@@ -2,7 +2,8 @@ import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Star } from 'lucide-react'
 import { Button, Select } from '../../components/ui'
-import { supabase } from '../../services/supabase'
+import { useSession } from '../authentication/useSession'
+import { cyber, sealWords } from '../cyber/api'
 
 export const CATEGORIES = ['bug', 'idea', 'like', 'other'] as const
 type Category = (typeof CATEGORIES)[number]
@@ -12,15 +13,12 @@ const MAX_BODY = 500
 // Coarse on purpose (decision #58): the system and screen size help with bugs; nothing that singles a device out.
 const device = () => `${/Android|iPhone|iPad|Windows|Mac|CrOS|Linux/.exec(navigator.userAgent)?.[0] ?? 'other'} ${innerWidth}x${innerHeight}`
 
-function errorKey(message: string) {
-  if (/Too many/.test(message)) return 'feedback.tooMany'
-  if (/Not allowed: (phone|email)/.test(message)) return 'feedback.notAllowed'
-  return 'feedback.generic'
-}
+const ERRORS: Record<string, string> = { too_many: 'feedback.tooMany', slow_down: 'feedback.tooMany', no_contact: 'feedback.notAllowed' }
 
 /** A type, 1–5 stars and a ready-made sentence; 13 and over may also type. The server checks everything again. */
 export function FeedbackForm({ canType, screen }: { canType: boolean; screen: string }) {
   const { t } = useTranslation()
+  const { session } = useSession()
   const [category, setCategory] = useState<Category | null>(null)
   const [rating, setRating] = useState<number | null>(null)
   const [preset, setPreset] = useState('')
@@ -36,18 +34,15 @@ export function FeedbackForm({ canType, screen }: { canType: boolean; screen: st
   async function send() {
     setBusy(true)
     setError(null)
-    const { error } = await supabase!.rpc('send_feedback', {
-      p_category: category,
-      p_rating: rating,
-      p_preset: preset || null,
-      p_body: text || null,
-      p_screen: screen,
-      p_device: device(),
-      p_version: import.meta.env.VITE_APP_VERSION ?? 'dev',
-    })
-    setBusy(false)
-    if (error) return setError(errorKey(error.message))
-    setSent(true)
+    try {
+      const sealed = text ? await sealWords(session!.user.id, { text }) : null
+      await cyber('POST', '/feedback', { category, rating, preset: preset || null, sealed, screen, device: device(), version: import.meta.env.VITE_APP_VERSION ?? 'dev' })
+      setSent(true)
+    } catch (e) {
+      setError(ERRORS[(e as { code?: string }).code ?? ''] ?? 'feedback.generic')
+    } finally {
+      setBusy(false)
+    }
   }
 
   if (sent)

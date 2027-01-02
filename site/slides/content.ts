@@ -153,8 +153,8 @@ export const FACTS: Record<string, Fact[]> = {
   ],
 }
 
-/** The results of the real runs: unit and API tests on 2 January 2027, browser tests on 31 December 2026. */
-export const TESTS = { unit: 777, api: 85, browser: 39 }
+/** The results of the real runs on 3 January 2027. */
+export const TESTS = { unit: 777, api: 85, browser: 41 }
 
 export type Column = [name: string, key?: 'PK' | 'FK']
 /** The sixteen tables of server/api/src/db/schema.ts, and their place in the drawing (column, row). */

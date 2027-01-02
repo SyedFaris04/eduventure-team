@@ -8,7 +8,7 @@ NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
 **1. Current phase:** the team project, branch `cf-classes`, decision #94. The plan: `docs/superpowers/specs/2027-01-02-cloudflare-move.md`.
 
-**2. Implemented (WORKING on this computer, NOT online yet):** part 3, teacher classes. Classes, members, quests and progress are stored in
+**2. Implemented (WORKING, live since the night of 2 January):** part 3, teacher classes. Classes, members, quests and progress are stored in
 Cloudflare D1 through Drizzle ORM (4 new tables, 12 new routes), with the rules of before: teachers are adults with an account, players under 18
 need a parent's approval, teachers see hero names and learning only. A student's right answers are still counted in Supabase, as the student,
 when they open Home or finish a battle. The pages look the same. The privacy page and the web slides (16 tables, 48 endpoints) say so too.
@@ -18,13 +18,16 @@ parent in three browsers, the friend chat, Cyber HQ and control room browser tes
 project, run twice, an error halfway). The phone-screen,
 accessibility and parent page tests passed too (the accessibility test found a hard-to-read error line in the class card: fixed), and the site build.
 
-**4. To put it online, in this order, with the owner's approval:** the owner runs `2027-01-02-teacher-classes.sql` in the team's SQL editor; then the D1
-tables; then the Worker; then merge and push. The other way round, Home would show an error in the class card.
+**4. Online, with the owner's approval:** the owner ran `2027-01-02-teacher-classes.sql` in the team's SQL editor (`ALL DONE`, 0 old classes, 0 old
+members: nothing to move); then the D1 tables (`0003_classes.sql`), the Worker (version `415be25d-4a9f-4d56-8aea-c196cb799909`) and the game.
+Checked live as a guest: the class card on Home, a wrong class code, the teacher page's text for guests, and the server's refusals. On
+3 January all tests ran again on the published version: 777 unit, 85 API and 41 browser tests passed. The slides, documentation and script of the group have the new numbers.
 
-**Not checked (NEEDS VERIFICATION):** a real teacher, student and parent online; and whether classes made before today exist in Supabase (the SQL
-file's last line says how many). If there are any, they have to be moved before the new pages go online.
+**To go back:** Worker `9832a72e-00c6-455e-bccc-8135b909fa94` and a revert of the merge `c96aa6e`. Classes made since then would not show.
 
-**5. Next:** the owner decides when this goes online. I advised after the presentation on 4 January.
+**Not checked (NEEDS VERIFICATION):** a real teacher, student and parent online.
+
+**5. Next:** nothing more before the presentation on 4 January. Parts 4 to 7 are left.
 
 ## Session 2 Jan 2027 (third): friend chat moves to Cloudflare
 

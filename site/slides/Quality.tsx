@@ -41,7 +41,7 @@ export function Quality() {
       <div className="grid flex-1 grid-cols-[1fr_38rem] gap-[2.2rem]">
         <div className="night in flex flex-col" style={nth(1)}>
           <div className="mb-3 flex items-center justify-between">
-            <p className="text-[1.25rem] text-[#c0c9f2]">Real results, 31 December 2026</p>
+            <p className="text-[1.25rem] text-[#c0c9f2]">Real results, 3 January 2027</p>
             <button type="button" className="press" onClick={run}><Play aria-hidden /> Run the tests</button>
           </div>
           <div className="code flex-1 rounded-[1rem] bg-[#0d0e30] px-6 py-4 text-[1.5rem]! leading-[1.75]!" role="status">

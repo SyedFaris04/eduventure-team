@@ -179,6 +179,66 @@ describe('reports', () => {
   })
 })
 
+describe('feedback', () => {
+  const YEAR = new Date().getFullYear()
+  const sealed = async (words: unknown, user: string) => seal((await api.call('GET', '/keys')).data.box, words, user)
+  const note = { category: 'like', rating: 5, preset: 'f01', sealed: null as unknown, screen: '/world', device: 'Windows 1280x720', version: 'abc1234' }
+  const typed = async (user: string, text: string) => ({ ...note, category: 'bug', rating: null, preset: null, sealed: await sealed({ text }, user) })
+  const player = async (id: string, age?: number) => {
+    if (age !== undefined) api.state.born.set(id, YEAR - age)
+    return T(id)
+  }
+
+  it('takes stars and a ready-made sentence from anyone, but typed words only from 13 up', async () => {
+    const [child, unknown, teen] = [await player('fb-child', 9), await player('fb-unknown'), await player('fb-teen', 15)]
+    for (const t of [child, unknown, teen]) expect((await api.call('POST', '/feedback', t, note)).status).toBe(201)
+    expect((await api.call('POST', '/feedback', child, await typed('fb-child', 'my game broke'))).data).toEqual({ error: 'presets_only' })
+    expect((await api.call('POST', '/feedback', unknown, await typed('fb-unknown', 'my game broke'))).status).toBe(403)
+    expect((await api.call('POST', '/feedback', teen, await typed('fb-teen', 'The boat ride froze'))).status).toBe(201)
+  })
+
+  it('refuses contact details, too many words, an empty note and unknown choices', async () => {
+    const t = await player('fb-rules', 20)
+    const send = async (json: unknown) => (await api.call('POST', '/feedback', t, json)).data.error
+    for (const text of ['call me 012-345 6789', '0123456789', 'mail me at someone@example.com', 'ali @ gmail . com']) expect(await send(await typed('fb-rules', text))).toBe('no_contact')
+    for (const text of ['x'.repeat(501), '   ']) expect(await send(await typed('fb-rules', text))).toBe('bad_input')
+    expect(await send({ ...note, rating: null, preset: null })).toBe('bad_input')
+    for (const bad of [{ category: 'nonsense' }, { rating: 6 }, { rating: 0 }, { preset: 'f13' }, { ageBand: 'adult' }]) expect(await send({ ...note, ...bad })).toBe('bad_input')
+    expect(await send(await typed('someone-else', 'sealed for another player'))).toBe('bad_input')
+    // Numbers a player would really write are fine.
+    expect((await api.call('POST', '/feedback', t, await typed('fb-rules', 'I lost 250 gold on level 12'))).status).toBe(201)
+  })
+
+  it('takes five an hour from one player', async () => {
+    const t = await player('fb-many', 20)
+    for (let i = 0; i < 5; i++) expect((await api.call('POST', '/feedback', t, note)).status).toBe(201)
+    expect(await api.call('POST', '/feedback', t, note)).toMatchObject({ status: 429, data: { error: 'too_many' } })
+    api.state.now += 61 * 60_000
+    expect((await api.call('POST', '/feedback', await T('fb-many', { session: 'later' }), note)).status).toBe(201)
+  })
+
+  it('is stored encrypted, and read and closed only by admins and moderators, who never see who sent it', async () => {
+    const t = await player('fb-secret', 16)
+    await api.call('POST', '/feedback', t, await typed('fb-secret', 'The lantern quest is stuck'))
+    const row = await api.env.DB.prepare('select * from feedback where player_id = ?').bind('fb-secret').first<{ id: number }>()
+    expect(JSON.stringify(row)).not.toMatch(/lantern|stuck/i)
+    for (const [m, p] of [['GET', '/feedback'], ['POST', `/feedback/${row!.id}/done`]]) expect((await api.call(m, p, t)).status).toBe(403)
+
+    api.state.moderators.add('fb-mod')
+    const mod = await T('fb-mod')
+    const inbox = (await api.call('GET', '/feedback', mod)).data as Record<string, unknown>[]
+    const item = inbox.find((f) => f.id === row!.id)!
+    expect(item).toMatchObject({ category: 'bug', body: 'The lantern quest is stuck', ageBand: 'teen', screen: '/world', appVersion: 'abc1234' })
+    expect(JSON.stringify(inbox)).not.toMatch(/fb-secret|playerId/)
+    expect(inbox.length).toBeLessThanOrEqual(20)
+    expect((await api.call('POST', `/feedback/${row!.id}/done`, mod)).status).toBe(204)
+    expect((await api.call('GET', '/feedback', mod)).data.some((f: { id: number }) => f.id === row!.id)).toBe(false)
+    for (const id of ['999999', 'abc', '1%20or%201=1']) expect((await api.call('POST', `/feedback/${id}/done`, mod)).status).toBe(404)
+    // A moderator reads feedback, and nothing else an admin can.
+    expect((await api.call('GET', '/admin/reports', mod)).status).toBe(403)
+  })
+})
+
 describe('admin', () => {
   it('is closed to players on every route', async () => {
     const t = await T('player-x')

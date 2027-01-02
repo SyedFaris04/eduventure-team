@@ -62,7 +62,7 @@ export const SLIDES: SlideInfo[] = [
     title: 'Database Design & Integration',
     marks: 15,
     icon: 'chest',
-    say: 'Nine related tables in Cloudflare D1. One mission has many items; one attempt has many answers. Foreign keys keep them together, and a unique rule means a question can be answered only once. We never write SQL by hand: Drizzle, our ORM, turns typed code into SQL. Here are all four operations on a scam report: create, read, update and delete.',
+    say: 'Ten related tables in Cloudflare D1. One mission has many items; one attempt has many answers. Foreign keys keep them together, and a unique rule means a question can be answered only once. We never write SQL by hand: Drizzle, our ORM, turns typed code into SQL. Here are all four operations on a scam report: create, read, update and delete.',
     press: 'C, R, U, D: the code and the SQL it becomes. Click any table to see its columns.',
     ask: [
       ['Why is audit_logs on its own?', 'So the history survives when a player or a mission is deleted.'],
@@ -141,7 +141,7 @@ export const FACTS: Record<string, Fact[]> = {
     ['Accessibility', 'For everyone', 'keyboard, contrast, less motion'],
   ],
   backend: [
-    ['Route', '28 REST endpoints'],
+    ['Route', '31 REST endpoints'],
     ['ShieldCheck', 'Marked on the server'],
     ['EyeOff', 'No answer key sent early'],
     ['Gauge', 'Rate limits, clear errors'],
@@ -157,9 +157,10 @@ export const FACTS: Record<string, Fact[]> = {
 export const TESTS = { unit: 752, api: 64, browser: 39 }
 
 export type Column = [name: string, key?: 'PK' | 'FK']
-/** The nine tables of server/api/src/db/schema.ts, and their place in the drawing (column, row). */
+/** The ten tables of server/api/src/db/schema.ts, and their place in the drawing (column, row). */
 export const TABLES: { name: string; at: [number, number]; note: string; columns: Column[] }[] = [
   { name: 'sessions', at: [0, 0], note: 'One row per signed-in device', columns: [['id', 'PK'], ['player_id', 'FK'], ['device'], ['created_at'], ['last_seen_at'], ['ended_at'], ['ended_reason']] },
+  { name: 'feedback', at: [1, 0], note: 'Typed words are stored only encrypted', columns: [['id', 'PK'], ['player_id', 'FK'], ['category'], ['rating'], ['preset'], ['sealed'], ['screen'], ['device'], ['app_version'], ['age_band'], ['status'], ['created_at']] },
   { name: 'certificates', at: [0, 1], note: 'The signed text and its RSA signature', columns: [['code', 'PK'], ['player_id', 'FK'], ['payload'], ['signature'], ['key_id'], ['created_at'], ['revoked_at']] },
   { name: 'reports', at: [0, 2], note: 'Scam reports, stored only encrypted', columns: [['id', 'PK'], ['player_id', 'FK'], ['category'], ['status'], ['key_id'], ['wrapped_key'], ['iv'], ['ciphertext'], ['created_at'], ['updated_at']] },
   { name: 'players', at: [1, 1], note: 'Hero name only, never a real name', columns: [['id', 'PK'], ['name'], ['created_at']] },
@@ -171,7 +172,7 @@ export const TABLES: { name: string; at: [number, number]; note: string; columns
 ]
 /** One → many (or one → one, marked). */
 export const LINKS: [from: string, to: string][] = [
-  ['players', 'sessions'], ['players', 'certificates'], ['players', 'reports'], ['players', 'attempts'],
+  ['players', 'sessions'], ['players', 'certificates'], ['players', 'reports'], ['players', 'feedback'], ['players', 'attempts'],
   ['missions', 'attempts'], ['missions', 'mission_items'], ['attempts', 'attempt_answers'], ['mission_items', 'attempt_answers'],
 ]
 
@@ -196,7 +197,7 @@ export const DOCS: [icon: string, name: string, what: string][] = [
   ['BookOpen', 'Project documentation', 'design, security, tests, user guide'],
   ['Server', 'API guide', 'routes, set-up, keys'],
   ['Wrench', 'Set-up guide', 'run your own copy'],
-  ['Signpost', 'Decision log', '91 choices, each with its reason'],
+  ['Signpost', 'Decision log', '92 choices, each with its reason'],
   ['ScrollText', 'Credits', 'art, music, libraries, AI help'],
 ]
 /** The demo's stops: what to show, for how long, and the page of the live game it opens. */

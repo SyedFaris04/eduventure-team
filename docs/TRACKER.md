@@ -4,6 +4,22 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 2 Jan 2027 (second): the game starts moving to Cloudflare
+
+**1. Current phase:** the team project, branch `cf-feedback`, decision #92. The plan: `docs/superpowers/specs/2027-01-02-cloudflare-move.md`.
+
+**2. Implemented (NEEDS VERIFICATION live):** part 1, player feedback. It is stored in Cloudflare D1 through Drizzle ORM, with the same rules as
+before (under 13 choose sentences, no phone numbers or emails, five an hour). Typed words are encrypted with RSA and AES before they leave
+the browser. Admins read old and new feedback in the same list. The privacy page and the web slides say so too.
+
+**3. Checked on this computer:** 752 unit tests, 68 API tests (4 new), the browser tests of Cyber HQ and the control room with the real server
+program (they now send feedback and read it as an admin), and the site build.
+
+**4. To go live, in this order:** the D1 table (`npx wrangler d1 migrations apply eduventure-cyber --remote`), the Worker (`npx wrangler
+deploy`), then merge and push. The owner approves the first two.
+
+**5. Next:** part 2, reports about players.
+
 ## Session 2 Jan 2027: the new demo film
 
 **1. Current phase:** the team project, presentation on 4 January 2027. No change to the game.

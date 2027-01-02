@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { FEEDBACK_CATEGORIES } from '../db/schema'
 import { isRsaExponent, rsaAnswerOk } from './rules'
 import type { ItemKind, RsaPayload } from './types'
 
@@ -104,3 +105,22 @@ export const REPORT_MAX = 2000
 export const reportBody = z.strictObject({ title: text(120), details: text(REPORT_MAX) })
 const b64 = (max: number) => z.string().regex(/^[A-Za-z0-9_-]+$/).max(max)
 export const sealedInput = z.strictObject({ keyId: b64(64), wrappedKey: b64(600), iv: z.string().regex(/^[A-Za-z0-9_-]{16}$/), ciphertext: b64(12_000) })
+
+/** What is inside sealed feedback once it is opened. */
+export const feedbackWords = z.strictObject({ text: text(500) })
+const upTo = (max: number) => z.string().transform((s) => s.slice(0, max))
+export const feedbackInput = z
+  .strictObject({
+    category: z.enum(FEEDBACK_CATEGORIES),
+    rating: z.number().int().min(1).max(5).nullable(),
+    preset: z.string().regex(/^f(0[1-9]|1[0-2])$/).nullable(),
+    sealed: sealedInput.nullable(),
+    screen: upTo(80),
+    device: upTo(160),
+    version: upTo(40),
+  })
+  .refine((f) => f.rating !== null || f.preset !== null || f.sealed !== null, { error: 'Empty feedback' })
+
+/** A phone number (7 digits or more with no letter between them) or an email address: feedback is not a way to reach anyone. */
+export const hasContact = (s: string) =>
+  (s.match(/[0-9][^\p{L}]*[0-9]/gu) ?? []).some((run) => run.replace(/[^0-9]/g, '').length >= 7) || /[^\s@]+\s*@\s*[^\s@]+\s*\.\s*[a-z]{2,}/i.test(s)

@@ -19,7 +19,7 @@ match our loading picture. Only the invisible skeleton that moves the heroes was
 |---|---|---|
 | **Frontend:** HTML, CSS, JavaScript | ✅ | React and TypeScript, Tailwind CSS, Three.js |
 | **Backend:** Node.js, PHP, Python or similar | ✅ | TypeScript API, live on Cloudflare Workers (`server/api`): <https://eduventure-cyber-api.eduventure-game.workers.dev/health> |
-| **Database** | ✅ | Cloudflare D1 (SQLite), nine related tables; PostgreSQL (Supabase) for the game world |
+| **Database** | ✅ | Cloudflare D1 (SQLite), ten related tables, for Cyber HQ and player feedback; PostgreSQL (Supabase) for the game world, [moving part by part](../superpowers/specs/2027-01-02-cloudflare-move.md) |
 | **ORM** (lecturer) | ✅ | Drizzle ORM: every query, relation and migration |
 | **Cloudflare** (lecturer) | ✅ | Live Worker, D1 database and rate limits |
 | **RSA** (lecturer) | ✅ | RSA-PSS signatures and RSA-OAEP encryption, 3072-bit keys |
@@ -65,6 +65,7 @@ erDiagram
   PLAYERS ||--o{ SESSIONS : "signs in on"
   PLAYERS ||--o{ ATTEMPTS : plays
   PLAYERS ||--o{ REPORTS : writes
+  PLAYERS ||--o{ FEEDBACK : sends
   PLAYERS ||--o| CERTIFICATES : earns
   MISSIONS ||--|{ MISSION_ITEMS : has
   MISSIONS ||--o{ ATTEMPTS : "is played in"
@@ -76,9 +77,9 @@ erDiagram
 
 | CRUD | Player | Admin |
 |---|---|---|
-| Create | report, attempt, answer, certificate | mission, item |
-| Read | own missions, reports, devices | every report, statistics, audit log |
-| Update | own report while it is new | mission, item, report status |
+| Create | report, feedback, attempt, answer, certificate | mission, item |
+| Read | own missions, reports, devices | every report, feedback, statistics, audit log |
+| Update | own report while it is new | mission, item, report status, feedback status |
 | Delete | own report, other devices' sign-ins | mission, item |
 
 ## Evidence for each criterion

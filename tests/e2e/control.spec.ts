@@ -21,6 +21,8 @@ test.afterAll(() => api.stop())
 test('an admin adds, changes and deletes a mission, handles a report and sees it all in the log', async ({ page }) => {
   const box = (await api.call('GET', '/keys')).data.box
   await api.call('POST', '/reports', await api.token('kid'), { category: 'scam', sealed: await seal(box, { title: 'Fake parcel SMS', details: '<img src=x onerror=alert(1)>' }, 'kid') })
+  api.state.born.set('kid', new Date().getFullYear() - 15)
+  await api.call('POST', '/feedback', await api.token('kid'), { category: 'bug', rating: 2, preset: null, sealed: await seal(box, { text: 'The boat ride froze' }, 'kid'), screen: '/world', device: 'Windows 1280x720', version: 'test' })
 
   const user = { id: 'boss', aud: 'authenticated', role: 'authenticated', email: 'boss@example.com', app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString(), last_sign_in_at: new Date().toISOString(), is_anonymous: false }
   const session = { access_token: await api.token('boss'), refresh_token: 'none', token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, user }
@@ -78,6 +80,15 @@ test('an admin adds, changes and deletes a mission, handles a report and sees it
   await page.getByRole('button', { name: 'audit' }).click()
   for (const action of ['mission.create', 'item.create', 'item.update', 'mission.delete', 'report.reviewing']) await expect(page.getByRole('cell', { name: action, exact: true }).first()).toBeVisible()
   if (shots) await page.screenshot({ path: `${shots}/control-audit.png` })
+
+  // Player feedback is on the same server; the admin reads it in /admin and marks it done.
+  await page.goto('/admin')
+  const inbox = page.getByRole('region', { name: 'Player feedback' })
+  await expect(inbox.getByText('The boat ride froze')).toBeVisible()
+  await expect(inbox.getByText(/teen · \/world/)).toBeVisible()
+  if (shots) await page.screenshot({ path: `${shots}/admin-feedback.png` })
+  await inbox.getByRole('button', { name: /Mark feedback \d+ done/ }).click()
+  await expect(inbox.getByText('No new feedback.')).toBeVisible()
 })
 
 test('a screen whose file is gone shows a way back, not a blank page', async ({ page }) => {

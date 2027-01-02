@@ -17,6 +17,7 @@ export class CyberError extends Error {
 }
 
 export async function cyber<T>(method: string, path: string, json?: unknown, open = false): Promise<T> {
+  if (!BASE) throw new CyberError('offline')
   const token = open ? undefined : (await supabase?.auth.getSession())?.data.session?.access_token
   const res = await fetch(BASE + path, {
     method,
@@ -48,10 +49,14 @@ export const useMissions = (uid?: string) => useQuery({ queryKey: ['cyber', 'mis
 export const useMyCertificate = (uid?: string) => useQuery({ queryKey: ['cyber', 'certificate', uid], enabled: cyberConnected && Boolean(uid), queryFn: () => cyber<Certificate | null>('GET', '/certificates/mine') })
 export const useKeys = () => useQuery({ queryKey: ['cyber', 'keys'], enabled: cyberConnected, staleTime: Infinity, queryFn: () => cyber<{ sign: PublicKeyInfo; box: PublicKeyInfo }>('GET', '/keys', undefined, true) })
 
-/** Encrypts a report in the browser, then sends it: the words never leave this device unsealed. */
-export async function sendReport(uid: string, category: Category, words: ReportWords, id?: string) {
+/** Encrypts words in the browser with the server's public RSA key: they never leave this device unsealed. */
+export async function sealWords(uid: string, words: unknown) {
   const { box } = await cyber<{ box: PublicKeyInfo }>('GET', '/keys', undefined, true)
-  const sealed = await seal(box, words, uid)
+  return seal(box, words, uid)
+}
+
+export async function sendReport(uid: string, category: Category, words: ReportWords, id?: string) {
+  const sealed = await sealWords(uid, words)
   const report = await cyber<Report>(id ? 'PUT' : 'POST', id ? `/reports/${id}` : '/reports', { category, sealed })
   return { report, sealed }
 }

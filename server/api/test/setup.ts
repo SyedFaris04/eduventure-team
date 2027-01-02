@@ -24,14 +24,15 @@ export async function startApi() {
   const tokens = await generateKeyPair('ES256', { extractable: true })
   const strangers = await generateKeyPair('ES256')
   const [sign, box] = await Promise.all([rsaJwk('RSA-PSS', ['sign', 'verify']), rsaJwk('RSA-OAEP', ['wrapKey', 'unwrapKey'])])
-  const state = { now: Date.now(), admins: new Set<string>(), limit: Infinity, used: 0 }
+  const state = { now: Date.now(), admins: new Set<string>(), moderators: new Set<string>(), born: new Map<string, number>(), limit: Infinity, used: 0 }
   const limiter = { limit: async () => ({ success: ++state.used <= state.limit }) }
   const env = { ...proxy.env, LIMIT_ALL: limiter, LIMIT_WRITE: limiter, SUPABASE_URL, ALLOWED_ORIGINS: 'https://game.example', SUPABASE_PUBLISHABLE_KEY: 'public', RSA_SIGN_PRIVATE_JWK: sign, RSA_BOX_PRIVATE_JWK: box } as unknown as Env
 
   const userOf = (t: string) => JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub as string
   const app = createApp({
     tokenKeys: () => async () => tokens.publicKey,
-    gameRpc: async (_e, token, name) => (name === 'my_roles' ? (state.admins.has(userOf(token)) ? ['admin'] : []) : { name: 'Aina' }),
+    gameRpc: async (_e, token, name) => (name === 'my_roles' ? [...(state.admins.has(userOf(token)) ? ['admin'] : []), ...(state.moderators.has(userOf(token)) ? ['moderator'] : [])] : { name: 'Aina' }),
+    birthYear: async (_e, p) => state.born.get(p.id) ?? null,
     now: () => state.now,
   })
 

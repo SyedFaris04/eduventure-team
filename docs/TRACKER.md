@@ -4,6 +4,23 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 2 Jan 2027: the new demo film
+
+**1. Current phase:** the team project, presentation on 4 January 2027. No change to the game.
+
+**2. Made:** a demo film of 2 minutes 51 seconds (1920 x 1080) with 31 scenes of the real game, a short caption for each, the game's own music and
+sound effects, and no voice. Filmed on a laptop with this repository's game, the team database and a local Cyber HQ server, with test players
+and a test admin. Kept outside the repository, like the slides, with everything needed to change it. It replaces the 74-second film without sound.
+
+**3. Checked:** every clip and the finished film were looked at as still pictures; sound level -16 LUFS, peak -0.9 dB, no silent gap. Nobody has
+listened to it yet, and it has not been played on the classroom computer.
+
+**4. Only named on the end card, not filmed:** friends, player duels, teacher classes, the parent page, the camp message board, learning streaks,
+festival events and the Android app.
+
+**5. Noticed (not fixed):** "My learning" can recommend a maths topic (for example Place value) although the game teaches cybersecurity only, and
+Explore shows "Opens in Phase 9" on a closed region.
+
 ## Session 31 Dec 2026: the presentation and the documentation
 
 **1. Current phase:** the team project, branch `slides`. The presentation is on 4 January 2027.

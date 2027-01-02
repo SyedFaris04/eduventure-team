@@ -1,7 +1,8 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { initI18n } from '../../i18n'
-import { MyClassesCard, type StudentClass } from './MyClassesCard'
+import type { StudentClass } from './classesApi'
+import { MyClassesCard } from './MyClassesCard'
 
 const classes: StudentClass[] = [
   { class_id: 'c1', name: '6 Bestari', school: 'SK Taman', quests: [{ id: 'q1', subject: 'mathematics', topic: 'Fractions', tp: null, target: 10, due_on: '2099-01-01', island: 'mathematics_mountains', progress: 4 }] },

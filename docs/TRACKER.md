@@ -4,6 +4,28 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 2 Jan 2027 (fourth): teacher classes move to Cloudflare
+
+**1. Current phase:** the team project, branch `cf-classes`, decision #94. The plan: `docs/superpowers/specs/2027-01-02-cloudflare-move.md`.
+
+**2. Implemented (WORKING on this computer, NOT online yet):** part 3, teacher classes. Classes, members, quests and progress are stored in
+Cloudflare D1 through Drizzle ORM (4 new tables, 12 new routes), with the rules of before: teachers are adults with an account, players under 18
+need a parent's approval, teachers see hero names and learning only. A student's right answers are still counted in Supabase, as the student,
+when they open Home or finish a battle. The pages look the same. The privacy page and the web slides (16 tables, 48 endpoints) say so too.
+
+**3. Checked on this computer:** 777 unit tests, 85 API tests (9 new), a new browser test with a teacher, a student on a phone screen and a
+parent in three browsers, the friend chat, Cyber HQ and control room browser tests, and the SQL file on a local Postgres (right project, wrong
+project, run twice, an error halfway). The phone-screen,
+accessibility and parent page tests passed too (the accessibility test found a hard-to-read error line in the class card: fixed), and the site build.
+
+**4. To put it online, in this order, with the owner's approval:** the owner runs `2027-01-02-teacher-classes.sql` in the team's SQL editor; then the D1
+tables; then the Worker; then merge and push. The other way round, Home would show an error in the class card.
+
+**Not checked (NEEDS VERIFICATION):** a real teacher, student and parent online; and whether classes made before today exist in Supabase (the SQL
+file's last line says how many). If there are any, they have to be moved before the new pages go online.
+
+**5. Next:** the owner decides when this goes online. I advised after the presentation on 4 January.
+
 ## Session 2 Jan 2027 (third): friend chat moves to Cloudflare
 
 **1. Current phase:** the team project, branch `cf-chat`, decision #93. The plan: `docs/superpowers/specs/2027-01-02-cloudflare-move.md`.

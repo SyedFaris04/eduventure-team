@@ -8,10 +8,11 @@ import { SceneBackdrop } from '../landing/SceneBackdrop'
 import { FormMessage } from '../authentication/AuthLayout'
 import { useSession } from '../authentication/useSession'
 import { supabase } from '../../services/supabase'
+import { cyberConnected } from '../cyber/api'
+import { childClasses, endChildClasses, type ChildClass } from '../teacher/classesApi'
 import { peekPendingCode, rememberParentCode, takePendingCode } from './pendingCode'
 
 export type Kid = { child_id: string; name: string | null; daily_limit: number | null; visible?: boolean; board_writing?: boolean; friend_chat?: boolean }
-export type ChildClass = { class_id: string; name: string; school: string | null }
 export type TopicTp = { subject: string; topic: string; answers: number; tp: number | null }
 export type Report = { week: { day: string; minutes: number; played: boolean }[]; questions: number; correct: number; lessons: number; strong: string[]; practise: string[]; streak: number; topics?: TopicTp[] }
 const LIMITS = [30, 60, 90, 120]
@@ -204,6 +205,8 @@ const ERRORS: [RegExp, string][] = [
   [/your own account/i, 'own'],
 ]
 type Rpc = PromiseLike<{ data: unknown; error: { message: string } | null }>
+/** Classes are kept in Cloudflare; the same answer as a Supabase call, for run(). */
+const endClasses = (child: string, classId?: string) => endChildClasses(child, classId).then(() => ({ data: null, error: null }), (error: Error) => ({ data: null, error }))
 
 export function ParentPage() {
   const { t } = useTranslation()
@@ -237,14 +240,10 @@ export function ParentPage() {
       },
     })),
   })
-  const childClasses = useQueries({
+  const classes = useQueries({
     queries: (kids.data ?? []).map((k) => ({
       queryKey: ['child-classes', k.child_id],
-      queryFn: async () => {
-        const { data, error } = await supabase!.rpc('child_classes', { p_child: k.child_id })
-        if (error) throw error
-        return data as ChildClass[]
-      },
+      queryFn: () => childClasses(k.child_id),
     })),
   })
 
@@ -277,7 +276,7 @@ export function ParentPage() {
           code={code}
           kids={kids.data ?? []}
           reports={Object.fromEntries((kids.data ?? []).map((k, i) => [k.child_id, reports[i]?.data]))}
-          classes={Object.fromEntries((kids.data ?? []).map((k, i) => [k.child_id, childClasses[i]?.data]))}
+          classes={Object.fromEntries((kids.data ?? []).map((k, i) => [k.child_id, classes[i]?.data]))}
           busy={busy}
           onApprove={(c) =>
             void run(
@@ -292,8 +291,14 @@ export function ParentPage() {
           onSetVisible={(child, visible) => void run(() => supabase!.rpc('set_child_visible', { p_child: child, p_visible: visible }))}
           onSetBoardWriting={(child, on) => void run(() => supabase!.rpc('set_child_board_writing', { p_child: child, p_on: on }))}
           onSetFriendChat={(child, on) => void run(() => supabase!.rpc('set_child_friend_chat', { p_child: child, p_on: on }))}
-          onRemove={(child) => void run(() => supabase!.rpc('remove_child', { p_child: child }))}
-          onRemoveClass={(child, classId) => void run(() => supabase!.rpc('guardian_remove_class', { p_child: child, p_class: classId }))}
+          onRemove={(child) =>
+            void run(async () => {
+              // The classes first: after this they are no longer this parent's child, and could not be taken out.
+              const out = cyberConnected ? await endClasses(child) : null
+              return out?.error ? out : supabase!.rpc('remove_child', { p_child: child })
+            })
+          }
+          onRemoveClass={(child, classId) => void run(() => endClasses(child, classId))}
         />
       </div>
     </main>

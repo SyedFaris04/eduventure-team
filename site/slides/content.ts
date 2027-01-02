@@ -62,11 +62,11 @@ export const SLIDES: SlideInfo[] = [
     title: 'Database Design & Integration',
     marks: 15,
     icon: 'chest',
-    say: 'Ten related tables in Cloudflare D1. One mission has many items; one attempt has many answers. Foreign keys keep them together, and a unique rule means a question can be answered only once. We never write SQL by hand: Drizzle, our ORM, turns typed code into SQL. Here are all four operations on a scam report: create, read, update and delete.',
+    say: 'Sixteen related tables in Cloudflare D1. One mission has many items; one attempt has many answers. Foreign keys keep them together, and a unique rule means a question can be answered only once. We never write SQL by hand: Drizzle, our ORM, turns typed code into SQL. Here are all four operations on a scam report: create, read, update and delete.',
     press: 'C, R, U, D: the code and the SQL it becomes. Click any table to see its columns.',
     ask: [
       ['Why is audit_logs on its own?', 'So the history survives when a player or a mission is deleted.'],
-      ['Why two databases?', 'Supabase PostgreSQL keeps the game world and the sign-in. D1 keeps Cyber HQ, right beside its API.'],
+      ['Why two databases?', 'Supabase PostgreSQL keeps the game world and the sign-in. D1 keeps Cyber HQ, friend chat, teacher classes and feedback, right beside our API.'],
     ],
   },
   {
@@ -141,7 +141,7 @@ export const FACTS: Record<string, Fact[]> = {
     ['Accessibility', 'For everyone', 'keyboard, contrast, less motion'],
   ],
   backend: [
-    ['Route', '36 REST endpoints'],
+    ['Route', '48 REST endpoints'],
     ['ShieldCheck', 'Marked on the server'],
     ['EyeOff', 'No answer key sent early'],
     ['Gauge', 'Rate limits, clear errors'],
@@ -154,28 +154,33 @@ export const FACTS: Record<string, Fact[]> = {
 }
 
 /** The results of the real runs: unit and API tests on 2 January 2027, browser tests on 31 December 2026. */
-export const TESTS = { unit: 766, api: 76, browser: 39 }
+export const TESTS = { unit: 777, api: 85, browser: 39 }
 
 export type Column = [name: string, key?: 'PK' | 'FK']
-/** The twelve tables of server/api/src/db/schema.ts, and their place in the drawing (column, row). */
+/** The sixteen tables of server/api/src/db/schema.ts, and their place in the drawing (column, row). */
 export const TABLES: { name: string; at: [number, number]; note: string; columns: Column[] }[] = [
   { name: 'sessions', at: [0, 0], note: 'One row per signed-in device', columns: [['id', 'PK'], ['player_id', 'FK'], ['device'], ['created_at'], ['last_seen_at'], ['ended_at'], ['ended_reason']] },
-  { name: 'feedback', at: [1, 0], note: 'Typed words are stored only encrypted', columns: [['id', 'PK'], ['player_id', 'FK'], ['category'], ['rating'], ['preset'], ['sealed'], ['screen'], ['device'], ['app_version'], ['age_band'], ['status'], ['created_at']] },
+  { name: 'feedback', at: [0, 3], note: 'Typed words are stored only encrypted', columns: [['id', 'PK'], ['player_id', 'FK'], ['category'], ['rating'], ['preset'], ['sealed'], ['screen'], ['device'], ['app_version'], ['age_band'], ['status'], ['created_at']] },
   { name: 'chat_messages', at: [2, 0], note: 'Typed words are stored only encrypted', columns: [['id', 'PK'], ['chat_id', 'FK'], ['sender_id', 'FK'], ['phrase'], ['sealed'], ['created_at'], ['read_at'], ['reported']] },
   { name: 'chats', at: [3, 0], note: 'Two friends, and their own key, locked with RSA', columns: [['id', 'PK'], ['member_a'], ['member_b'], ['key_id'], ['wrapped_key'], ['created_at']] },
   { name: 'certificates', at: [0, 1], note: 'The signed text and its RSA signature', columns: [['code', 'PK'], ['player_id', 'FK'], ['payload'], ['signature'], ['key_id'], ['created_at'], ['revoked_at']] },
   { name: 'reports', at: [0, 2], note: 'Scam reports, stored only encrypted', columns: [['id', 'PK'], ['player_id', 'FK'], ['category'], ['status'], ['key_id'], ['wrapped_key'], ['iv'], ['ciphertext'], ['created_at'], ['updated_at']] },
   { name: 'players', at: [1, 1], note: 'Hero name only, never a real name', columns: [['id', 'PK'], ['name'], ['public_id'], ['created_at']] },
   { name: 'attempts', at: [2, 1], note: 'One try at a mission', columns: [['id', 'PK'], ['player_id', 'FK'], ['mission_id', 'FK'], ['started_at'], ['finished_at'], ['percent'], ['passed']] },
-  { name: 'attempt_answers', at: [2, 2], note: 'Unique: one answer per question', columns: [['id', 'PK'], ['attempt_id', 'FK'], ['item_id', 'FK'], ['answer'], ['points'], ['answered_at']] },
+  { name: 'attempt_answers', at: [3, 3], note: 'Unique: one answer per question', columns: [['id', 'PK'], ['attempt_id', 'FK'], ['item_id', 'FK'], ['answer'], ['points'], ['answered_at']] },
   { name: 'missions', at: [3, 1], note: 'Written by admins', columns: [['id', 'PK'], ['title'], ['summary'], ['position'], ['pass_percent'], ['active'], ['updated_at']] },
   { name: 'mission_items', at: [3, 2], note: 'Questions; the key stays on the server', columns: [['id', 'PK'], ['mission_id', 'FK'], ['position'], ['kind'], ['payload'], ['answer_key'], ['explanation']] },
-  { name: 'audit_logs', at: [1, 2], note: 'Who changed what; stands alone', columns: [['id', 'PK'], ['actor_id'], ['action'], ['target'], ['created_at']] },
+  { name: 'classes', at: [1, 2], note: 'A teacher, and the code to join', columns: [['id', 'PK'], ['teacher_id', 'FK'], ['name'], ['school'], ['code'], ['created_at'], ['archived_at']] },
+  { name: 'class_members', at: [2, 2], note: 'One student in one class, and this week', columns: [['class_id', 'FK'], ['student_id', 'FK'], ['joined_at'], ['week'], ['days'], ['questions'], ['correct']] },
+  { name: 'class_quests', at: [1, 3], note: 'A topic, a target and a last day', columns: [['id', 'PK'], ['class_id', 'FK'], ['subject'], ['topic'], ['tp'], ['target'], ['due_on'], ['created_at']] },
+  { name: 'quest_progress', at: [2, 3], note: 'Gone when the student leaves the class', columns: [['quest_id', 'FK'], ['class_id', 'FK'], ['student_id', 'FK'], ['progress']] },
+  { name: 'audit_logs', at: [1, 0], note: 'Who changed what; stands alone', columns: [['id', 'PK'], ['actor_id'], ['action'], ['target'], ['created_at']] },
 ]
 /** One → many (or one → one, marked). */
 export const LINKS: [from: string, to: string][] = [
   ['players', 'sessions'], ['players', 'certificates'], ['players', 'reports'], ['players', 'feedback'], ['players', 'attempts'], ['players', 'chat_messages'], ['chats', 'chat_messages'],
   ['missions', 'attempts'], ['missions', 'mission_items'], ['attempts', 'attempt_answers'], ['mission_items', 'attempt_answers'],
+  ['players', 'classes'], ['players', 'class_members'], ['classes', 'class_members'], ['classes', 'class_quests'], ['class_quests', 'quest_progress'], ['class_members', 'quest_progress'],
 ]
 
 export const CRUD = [
@@ -199,7 +204,7 @@ export const DOCS: [icon: string, name: string, what: string][] = [
   ['BookOpen', 'Project documentation', 'design, security, tests, user guide'],
   ['Server', 'API guide', 'routes, set-up, keys'],
   ['Wrench', 'Set-up guide', 'run your own copy'],
-  ['Signpost', 'Decision log', '93 choices, each with its reason'],
+  ['Signpost', 'Decision log', '94 choices, each with its reason'],
   ['ScrollText', 'Credits', 'art, music, libraries, AI help'],
 ]
 /** The demo's stops: what to show, for how long, and the page of the live game it opens. */

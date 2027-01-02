@@ -2,7 +2,8 @@ import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { initI18n } from '../../i18n'
-import { TeacherView, type ClassReport } from './TeacherPage'
+import type { ClassReport } from './classesApi'
+import { TeacherView } from './TeacherPage'
 
 const report: ClassReport = {
   quests: [{ id: 'q1', subject: 'mathematics', topic: 'Fractions', tp: 3, target: 5, due_on: '2099-01-01', finished: 1 }],

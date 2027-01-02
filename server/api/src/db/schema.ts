@@ -1,12 +1,12 @@
 import { relations, sql } from 'drizzle-orm'
-import { index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core'
+import { foreignKey, index, integer, primaryKey, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core'
 import type { Sealed } from '../game/sealing'
 import type { Answer, ItemKey, ItemKind, ItemPayload } from '../game/types'
 
 const now = sql`(unixepoch() * 1000)`
 const created = () => integer('created_at', { mode: 'timestamp_ms' }).notNull().default(now)
 
-/** One row per Supabase user who has opened Cyber HQ. `name` is the hero's name, already checked by the game. */
+/** One row per Supabase user who has opened the game's Home, Friends or Cyber HQ since those pages use this server. `name` is the hero's name, already checked by the game. */
 export const players = sqliteTable('players', {
   id: text('id').primaryKey(),
   name: text('name'),
@@ -162,6 +162,71 @@ export const chatMessages = sqliteTable(
   (t) => [index('chat_messages_chat').on(t.chatId, t.id), index('chat_messages_sender').on(t.senderId, t.createdAt), index('chat_messages_reported').on(t.reported), index('chat_messages_time').on(t.createdAt)],
 )
 
+/** A teacher's class. Players join it with its code. */
+export const classes = sqliteTable(
+  'classes',
+  {
+    id: text('id').primaryKey(),
+    teacherId: text('teacher_id').notNull().references(() => players.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    school: text('school'),
+    code: text('code').notNull().unique(),
+    createdAt: created(),
+    archivedAt: integer('archived_at', { mode: 'timestamp_ms' }),
+  },
+  (t) => [index('classes_teacher').on(t.teacherId)],
+)
+
+/**
+ * Who is in a class, with the totals their teacher sees. Battles are kept in the game's own database, so the totals are asked
+ * there as the student, never as the teacher. `week` is the Monday they belong to.
+ */
+export const classMembers = sqliteTable(
+  'class_members',
+  {
+    classId: text('class_id').notNull().references(() => classes.id, { onDelete: 'cascade' }),
+    studentId: text('student_id').notNull().references(() => players.id, { onDelete: 'cascade' }),
+    joinedAt: integer('joined_at', { mode: 'timestamp_ms' }).notNull().default(now),
+    week: text('week'),
+    days: integer('days').notNull().default(0),
+    questions: integer('questions').notNull().default(0),
+    correct: integer('correct').notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.classId, t.studentId] }), index('class_members_student').on(t.studentId)],
+)
+
+/** "Answer 10 questions about phishing by Friday": a topic, and how many right answers it takes. */
+export const classQuests = sqliteTable(
+  'class_quests',
+  {
+    id: text('id').primaryKey(),
+    classId: text('class_id').notNull().references(() => classes.id, { onDelete: 'cascade' }),
+    subject: text('subject').notNull(),
+    topic: text('topic').notNull(),
+    tp: integer('tp'),
+    target: integer('target').notNull(),
+    dueOn: text('due_on').notNull(),
+    createdAt: created(),
+  },
+  (t) => [index('class_quests_class').on(t.classId, t.dueOn)],
+)
+
+/** One student's right answers for one quest. Tied to the membership: leaving the class deletes it. */
+export const questProgress = sqliteTable(
+  'quest_progress',
+  {
+    questId: text('quest_id').notNull().references(() => classQuests.id, { onDelete: 'cascade' }),
+    classId: text('class_id').notNull(),
+    studentId: text('student_id').notNull(),
+    progress: integer('progress').notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.questId, t.studentId] }),
+    index('quest_progress_member').on(t.classId, t.studentId),
+    foreignKey({ columns: [t.classId, t.studentId], foreignColumns: [classMembers.classId, classMembers.studentId] }).onDelete('cascade'),
+  ],
+)
+
 /** `payload` is the exact text that was signed with RSA-PSS; the signature only fits that text. */
 export const certificates = sqliteTable('certificates', {
   code: text('code').primaryKey(),
@@ -173,7 +238,7 @@ export const certificates = sqliteTable('certificates', {
   revokedAt: integer('revoked_at', { mode: 'timestamp_ms' }),
 })
 
-/** Who changed what. Never holds a report's words. */
+/** Who changed what: admins' changes, and who made, joined or was taken out of a class. Never holds a report's words. */
 export const auditLogs = sqliteTable(
   'audit_logs',
   {
@@ -202,3 +267,13 @@ export const chatMessagesRelations = relations(chatMessages, ({ one }) => ({
   chat: one(chats, { fields: [chatMessages.chatId], references: [chats.id] }),
   sender: one(players, { fields: [chatMessages.senderId], references: [players.id] }),
 }))
+export const classesRelations = relations(classes, ({ many }) => ({ members: many(classMembers), quests: many(classQuests) }))
+export const classMembersRelations = relations(classMembers, ({ one }) => ({
+  class: one(classes, { fields: [classMembers.classId], references: [classes.id] }),
+  student: one(players, { fields: [classMembers.studentId], references: [players.id] }),
+}))
+export const classQuestsRelations = relations(classQuests, ({ one, many }) => ({
+  class: one(classes, { fields: [classQuests.classId], references: [classes.id] }),
+  progress: many(questProgress),
+}))
+export const questProgressRelations = relations(questProgress, ({ one }) => ({ quest: one(classQuests, { fields: [questProgress.questId], references: [classQuests.id] }) }))

@@ -383,6 +383,203 @@ describe('friend chat', () => {
   })
 })
 
+describe('teacher classes', () => {
+  // The game's own database keeps the battles, the parents and the question topics; this stands in for it.
+  type Quest = { id: string; topic: string; since: string; due_on: string }
+  const approved = new Set<string>()
+  const needsParent = new Set<string>()
+  const children = new Map<string, string[]>()
+  const right = new Map<string, number>()
+  const asked: [string, Quest[]][] = []
+  const DAY = 86_400_000
+  const day = (n: number) => new Date(api.state.now + n * DAY).toISOString().slice(0, 10)
+  const week = { of: '' }
+  beforeAll(() => {
+    api.state.rpc = {
+      my_guardian: (u) => ({ status: !needsParent.has(u) ? 'not_needed' : approved.has(u) ? 'approved' : 'none' }),
+      my_children: (u) => (children.get(u) ?? []).map((child_id) => ({ child_id, name: child_id })),
+      quest_catalog: () => [{ subject: 'cybersecurity', topic: 'Phishing', questions: 9, curriculum: null, max_tp: 4 }, { subject: 'cybersecurity', topic: 'Passwords', questions: 9, curriculum: null, max_tp: null }],
+      my_class_learning: (u, { p_quests }) => {
+        const quests = p_quests as Quest[]
+        asked.push([u, quests])
+        return { name: `Hero ${u}`, today: day(0), week: week.of, days: 2, questions: 12, correct: 9, quests: quests.map((q) => ({ id: q.id, island: 'firewall_isle', progress: right.get(`${u}/${q.topic}`) ?? 0 })) }
+      },
+    }
+  })
+  beforeEach(() => {
+    // Wednesday, so that "this week" is the same week a day earlier and later.
+    api.state.now = Date.UTC(2027, 0, 13, 9)
+    week.of = '2027-01-11'
+  })
+  afterAll(() => void (api.state.rpc = {}))
+
+  const teacher = async (id: string) => {
+    api.state.born.set(id, 1985)
+    return T(id)
+  }
+  const create = async (t: string, name = '6 Bestari', school: string | null = 'SK Taman') => (await api.call('POST', '/classes', t, { name, school })).data as { id: string; code: string }
+  const join = async (u: string, code: string) => api.call('POST', '/classes/joined', await T(u), { code })
+  const mine = async (u: string) => (await api.call('GET', '/classes/joined', await T(u))).data
+  const quest = (o: object = {}) => ({ subject: 'cybersecurity', topic: 'Phishing', tp: null, target: 10, due: day(7), ...o })
+  const report = async (t: string, id: string) => (await api.call('GET', `/classes/${id}/report`, t)).data
+
+  it('is made by an adult with an account only, with a code that is easy to read', async () => {
+    const t = await teacher('kt1')
+    const made = await api.call('POST', '/classes', t, { name: ' 6 Bestari ', school: null })
+    expect(made.status).toBe(201)
+    expect(made.data.code).toMatch(/^[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}$/)
+    expect((await api.call('GET', '/classes', t)).data).toEqual([{ id: made.data.id, name: '6 Bestari', school: null, code: made.data.code, members: 0 }])
+    api.state.born.set('kteen', 2012)
+    api.state.born.set('kguest', 1985)
+    for (const who of [await T('kteen'), await T('kunknown'), await T('kguest', { guest: true })]) expect(await api.call('POST', '/classes', who, { name: 'Mine', school: null })).toMatchObject({ status: 403, data: { error: 'teacher_account' } })
+    for (const bad of [{ name: 'x', school: null }, { name: 'x'.repeat(41), school: null }, { name: 'Fine', school: 'y' }, { name: 'Fine', school: null, teacherId: 'kt2' }]) expect((await api.call('POST', '/classes', t, bad)).data).toEqual({ error: 'bad_input' })
+  })
+
+  it('a student joins with the code, however it is typed, and the teacher sees their learning', async () => {
+    const t = await teacher('kt2')
+    const { id, code } = await create(t)
+    expect((await join('ks1', 'ZZZZ-ZZZZ')).data).toEqual({ error: 'bad_code' })
+    expect((await join('kt2', code)).data).toEqual({ error: 'own_class' })
+    expect(await join('ks1', ` ${code.toLowerCase().replace('-', ' ')} `)).toMatchObject({ status: 201, data: { class_id: id, name: '6 Bestari' } })
+    await join('ks1', code)
+    expect((await api.call('GET', '/classes', t)).data[0].members).toBe(1)
+
+    const { data: made } = await api.call('POST', `/classes/${id}/quests`, t, quest({ target: 5 }))
+    right.set('ks1/Phishing', 6)
+    expect(await mine('ks1')).toEqual([{ class_id: id, name: '6 Bestari', school: 'SK Taman', quests: [{ id: made.id, subject: 'cybersecurity', topic: 'Phishing', tp: null, target: 5, due_on: day(7), island: 'firewall_isle', progress: 6 }] }])
+    // Only answers since the quest was set count: the game is told when that was.
+    expect(asked.at(-1)).toMatchObject(['ks1', [{ id: made.id, since: new Date(api.state.now), due_on: day(7) }]])
+    await join('ks2', code)
+    expect(await report(t, id)).toEqual({
+      quests: [{ id: made.id, subject: 'cybersecurity', topic: 'Phishing', tp: null, target: 5, due_on: day(7), finished: 1 }],
+      students: [
+        { student_id: 'ks1', name: 'Hero ks1', days: 2, questions: 12, correct: 9, quests: [{ quest_id: made.id, progress: 6 }] },
+        { student_id: 'ks2', name: null, days: 0, questions: 0, correct: 0, quests: [{ quest_id: made.id, progress: 0 }] },
+      ],
+    })
+  })
+
+  it('last week\'s totals are not shown as this week\'s', async () => {
+    const t = await teacher('kt3')
+    const { id, code } = await create(t)
+    await join('ks3', code)
+    await mine('ks3')
+    expect((await report(t, id)).students[0]).toMatchObject({ days: 2, questions: 12, correct: 9 })
+    api.state.now = Date.UTC(2027, 0, 17, 23, 59)
+    expect((await report(await T('kt3', { session: 'kt3-sunday' }), id)).students[0].questions).toBe(12)
+    api.state.now = Date.UTC(2027, 0, 18, 0, 1)
+    expect((await report(await T('kt3', { session: 'kt3-monday' }), id)).students[0]).toMatchObject({ name: 'Hero ks3', days: 0, questions: 0, correct: 0 })
+  })
+
+  it('under 18, only with a parent\'s approval; without it any more, out of every class', async () => {
+    const t = await teacher('kt4')
+    const { id, code } = await create(t)
+    needsParent.add('kchild')
+    expect(await join('kchild', code)).toMatchObject({ status: 403, data: { error: 'needs_parent' } })
+    approved.add('kchild')
+    expect((await join('kchild', code)).status).toBe(201)
+    expect(await mine('kchild')).toHaveLength(1)
+    approved.delete('kchild')
+    expect(await mine('kchild')).toEqual([])
+    expect((await report(t, id)).students).toEqual([])
+    // The game no longer asks the topics of a class they have left.
+    expect(asked.at(-1)).toEqual(['kchild', []])
+  })
+
+  it('a quest needs questions, 5 to 30 answers and a day to come; old ones leave the list', async () => {
+    const t = await teacher('kt5')
+    const { id, code } = await create(t)
+    const set = async (o: object) => (await api.call('POST', `/classes/${id}/quests`, t, quest(o))).data
+    expect(await set({ topic: 'Cooking' })).toEqual({ error: 'no_questions' })
+    expect(await set({ tp: 5 })).toEqual({ error: 'no_questions' })
+    expect(await set({ topic: 'Passwords', tp: 1 })).toEqual({ error: 'no_questions' })
+    expect(await set({ target: 4 })).toEqual({ error: 'bad_target' })
+    expect(await set({ target: 31 })).toEqual({ error: 'bad_target' })
+    expect(await set({ due: day(-1) })).toEqual({ error: 'past_due' })
+    for (const bad of [{ due: 'soon' }, { due: '2027-02-30' }, { tp: 7 }, { target: 5.5 }, { classId: 'other' }]) expect(await set(bad)).toEqual({ error: 'bad_input' })
+    const { id: today } = await set({ due: day(0), tp: 4 })
+    const { id: later } = await set({ due: day(3) })
+    await join('ks5', code)
+    expect((await mine('ks5'))[0].quests.map((q: Quest) => q.id)).toEqual([today, later])
+    // The day after: closed for the student, still shown to the teacher for a week.
+    api.state.now += DAY
+    const t2 = await T('kt5', { session: 'kt5-next' })
+    expect((await api.call('GET', '/classes/joined', await T('ks5', { session: 'ks5-next' }))).data[0].quests.map((q: Quest) => q.id)).toEqual([later])
+    expect((await report(t2, id)).quests.map((q: Quest) => q.id)).toEqual([today, later])
+    api.state.now += 7 * DAY
+    expect((await report(await T('kt5', { session: 'kt5-week' }), id)).quests.map((q: Quest) => q.id)).toEqual([later])
+  })
+
+  it('counts many quests at once, and again when there is more progress', async () => {
+    const t = await teacher('kt6')
+    const { id, code } = await create(t)
+    const ids = Array.from({ length: 45 }, (_, i) => `many-${i}`)
+    for (const q of ids) await api.env.DB.prepare("insert into class_quests (id, class_id, subject, topic, target, due_on) values (?, ?, 'cybersecurity', 'Phishing', 10, ?)").bind(q, id, day(2)).run()
+    await join('ks6', code)
+    for (const n of [3, 10]) {
+      right.set('ks6/Phishing', n)
+      expect((await mine('ks6'))[0].quests).toHaveLength(45)
+      const r = await report(t, id)
+      expect(new Set(r.students[0].quests.map((q: { progress: number }) => q.progress))).toEqual(new Set([n]))
+      expect(r.quests.filter((q: { finished: number }) => q.finished === 1)).toHaveLength(n === 10 ? 45 : 0)
+    }
+  })
+
+  it('is closed to every other teacher, and to its own students', async () => {
+    const t = await teacher('kt7')
+    const { id, code } = await create(t)
+    await join('ks7', code)
+    const { data: q } = await api.call('POST', `/classes/${id}/quests`, t, quest())
+    for (const other of [await teacher('kt8'), await T('ks7')]) {
+      for (const [m, p, b] of [['GET', `/classes/${id}/report`], ['DELETE', `/classes/${id}`], ['POST', `/classes/${id}/quests`, quest()], ['DELETE', `/classes/${id}/quests/${q.id}`], ['DELETE', `/classes/${id}/students/ks7`]] as const) expect([m, p, (await api.call(m, p, other, b)).status]).toEqual([m, p, 404])
+      expect((await api.call('GET', '/classes', other)).data).toEqual([])
+    }
+    // Nor can a teacher reach into another class through their own.
+    const { id: theirs } = await create(await T('kt8'))
+    for (const p of [`quests/${q.id}`, 'students/ks7']) await api.call('DELETE', `/classes/${theirs}/${p}`, await T('kt8'))
+    expect(await report(t, id)).toMatchObject({ quests: [{ id: q.id }], students: [{ student_id: 'ks7' }] })
+    for (const p of ['/classes', '/classes/joined', `/classes/${id}/report`]) expect((await api.call('GET', p)).status).toBe(401)
+  })
+
+  it('leaving, being taken out, deleting a quest and closing the class all take the numbers away too', async () => {
+    const t = await teacher('kt9')
+    const { id, code } = await create(t)
+    const { data: q } = await api.call('POST', `/classes/${id}/quests`, t, quest())
+    const left = async () => (await api.env.DB.prepare('select (select count(*) from class_members where class_id = ?1) as m, (select count(*) from quest_progress where class_id = ?1) as p').bind(id).first<{ m: number; p: number }>())!
+    for (const s of ['ks9', 'ks10', 'ks11']) {
+      await join(s, code)
+      await mine(s)
+    }
+    expect(await left()).toEqual({ m: 3, p: 3 })
+    expect((await api.call('DELETE', `/classes/joined/${id}`, await T('ks9'))).status).toBe(204)
+    expect((await api.call('DELETE', `/classes/${id}/students/ks10`, t)).status).toBe(204)
+    expect(await left()).toEqual({ m: 1, p: 1 })
+    await api.call('DELETE', `/classes/${id}/quests/${q.id}`, t)
+    expect(await left()).toEqual({ m: 1, p: 0 })
+    expect((await api.call('DELETE', `/classes/${id}`, t)).status).toBe(204)
+    expect(await left()).toEqual({ m: 0, p: 0 })
+    expect((await api.call('GET', '/classes', t)).data).toEqual([])
+    expect((await join('ks9', code)).data).toEqual({ error: 'bad_code' })
+  })
+
+  it('a parent sees and ends their own child\'s classes, nobody else\'s', async () => {
+    const t = await teacher('kt12')
+    const [a, b] = [await create(t, 'Maths'), await create(t, 'Science')]
+    children.set('kmum', ['kkid'])
+    for (const k of [a, b]) for (const s of ['kkid', 'kother']) await join(s, k.code)
+    const mum = await T('kmum')
+    expect((await api.call('GET', '/classes/child/kkid', mum)).data).toMatchObject([{ class_id: a.id, name: 'Maths', school: 'SK Taman' }, { class_id: b.id }])
+    for (const [m, p] of [['GET', '/classes/child/kother'], ['DELETE', '/classes/child/kother'], ['DELETE', `/classes/child/kother/${a.id}`]] as const) expect((await api.call(m, p, mum)).status).toBe(404)
+    await api.call('DELETE', `/classes/child/kkid/${a.id}`, mum)
+    expect((await api.call('GET', '/classes/child/kkid', mum)).data).toMatchObject([{ class_id: b.id }])
+    await api.call('DELETE', '/classes/child/kkid', mum)
+    expect((await api.call('GET', '/classes/child/kkid', mum)).data).toEqual([])
+    expect((await api.call('GET', '/classes', t)).data.map((k: { members: number }) => k.members)).toEqual([1, 1])
+    const log = (await api.env.DB.prepare("select action, target from audit_logs where actor_id in ('kmum', 'kkid') order by id").all()).results
+    expect(log).toEqual([{ action: 'class.join', target: a.id }, { action: 'class.join', target: b.id }, { action: 'class.remove_child', target: 'kkid' }, { action: 'class.remove_child', target: 'kkid' }])
+  })
+})
+
 describe('admin', () => {
   it('is closed to players on every route', async () => {
     const t = await T('player-x')

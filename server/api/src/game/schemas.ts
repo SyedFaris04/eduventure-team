@@ -121,6 +121,11 @@ export const feedbackInput = z
   })
   .refine((f) => f.rating !== null || f.preset !== null || f.sealed !== null, { error: 'Empty feedback' })
 
+/** A message to a friend: one ready-made phrase (the camp board's 20, or 8 for friends), or typed words. */
+export const chatInput = z
+  .strictObject({ phrase: z.string().regex(/^(p(0[1-9]|1[0-9]|20)|f0[1-8])$/).optional(), body: text(200).optional() })
+  .refine((m) => (m.phrase === undefined) !== (m.body === undefined), { error: 'A phrase or a message' })
+
 /** A phone number (7 digits or more with no letter between them) or an email address: feedback is not a way to reach anyone. */
 export const hasContact = (s: string) =>
   (s.match(/[0-9][^\p{L}]*[0-9]/gu) ?? []).some((run) => run.replace(/[^0-9]/g, '').length >= 7) || /[^\s@]+\s*@\s*[^\s@]+\s*\.\s*[a-z]{2,}/i.test(s)

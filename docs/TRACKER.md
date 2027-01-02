@@ -4,6 +4,26 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 2 Jan 2027 (third): friend chat moves to Cloudflare
+
+**1. Current phase:** the team project, branch `cf-chat`, decision #93. The plan: `docs/superpowers/specs/2027-01-02-cloudflare-move.md`.
+
+**2. Implemented (WORKING on this computer, not online yet):** part 2, friend chat. The messages are stored in Cloudflare D1 through Drizzle
+ORM (tables `chats` and `chat_messages`), with the rules of before: friends only, under 13 ready-made phrases, the word filter, 10 a minute and
+300 a day, kept 30 days, reports to the moderators. Typed words are stored encrypted with a key for each pair of friends, locked with RSA.
+Messages from before stay readable. The privacy page and the web slides (12 tables, 36 endpoints) say so too.
+
+**3. Checked on this computer:** 766 unit tests, 76 API tests (8 new), a new browser test in which two friends chat in two browsers and an admin
+reads the reported message, the Cyber HQ and control room browser tests, and the friends page and chat on a phone screen (740 x 360). The real
+server program was also run against the team's Supabase with a new guest: its answers were as expected.
+
+**Not checked:** two real accounts that are friends chatting online. Guests can't have friends, so the team has to try it once it is online.
+
+**4. Found:** reports about players and the camp message board can't be reached in the live team game, so they moved back in the plan
+(no room server; no camp whiteboard has been built).
+
+**5. Next:** the owner's approval, then the D1 tables, the Worker and the game, in that order.
+
 ## Session 2 Jan 2027 (second): the game starts moving to Cloudflare
 
 **1. Current phase:** the team project, branch `cf-feedback`, decision #92. The plan: `docs/superpowers/specs/2027-01-02-cloudflare-move.md`.

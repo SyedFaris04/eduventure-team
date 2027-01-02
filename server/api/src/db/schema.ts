@@ -10,6 +10,8 @@ const created = () => integer('created_at', { mode: 'timestamp_ms' }).notNull().
 export const players = sqliteTable('players', {
   id: text('id').primaryKey(),
   name: text('name'),
+  /** The id friends know this player by. Filled in the first time they open a chat, from the game's own database. */
+  publicId: text('public_id').unique(),
   createdAt: created(),
 })
 
@@ -125,6 +127,41 @@ export const feedback = sqliteTable(
   (t) => [index('feedback_player').on(t.playerId, t.createdAt), index('feedback_status').on(t.status)],
 )
 
+/**
+ * One row per pair of friends, by their public ids (the lower one first). Who is friends with whom stays in the game's own
+ * database. `wrappedKey` is this pair's AES-256 key, locked with the server's public RSA key.
+ */
+export const chats = sqliteTable(
+  'chats',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    memberA: text('member_a').notNull(),
+    memberB: text('member_b').notNull(),
+    keyId: text('key_id').notNull(),
+    wrappedKey: text('wrapped_key').notNull(),
+    createdAt: created(),
+  },
+  // With the RSA key's id: after a change of keys a pair gets a new chat, instead of one that no longer opens.
+  (t) => [uniqueIndex('chats_pair').on(t.memberA, t.memberB, t.keyId), index('chats_member_b').on(t.memberB)],
+)
+
+/** A ready-made phrase, or typed words stored only encrypted with their chat's key. */
+export const chatMessages = sqliteTable(
+  'chat_messages',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    chatId: integer('chat_id').notNull().references(() => chats.id, { onDelete: 'cascade' }),
+    senderId: text('sender_id').notNull().references(() => players.id, { onDelete: 'cascade' }),
+    phrase: text('phrase'),
+    sealed: text('sealed'),
+    createdAt: created(),
+    readAt: integer('read_at', { mode: 'timestamp_ms' }),
+    /** Reported by the reader, who no longer sees it; kept as proof for the moderators. */
+    reported: integer('reported', { mode: 'boolean' }).notNull().default(false),
+  },
+  (t) => [index('chat_messages_chat').on(t.chatId, t.id), index('chat_messages_sender').on(t.senderId, t.createdAt), index('chat_messages_reported').on(t.reported), index('chat_messages_time').on(t.createdAt)],
+)
+
 /** `payload` is the exact text that was signed with RSA-PSS; the signature only fits that text. */
 export const certificates = sqliteTable('certificates', {
   code: text('code').primaryKey(),
@@ -160,3 +197,8 @@ export const attemptAnswersRelations = relations(attemptAnswers, ({ one }) => ({
 export const reportsRelations = relations(reports, ({ one }) => ({ player: one(players, { fields: [reports.playerId], references: [players.id] }) }))
 export const feedbackRelations = relations(feedback, ({ one }) => ({ player: one(players, { fields: [feedback.playerId], references: [players.id] }) }))
 export const certificatesRelations = relations(certificates, ({ one }) => ({ player: one(players, { fields: [certificates.playerId], references: [players.id] }) }))
+export const chatsRelations = relations(chats, ({ many }) => ({ messages: many(chatMessages) }))
+export const chatMessagesRelations = relations(chatMessages, ({ one }) => ({
+  chat: one(chats, { fields: [chatMessages.chatId], references: [chats.id] }),
+  sender: one(players, { fields: [chatMessages.senderId], references: [players.id] }),
+}))

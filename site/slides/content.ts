@@ -141,7 +141,7 @@ export const FACTS: Record<string, Fact[]> = {
     ['Accessibility', 'For everyone', 'keyboard, contrast, less motion'],
   ],
   backend: [
-    ['Route', '31 REST endpoints'],
+    ['Route', '36 REST endpoints'],
     ['ShieldCheck', 'Marked on the server'],
     ['EyeOff', 'No answer key sent early'],
     ['Gauge', 'Rate limits, clear errors'],
@@ -153,17 +153,19 @@ export const FACTS: Record<string, Fact[]> = {
   ],
 }
 
-/** The results of the real runs on 31 December 2026. */
-export const TESTS = { unit: 752, api: 64, browser: 39 }
+/** The results of the real runs: unit and API tests on 2 January 2027, browser tests on 31 December 2026. */
+export const TESTS = { unit: 766, api: 76, browser: 39 }
 
 export type Column = [name: string, key?: 'PK' | 'FK']
-/** The ten tables of server/api/src/db/schema.ts, and their place in the drawing (column, row). */
+/** The twelve tables of server/api/src/db/schema.ts, and their place in the drawing (column, row). */
 export const TABLES: { name: string; at: [number, number]; note: string; columns: Column[] }[] = [
   { name: 'sessions', at: [0, 0], note: 'One row per signed-in device', columns: [['id', 'PK'], ['player_id', 'FK'], ['device'], ['created_at'], ['last_seen_at'], ['ended_at'], ['ended_reason']] },
   { name: 'feedback', at: [1, 0], note: 'Typed words are stored only encrypted', columns: [['id', 'PK'], ['player_id', 'FK'], ['category'], ['rating'], ['preset'], ['sealed'], ['screen'], ['device'], ['app_version'], ['age_band'], ['status'], ['created_at']] },
+  { name: 'chat_messages', at: [2, 0], note: 'Typed words are stored only encrypted', columns: [['id', 'PK'], ['chat_id', 'FK'], ['sender_id', 'FK'], ['phrase'], ['sealed'], ['created_at'], ['read_at'], ['reported']] },
+  { name: 'chats', at: [3, 0], note: 'Two friends, and their own key, locked with RSA', columns: [['id', 'PK'], ['member_a'], ['member_b'], ['key_id'], ['wrapped_key'], ['created_at']] },
   { name: 'certificates', at: [0, 1], note: 'The signed text and its RSA signature', columns: [['code', 'PK'], ['player_id', 'FK'], ['payload'], ['signature'], ['key_id'], ['created_at'], ['revoked_at']] },
   { name: 'reports', at: [0, 2], note: 'Scam reports, stored only encrypted', columns: [['id', 'PK'], ['player_id', 'FK'], ['category'], ['status'], ['key_id'], ['wrapped_key'], ['iv'], ['ciphertext'], ['created_at'], ['updated_at']] },
-  { name: 'players', at: [1, 1], note: 'Hero name only, never a real name', columns: [['id', 'PK'], ['name'], ['created_at']] },
+  { name: 'players', at: [1, 1], note: 'Hero name only, never a real name', columns: [['id', 'PK'], ['name'], ['public_id'], ['created_at']] },
   { name: 'attempts', at: [2, 1], note: 'One try at a mission', columns: [['id', 'PK'], ['player_id', 'FK'], ['mission_id', 'FK'], ['started_at'], ['finished_at'], ['percent'], ['passed']] },
   { name: 'attempt_answers', at: [2, 2], note: 'Unique: one answer per question', columns: [['id', 'PK'], ['attempt_id', 'FK'], ['item_id', 'FK'], ['answer'], ['points'], ['answered_at']] },
   { name: 'missions', at: [3, 1], note: 'Written by admins', columns: [['id', 'PK'], ['title'], ['summary'], ['position'], ['pass_percent'], ['active'], ['updated_at']] },
@@ -172,7 +174,7 @@ export const TABLES: { name: string; at: [number, number]; note: string; columns
 ]
 /** One → many (or one → one, marked). */
 export const LINKS: [from: string, to: string][] = [
-  ['players', 'sessions'], ['players', 'certificates'], ['players', 'reports'], ['players', 'feedback'], ['players', 'attempts'],
+  ['players', 'sessions'], ['players', 'certificates'], ['players', 'reports'], ['players', 'feedback'], ['players', 'attempts'], ['players', 'chat_messages'], ['chats', 'chat_messages'],
   ['missions', 'attempts'], ['missions', 'mission_items'], ['attempts', 'attempt_answers'], ['mission_items', 'attempt_answers'],
 ]
 
@@ -197,7 +199,7 @@ export const DOCS: [icon: string, name: string, what: string][] = [
   ['BookOpen', 'Project documentation', 'design, security, tests, user guide'],
   ['Server', 'API guide', 'routes, set-up, keys'],
   ['Wrench', 'Set-up guide', 'run your own copy'],
-  ['Signpost', 'Decision log', '92 choices, each with its reason'],
+  ['Signpost', 'Decision log', '93 choices, each with its reason'],
   ['ScrollText', 'Credits', 'art, music, libraries, AI help'],
 ]
 /** The demo's stops: what to show, for how long, and the page of the live game it opens. */

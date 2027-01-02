@@ -29,7 +29,7 @@ test('one slide for each criterion, with the lecturer’s marks', () => {
 
 describe('what the slides say is what the code has', () => {
   const schema = read('server/api/src/db/schema.ts')
-  test('the ten tables and every column', () => {
+  test('the twelve tables and every column', () => {
     const real = schema.split('sqliteTable(').slice(1).map((part) => {
       const name = /'(\w+)'/.exec(part)![1]
       const body = part.slice(0, part.search(/\n {2}\},|\n\}\)/))

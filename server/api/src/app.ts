@@ -8,6 +8,7 @@ import * as schema from './db/schema'
 import { adminRoutes } from './http/admin'
 import { requirePlayer, requireRole } from './http/auth'
 import { certificateRoutes, verifyRoutes } from './http/certificates'
+import { chatRoutes } from './http/chat'
 import { ApiError, type AppEnv, type Deps } from './http/context'
 import { feedbackRoutes } from './http/feedback'
 import { attemptRoutes, missionRoutes } from './http/missions'
@@ -60,13 +61,14 @@ export function createApp(deps: Deps) {
 
   const player = requirePlayer(deps)
   // `/missions/*` covers `/missions` too; naming both would run the check, and count the request, twice.
-  for (const path of ['/missions/*', '/attempts/*', '/reports/*', '/certificates/*', '/sessions/*', '/feedback/*', '/admin/*']) app.use(path, player)
+  for (const path of ['/missions/*', '/attempts/*', '/reports/*', '/certificates/*', '/sessions/*', '/feedback/*', '/chat/*', '/admin/*']) app.use(path, player)
   app.route('/missions', missionRoutes(deps))
   app.route('/attempts', attemptRoutes(deps))
   app.route('/reports', reportRoutes(deps))
   app.route('/certificates', certificateRoutes(deps))
   app.route('/sessions', sessionRoutes(deps))
   app.route('/feedback', feedbackRoutes(deps))
+  app.route('/chat', chatRoutes(deps))
   app.use('/admin/*', requireRole(deps, ['admin']))
   app.route('/admin', adminRoutes(deps))
   return app

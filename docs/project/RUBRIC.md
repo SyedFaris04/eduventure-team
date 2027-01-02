@@ -19,7 +19,7 @@ match our loading picture. Only the invisible skeleton that moves the heroes was
 |---|---|---|
 | **Frontend:** HTML, CSS, JavaScript | ✅ | React and TypeScript, Tailwind CSS, Three.js |
 | **Backend:** Node.js, PHP, Python or similar | ✅ | TypeScript API, live on Cloudflare Workers (`server/api`): <https://eduventure-cyber-api.eduventure-game.workers.dev/health> |
-| **Database** | ✅ | Cloudflare D1 (SQLite), ten related tables, for Cyber HQ and player feedback; PostgreSQL (Supabase) for the game world, [moving part by part](../superpowers/specs/2027-01-02-cloudflare-move.md) |
+| **Database** | ✅ | Cloudflare D1 (SQLite), twelve related tables, for Cyber HQ, friend chat and player feedback; PostgreSQL (Supabase) for the game world, [moving part by part](../superpowers/specs/2027-01-02-cloudflare-move.md) |
 | **ORM** (lecturer) | ✅ | Drizzle ORM: every query, relation and migration |
 | **Cloudflare** (lecturer) | ✅ | Live Worker, D1 database and rate limits |
 | **RSA** (lecturer) | ✅ | RSA-PSS signatures and RSA-OAEP encryption, 3072-bit keys |
@@ -66,6 +66,8 @@ erDiagram
   PLAYERS ||--o{ ATTEMPTS : plays
   PLAYERS ||--o{ REPORTS : writes
   PLAYERS ||--o{ FEEDBACK : sends
+  PLAYERS ||--o{ CHAT_MESSAGES : writes
+  CHATS ||--o{ CHAT_MESSAGES : holds
   PLAYERS ||--o| CERTIFICATES : earns
   MISSIONS ||--|{ MISSION_ITEMS : has
   MISSIONS ||--o{ ATTEMPTS : "is played in"
@@ -77,8 +79,8 @@ erDiagram
 
 | CRUD | Player | Admin |
 |---|---|---|
-| Create | report, feedback, attempt, answer, certificate | mission, item |
-| Read | own missions, reports, devices | every report, feedback, statistics, audit log |
+| Create | report, feedback, message to a friend, attempt, answer, certificate | mission, item |
+| Read | own missions, reports, devices, chats | every report, feedback, reported messages, statistics, audit log |
 | Update | own report while it is new | mission, item, report status, feedback status |
 | Delete | own report, other devices' sign-ins | mission, item |
 
@@ -89,7 +91,7 @@ erDiagram
 | **Immersive and interactive experience (20)** | A storybook 3D world of our own models, with battles, bosses and pets. Player duels fought in a 3D colosseum, where the first right answer attacks in a short cutscene. Heroes with 15 hairstyles, 11 tops and 9 weapons to choose from, all free. Six pets to raise, with five skins that change their coat, armour and arena strike. Four missions with six kinds of play: inspect an email, forge a passphrase, put steps in order, choose, turn an RSA key, stop ransomware on a live network map. Every island, page, fight and festival has its own music, over birds, rain or a cheering crowd. Every answer gets sound, movement and an explanation | `src/world3d`, `src/world3d/arena`, `art/`, `src/features/cyber/play` |
 | **Frontend and UI/UX (15)** | One storybook style from the website to the world; works on laptops and on phones held sideways with no scrolling; 7 languages; keyboard control; automatic accessibility checks; reduced-motion support | `CyberFrame.tsx`, `tests/e2e/cyber.spec.ts`, `a11y.spec.ts` |
 | **Backend and server logic (15)** | A REST API that marks every answer on the server, never sends an answer key early, decides passes, and issues certificates | `server/api/src/http`, `src/game/marking.ts` |
-| **Database design and integration (15)** | Nine related tables with foreign keys, indexes and unique rules; migrations; full CRUD through Drizzle ORM, with an admin form for missions and questions | `server/api/src/db/schema.ts`, `migrations/`, `ControlRoomPage.tsx` |
+| **Database design and integration (15)** | Twelve related tables with foreign keys, indexes and unique rules; migrations; full CRUD through Drizzle ORM, with an admin form for missions and questions | `server/api/src/db/schema.ts`, `migrations/`, `ControlRoomPage.tsx` |
 | **Web application security (15)** | See the next section | `server/api/src/http/auth.ts`, `sealing.ts` |
 | **System functionality and integration (10)** | One sign-in for the game and the API. Browser tests play the whole path: sign in, four missions, certificate, forgery check, report, devices, and the admin's control room | `npm run test:e2e:cyber` |
 | **Code quality and testing (5)** | Strict TypeScript, small files, unit, API and browser tests, automatic tests on every push | `server/api/test`, `.github/workflows/release.yml` |
@@ -109,12 +111,13 @@ erDiagram
 | Unattended or stolen session | Accounts are signed out after **30 idle minutes**, in the browser *and* on the server; "Sign out all other devices" | Cyber HQ → My devices |
 | Flooding | 60 requests a minute per player, 10 for writing | `wrangler.toml` |
 | Forged certificate | **RSA-PSS** signature, 3072-bit key, checked in the visitor's browser | Change one letter of the name on the certificate page |
-| Leaked reports | **RSA-OAEP + AES-256-GCM**: encrypted in the browser; the database holds only ciphertext | Browser network tab, or the row in D1 |
+| A leaked database | **RSA-OAEP + AES-256-GCM**: reports and feedback are encrypted in the browser, and friend chat by the server with a key for each pair of friends, itself locked with RSA; the database holds only ciphertext | Browser network tab, or the row in D1 |
 | Unnoticed admin changes | Audit log of every change | Control room → audit |
 
 **Why RSA is used with AES.** RSA can only encrypt a few hundred bytes. As in HTTPS and secure email, a new random AES
 key encrypts the report, and RSA encrypts that key. The reports are encrypted between the player and the server and
-while stored; an admin in the control room can read them, so this is not end-to-end encryption.
+while stored; an admin in the control room can read them, so this is not end-to-end encryption. Friend chat isn't either: the
+server has to read a message to check it for phone numbers and bad words, which a game for children needs.
 
 **Limits we know about.** A guest is not signed out when idle, because a guest who is signed out can never get their hero
 back. The RSA mission uses tiny primes so the sums can be followed; real keys are 3072 bits. GitHub Pages can't send

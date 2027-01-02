@@ -239,6 +239,150 @@ describe('feedback', () => {
   })
 })
 
+describe('friend chat', () => {
+  // The game's own database decides who is friends with whom and who may type; this stands in for it.
+  type Level = 'typed' | 'phrases' | 'none'
+  const pub = (user: string) => `00000000-0000-4000-8000-${[...user].map((c) => c.charCodeAt(0).toString(16)).join('').slice(-12).padStart(12, '0')}`
+  const level = new Map<string, Level>()
+  const friends = new Set<string>()
+  const refused = { text: null as string | null, report: null as string | null }
+  const reported: unknown[] = []
+  const pair = (a: string, b: string) => [a, b].sort().join('+')
+  const lvl = (u: string) => level.get(u) ?? 'typed'
+  const both = (a: string, b: string): Level => ([lvl(a), lvl(b)].includes('none') ? 'none' : [lvl(a), lvl(b)].includes('phrases') ? 'phrases' : 'typed')
+  beforeAll(() => {
+    api.state.rpc = {
+      my_room_card: (u) => ({ public_id: pub(u), name: u }),
+      my_friends: (u) => ({
+        rights: { can_chat: lvl(u) !== 'none', can_type: lvl(u) === 'typed' },
+        friends: [...friends].map((p) => p.split('+')).filter((p) => p.includes(u)).map(([a, b]) => (a === u ? b : a)).map((o) => ({ public_id: pub(o), chat: both(u, o) })),
+      }),
+      text_ok: () => refused.text,
+      report_player: (u, args) => {
+        if (refused.report) throw new Error(`rpc/report_player: 400 ${refused.report}`)
+        reported.push([u, args])
+        return null
+      },
+    }
+  })
+  afterAll(() => void (api.state.rpc = {}))
+  const befriend = (a: string, b: string) => void friends.add(pair(a, b))
+  const say = async (from: string, to: string, m: unknown) => api.call('POST', `/chat/${pub(to)}`, await T(from), m)
+  const read = async (me: string, other: string) => (await api.call('GET', `/chat/${pub(other)}`, await T(me))).data
+  const unread = async (me: string) => (await api.call('GET', '/chat/unread', await T(me))).data
+
+  it('carries words and ready-made phrases between two friends, and counts what is not read yet', async () => {
+    befriend('ca', 'cb')
+    expect(await say('ca', 'cb', { body: '  Study later?  ' })).toMatchObject({ status: 201, data: { mine: true, phrase: null, body: 'Study later?' } })
+    expect((await say('ca', 'cb', { phrase: 'f01' })).status).toBe(201)
+    expect(await unread('cb')).toEqual({ [pub('ca')]: 2 })
+    expect(await unread('ca')).toEqual({})
+    expect(await read('cb', 'ca')).toMatchObject([{ mine: false, phrase: null, body: 'Study later?' }, { mine: false, phrase: 'f01', body: null }])
+    expect(await unread('cb')).toEqual({})
+    // The answer goes into the same chat, whoever started it.
+    await say('cb', 'ca', { body: 'Yes!' })
+    expect((await read('ca', 'cb')).map((m: { mine: boolean; body: string }) => [m.mine, m.body])).toEqual([[true, 'Study later?'], [true, null], [false, 'Yes!']])
+    expect((await api.env.DB.prepare('select count(*) as n from chats where ? in (member_a, member_b)').bind(pub('ca')).first<{ n: number }>())!.n).toBe(1)
+  })
+
+  it('is closed to everyone who is not the friend', async () => {
+    befriend('ca', 'cb')
+    expect((await say('cz', 'ca', { phrase: 'f01' })).data).toEqual({ error: 'not_friends' })
+    expect((await api.call('GET', `/chat/${pub('ca')}`, await T('cz'))).data).toEqual({ error: 'not_friends' })
+    expect((await api.call('GET', '/chat/not-an-id', await T('ca'))).status).toBe(404)
+    expect((await api.call('GET', `/chat/${pub('ca')}`)).status).toBe(401)
+    // No longer friends, or blocked: the chat closes at once, for both.
+    friends.delete(pair('ca', 'cb'))
+    for (const [me, other] of [['ca', 'cb'], ['cb', 'ca']]) expect((await api.call('GET', `/chat/${pub(other)}`, await T(me))).status).toBe(404)
+  })
+
+  it('lets an under-13, and anyone writing to one, send ready-made phrases only', async () => {
+    level.set('ckid', 'phrases')
+    befriend('ckid', 'cteen')
+    for (const [from, to] of [['ckid', 'cteen'], ['cteen', 'ckid']]) {
+      expect(await say(from, to, { body: 'hello' })).toMatchObject({ status: 403, data: { error: 'phrases_only' } })
+      expect((await say(from, to, { phrase: 'p20' })).status).toBe(201)
+    }
+    // Typed while both could type, then a birth year is put right: the child never sees the typed words.
+    level.set('cwas', 'typed')
+    befriend('cwas', 'cteen')
+    await say('cteen', 'cwas', { body: 'typed words' })
+    await say('cteen', 'cwas', { phrase: 'f02' })
+    level.set('cwas', 'phrases')
+    expect(await read('cwas', 'cteen')).toMatchObject([{ phrase: 'f02', body: null }])
+  })
+
+  it('says which of the two has chat turned off', async () => {
+    befriend('coff', 'con')
+    level.set('coff', 'none')
+    expect((await say('coff', 'con', { phrase: 'f01' })).data).toEqual({ error: 'cant_chat' })
+    expect((await say('con', 'coff', { phrase: 'f01' })).data).toEqual({ error: 'friend_cant' })
+  })
+
+  it('refuses bad words, unknown phrases, long texts and anything but one of the two', async () => {
+    befriend('ca', 'cb')
+    refused.text = 'phone'
+    expect((await say('ca', 'cb', { body: 'call me 012 345 6789' })).data).toEqual({ error: 'not_allowed' })
+    refused.text = null
+    for (const bad of [{}, { phrase: 'f01', body: 'both' }, { phrase: 'f09' }, { phrase: 'p21' }, { body: '   ' }, { body: 'x'.repeat(201) }, { phrase: 'f01', from: 'someone' }]) expect((await say('ca', 'cb', bad)).data).toEqual({ error: 'bad_input' })
+  })
+
+  it('takes 10 messages a minute and 300 a day, and keeps them 30 days', async () => {
+    befriend('cfast', 'cb')
+    befriend('cold1', 'cold2')
+    await say('cold1', 'cold2', { phrase: 'f01' })
+    for (let i = 0; i < 10; i++) expect((await say('cfast', 'cb', { phrase: 'f01' })).status).toBe(201)
+    expect(await say('cfast', 'cb', { phrase: 'f01' })).toMatchObject({ status: 429, data: { error: 'slow_down' } })
+    await api.env.DB.prepare("with recursive n(i) as (select 1 union all select i + 1 from n where i < 290) insert into chat_messages (chat_id, sender_id, phrase, created_at) select (select chat_id from chat_messages where sender_id = 'cfast' limit 1), 'cfast', 'f02', ? from n").bind(api.state.now - 3_600_000).run()
+    api.state.now += 61_000
+    expect(await say('cfast', 'cb', { phrase: 'f01' })).toMatchObject({ status: 429, data: { error: 'too_many' } })
+    api.state.now += 31 * 86_400_000
+    const later = await T('cfast', { session: 'cfast-later' })
+    expect((await api.call('POST', `/chat/${pub('cb')}`, later, { phrase: 'f03' })).status).toBe(201)
+    expect((await api.call('GET', `/chat/${pub('cb')}`, later)).data).toMatchObject([{ phrase: 'f03' }])
+    // Also in a chat where nobody writes any more.
+    expect((await api.env.DB.prepare("select count(*) as n from chat_messages where sender_id = 'cold1'").first<{ n: number }>())!.n).toBe(0)
+  })
+
+  it('stores words only encrypted, with a key for each pair that only the RSA key opens', async () => {
+    befriend('cs1', 'cs2')
+    befriend('cs1', 'cs3')
+    await say('cs1', 'cs2', { body: 'the lantern is behind the waterfall' })
+    await say('cs1', 'cs3', { body: 'the lantern is behind the waterfall' })
+    const all = async (sql: string) => (await api.env.DB.prepare(sql).all()).results as Record<string, string>[]
+    const lines = await all("select * from chat_messages where sender_id = 'cs1' order by id")
+    expect(JSON.stringify(lines)).not.toMatch(/lantern|waterfall/)
+    expect(lines[0].sealed).not.toBe(lines[1].sealed)
+    const keys = await all('select distinct wrapped_key from chats')
+    expect(keys.length).toBe((await all('select id from chats')).length)
+    // Moved into another chat, or under another name, the words don't open.
+    await api.env.DB.prepare('update chat_messages set chat_id = ? where id = ?').bind(lines[1].chat_id, lines[0].id).run()
+    expect((await read('cs1', 'cs3')).map((m: { body: string | null }) => m.body)).toEqual([null, 'the lantern is behind the waterfall'])
+  })
+
+  it('a reported message disappears for the reader, counts as a report, and is shown to staff only', async () => {
+    befriend('cr1', 'cr2')
+    await say('cr2', 'cr1', { body: 'something mean' })
+    const [line] = await read('cr1', 'cr2')
+    const report = async (user: string, id: unknown) => api.call('POST', `/chat/messages/${id}/report`, await T(user))
+    for (const [user, id] of [['cr2', line.id], ['cz', line.id], ['cr1', 999_999], ['cr1', 'abc']]) expect((await report(user as string, id)).status).toBe(404)
+    refused.report = 'Too many reports today'
+    expect(await report('cr1', line.id)).toMatchObject({ status: 429, data: { error: 'too_many_reports' } })
+    expect(await read('cr1', 'cr2')).toHaveLength(1)
+    refused.report = null
+    expect((await report('cr1', line.id)).status).toBe(204)
+    expect(reported).toEqual([['cr1', { p_public_id: pub('cr2'), p_reason: 'bad_behaviour', p_place: 'friend_chat' }]])
+    expect(await read('cr1', 'cr2')).toEqual([])
+    expect(await read('cr2', 'cr1')).toHaveLength(1)
+
+    expect((await api.call('GET', '/chat/reported', await T('cr1'))).status).toBe(403)
+    api.state.moderators.add('chat-mod')
+    const shown = (await api.call('GET', '/chat/reported', await T('chat-mod'))).data
+    expect(shown).toMatchObject([{ id: line.id, sender: pub('cr2'), phrase: null, body: 'something mean' }])
+    expect(JSON.stringify(shown)).not.toMatch(/cr1|cr2/)
+  })
+})
+
 describe('admin', () => {
   it('is closed to players on every route', async () => {
     const t = await T('player-x')

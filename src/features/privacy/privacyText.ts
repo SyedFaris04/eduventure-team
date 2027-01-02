@@ -30,7 +30,7 @@ const en: PrivacyText = {
       items: [
         "Your hero: its name (under 13s pick from a safe list), look, level, XP, gold, items, pet and island.",
         'Learning: your school level, country, curriculum, grade, subjects and goals; your answers to questions and lessons; how well you know each topic; and the days and minutes you play, so a parent can set time limits.',
-        'What you write or send: camp-board notes, reports about other players, players you block, and feedback.',
+        'What you write or send: messages to friends (kept 30 days, longer if reported), camp-board notes, reports about other players, players you block, and feedback.',
         'Feedback also keeps the screen you were on, your device type and screen size, and the game version. It never keeps your name.',
       ],
     },
@@ -45,7 +45,7 @@ const en: PrivacyText = {
     {
       title: 'Who can see it',
       items: [
-        "Other players can see your hero's name and look, and your camp-board notes.",
+        "Other players can see your hero's name and look, and your camp-board notes. In the game, only you and your friend see your chat; a message that one of you reports is also read by our moderators.",
         'A parent or guardian who links to your account sees your learning progress and play time, and can set limits.',
         "A teacher whose class you join sees your learning progress only, never your email or age.",
         'The people who run the game (admins and moderators), to fix problems and keep players safe. Feedback reaches them without your name.',
@@ -54,8 +54,9 @@ const en: PrivacyText = {
     {
       title: 'Where it is stored',
       items: [
-        'Your account and your game: in a database run by Supabase in Tokyo, Japan. Cyber HQ (missions, certificates and scam reports) and feedback: in a database run by Cloudflare in the Asia-Pacific region. Everything travels encrypted (HTTPS).',
+        'Your account and your game: in a database run by Supabase in Tokyo, Japan. Cyber HQ (missions, certificates and scam reports), friend chat and feedback: in a database run by Cloudflare in the Asia-Pacific region. Everything travels encrypted (HTTPS).',
         'What you type in a scam report or in feedback is also encrypted on your device and stored that way. Only our server can open it.',
+        'What you type to a friend is encrypted by our server before it is stored, with a different key for each pair of friends.',
         'The game is served by GitHub Pages, and Code Academy loads its Python runner from jsDelivr. Like any website host, they see your IP address when files load; we send them nothing about you.',
         'Settings such as sound, camera, graphics and language are saved only on your device.',
       ],
@@ -92,7 +93,7 @@ const ms: PrivacyText = {
       items: [
         'Wira anda: nama (pemain bawah 13 tahun memilih daripada senarai selamat), rupa, tahap, XP, emas, barang, haiwan peliharaan dan pulau.',
         'Pembelajaran: tahap persekolahan, negara, kurikulum, tahun, subjek dan matlamat anda; jawapan anda kepada soalan dan pelajaran; sejauh mana anda menguasai setiap topik; serta hari dan minit anda bermain, supaya ibu bapa boleh menetapkan had masa.',
-        'Apa yang anda tulis atau hantar: nota papan kem, laporan tentang pemain lain, pemain yang anda sekat, dan maklum balas.',
+        'Apa yang anda tulis atau hantar: mesej kepada rakan (disimpan 30 hari, lebih lama jika dilaporkan), nota papan kem, laporan tentang pemain lain, pemain yang anda sekat, dan maklum balas.',
         'Maklum balas juga menyimpan skrin yang anda buka, jenis peranti dan saiz skrin, serta versi permainan. Ia tidak pernah menyimpan nama anda.',
       ],
     },
@@ -107,7 +108,7 @@ const ms: PrivacyText = {
     {
       title: 'Siapa yang boleh melihatnya',
       items: [
-        'Pemain lain boleh melihat nama dan rupa wira anda, serta nota papan kem anda.',
+        'Pemain lain boleh melihat nama dan rupa wira anda, serta nota papan kem anda. Dalam permainan, hanya anda dan rakan anda melihat sembang anda; mesej yang dilaporkan oleh salah seorang daripada anda turut dibaca oleh moderator kami.',
         'Ibu bapa atau penjaga yang memautkan akaun anda melihat kemajuan pembelajaran dan masa bermain anda, dan boleh menetapkan had.',
         'Guru kelas yang anda sertai hanya melihat kemajuan pembelajaran anda, bukan e-mel atau umur anda.',
         'Pengendali permainan (pentadbir dan moderator), untuk membaiki masalah dan menjaga keselamatan pemain. Maklum balas sampai kepada mereka tanpa nama anda.',
@@ -116,8 +117,9 @@ const ms: PrivacyText = {
     {
       title: 'Di mana ia disimpan',
       items: [
-        'Akaun dan permainan anda: dalam pangkalan data yang dikendalikan oleh Supabase di Tokyo, Jepun. Cyber HQ (misi, sijil dan laporan penipuan) dan maklum balas: dalam pangkalan data yang dikendalikan oleh Cloudflare di rantau Asia Pasifik. Semua data dihantar secara tersulit (HTTPS).',
+        'Akaun dan permainan anda: dalam pangkalan data yang dikendalikan oleh Supabase di Tokyo, Jepun. Cyber HQ (misi, sijil dan laporan penipuan), sembang rakan dan maklum balas: dalam pangkalan data yang dikendalikan oleh Cloudflare di rantau Asia Pasifik. Semua data dihantar secara tersulit (HTTPS).',
         'Apa yang anda taip dalam laporan penipuan atau maklum balas juga disulitkan pada peranti anda dan disimpan dalam bentuk itu. Hanya pelayan kami boleh membukanya.',
+        'Apa yang anda taip kepada rakan disulitkan oleh pelayan kami sebelum disimpan, dengan kunci yang berbeza untuk setiap pasangan rakan.',
         'Permainan ini disediakan oleh GitHub Pages, dan Akademi Kod memuatkan pelaksana Python daripada jsDelivr. Seperti mana-mana hos laman web, mereka melihat alamat IP anda semasa fail dimuatkan; kami tidak menghantar apa-apa tentang anda kepada mereka.',
         'Tetapan seperti bunyi, kamera, grafik dan bahasa disimpan hanya pada peranti anda.',
       ],

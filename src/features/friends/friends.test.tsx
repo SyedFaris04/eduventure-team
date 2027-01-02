@@ -8,7 +8,7 @@ import type { ChatMessage, Friend, MyFriends } from './friendsApi'
 vi.mock('../authentication/useSession', () => ({ useSession: () => ({ session: { user: { id: 'u' } } }) }))
 const api = vi.hoisted(() => ({
   mine: null as unknown as MyFriends,
-  chat: [] as ChatMessage[],
+  chat: [] as ChatMessage[] | undefined,
   addFriend: vi.fn(),
   answerRequest: vi.fn(),
   removeFriend: vi.fn(),
@@ -20,7 +20,7 @@ vi.mock('./friendsApi', async (orig) => ({
   ...(await orig<object>()),
   usePresence: () => undefined,
   useFriends: () => ({ data: api.mine }),
-  useFriendChat: () => ({ data: api.chat }),
+  useFriendChat: () => ({ data: api.chat, isError: !api.chat }),
   addFriend: api.addFriend,
   answerRequest: api.answerRequest,
   removeFriend: api.removeFriend,
@@ -111,7 +111,7 @@ describe('chat with a friend', () => {
     await initI18n()
   })
   beforeEach(() => {
-    api.chat = [{ id: 7, mine: false, phrase: null, body: 'Hi! Study maths later?', created_at: '2026-11-30T10:00:00Z' }]
+    api.chat = [{ id: 7, mine: false, phrase: null, body: 'Hi! Study maths later?' }]
   })
   afterEach(() => vi.clearAllMocks())
 
@@ -137,11 +137,18 @@ describe('chat with a friend', () => {
   })
 
   it('with an under-13 on either side, only ready-made phrases', () => {
-    api.sendMessage.mockResolvedValue({ id: 8, mine: true, phrase: 'f01', body: null, created_at: '' })
+    api.sendMessage.mockResolvedValue({ id: 8, mine: true, phrase: 'f01', body: null })
     wrap(<FriendChat friend={{ ...aina, chat: 'phrases' }} onClose={() => undefined} />)
     expect(screen.queryByLabelText('Type a message')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Want to duel?' }))
     expect(api.sendMessage).toHaveBeenCalledWith('p-aina', { phrase: 'f01' })
+  })
+
+  it('a chat that cannot be loaded says so, instead of looking empty', () => {
+    api.chat = undefined
+    wrap(<FriendChat friend={aina} onClose={() => undefined} />)
+    expect(screen.queryByText(/Say hello|No messages/i)).toBeNull()
+    expect(screen.getByRole('alert')).toBeTruthy()
   })
 
   it('when chat is off for one of them, nothing can be sent', () => {
@@ -155,7 +162,7 @@ describe('chat with a friend', () => {
     wrap(<FriendChat friend={aina} onClose={() => undefined} />)
     fireEvent.click(screen.getByRole('button', { name: 'Report this message' }))
     fireEvent.click(screen.getByRole('button', { name: 'Yes, report it' }))
-    expect(api.reportMessage).toHaveBeenCalledWith(7)
+    expect(api.reportMessage).toHaveBeenCalledWith(expect.objectContaining({ id: 7 }))
     expect(await screen.findByText('Reported. Thank you for keeping the game friendly.')).toBeTruthy()
   })
 })

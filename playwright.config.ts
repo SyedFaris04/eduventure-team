@@ -25,7 +25,8 @@ export default defineConfig({
     { name: 'site', testMatch: 'site.spec.ts', use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:5175', launchOptions: { args: ['--use-gl=angle', '--use-angle=swiftshader'] } } },
   ],
   webServer: [
-    { command: 'npx vite --port 5173 --strictPort', url: 'http://localhost:5173', reuseExistingServer: true },
+    // No Worker answers at this address: the tests that need one stand in for it (phone-fit.spec.ts, friend chat).
+    { command: 'npx vite --port 5173 --strictPort', url: 'http://localhost:5173', reuseExistingServer: true, env: { VITE_CYBER_API_URL: 'http://localhost:8790' } },
     { command: 'npx vite -c vite.site.config.ts --port 5175 --strictPort', url: 'http://localhost:5175/eduventure-team/', reuseExistingServer: true },
     {
       command: 'npx vite --port 5174 --strictPort',

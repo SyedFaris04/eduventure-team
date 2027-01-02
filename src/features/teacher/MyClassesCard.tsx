@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Check, GraduationCap, LogOut, MapPin } from 'lucide-react'
+import { Check, CircleAlert, GraduationCap, LogOut, MapPin } from 'lucide-react'
 import { Button, Field } from '../../components/ui'
-import { supabase } from '../../services/supabase'
+import { CyberError } from '../cyber/api'
 import { useGuardian } from '../parents/useGuardian'
+import { joinClass, leaveClass, myClasses, type StudentClass } from './classesApi'
 
-export type StudentQuest = { id: string; subject: string; topic: string; tp: number | null; target: number; due_on: string; island: string; progress: number }
-export type StudentClass = { class_id: string; name: string; school: string | null; quests: StudentQuest[] }
+const ERRORS: Record<string, string> = { bad_code: 'classes.errors.notValid', needs_parent: 'classes.needParent', own_class: 'classes.errors.own' }
 
 type Props = { classes: StudentClass[]; canJoin: boolean; busy: boolean; error?: string | null; onJoin: (code: string) => void; onLeave: (classId: string) => void }
 
@@ -65,7 +65,11 @@ export function MyClassesCard({ classes, canJoin, busy, error, onJoin, onLeave }
       ) : (
         <p className="text-xs font-semibold text-wood-dark">{t('classes.needParent')}</p>
       )}
-      {error && <p role="alert" className="text-xs font-semibold text-danger">{error}</p>}
+      {error && (
+        <p role="alert" className="flex items-center gap-1 text-xs font-semibold">
+          <CircleAlert size={14} className="shrink-0 text-danger" aria-hidden /> {error}
+        </p>
+      )}
     </div>
   )
 }
@@ -77,21 +81,13 @@ export function ClassesSlot({ uid }: { uid: string }) {
   const guardian = useGuardian(uid)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const classes = useQuery({
-    queryKey: ['my-classes', uid],
-    queryFn: async () => {
-      const { data, error } = await supabase!.rpc('my_student_classes')
-      if (error) throw error
-      return data as StudentClass[]
-    },
-  })
-  async function run(fn: () => PromiseLike<{ error: { message: string } | null }>) {
+  const classes = useQuery(myClasses(uid))
+  async function run(action: Promise<void>) {
     setBusy(true)
     setError(null)
-    const { error } = await fn()
+    await action.catch((e) => setError(t((e instanceof CyberError && ERRORS[e.code]) || 'classes.errors.failed')))
     setBusy(false)
-    if (error) setError(t(/not valid/i.test(error.message) ? 'classes.errors.notValid' : /parent must approve/i.test(error.message) ? 'classes.needParent' : /your own class/i.test(error.message) ? 'classes.errors.own' : 'classes.errors.failed'))
-    await queryClient.invalidateQueries({ queryKey: ['my-classes', uid] })
+    await queryClient.invalidateQueries({ queryKey: myClasses(uid).queryKey })
   }
   const status = guardian.data?.status
   if (!status) return null
@@ -100,9 +96,9 @@ export function ClassesSlot({ uid }: { uid: string }) {
       classes={classes.data ?? []}
       canJoin={status === 'approved' || status === 'not_needed'}
       busy={busy}
-      error={error}
-      onJoin={(code) => void run(() => supabase!.rpc('join_class', { p_code: code }))}
-      onLeave={(id) => void run(() => supabase!.rpc('leave_class', { p_class: id }))}
+      error={error ?? (classes.isError ? t('classes.errors.failed') : null)}
+      onJoin={(code) => void run(joinClass(code))}
+      onLeave={(id) => void run(leaveClass(id))}
     />
   )
 }

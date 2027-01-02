@@ -29,7 +29,7 @@ test('one slide for each criterion, with the lecturer’s marks', () => {
 
 describe('what the slides say is what the code has', () => {
   const schema = read('server/api/src/db/schema.ts')
-  test('the twelve tables and every column', () => {
+  test('the sixteen tables and every column', () => {
     const real = schema.split('sqliteTable(').slice(1).map((part) => {
       const name = /'(\w+)'/.exec(part)![1]
       const body = part.slice(0, part.search(/\n {2}\},|\n\}\)/))
@@ -37,8 +37,9 @@ describe('what the slides say is what the code has', () => {
     })
     expect(Object.fromEntries(real)).toEqual(Object.fromEntries(TABLES.map((t) => [t.name, t.columns.map((c) => c[0])])))
     // Each foreign key in the drawing is one in the schema.
-    expect(schema.match(/\.references\(/g)).toHaveLength(LINKS.length)
-    expect(TABLES.flatMap((t) => t.columns).filter((c) => c[1] === 'FK')).toHaveLength(LINKS.length)
+    expect(schema.match(/\.references\(|foreignKey\(\{/g)).toHaveLength(LINKS.length)
+    // quest_progress points at a membership with two columns together, so there is one more column than there are keys.
+    expect(TABLES.flatMap((t) => t.columns).filter((c) => c[1] === 'FK')).toHaveLength(LINKS.length + 1)
     for (const c of CRUD) for (const t of c.tables) expect(TABLES.some((x) => x.name === t)).toBe(true)
   })
   test('the counts', () => {

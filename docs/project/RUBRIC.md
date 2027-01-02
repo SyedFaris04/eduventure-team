@@ -19,11 +19,11 @@ match our loading picture. Only the invisible skeleton that moves the heroes was
 |---|---|---|
 | **Frontend:** HTML, CSS, JavaScript | ✅ | React and TypeScript, Tailwind CSS, Three.js |
 | **Backend:** Node.js, PHP, Python or similar | ✅ | TypeScript API, live on Cloudflare Workers (`server/api`): <https://eduventure-cyber-api.eduventure-game.workers.dev/health> |
-| **Database** | ✅ | Cloudflare D1 (SQLite), twelve related tables, for Cyber HQ, friend chat and player feedback; PostgreSQL (Supabase) for the game world, [moving part by part](../superpowers/specs/2027-01-02-cloudflare-move.md) |
+| **Database** | ✅ | Cloudflare D1 (SQLite), sixteen related tables, for Cyber HQ, friend chat, teacher classes and player feedback; PostgreSQL (Supabase) for the game world, [moving part by part](../superpowers/specs/2027-01-02-cloudflare-move.md) |
 | **ORM** (lecturer) | ✅ | Drizzle ORM: every query, relation and migration |
 | **Cloudflare** (lecturer) | ✅ | Live Worker, D1 database and rate limits |
 | **RSA** (lecturer) | ✅ | RSA-PSS signatures and RSA-OAEP encryption, 3072-bit keys |
-| **CRUD** | ✅ | Players: reports. Admins: missions and questions |
+| **CRUD** | ✅ | Players: reports. Teachers: classes and quests. Admins: missions and questions |
 | **Interactivity:** dynamic content, interaction, animation | ✅ | 3D world, battles, six kinds of mission play |
 | **Authentication:** registration, login, email and password | ✅ | Supabase Auth, email confirmation, password reset |
 | **Authorization:** admin and user roles | ✅ | Checked by the API on every admin request |
@@ -91,7 +91,7 @@ erDiagram
 | **Immersive and interactive experience (20)** | A storybook 3D world of our own models, with battles, bosses and pets. Player duels fought in a 3D colosseum, where the first right answer attacks in a short cutscene. Heroes with 15 hairstyles, 11 tops and 9 weapons to choose from, all free. Six pets to raise, with five skins that change their coat, armour and arena strike. Four missions with six kinds of play: inspect an email, forge a passphrase, put steps in order, choose, turn an RSA key, stop ransomware on a live network map. Every island, page, fight and festival has its own music, over birds, rain or a cheering crowd. Every answer gets sound, movement and an explanation | `src/world3d`, `src/world3d/arena`, `art/`, `src/features/cyber/play` |
 | **Frontend and UI/UX (15)** | One storybook style from the website to the world; works on laptops and on phones held sideways with no scrolling; 7 languages; keyboard control; automatic accessibility checks; reduced-motion support | `CyberFrame.tsx`, `tests/e2e/cyber.spec.ts`, `a11y.spec.ts` |
 | **Backend and server logic (15)** | A REST API that marks every answer on the server, never sends an answer key early, decides passes, and issues certificates | `server/api/src/http`, `src/game/marking.ts` |
-| **Database design and integration (15)** | Twelve related tables with foreign keys, indexes and unique rules; migrations; full CRUD through Drizzle ORM, with an admin form for missions and questions | `server/api/src/db/schema.ts`, `migrations/`, `ControlRoomPage.tsx` |
+| **Database design and integration (15)** | Sixteen related tables with foreign keys, indexes and unique rules; migrations; full CRUD through Drizzle ORM, with an admin form for missions and questions | `server/api/src/db/schema.ts`, `migrations/`, `ControlRoomPage.tsx` |
 | **Web application security (15)** | See the next section | `server/api/src/http/auth.ts`, `sealing.ts` |
 | **System functionality and integration (10)** | One sign-in for the game and the API. Browser tests play the whole path: sign in, four missions, certificate, forgery check, report, devices, and the admin's control room | `npm run test:e2e:cyber` |
 | **Code quality and testing (5)** | Strict TypeScript, small files, unit, API and browser tests, automatic tests on every push | `server/api/test`, `.github/workflows/release.yml` |

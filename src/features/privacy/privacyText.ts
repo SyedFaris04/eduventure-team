@@ -54,7 +54,7 @@ const en: PrivacyText = {
     {
       title: 'Where it is stored',
       items: [
-        'Your account and your game: in a database run by Supabase in Tokyo, Japan. Cyber HQ (missions, certificates and scam reports), friend chat and feedback: in a database run by Cloudflare in the Asia-Pacific region. Everything travels encrypted (HTTPS).',
+        'Your account and your game: in a database run by Supabase in Tokyo, Japan. Cyber HQ (missions, certificates and scam reports), friend chat, teacher classes and feedback: in a database run by Cloudflare in the Asia-Pacific region. Everything travels encrypted (HTTPS).',
         'What you type in a scam report or in feedback is also encrypted on your device and stored that way. Only our server can open it.',
         'What you type to a friend is encrypted by our server before it is stored, with a different key for each pair of friends.',
         'The game is served by GitHub Pages, and Code Academy loads its Python runner from jsDelivr. Like any website host, they see your IP address when files load; we send them nothing about you.',
@@ -117,7 +117,7 @@ const ms: PrivacyText = {
     {
       title: 'Di mana ia disimpan',
       items: [
-        'Akaun dan permainan anda: dalam pangkalan data yang dikendalikan oleh Supabase di Tokyo, Jepun. Cyber HQ (misi, sijil dan laporan penipuan), sembang rakan dan maklum balas: dalam pangkalan data yang dikendalikan oleh Cloudflare di rantau Asia Pasifik. Semua data dihantar secara tersulit (HTTPS).',
+        'Akaun dan permainan anda: dalam pangkalan data yang dikendalikan oleh Supabase di Tokyo, Jepun. Cyber HQ (misi, sijil dan laporan penipuan), sembang rakan, kelas guru dan maklum balas: dalam pangkalan data yang dikendalikan oleh Cloudflare di rantau Asia Pasifik. Semua data dihantar secara tersulit (HTTPS).',
         'Apa yang anda taip dalam laporan penipuan atau maklum balas juga disulitkan pada peranti anda dan disimpan dalam bentuk itu. Hanya pelayan kami boleh membukanya.',
         'Apa yang anda taip kepada rakan disulitkan oleh pelayan kami sebelum disimpan, dengan kunci yang berbeza untuk setiap pasangan rakan.',
         'Permainan ini disediakan oleh GitHub Pages, dan Akademi Kod memuatkan pelaksana Python daripada jsDelivr. Seperti mana-mana hos laman web, mereka melihat alamat IP anda semasa fail dimuatkan; kami tidak menghantar apa-apa tentang anda kepada mereka.',

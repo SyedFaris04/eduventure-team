@@ -4,9 +4,9 @@ import { CRUD, LINKS, TABLES } from './content'
 import { Frame, nth } from './parts'
 
 const W = 12.6
-const H = 10
+const H = 7.7
 const GAP_X = 2.3
-const GAP_Y = 2
+const GAP_Y = 1.3
 const spot = (name: string) => {
   const [c, r] = TABLES.find((t) => t.name === name)!.at
   return { x: c * (W + GAP_X), y: r * (H + GAP_Y) }
@@ -42,8 +42,8 @@ export function DatabaseSlide() {
             <span className="font-display text-[2.1rem] leading-none">{TABLES.length} related tables</span>
             foreign keys, indexes and unique rules, on Cloudflare D1 (SQLite)
           </p>
-          <div className="relative mx-auto" style={{ width: `${4 * W + 3 * GAP_X}rem`, height: `${3 * H + 2 * GAP_Y}rem` }}>
-            <svg className="absolute inset-0 size-full overflow-visible" viewBox={`0 0 ${4 * W + 3 * GAP_X} ${3 * H + 2 * GAP_Y}`} aria-hidden>
+          <div className="relative mx-auto" style={{ width: `${4 * W + 3 * GAP_X}rem`, height: `${4 * H + 3 * GAP_Y}rem` }}>
+            <svg className="absolute inset-0 size-full overflow-visible" viewBox={`0 0 ${4 * W + 3 * GAP_X} ${4 * H + 3 * GAP_Y}`} aria-hidden>
               {LINKS.map(([a, b]) => <Line key={a + b} from={a} to={b} lit={table !== null && (a === table || b === table)} />)}
             </svg>
             {TABLES.map((t, i) => {
@@ -57,9 +57,9 @@ export function DatabaseSlide() {
                   className={`in absolute flex cursor-pointer flex-col overflow-hidden rounded-[0.9rem] border-[0.2rem] text-left transition-[border-color,box-shadow] ${lit(t.name) ? 'border-[#d9660c] shadow-[0_0_0_0.3rem_rgb(247_183_51/0.7)]' : 'border-wood-dark'}`}
                   style={nth(2 + i, { left: `${x}rem`, top: `${y}rem`, width: `${W}rem`, height: `${H}rem` })}
                 >
-                  <b className={`px-2.5 py-1 font-display text-[1.32rem] ${lit(t.name) ? 'bg-[#f7a531] text-[#3b1d05]' : 'bg-wood text-cream'}`}>{t.name}</b>
-                  <span className="flex-1 bg-white px-2 py-1 text-[1.18rem] leading-[1.45] text-ink">
-                    {t.columns.slice(0, 4).map(([c, key]) => (
+                  <b className={`px-2.5 py-0.5 font-display text-[1.32rem] ${lit(t.name) ? 'bg-[#f7a531] text-[#3b1d05]' : 'bg-wood text-cream'}`}>{t.name}</b>
+                  <span className="flex-1 bg-white px-2 py-0.5 text-[1.18rem] leading-[1.35] text-ink">
+                    {t.columns.slice(0, 3).map(([c, key]) => (
                       <span key={c} className="flex items-center gap-1">
                         {key ? (key === 'PK' ? <KeyRound className="size-[1.1rem] text-[#a86500]" aria-label="primary key" /> : <Link2 className="size-[1.1rem] text-[#1b6591]" aria-label="foreign key" />) : <i className="w-[1.1rem]" />}
                         {c}

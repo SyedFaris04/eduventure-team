@@ -8,16 +8,12 @@ import { SceneBackdrop } from '../landing/SceneBackdrop'
 import { FormMessage } from '../authentication/AuthLayout'
 import { useSession } from '../authentication/useSession'
 import { supabase } from '../../services/supabase'
+import { CyberError } from '../cyber/api'
 import { whatsappLink } from '../parents/links'
 import { saveReturnTo } from '../parents/pendingCode'
+import { classReport, closeClass, createClass, deleteQuest, removeStudent, setQuest, teacherClasses, type ClassReport, type NewQuest, type TeacherClass } from './classesApi'
 
-export type TeacherClass = { id: string; name: string; school: string | null; code: string; members: number }
 export type CatalogTopic = { subject: string; topic: string; questions: number; curriculum: { system: string; subject: string; years: number[] } | null }
-export type ClassReport = {
-  quests: { id: string; subject: string; topic: string; tp: number | null; target: number; due_on: string; finished: number }[]
-  students: { student_id: string; name: string | null; days: number; questions: number; correct: number; quests: { quest_id: string; progress: number }[] }[]
-}
-export type NewQuest = { subject: string; topic: string; tp: number | null; target: number; due: string }
 
 type ViewProps = {
   session: 'none' | 'guest' | 'teacher'
@@ -220,7 +216,7 @@ export function TeacherView(p: ViewProps) {
   )
 }
 
-type Rpc = PromiseLike<{ data: unknown; error: { message: string } | null }>
+const ERRORS: Record<string, string> = { teacher_account: 'account', no_questions: 'noQuestions', past_due: 'due', bad_target: 'target' }
 
 export function TeacherPage() {
   const { t } = useTranslation()
@@ -235,27 +231,30 @@ export function TeacherPage() {
     if (kind === 'none') saveReturnTo('/teacher')
   }, [kind])
 
-  const rpc = async <T,>(fn: string, args?: Record<string, unknown>) => {
-    const { data, error } = await supabase!.rpc(fn, args)
-    if (error) throw error
-    return data as T
-  }
-  const classes = useQuery({ queryKey: ['teacher-classes', uid], enabled: kind === 'teacher', queryFn: () => rpc<TeacherClass[]>('my_classes') })
-  const catalog = useQuery({ queryKey: ['quest-catalog'], enabled: kind === 'teacher', queryFn: () => rpc<CatalogTopic[]>('quest_catalog') })
-  const report = useQuery({ queryKey: ['class-report', selected], enabled: Boolean(selected), queryFn: () => rpc<ClassReport>('class_report', { p_class: selected }) })
+  const classes = useQuery({ queryKey: ['teacher-classes', uid], enabled: kind === 'teacher', queryFn: teacherClasses })
+  // The questions stay in Supabase, so their topics come from there.
+  const catalog = useQuery({
+    queryKey: ['quest-catalog'],
+    enabled: kind === 'teacher',
+    queryFn: async () => {
+      const { data, error } = await supabase!.rpc('quest_catalog')
+      if (error) throw error
+      return data as CatalogTopic[]
+    },
+  })
+  const report = useQuery({ queryKey: ['class-report', selected], enabled: Boolean(selected), queryFn: () => classReport(selected!) })
+  const unreachable = classes.isError || report.isError
 
-  async function run(fn: () => Rpc, ok?: (d: unknown) => void) {
+  async function run<T>(action: Promise<T>, ok?: (d: T) => void) {
     setBusy(true)
     setMessage(null)
-    const { data, error } = await fn()
-    setBusy(false)
-    if (error) {
-      const m = error.message
-      setMessage({ kind: 'error', text: t(/teacher account/i.test(m) ? 'teacher.errors.account' : /no questions/i.test(m) ? 'teacher.errors.noQuestions' : /due date/i.test(m) ? 'teacher.errors.due' : /between 5 and 30/i.test(m) ? 'teacher.errors.target' : 'teacher.errors.failed') })
-      return
+    try {
+      const done = await action.finally(() => setBusy(false))
+      ok?.(done)
+      await Promise.all(['teacher-classes', 'class-report'].map((k) => queryClient.invalidateQueries({ queryKey: [k] })))
+    } catch (e) {
+      setMessage({ kind: 'error', text: t(`teacher.errors.${(e instanceof CyberError && ERRORS[e.code]) || 'failed'}`) })
     }
-    ok?.(data)
-    await Promise.all(['teacher-classes', 'class-report'].map((k) => queryClient.invalidateQueries({ queryKey: [k] })))
   }
 
   return (
@@ -265,7 +264,7 @@ export function TeacherPage() {
         <h1 className="flex items-center gap-2 self-start rounded-full bg-cream/90 px-4 py-1 text-2xl font-bold text-wood-dark">
           <GraduationCap aria-hidden /> {t('teacher.title')}
         </h1>
-        {message && <FormMessage kind={message.kind}>{message.text}</FormMessage>}
+        {(message || unreachable) && <FormMessage kind={message?.kind ?? 'error'}>{message?.text ?? t('teacher.errors.failed')}</FormMessage>}
         <TeacherView
           session={kind}
           classes={classes.data ?? []}
@@ -273,17 +272,12 @@ export function TeacherPage() {
           report={report.data}
           catalog={catalog.data ?? []}
           busy={busy}
-          onCreate={(name, school) => void run(() => supabase!.rpc('create_class', { p_name: name, p_school: school || null }), (d) => setSelected((d as { id: string }).id))}
+          onCreate={(name, school) => void run(createClass(name, school || null), (d) => setSelected(d.id))}
           onSelect={setSelected}
-          onCreateQuest={(q) => void run(() => supabase!.rpc('create_quest', { p_class: selected, p_subject: q.subject, p_topic: q.topic, p_tp: q.tp, p_target: q.target, p_due: q.due }))}
-          onDeleteQuest={(id) => void run(() => supabase!.rpc('delete_quest', { p_quest: id }))}
-          onRemoveStudent={(id) => void run(() => supabase!.rpc('remove_student', { p_class: selected, p_student: id }))}
-          onArchive={(id) =>
-            void run(
-              () => supabase!.rpc('archive_class', { p_class: id }),
-              () => setSelected(null),
-            )
-          }
+          onCreateQuest={(q) => void run(setQuest(selected!, q))}
+          onDeleteQuest={(id) => void run(deleteQuest(selected!, id))}
+          onRemoveStudent={(id) => void run(removeStudent(selected!, id))}
+          onArchive={(id) => void run(closeClass(id), () => setSelected(null))}
         />
       </div>
     </main>

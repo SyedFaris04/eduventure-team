@@ -6,8 +6,8 @@ import { endExpiredSession, idleLeft, isAccount, stamp, WARN_MS } from './idle'
 import { useSession } from './useSession'
 
 const EVENTS = ['pointerdown', 'keydown', 'touchstart', 'wheel'] as const
-/** While someone is playing, the server hears about it this often, so its own 30 minutes don't run out. */
-const TOUCH_MS = 5 * 60_000
+/** While someone is playing, the server hears about it this often, so its own 30 minutes end when this device's do: Home asks it too. */
+const TOUCH_MS = 60_000
 
 /** Watches for a player who has walked away: warns a minute before, then signs the account out. */
 export function IdleGuard() {
@@ -19,7 +19,7 @@ export function IdleGuard() {
 
   useEffect(() => {
     let last = 0
-    let touched = Date.now()
+    let touched = 0
     const check = () => {
       if (!isAccount()) return setSeconds(null)
       const left = idleLeft(Date.now(), signedInAt)

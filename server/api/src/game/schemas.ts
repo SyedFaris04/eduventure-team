@@ -126,6 +126,10 @@ export const chatInput = z
   .strictObject({ phrase: z.string().regex(/^(p(0[1-9]|1[0-9]|20)|f0[1-8])$/).optional(), body: text(200).optional() })
   .refine((m) => (m.phrase === undefined) !== (m.body === undefined), { error: 'A phrase or a message' })
 
+export const classInput = z.strictObject({ name: text(40).min(2), school: text(80).min(2).nullable() })
+export const joinInput = z.strictObject({ code: z.string().max(40) })
+export const questInput = z.strictObject({ subject: text(60), topic: text(200), tp: z.number().int().min(1).max(6).nullable(), target: z.number().int(), due: z.iso.date() })
+
 /** A phone number (7 digits or more with no letter between them) or an email address: feedback is not a way to reach anyone. */
 export const hasContact = (s: string) =>
   (s.match(/[0-9][^\p{L}]*[0-9]/gu) ?? []).some((run) => run.replace(/[^0-9]/g, '').length >= 7) || /[^\s@]+\s*@\s*[^\s@]+\s*\.\s*[a-z]{2,}/i.test(s)

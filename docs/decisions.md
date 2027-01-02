@@ -828,3 +828,19 @@ Part 2 of the move (decision #92). It changes where the messages of decision #77
 - **A reported message** becomes a normal player report in Supabase; its words stay encrypted in D1 and are opened only for an admin or moderator.
 - **Older messages stay in Supabase** and show above the new ones, until 1 February 2027. Two friends who are online while the update goes out may
   need to reload the page to see each other's new messages.
+
+## 94. Teacher classes live in Cloudflare D1; a student's numbers come from the student (team copy, 2027-01-02)
+Part 3 of the move (decision #92). It changes where the classes of decision #35 are kept, not their rules.
+- **Four tables:** `classes`, `class_members`, `class_quests` and `quest_progress`. Leaving a class deletes the student's numbers with it, by a
+  foreign key, so no code can forget to.
+- **Battles stay in Supabase, so the counting does too.** When a student opens Home or finishes a battle, the Worker asks Supabase, as that
+  student, how many right answers they have for their open quests, and keeps the answer in D1. The teacher's report reads D1 only. A teacher's
+  sign-in can therefore never reach a child's learning record in Supabase, and the browser never sends a number of its own.
+- **A parent's approval is asked again every time** (`my_guardian`), at joining and at each count. Without it the student leaves every class.
+  When a parent takes their approval back, the page empties the classes first and the approval second; if the first fails, nothing changes.
+- **One small SQL file was needed** (`20270102230000_class_learning.sql`): the counting function, and a table with each player's open quest
+  topics, because battles ask those topics four times as often. It only adds; the old class functions stay until this has run well for a while.
+- **No RSA here, on purpose.** A class has no secret words and nothing to prove. The code to join is random (31 letters and digits, 8 places)
+  and guessing is limited to 10 tries a minute. RSA stays where it is useful: certificates, reports, feedback and chat.
+- **"Still here" is now sent every minute, not every five,** because Home now asks the Worker too: the server's 30 idle minutes must not end
+  before the browser's.
